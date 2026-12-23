@@ -496,7 +496,7 @@ theorem quad_denominator_recurrence {q0 q1 q2 : ℝ} (hq0 : 0 < q0) {M : ℕ} (h
     rw [← Finset.sum_subset hsub hzero, Finset.sum_pair hpair]
     congr 2 <;> [skip; skip] <;> congr 1 <;> omega
   have hMcoeff : ((1 : Polynomial ℂ).coeff M) = 0 := by
-    rw [Polynomial.coeff_one, if_neg (by omega)]
+    rw [Polynomial.coeff_one, ite_eq_right (by omega)]
   have hrec : H M = C ((quadPoly q0 q1 q2).coeff 0)⁻¹
       * (C ((1 : Polynomial ℂ).coeff M)
         - ∑ i ∈ Finset.range M, ftDenCoeff Q 1 (M - i) * H i) := ftCoeffPoly_eq Q 1 1 M

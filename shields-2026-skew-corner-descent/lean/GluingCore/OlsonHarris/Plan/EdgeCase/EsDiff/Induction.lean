@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/EdgeCase/EsDiff/Induction.lean
 import GluingCore.OlsonHarris.Plan.EdgeCase.EsDiff.Step
 
 /-!
 # Removing the key ribbons of a downset
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): thesis Lemma 5.4.3 and Lemma 5.4.6
 (`OlsonHarris2024HopfApplications`), iterated over the cells of a downset in the northwest order.
 

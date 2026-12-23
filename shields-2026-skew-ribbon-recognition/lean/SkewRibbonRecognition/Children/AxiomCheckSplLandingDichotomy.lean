@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Children.SplLandingDichotomy
+
+#print axioms SkewRibbonRecognition.Comparison.twistClockSeries_coeff_eq
+#print axioms SkewRibbonRecognition.landing_dichotomy

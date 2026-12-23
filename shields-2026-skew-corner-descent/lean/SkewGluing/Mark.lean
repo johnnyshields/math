@@ -18,7 +18,7 @@ A marked inner consists of an inner diagram, a lower end copy, a displacement, a
 case. Its legality predicate records the geometric hypotheses used by the composition-span
 formalization.
 
-TODO-COPIED: copied from skew-factor-gluing.
+TODO-COPIED: copied from skew-gluing.
 
 Sorry-free.
 -/

@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/CornerCase/Crem/LeftPieces.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.Crem.LeftX
 import GluingCore.OlsonHarris.Plan.CornerCase.Crem.RightPieces
@@ -6,7 +6,7 @@ import GluingCore.OlsonHarris.Plan.CornerCase.Crem.RightPieces
 /-!
 # The copies of `\overline O`, `W`, `\overline W` left behind by a ribbon removable on the left
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the three families of pieces of thesis Lemma 5.5.8
 (`OlsonHarris2024HopfApplications`) for a ribbon `leftStrip D j₀ m` removable on the left from
 `D`.

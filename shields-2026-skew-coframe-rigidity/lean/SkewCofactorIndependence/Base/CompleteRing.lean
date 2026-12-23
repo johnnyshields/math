@@ -4,7 +4,7 @@ Copyright (c) 2026 Johnny Shields. All rights reserved.
 Released under the MIT license as described in the file LICENSE.txt.
 Authors: Johnny Shields
 -/
--- TODO-COPIED: skew-boundary-reconstruction/lean/SkewSchurReconstruction/CompleteRing.lean
+-- TODO-COPIED: skew-boundary-reconstruction/lean/SkewBoundaryReconstruction/CompleteRing.lean
 import Mathlib.Algebra.MvPolynomial.Basic
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Algebra.MvPolynomial.Rename

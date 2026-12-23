@@ -3,7 +3,7 @@ Copyright (c) 2026 Johnny Shields. All rights reserved.
 Released under the MIT license as described in the file LICENSE.txt.
 Authors: Johnny Shields
 -/
--- TODO-COPIED: skew-boundary-reconstruction/lean/SkewSchurReconstruction/Diagrams.lean
+-- TODO-COPIED: skew-boundary-reconstruction/lean/SkewBoundaryReconstruction/Diagrams.lean
 import Mathlib.Data.Fin.Basic
 import Mathlib.Data.Int.Basic
 import Mathlib.Order.Monotone.Basic

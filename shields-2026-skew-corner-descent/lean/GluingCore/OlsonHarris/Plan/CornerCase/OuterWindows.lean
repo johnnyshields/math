@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/OuterWindows.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/OuterWindows.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.FWindows
 import GluingCore.OlsonHarris.Plan.CornerCase.NoRightRibbons
 
 /-!
 # Ribbons of the outer, read on its extended words
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`) as used
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`) as used
 in thesis Lemma 5.5.7 (`OlsonHarris2024HopfApplications`).
 
 For a connected skew diagram `D` of span `r` and `m > 0`:

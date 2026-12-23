@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.SplMatrixPowersFinal
+
+#print axioms SkewRibbonRecognition.Comparison.matrixPowers_of_monomial

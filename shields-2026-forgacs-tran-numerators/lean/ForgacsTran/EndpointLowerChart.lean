@@ -55,9 +55,9 @@ private, which is what makes the chart statable away from that proof. -/
 theorem shift_mod_of_lt {ρ j jp : ℕ} (hj : j < ρ) (hjp : jp < ρ) :
     (j + ρ - jp) % ρ = if jp ≤ j then j - jp else j + ρ - jp := by
   by_cases h : jp ≤ j
-  · rw [if_pos h, show j + ρ - jp = (j - jp) + ρ by omega, Nat.add_mod_right,
+  · rw [ite_eq_left h, show j + ρ - jp = (j - jp) + ρ by omega, Nat.add_mod_right,
       Nat.mod_eq_of_lt (by omega)]
-  · rw [if_neg h, Nat.mod_eq_of_lt (by omega)]
+  · rw [ite_eq_right h, Nat.mod_eq_of_lt (by omega)]
 
 /-- **The retained chart, from the principal pair alone.**  `range ρ` with the two
 principal positions erased has `ρ - 2` elements; enumerating it gives an injective

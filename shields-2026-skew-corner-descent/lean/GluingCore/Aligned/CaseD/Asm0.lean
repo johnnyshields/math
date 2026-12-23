@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/Asm0.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/Asm0.lean`. -/
 import GluingCore.Aligned.CaseD.Gen
 
 /-!
 # Aligned marks, case (d): the southeast rows of the two sides of the reassociation
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`eq:gluing-reassociation`).
 
 For `η` on `U = V ∘_ω E` of displacement content `a q` and the lower mark `μ` on `V`, the

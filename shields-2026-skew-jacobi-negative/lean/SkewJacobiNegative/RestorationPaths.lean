@@ -13,9 +13,10 @@ import Mathlib.Tactic
 /-!
 # Terminating restoration algebra
 
-The generic ring identities underlying `prop:path-expansion`,
-`eq:schur-complement`, and `eq:first-components` in
-`shields-2026-skew-cofactor-independence.tex`.  The marking parameter is an
+The generic ring identities underlying
+`shields-2026-skew-cofactor-independence.tex#prop:path-expansion`,
+`shields-2026-skew-cofactor-independence.tex#eq:schur-complement`, and
+`shields-2026-skew-cofactor-independence.tex#eq:first-components`.  The marking parameter is an
 ordinary polynomial variable.  Neither the block identity nor its coefficient
 producer assumes that the residual matrix is invertible.  These identities do
 not assemble the sorted beta lists or prove their connectedness.
@@ -108,7 +109,8 @@ noncomputable def reduced (t : R) (L : Matrix (Fin k) (Fin k) R)
     (T : Matrix (Fin m) (Fin m) R) : Matrix (Fin k) (Fin k) R :=
   L - t • (P * finiteInverse t T * Q)
 
-/-- The exact terminating Schur-complement identity (`eq:schur-complement`).
+/-- The block determinant identity underlying
+`shields-2026-skew-cofactor-independence.tex#eq:schur-complement`.
 The proof eliminates the upper-right block by a determinant-one multiplier;
 it never assumes an inverse for `L`. -/
 theorem block_det (t : R) (L : Matrix (Fin k) (Fin k) R)
@@ -293,7 +295,8 @@ theorem reduced_coeff_one (L : Matrix (Fin k) (Fin k) R)
   simpa [reduced, Matrix.map_apply, Polynomial.mul_coeff_one,
     Polynomial.constantCoeff_apply] using congrArg Neg.neg hij
 
-/-- The first two coefficients of the reduced determinant (`eq:first-components`). -/
+/-- The constant and linear coefficients of the reduced determinant, before the degree shift
+and sign in `shields-2026-skew-cofactor-independence.tex#eq:first-components`. -/
 theorem reduced_det_first_coefficients (L : Matrix (Fin k) (Fin k) R)
     (P : Matrix (Fin k) (Fin m) R) (Q : Matrix (Fin m) (Fin k) R)
     (T : Matrix (Fin m) (Fin m) R) (hT : StrictUpper T) :

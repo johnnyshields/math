@@ -1,0 +1,31 @@
+/-
+Copyright (c) 2026 Johnny Shields. All rights reserved.
+Released under the MIT license as described in the file LICENSE.txt.
+Authors: Johnny Shields
+-/
+import SkewRibbonRecognition.Endpoints.CoframeLowBridge
+import SkewRibbonRecognition.Endpoints.LeftCoframeLowBridge
+import SkewRibbonRecognition.Endpoints.CoframeCofactors
+import SkewRibbonRecognition.Endpoints.EndpointScalarExact
+import SkewRibbonRecognition.Endpoints.EndpointScalarWrapper
+
+#print axioms SkewRibbonRecognition.coeff_rightCoframe_of_not_col
+#print axioms SkewRibbonRecognition.cofaceG_self
+#print axioms SkewRibbonRecognition.rightCoframe_low_eq
+#print axioms SkewRibbonRecognition.null_vec_unique
+#print axioms SkewRibbonRecognition.coeff_leftCoframe_eq_cfF
+#print axioms SkewRibbonRecognition.cfF_mark_relation
+#print axioms SkewRibbonRecognition.cfF_high_eq
+#print axioms SkewRibbonRecognition.leftCoframe_low_eq
+#print axioms SkewRibbonRecognition.scalar_swap
+#print axioms SkewRibbonRecognition.endpoint_scalar_of_tail
+#print axioms SkewRibbonRecognition.cfF_eq_cofactor
+#print axioms SkewRibbonRecognition.coeff_rightCoframe_cofactor
+#print axioms SkewRibbonRecognition.coeff_leftCoframe_cofactor
+#print axioms SkewRibbonRecognition.coeff_left_eq_right_of_cofactor_eq
+#print axioms SkewRibbonRecognition.top_right_eq_left
+#print axioms SkewRibbonRecognition.isUnit_properMatrix_frac
+#print axioms SkewRibbonRecognition.hCG_of_w_zero
+#print axioms SkewRibbonRecognition.hCG_of_cofactor_eq
+#print axioms SkewRibbonRecognition.endpoint_scalar_exact
+#print axioms SkewRibbonRecognition.endpointSpliceScalar_of_inputs

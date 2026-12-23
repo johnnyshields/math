@@ -18,7 +18,7 @@ import Shields.LinearAlgebra.Matrix.DesnanotJacobi
 
 /-!
 # Irreducibility of the skew Schur function of a connected diagram
-TODO-COPIED from `skew-factor-gluing/lean/SkewGluing/Irreducibility.lean`.
+TODO-COPIED from `skew-gluing/lean/SkewGluing/Irreducibility.lean`.
 
 Formalizes the rational-field profile case of `lem:cofactor` in
 `shields-2026-skew-corner-descent.tex`, «Corner cofactors and common cores» (`sec:corner`).

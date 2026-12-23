@@ -1,10 +1,10 @@
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/Local/Middle.lean
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/Local/Middle.lean
 import SkewGluing.Local.Tails
 
 /-!
 # The middle of a legal mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local`,
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local`,
 assertions (1) and (2)).
 
 For a legal mark with a nonempty copy this file proves: the middle has at most one cell on each

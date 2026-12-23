@@ -199,10 +199,10 @@ theorem abs_im_logDeriv_polyQuotient_le {γ dγ : ℝ → ℂ} {θ : ℝ} (P₁ 
   have hsplit : logDeriv (fun s : ℝ => γ s * P₁.eval (γ s) / P₂.eval (γ s)) θ
       = (logDeriv γ θ + logDeriv (fun s : ℝ => P₁.eval (γ s)) θ)
         - logDeriv (fun s : ℝ => P₂.eval (γ s)) θ := by
-    rw [logDeriv_div (f := fun s : ℝ => γ s * P₁.eval (γ s))
+    rw [logDeriv_fun_div (f := fun s : ℝ => γ s * P₁.eval (γ s))
         (g := fun s : ℝ => P₂.eval (γ s)) θ (mul_ne_zero hγ h1) h2
         (hd.differentiableAt.mul hd1.differentiableAt) hd2.differentiableAt,
-      logDeriv_mul (f := γ) (g := fun s : ℝ => P₁.eval (γ s)) θ hγ h1
+      logDeriv_fun_mul (f := γ) (g := fun s : ℝ => P₁.eval (γ s)) θ hγ h1
         hd.differentiableAt hd1.differentiableAt]
   have b1 : |(logDeriv γ θ).im| ≤ ‖dγ θ‖ * (1 / ‖γ θ‖) := by
     have h := abs_im_logDeriv_le γ θ

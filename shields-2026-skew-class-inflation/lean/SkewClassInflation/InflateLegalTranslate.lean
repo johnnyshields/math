@@ -1,4 +1,4 @@
--- TODO-COPIED (trimmed): skew-factor-gluing/lean/SkewGluing/Invariance.lean
+-- TODO-COPIED (trimmed): skew-gluing/lean/SkewGluing/Invariance.lean
 import Mathlib.Data.Int.Notation
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Common

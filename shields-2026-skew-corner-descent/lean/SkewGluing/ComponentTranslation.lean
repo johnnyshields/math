@@ -12,7 +12,7 @@ Supports `shields-2026-skew-corner-descent.tex`, «Corner cofactors and common c
 (`sec:corner`, `eq:corner-factors`).
 
 TODO-COPIED: adapted from the adjacency-preserving map argument in
-`skew-factor-gluing/lean/SkewGluing/CellSchur.lean`.
+`skew-gluing/lean/SkewGluing/CellSchur.lean`.
 
 Sorry-free.
 -/

@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.Defs
 /-!
 # The seam identity
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:algebra` (`eq:seam`).
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:algebra` (`eq:seam`).
 
 For the concatenation `α · β` and the near-concatenation `α ⊙ β` of compositions of weights
 `n, n' > 0`, `G_{α·β} = G_α G_β + G_{α⊙β}`: a coarsening of `α · β` either retains the joining

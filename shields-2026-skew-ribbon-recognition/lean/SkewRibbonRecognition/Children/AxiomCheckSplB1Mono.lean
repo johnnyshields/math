@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Children.SplB1Mono
+
+#print axioms SkewRibbonRecognition.b1_entry_monomial
+#print axioms SkewRibbonRecognition.b1_entry_monomial_w

@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.SplRowOnLine
+
+#print axioms SkewRibbonRecognition.mixedRowOnLine_of_private_partners

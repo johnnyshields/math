@@ -116,11 +116,11 @@ noncomputable def ftTauLower {n : ℕ} (a : Fin n → ℝ) (r l : ℕ) (x₁ : �
 
 theorem ftTauLower_agree {n : ℕ} (a : Fin n → ℝ) (r l : ℕ) (x₁ : ℝ) {θ : ℝ} (hθ : 0 < θ) :
     ftTauLower a r l x₁ θ = ftTau a r l θ := by
-  rw [ftTauLower, if_pos hθ]
+  rw [ftTauLower, ite_eq_left hθ]
 
 @[simp] theorem ftTauLower_zero {n : ℕ} (a : Fin n → ℝ) (r l : ℕ) (x₁ : ℝ) :
     ftTauLower a r l x₁ 0 = x₁ := by
-  rw [ftTauLower, if_neg (lt_irrefl 0)]
+  rw [ftTauLower, ite_eq_right (lt_irrefl 0)]
 
 @[simp] theorem ftPrincipal_ftTauLower_zero {n : ℕ} (a : Fin n → ℝ) (r l : ℕ) (x₁ : ℝ) :
     ftPrincipal (ftTauLower a r l x₁) 0 = ((x₁ : ℝ) : ℂ) := by
@@ -192,11 +192,11 @@ noncomputable def ftBranchZLower {n : ℕ} (a : Fin n → ℝ) (c : ℝ) (r l : 
 
 theorem ftBranchZLower_agree {n : ℕ} (a : Fin n → ℝ) (c : ℝ) (r l : ℕ) {θ : ℝ} (hθ : 0 < θ) :
     ftBranchZLower a c r l θ = ftBranchZ a c r l θ := by
-  rw [ftBranchZLower, if_pos hθ]
+  rw [ftBranchZLower, ite_eq_left hθ]
 
 @[simp] theorem ftBranchZLower_zero {n : ℕ} (a : Fin n → ℝ) (c : ℝ) (r l : ℕ) :
     ftBranchZLower a c r l 0 = 0 := by
-  rw [ftBranchZLower, if_neg (lt_irrefl 0)]
+  rw [ftBranchZLower, ite_eq_right (lt_irrefl 0)]
 
 /-- **The endpoint-factorization group of
 `weighted_dominance_of_branch_any_multiplicity_at`, at `2 ≤ ρ`.**  All six fields,
@@ -1040,9 +1040,9 @@ what lets the rest of the bookkeeping be `omega`'s. -/
 private theorem shift_mod {ρ j jp : ℕ} (hj : j < ρ) (hjp : jp < ρ) :
     (j + ρ - jp) % ρ = if jp ≤ j then j - jp else j + ρ - jp := by
   by_cases h : jp ≤ j
-  · rw [if_pos h, show j + ρ - jp = (j - jp) + ρ by omega, Nat.add_mod_right,
+  · rw [ite_eq_left h, show j + ρ - jp = (j - jp) + ρ by omega, Nat.add_mod_right,
       Nat.mod_eq_of_lt (by omega)]
-  · rw [if_neg h, Nat.mod_eq_of_lt (by omega)]
+  · rw [ite_eq_right h, Nat.mod_eq_of_lt (by omega)]
 
 /-- **`hginj₀`, `hgmem₀` and `hgcard₀`: the nonprincipal cluster, enumerated.**
 The two principal indices are erased from `range ρ` and what is left enumerates

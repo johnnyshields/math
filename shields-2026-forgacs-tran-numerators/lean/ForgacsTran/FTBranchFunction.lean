@@ -76,12 +76,12 @@ noncomputable def ftBranchAngle {n : ℕ} (a : Fin n → ℝ) (r l : ℕ) (k : F
 
 theorem ftTau_pos {n : ℕ} {a : Fin n → ℝ} {r l : ℕ} {θ : ℝ} (h : FTBranchAt a r l θ) :
     0 < ftTau a r l θ := by
-  rw [ftTau, dif_pos h]
+  rw [ftTau, dite_eq_left h]
   exact h.choose_spec.1
 
 theorem ftAngleSum_ftTau {n : ℕ} {a : Fin n → ℝ} {r l : ℕ} {θ : ℝ} (h : FTBranchAt a r l θ) :
     ftAngleSum a (ftTau a r l θ) θ = r * θ + l * π := by
-  rw [ftTau, dif_pos h]
+  rw [ftTau, dite_eq_left h]
   exact h.choose_spec.2
 
 /-- Solvability on the arc, from `Forgacs2017RationalDenominator` Lemma 2. -/

@@ -9,7 +9,7 @@ import SkewCoframeRigidity.FixedCap.SpliceIdentity
 # The left coframe over the raw field
 
 The complete left coframe `C_K` of a cap `K` in `shields-2026-skew-coframe-rigidity.tex`
-(«Rigidity with the same literal cap»), over the raw field of rational functions in the coherent
+(«Cap rigidity and coframe comparison»), over the raw field of rational functions in the coherent
 letters.
 -/
 

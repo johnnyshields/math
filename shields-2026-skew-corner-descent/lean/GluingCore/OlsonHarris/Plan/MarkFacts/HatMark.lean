@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/MarkFacts/HatMark.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/MarkFacts/HatMark.lean
 import GluingCore.Local.Final
 import GluingCore.OlsonHarris.Plan.Defs
 import GluingCore.OlsonHarris.Plan.MarkFacts.Band
@@ -6,7 +6,7 @@ import GluingCore.OlsonHarris.Plan.MarkFacts.Band
 /-!
 # The hatted mark of a legal mark is a skew diagram
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local`) and the
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local`) and the
 hatted shapes of condition IV (`sec:gluing`): for a legal marked inner with a nonempty copy, the
 amalgam `F = E ∪ (E - v)` of two consecutive copies of `E` is a connected skew diagram, and the
 hatted mark `Ŵ` is the part of `{x ∈ F : x + e ∈ F}` on the contents of the marked diagonals.

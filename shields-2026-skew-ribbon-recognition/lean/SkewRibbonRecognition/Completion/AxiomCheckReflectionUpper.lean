@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Completion.ReflectionUpper
+
+#print axioms SkewGluing.not_isMixed_of_selfWindows
+#print axioms SkewRibbonRecognition.reflectionUpperOrdinary_of_windows

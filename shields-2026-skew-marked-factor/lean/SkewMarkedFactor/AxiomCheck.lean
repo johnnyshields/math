@@ -33,6 +33,8 @@ import SkewMarkedFactor.MixedReadout
 import SkewMarkedFactor.TwoSidedWeighted
 import SkewMarkedFactor.OrdinaryWeighted
 import SkewMarkedFactor.Covariance
+import SkewMarkedFactor.DiscreteComparison
+import SkewMarkedFactor.RealWeightedActivity
 
 /-!
 # Observed headline axiom footprints
@@ -424,3 +426,187 @@ are imported directly, never through the public root.
 /-- info: 'SkewMarkedFactor.intertwine_of_generators' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SkewMarkedFactor.intertwine_of_generators
+
+/-- info: 'SkewMarkedFactor.Gluing.card_eq_span_add_card_southeastInterior' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.Gluing.card_eq_span_add_card_southeastInterior
+
+/-- info: 'SkewMarkedFactor.Gluing.discreteInterior_iff_profile' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.Gluing.discreteInterior_iff_profile
+
+/-- info: 'SkewMarkedFactor.Gluing.discrete_interval_expansion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.Gluing.discrete_interval_expansion
+
+/-- info: 'SkewMarkedFactor.derivation_mul_ne_zero_of_active' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.derivation_mul_ne_zero_of_active
+
+/-- info: 'SkewMarkedFactor.readout_inner_area' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.readout_inner_area
+
+/-- info: 'SkewMarkedFactor.readout_compose_area' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.readout_compose_area
+
+/-- info: 'SkewMarkedFactor.high_factor_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.high_factor_eq
+
+/-- info: 'SkewMarkedFactor.ordinary_probe_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.ordinary_probe_two
+
+/-- info: 'SkewMarkedFactor.ordinary_probe_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.ordinary_probe_three
+
+/-- info: 'SkewMarkedFactor.fractional_moment_cut_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.fractional_moment_cut_pos
+
+/-- info: 'SkewMarkedFactor.fractional_quadratic_moment_cut_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.fractional_quadratic_moment_cut_pos
+
+/-- info: 'SkewMarkedFactor.spec_hPos_negative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.spec_hPos_negative
+
+/-- info: 'SkewMarkedFactor.h2_extraction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.h2_extraction
+
+/-- info: 'SkewMarkedFactor.activity_of_negative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.activity_of_negative
+
+/-- info: 'SkewMarkedFactor.mixed_factor_eq_of_nonzero_specialization' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.mixed_factor_eq_of_nonzero_specialization
+
+/-- info: 'SkewMarkedFactor.mixed_probe_eq_of_nonzero_specialization' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.mixed_probe_eq_of_nonzero_specialization
+
+/-- info: 'SkewMarkedFactor.mixed_mark_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.mixed_mark_unique
+
+/-- info: 'SkewMarkedFactor.equal_parent_mixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.equal_parent_mixed_iff
+
+/-- info: 'SkewMarkedFactor.ordinary_probe_two_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.ordinary_probe_two_pair
+
+/-- info: 'SkewMarkedFactor.ordinary_probe_three_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.ordinary_probe_three_pair
+
+/-- info: 'SkewMarkedFactor.mixed_probe_pair_of_activity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.mixed_probe_pair_of_activity
+
+/-- info: 'SkewMarkedFactor.mixed_fiber_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.mixed_fiber_eq
+
+/-- info: 'SkewMarkedFactor.discrete_negative_specialization_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.discrete_negative_specialization_pos
+
+/-- info: 'SkewMarkedFactor.discrete_negative_euler_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.discrete_negative_euler_pos
+
+/-- info: 'SkewMarkedFactor.discrete_weighted_activity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.discrete_weighted_activity
+
+/-- info: 'SkewMarkedFactor.discrete_weighted_terminal_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.discrete_weighted_terminal_ne_zero
+
+/-- info: 'SkewMarkedFactor.mixed_factor_recovery_discrete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.mixed_factor_recovery_discrete
+
+/-- info: 'SkewMarkedFactor.mixed_probe_discrete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.mixed_probe_discrete
+
+/-- info: 'SkewMarkedFactor.mixed_normalized_probe_eq_discrete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.mixed_normalized_probe_eq_discrete
+
+/-- info: 'SkewMarkedFactor.mixed_probe_pair_discrete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.mixed_probe_pair_discrete
+
+/-- info: 'SkewMarkedFactor.discrete_inner_eq_at_period' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.discrete_inner_eq_at_period
+
+/-- info: 'SkewMarkedFactor.discrete_period_fiber_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.discrete_period_fiber_eq
+
+/-- info: 'SkewMarkedFactor.discrete_rigid_transport' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.discrete_rigid_transport
+
+/-- info: 'SkewMarkedFactor.discrete_negative_specialization_pos_real' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.discrete_negative_specialization_pos_real
+
+/-- info: 'SkewMarkedFactor.discrete_negative_euler_pos_real' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.discrete_negative_euler_pos_real
+
+/-- info: 'SkewMarkedFactor.realLambdaEquiv_one_tmul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.realLambdaEquiv_one_tmul
+
+/-- info: 'SkewMarkedFactor.mixedOneOver_rat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.mixedOneOver_rat
+
+/-- info: 'SkewMarkedFactor.mixedOneOver_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.mixedOneOver_linear
+
+/-- info: 'SkewMarkedFactor.discrete_weighted_activity_real' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.discrete_weighted_activity_real
+
+/-- info: 'SkewMarkedFactor.exists_cellSchur_hallFold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.exists_cellSchur_hallFold
+
+/-- info: 'SkewMarkedFactor.hall_unit_run_active' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.hall_unit_run_active
+
+/-- info: 'SkewMarkedFactor.HallLeading.pDeriv_two_or_three_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.HallLeading.pDeriv_two_or_three_ne_zero
+
+/-- info: 'SkewMarkedFactor.discrete_hall_activity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.discrete_hall_activity
+
+/-- info: 'SkewMarkedFactor.ordinary_probe_available' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.ordinary_probe_available
+
+/-- info: 'SkewMarkedFactor.discrete_probe_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.discrete_probe_pair
+
+/-- info: 'SkewMarkedFactor.discrete_transport' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SkewMarkedFactor.discrete_transport

@@ -1,4 +1,4 @@
-r"""Paper section `sec:fixed-caps` (Rigidity with the same literal cap).
+r"""Paper section `sec:fixed-caps` (Cap rigidity and coframe comparison).
 
 Targets `sc:fixed-cap`, `sc:splice-flags`, `sc:splice-identity`, `sc:fcp-observations`,
 `sc:fcp-prefix-zero`, `sc:fcp-prefix-solve`, `sc:fcp-numerator-flags`, `sc:fcp-recursive-cap`.

@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.SplTauWave
+
+#print axioms SkewRibbonRecognition.tau_wave_zero_of_private

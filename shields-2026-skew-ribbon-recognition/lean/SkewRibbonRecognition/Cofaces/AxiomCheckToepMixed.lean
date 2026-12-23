@@ -1,0 +1,386 @@
+/-
+Copyright (c) 2026 Johnny Shields. All rights reserved.
+Released under the MIT license as described in the file LICENSE.txt.
+Authors: Johnny Shields
+-/
+import SkewRibbonRecognition.Completion.OrdPinPhiEval
+import SkewRibbonRecognition.Completion.OrdPinScaling
+import SkewRibbonRecognition.Completion.OrdPinInterlace
+import SkewRibbonRecognition.Completion.OrdPinNeutralSolve
+import SkewRibbonRecognition.Completion.OrdPinInputsJ
+import SkewRibbonRecognition.Completion.OrdPinHcf0
+import SkewRibbonRecognition.Completion.OrdPinEval
+import SkewRibbonRecognition.Completion.OrdPinFinal2
+import SkewRibbonRecognition.Completion.OrdPinUpperDual
+import SkewRibbonRecognition.Completion.OrdPinUpper
+import SkewRibbonRecognition.Completion.OrdPinBlockDer
+import SkewRibbonRecognition.Completion.OrdPinBlockSolve
+import SkewRibbonRecognition.Completion.OrdPinBlockCount
+import SkewRibbonRecognition.Completion.OrdPinLowCoframe
+import SkewRibbonRecognition.Completion.OrdPinFinal
+import SkewRibbonRecognition.Completion.OrdPinEntry7
+import SkewRibbonRecognition.Completion.OrdPinEntry6
+import SkewRibbonRecognition.Cofaces.ToepMixedB1Mono
+import SkewRibbonRecognition.Cofaces.ToepMixedMonoRat
+import SkewRibbonRecognition.Cofaces.ToepEulerInt
+import SkewRibbonRecognition.Cofaces.ToepMixedB1Clock
+import SkewRibbonRecognition.Cofaces.ToepMixedHhomInt
+import SkewRibbonRecognition.Completion.OrdPinEntry5
+import SkewRibbonRecognition.Completion.OrdPinEntry4
+import SkewRibbonRecognition.Completion.OrdPinLettersFree
+import SkewRibbonRecognition.Completion.OrdPinLamGen
+import SkewRibbonRecognition.Completion.OrdPinPartial
+import SkewRibbonRecognition.Completion.OrdPinChain
+import SkewRibbonRecognition.Completion.OrdPinConv
+import SkewRibbonRecognition.Completion.OrdPinEntry3b
+import SkewRibbonRecognition.Completion.OrdPinEntry3
+import SkewRibbonRecognition.Completion.OrdPinEntry2
+import SkewRibbonRecognition.Completion.OrdPinEntry1
+import SkewRibbonRecognition.Completion.OrdPinDualDet
+import SkewRibbonRecognition.Completion.OrdPinOmegaDetFlags
+import SkewRibbonRecognition.Completion.OrdPinCofTransport
+import SkewRibbonRecognition.Completion.OrdPinReflectChart
+import SkewRibbonRecognition.Completion.OrdPinPsi
+import SkewRibbonRecognition.Completion.OrdPinHyps
+import SkewRibbonRecognition.Completion.OrdPinAlphabet
+import SkewRibbonRecognition.Completion.OrdPinLift
+import SkewRibbonRecognition.Completion.OrdPinPhiOut
+import SkewRibbonRecognition.Completion.OrdPinFactor
+import SkewRibbonRecognition.Completion.OrdPinPhiPos
+import SkewRibbonRecognition.Comparison.OrdPinDualCf
+import SkewRibbonRecognition.Comparison.OrdPinDualTheta
+import SkewRibbonRecognition.Comparison.OrdPinAffine
+import SkewRibbonRecognition.Comparison.OrdPinDualRows
+import SkewRibbonRecognition.Comparison.OrdPinThetaGen
+import SkewRibbonRecognition.Cofaces.ToepMixedFirstResponse
+import SkewRibbonRecognition.Cofaces.OrdPinWire2
+import SkewRibbonRecognition.Comparison.OrdPinTheta
+import SkewRibbonRecognition.Cofaces.OrdPinWire
+import SkewRibbonRecognition.Comparison.OrdPinConst
+import SkewRibbonRecognition.Comparison.OrdPinSchur
+import SkewRibbonRecognition.Cofaces.ToepMixedPrivateZ
+import SkewRibbonRecognition.Cofaces.ToepMixedAssembly
+import SkewRibbonRecognition.Comparison.OrdPinClock
+import SkewRibbonRecognition.Cofaces.ToepMixedWords
+import SkewRibbonRecognition.Cofaces.ToepMixedPartition
+import SkewRibbonRecognition.Cofaces.ToepMixedPoint
+import SkewRibbonRecognition.Cofaces.ToepMixedLam
+import SkewRibbonRecognition.Cofaces.ToepMixedZ
+import SkewRibbonRecognition.Cofaces.ToepMixedHyps
+import SkewRibbonRecognition.Cofaces.ToepMixedWeight
+import SkewRibbonRecognition.Cofaces.ToepMixedRat
+import SkewRibbonRecognition.Cofaces.ToepMixedLinear
+import SkewRibbonRecognition.Cofaces.ToepLamRow
+import SkewRibbonRecognition.Cofaces.ToepMixedBridge
+import SkewRibbonRecognition.Cofaces.ToepLamPoint
+import SkewRibbonRecognition.Cofaces.ToepMixedLeftW
+import SkewRibbonRecognition.Cofaces.ToepMixedF2
+import SkewRibbonRecognition.Cofaces.ToepMixedSecondPoint
+import SkewRibbonRecognition.Cofaces.ToepMixedActive
+import SkewRibbonRecognition.Cofaces.ToepMixedClockRat
+import SkewRibbonRecognition.Cofaces.ToepMixedHhom
+import SkewRibbonRecognition.Cofaces.ToepMixedCollapse
+import SkewRibbonRecognition.Cofaces.ToepMixedLink
+import SkewRibbonRecognition.Cofaces.ToepMixedBlockHyps
+import SkewRibbonRecognition.Cofaces.ToepMixedCoface
+import SkewRibbonRecognition.Cofaces.ToepMixedPRow
+import SkewRibbonRecognition.Cofaces.ToepMixedCleared
+import SkewRibbonRecognition.Cofaces.ToepMixedUnique
+import SkewRibbonRecognition.Cofaces.ToepMixedFinalLine
+import SkewRibbonRecognition.Cofaces.ToepLowBlockGJ
+import SkewRibbonRecognition.Cofaces.ToepMixedColumn
+import SkewRibbonRecognition.Cofaces.ToepMixedRemainder
+import SkewRibbonRecognition.Cofaces.ToepTranscendental
+import SkewRibbonRecognition.Cofaces.ToepMixedConv
+
+#print axioms SkewRibbonRecognition.mixed_row_partition
+#print axioms SkewRibbonRecognition.mixed_col_partition
+#print axioms SkewRibbonRecognition.mixed_numer_coeff
+#print axioms SkewRibbonRecognition.mixed_denom_coeff
+#print axioms SkewRibbonRecognition.fixed_solution_exist
+#print axioms SkewRibbonRecognition.fixed_solution_det
+#print axioms SkewRibbonRecognition.det_baseline_bot
+#print axioms SkewRibbonRecognition.mixed_fixed_solution
+#print axioms SkewRibbonRecognition.lambda_point_amp_mixed
+#print axioms SkewRibbonRecognition.mixed_fixed_solution_gen
+#print axioms SkewRibbonRecognition.lambda_point_amp_mixedK
+#print axioms SkewRibbonRecognition.lambda_point_amp_mixedΛ
+#print axioms SkewRibbonRecognition.baselineΛ_ne_zero
+#print axioms SkewRibbonRecognition.coframes_twoCopy_dΛ
+#print axioms SkewRibbonRecognition.coframes_twoCopy_d_invΛ
+#print axioms SkewRibbonRecognition.Z_right_coframe_lowerΛ
+#print axioms SkewRibbonRecognition.hf_of_dets
+#print axioms SkewRibbonRecognition.Z_f_ne_zero
+#print axioms SkewRibbonRecognition.Z_right_coframe_g
+#print axioms SkewRibbonRecognition.mixed_private_hyps
+#print axioms SkewRibbonRecognition.mixed_second_response_at_landing
+#print axioms SkewRibbonRecognition.Comparison.serDerW_mixedEll
+#print axioms SkewRibbonRecognition.Comparison.serDerW_mixedTheta
+#print axioms SkewRibbonRecognition.Comparison.serDerW_mixedKindF
+#print axioms SkewRibbonRecognition.Comparison.fineWeight_fineMixedF
+#print axioms SkewRibbonRecognition.Comparison.fineWeight_partial_fineMixedF
+#print axioms SkewRibbonRecognition.Comparison.partialField_fineMixedF_of_nonmoving
+#print axioms SkewRibbonRecognition.Comparison.partialField_lowG_fineMixedF
+#print axioms SkewRibbonRecognition.Comparison.fineMixedA_partial_vanish
+#print axioms SkewRibbonRecognition.Comparison.fineMixedA_rat_of_weight_zero
+#print axioms SkewRibbonRecognition.Comparison.mixed_lowG_mate
+#print axioms SkewRibbonRecognition.mixed_GG_linear_point
+#print axioms SkewRibbonRecognition.LamPort.mixedPointValue_eq_row
+#print axioms SkewRibbonRecognition.LamPort.sum_betaX_leftRow
+#print axioms SkewRibbonRecognition.chartBase_quot_ampEmbed_mixed
+#print axioms SkewRibbonRecognition.quot_eq_of_wave_dvd
+#print axioms SkewRibbonRecognition.LamPort.cofaceDecompΛ
+#print axioms SkewRibbonRecognition.LamPort.leftRow_kernel
+#print axioms SkewRibbonRecognition.LamPort.leftRow_top
+#print axioms SkewRibbonRecognition.mixedPointValue_coface
+#print axioms SkewRibbonRecognition.toeplitz_left_solve_delta
+#print axioms SkewRibbonRecognition.mixedEll_coeff_equation
+#print axioms SkewRibbonRecognition.mixed_toep_system
+#print axioms SkewRibbonRecognition.Z_left_coframe_upperΛ
+#print axioms SkewRibbonRecognition.mixed_W_eq_neg_inv
+#print axioms SkewRibbonRecognition.mixed_toep_decomp
+#print axioms SkewRibbonRecognition.chartP_ampEmbed_mixed
+#print axioms SkewRibbonRecognition.chartG_ampEmbed_mixed
+#print axioms SkewRibbonRecognition.coeff_one_waveTail
+#print axioms SkewRibbonRecognition.mixed_second_response_point
+#print axioms SkewRibbonRecognition.coeffZ_two_mixedFG_eq_toeplitz
+#print axioms SkewRibbonRecognition.mixed_toep_decomp_h
+#print axioms SkewRibbonRecognition.nativeRows_eq_ord
+#print axioms SkewRibbonRecognition.nativeCols_eq_ord
+#print axioms SkewRibbonRecognition.mixed_active_relation
+#print axioms SkewRibbonRecognition.Comparison.exists_poly_of_pderiv_eq_zero
+#print axioms SkewRibbonRecognition.Comparison.exists_ratfun_of_partialField_eq_zero
+#print axioms SkewRibbonRecognition.Comparison.partialField_fineMixedF_clock_free
+#print axioms SkewRibbonRecognition.Comparison.partialField_clock_fineMixedF_clock_free
+#print axioms SkewRibbonRecognition.Comparison.fineMixed_euler_clock
+#print axioms SkewRibbonRecognition.Comparison.fineWeight_clock_fineMixedF
+#print axioms SkewRibbonRecognition.Comparison.mixed_b2_clock_data
+#print axioms SkewRibbonRecognition.MixedRemainderVanishes
+#print axioms SkewRibbonRecognition.hhom_of_euler
+#print axioms SkewRibbonRecognition.Comparison.eval₂_coordElt_injective
+#print axioms SkewRibbonRecognition.Comparison.partialField_eval₂_clock
+#print axioms SkewRibbonRecognition.Comparison.hhom_of_clock_euler
+#print axioms SkewRibbonRecognition.Comparison.mixed_b2_hhom
+#print axioms SkewRibbonRecognition.active_sum_collapse
+#print axioms SkewRibbonRecognition.Z_cofaceG_wave
+#print axioms SkewRibbonRecognition.fineMixed_outside_zero_of_block
+#print axioms SkewRibbonRecognition.mixed_b2_hhom_landing
+#print axioms SkewRibbonRecognition.mixed_cofaceP_eq_cofaceG
+#print axioms SkewRibbonRecognition.Comparison.fineMixed_P_zero
+#print axioms SkewRibbonRecognition.Comparison.fineMixed_GP_zero
+#print axioms SkewRibbonRecognition.Comparison.unique_of_line
+#print axioms SkewRibbonRecognition.mixedEll_top_eq_eta
+#print axioms SkewRibbonRecognition.mixed_cleared_shape
+#print axioms SkewRibbonRecognition.mixed_cleared_input
+#print axioms SkewRibbonRecognition.Z_cofaceG_t
+#print axioms SkewRibbonRecognition.mixed_row_unique
+#print axioms SkewRibbonRecognition.mixed_row_data
+#print axioms SkewRibbonRecognition.MixedRowOnLine
+#print axioms SkewRibbonRecognition.mixed_cleared_input_of_line
+#print axioms SkewRibbonRecognition.invMulVec_low
+#print axioms SkewRibbonRecognition.cofaceGK_low_eq
+#print axioms SkewRibbonRecognition.lo_iff_of_card
+#print axioms SkewRibbonRecognition.mixedGt_eq_cofaceG_Z
+#print axioms SkewRibbonRecognition.Z_properCol_wave
+#print axioms SkewRibbonRecognition.pointAlphabetW_constBlock_det_ne_zero
+#print axioms SkewRibbonRecognition.coeff_one_returnedTail
+#print axioms SkewRibbonRecognition.mixed_remainder_rep
+#print axioms SkewRibbonRecognition.eval₂_ne_zero_of_transcendental
+#print axioms SkewRibbonRecognition.transcendental_of_scaling
+#print axioms SkewRibbonRecognition.hasPhases_of_isPhases
+#print axioms SkewRibbonRecognition.hin_landing
+#print axioms SkewRibbonRecognition.active_hent
+#print axioms SkewRibbonRecognition.euler_lowest
+#print axioms SkewRibbonRecognition.monomial_of_euler
+#print axioms SkewRibbonRecognition.Comparison.monomial_of_clock_euler
+#print axioms SkewRibbonRecognition.Comparison.mixed_b2_monomial
+#print axioms SkewRibbonRecognition.mixed_remainder_monomial
+#print axioms SkewRibbonRecognition.children_words
+#print axioms SkewRibbonRecognition.children_Z_target
+#print axioms SkewRibbonRecognition.zero_of_ZPacket
+#print axioms SkewRibbonRecognition.zPacket_of_children
+#print axioms SkewRibbonRecognition.head_le_of_height_one
+#print axioms SkewRibbonRecognition.height_twoCopy_d_pred
+#print axioms SkewRibbonRecognition.exists_domino_diagHi
+#print axioms SkewRibbonRecognition.card_twoCopy_le_d
+#print axioms SkewRibbonRecognition.twoCopy_card_le_branch
+#print axioms SkewRibbonRecognition.mixedPrivateChildrenA_of_Z
+#print axioms SkewRibbonRecognition.mixed_remainder_data
+#print axioms SkewRibbonRecognition.mixedPrivateChildrenZ_of_line
+#print axioms SkewRibbonRecognition.mixedPrivateChildrenA_of_line
+#print axioms SkewRibbonRecognition.Comparison.serDer_clock_fineH
+#print axioms SkewRibbonRecognition.Comparison.partialField_clock_alphabet
+#print axioms SkewRibbonRecognition.Comparison.coeff_one_thetaSeries_shift
+#print axioms SkewRibbonRecognition.Comparison.theta_schur_identity
+#print axioms SkewRibbonRecognition.Comparison.fine_HG_coeff
+#print axioms SkewRibbonRecognition.Comparison.coeff_fineNeutralP_clock
+#print axioms SkewRibbonRecognition.Comparison.coeff_fineNeutralP_row
+#print axioms SkewRibbonRecognition.Comparison.coeff_zero_theta_t_eq_clock
+#print axioms SkewRibbonRecognition.Comparison.fineB_inr_pin
+#print axioms SkewRibbonRecognition.Comparison.ordinary_pin_list_hyps
+#print axioms SkewRibbonRecognition.Comparison.thetaSeries_col_eq_zero
+#print axioms SkewRibbonRecognition.Comparison.fineBaseG_coeff_ne_zero
+#print axioms SkewRibbonRecognition.Comparison.fineF_zero_inr_pin
+#print axioms SkewRibbonRecognition.Comparison.wholeConst_eq_of_pins
+#print axioms SkewRibbonRecognition.Comparison.mid_weight_hyps
+#print axioms SkewRibbonRecognition.Comparison.ordinary_landing_bundle
+#print axioms SkewRibbonRecognition.Comparison.twistConst_fineF_zero
+#print axioms SkewRibbonRecognition.Comparison.wholeConst_ordinary_landing
+#print axioms SkewRibbonRecognition.Comparison.purePGCutoffInput1_of_landing
+#print axioms SkewRibbonRecognition.coeff_one_thetaSeries_eq_coframe_sum
+#print axioms SkewRibbonRecognition.Comparison.outsideP_nonempty
+#print axioms SkewRibbonRecognition.Comparison.fineF_zero_inl_const_of_noG
+#print axioms SkewRibbonRecognition.Comparison.twistConst_fineF_zero'
+#print axioms SkewRibbonRecognition.mixedFirstResponseA_of_premises
+#print axioms SkewRibbonRecognition.coeff_one_thetaSeries_eq_coframe_sum_gen
+#print axioms SkewRibbonRecognition.Comparison.dual_rows_partition
+#print axioms SkewRibbonRecognition.Comparison.derivation_affine
+#print axioms SkewRibbonRecognition.Comparison.fineA_eq_of_affine
+#print axioms SkewRibbonRecognition.dual_coframe_sum
+#print axioms SkewRibbonRecognition.cfK_eq_gfullK_rotate_dual
+#print axioms SkewRibbonRecognition.cellProfile_antitranspose_rotate
+#print axioms SkewRibbonRecognition.cfK_antitranspose_eq
+#print axioms SkewRibbonRecognition.coeff_one_thetaSeries_eq_coframe_sum_defect
+#print axioms SkewRibbonRecognition.Comparison.antiPtoG_surjective
+#print axioms SkewRibbonRecognition.Comparison.antiGtoP_surjective
+#print axioms SkewRibbonRecognition.Comparison.antiPtoG_injective
+#print axioms SkewRibbonRecognition.Comparison.antiGtoP_injective
+#print axioms SkewRibbonRecognition.Comparison.oppP_surjective
+#print axioms SkewRibbonRecognition.Comparison.oppP_injective
+#print axioms SkewRibbonRecognition.Comparison.phiGen
+#print axioms SkewRibbonRecognition.Comparison.scalHom_injective
+#print axioms SkewRibbonRecognition.Comparison.scalLift_involutive
+#print axioms SkewRibbonRecognition.Comparison.lowPPositions_anti
+#print axioms SkewRibbonRecognition.Comparison.lowGPositions_anti
+#print axioms SkewRibbonRecognition.Comparison.phiGen_lowP_sum
+#print axioms SkewRibbonRecognition.Comparison.scalEmb_injective
+#print axioms SkewRibbonRecognition.Comparison.signScale_injective
+#print axioms SkewRibbonRecognition.Comparison.factorAeval_injective
+#print axioms SkewRibbonRecognition.Comparison.phiSum_reflect
+#print axioms SkewRibbonRecognition.Comparison.phiSum_reflect_ite
+#print axioms SkewRibbonRecognition.Comparison.phiGen_outP_sum
+#print axioms SkewRibbonRecognition.Comparison.phiGen_outG_sum
+#print axioms SkewRibbonRecognition.Comparison.phiGen_waveP_sum
+#print axioms SkewRibbonRecognition.Comparison.phiGen_waveG_sum
+#print axioms SkewRibbonRecognition.Comparison.phiGen_lowG_sum
+#print axioms SkewRibbonRecognition.Comparison.phiGen_shift_sum
+#print axioms SkewRibbonRecognition.Comparison.phiGen_chartP
+#print axioms SkewRibbonRecognition.Comparison.phiGen_chartG
+#print axioms SkewRibbonRecognition.Comparison.scalEmb_scalHom_X
+#print axioms SkewRibbonRecognition.Comparison.phiSigma_injective
+#print axioms SkewRibbonRecognition.Comparison.phiSign_ne_zero
+#print axioms SkewRibbonRecognition.Comparison.phiGen_eq
+#print axioms SkewRibbonRecognition.Comparison.factorAeval_injective'
+#print axioms SkewRibbonRecognition.Comparison.phiAlg_injective
+#print axioms SkewRibbonRecognition.Comparison.phi_coordElt
+#print axioms SkewRibbonRecognition.Comparison.map_inv_ps
+#print axioms SkewRibbonRecognition.Comparison.phi_neutralP
+#print axioms SkewRibbonRecognition.Comparison.phi_baseG
+#print axioms SkewRibbonRecognition.Comparison.scale_cancel
+#print axioms SkewRibbonRecognition.Comparison.phi_chartAlphabet
+#print axioms SkewRibbonRecognition.Comparison.not_mixed_of_case_a
+#print axioms SkewRibbonRecognition.Comparison.not_mixed_anti_of_case_a
+#print axioms SkewRibbonRecognition.Comparison.clock_mem_lowP
+#print axioms SkewRibbonRecognition.alphaPsi_hh
+#print axioms SkewRibbonRecognition.jtK_smul
+#print axioms SkewRibbonRecognition.cofaceGK_smul
+#print axioms SkewRibbonRecognition.cfK_smul
+#print axioms SkewRibbonRecognition.cfK_eq_psi
+#print axioms SkewRibbonRecognition.coeff_comp_neg_X
+#print axioms SkewRibbonRecognition.rescale_neg_coe
+#print axioms SkewRibbonRecognition.rescale_inv
+#print axioms SkewRibbonRecognition.inv_inv_ps
+#print axioms SkewRibbonRecognition.reflect_series
+#print axioms SkewRibbonRecognition.Comparison.coeff_zero_landingNeutralP_ne_zero
+#print axioms SkewRibbonRecognition.Comparison.phi_alphabet_elem
+#print axioms SkewRibbonRecognition.cofacePK_clear
+#print axioms SkewRibbonRecognition.cofaceGK_clear'
+#print axioms SkewRibbonRecognition.twist_alg
+#print axioms SkewRibbonRecognition.cofaceGK_cofacePK_of_invol
+#print axioms SkewRibbonRecognition.cofacePK_of_cofaceP_eq
+#print axioms SkewRibbonRecognition.det_jtMatrix_ne_zero
+#print axioms SkewRibbonRecognition.cfK_dual_spec
+#print axioms SkewRibbonRecognition.cfK_dual_spec_of_omega
+#print axioms SkewRibbonRecognition.toepA_mul_toepC
+#print axioms SkewRibbonRecognition.toepA_det
+#print axioms SkewRibbonRecognition.toepC_entry_aux
+#print axioms SkewRibbonRecognition.omega_jt_dual
+#print axioms SkewRibbonRecognition.pr_bounds
+#print axioms SkewRibbonRecognition.exists_rows_iff
+#print axioms SkewRibbonRecognition.exists_cols_iff
+#print axioms SkewRibbonRecognition.omegaDetDual
+#print axioms SkewRibbonRecognition.cfK_dual_spec_of_omega
+#print axioms SkewRibbonRecognition.phi_dualAlphabet
+#print axioms SkewRibbonRecognition.hdetT_of_hR
+#print axioms SkewRibbonRecognition.dualFlags_of_inputs
+#print axioms SkewRibbonRecognition.landingF₁N_inl
+#print axioms SkewRibbonRecognition.landingF₁N_inr
+#print axioms SkewRibbonRecognition.landingF₁N_anti_inr
+#print axioms SkewRibbonRecognition.inv_mulVec_field_map
+#print axioms SkewRibbonRecognition.cofaceGK_map
+#print axioms SkewRibbonRecognition.cfK_map
+#print axioms SkewRibbonRecognition.phi_dualCf
+#print axioms SkewRibbonRecognition.landingF₁N_inl_cf
+#print axioms SkewRibbonRecognition.jtK_det_scale
+#print axioms SkewRibbonRecognition.hdetTJ_of_hR
+#print axioms SkewRibbonRecognition.cofacePK_eq_sum
+#print axioms SkewRibbonRecognition.orth_psi
+#print axioms SkewRibbonRecognition.shifted_orth
+#print axioms SkewRibbonRecognition.conv_gfull
+#print axioms SkewRibbonRecognition.Comparison.chain_poly
+#print axioms SkewRibbonRecognition.Comparison.chain_rule
+#print axioms SkewRibbonRecognition.Comparison.D_negpow
+#print axioms SkewRibbonRecognition.Comparison.D_term
+#print axioms SkewRibbonRecognition.Comparison.D_phiGen
+#print axioms SkewRibbonRecognition.Comparison.phi_partial_outside
+#print axioms SkewRibbonRecognition.lambda_order_one_general
+#print axioms SkewRibbonRecognition.landingF₁N_inl_general
+#print axioms SkewRibbonRecognition.Comparison.partialField_neutralP_low
+#print axioms SkewRibbonRecognition.Comparison.letters_outside_free
+#print axioms SkewRibbonRecognition.sum_Icc_reflect
+#print axioms SkewRibbonRecognition.betaX_dual_bounds
+#print axioms SkewRibbonRecognition.dual_sum_psi
+#print axioms SkewRibbonRecognition.cofacePK_top
+#print axioms SkewRibbonRecognition.hN0_neutral
+#print axioms SkewRibbonRecognition.Comparison.monomial_of_clock_euler_int
+#print axioms SkewRibbonRecognition.Comparison.partialField_partial_fineMixedF_clock_free
+#print axioms SkewRibbonRecognition.Comparison.mixed_b1_clock_data
+#print axioms SkewRibbonRecognition.Comparison.mixed_b1_monomial
+#print axioms SkewRibbonRecognition.monomial_of_euler_int
+#print axioms SkewRibbonRecognition.Comparison.euler_poly_of_clock_int
+#print axioms SkewRibbonRecognition.Comparison.monomial_of_clock_euler_rat
+#print axioms SkewRibbonRecognition.Comparison.mixed_b1_monomial_rat
+#print axioms SkewRibbonRecognition.phi_dual_sum
+#print axioms SkewRibbonRecognition.phi_F1N_anti_inr
+#print axioms SkewRibbonRecognition.phi_A_anti
+#print axioms SkewRibbonRecognition.neutralOppositeDuality_of_inputs
+#print axioms SkewRibbonRecognition.oppositeDualityAnti_final
+#print axioms SkewRibbonRecognition.landingBranchI_of_inputs
+#print axioms SkewRibbonRecognition.landingBranchIInput_of_inputs
+#print axioms SkewRibbonRecognition.currentEq_anti_of_not_mainFiber
+#print axioms SkewRibbonRecognition.cofaceGK_der_zero
+#print axioms SkewRibbonRecognition.gfullK_der_zero
+#print axioms SkewRibbonRecognition.cfK_der_zero
+#print axioms SkewRibbonRecognition.gfullK_outsideFree_of_low
+#print axioms SkewRibbonRecognition.card_high_cols_eq_rows
+#print axioms SkewRibbonRecognition.block_det_ne_zero
+#print axioms SkewRibbonRecognition.block_solve_eq
+#print axioms SkewRibbonRecognition.cofaceGK_der_zero_low
+#print axioms SkewRibbonRecognition.gfullK_der_zero_low
+#print axioms SkewRibbonRecognition.card_rotate_rows_low
+#print axioms SkewRibbonRecognition.card_rotate_cols_low
+#print axioms SkewRibbonRecognition.upperCoframeOutsideFree
+#print axioms SkewRibbonRecognition.cofacePK_der_zero_low
+#print axioms SkewRibbonRecognition.upperDualCoframeOutsideFree
+#print axioms SkewRibbonRecognition.neutralEntryInputs_of
+#print axioms SkewRibbonRecognition.landingBranchIInput_of_inputs'
+#print axioms SkewRibbonRecognition.Comparison.nonvanishing_of_evaluation
+#print axioms SkewRibbonRecognition.Comparison.div_ne_zero_of_evaluation
+#print axioms SkewRibbonRecognition.dualCf_iff_cofacePK
+#print axioms SkewRibbonRecognition.hcf0_iff_cofacePK
+#print axioms SkewRibbonRecognition.NeutralEntryInputsJ.toInputs
+#print axioms SkewRibbonRecognition.neutral_solution_exists
+#print axioms SkewRibbonRecognition.neutral_solution_ne_zero
+#print axioms SkewRibbonRecognition.neutral_threshold_count
+#print axioms SkewRibbonRecognition.neutral_card_eq
+#print axioms SkewRibbonRecognition.neutral_interlace

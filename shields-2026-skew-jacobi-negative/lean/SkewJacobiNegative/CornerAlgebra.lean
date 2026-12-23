@@ -10,8 +10,8 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
 /-!
 # The polynomial step of connected Schur irreducibility
 
-The algebraic producer used for the irreducibility input in `sec:boundary` of
-`shields-2026-skew-cofactor-independence.tex`.  A condensation identity and
+The algebraic step of the irreducibility argument used in
+`shields-2026-skew-cofactor-independence.tex#sec:boundary`.  A condensation identity and
 strict weighted-degree bounds force the corner coefficient and residual to
 be relatively prime.  The result is a genuine linear-in-a-private-variable
 irreducibility criterion; diagram inductions must supply its minor hypotheses.

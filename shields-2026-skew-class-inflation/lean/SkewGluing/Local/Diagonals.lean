@@ -1,10 +1,10 @@
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/Local/Diagonals.lean
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/Local/Diagonals.lean
 import SkewGluing.Composition
 
 /-!
 # Diagonal data of a legal nonempty mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local`).
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local`).
 
 For a legal marked inner `ω` with a nonempty mark, this file expresses the diagrams `E`, `W₋`,
 `W₊` and the middle through the row intervals `[lo a, hi a]` of the diagonals of `E` at the

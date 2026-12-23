@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/Identity.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/Identity.lean`. -/
 import GluingCore.Aligned.CaseD.Rot4
 
 /-!
 # Aligned marks, case (d): the reassociation identity for `b > 0`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, `eq:gluing-reassociation`, `eq:gluing-nested-count`).
 
 `alD_identity` is the identity `C ∘_η U = (C ∘_μ V) ∘_ω E` for the lower mark

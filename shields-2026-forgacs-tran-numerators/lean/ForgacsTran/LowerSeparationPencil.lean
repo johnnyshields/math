@@ -418,7 +418,7 @@ theorem one_lt_norm_prod_of_norm_one {n : ℕ} {v : Fin n → ℝ} {r : ℝ} {i�
     rw [map_prod, ← Finset.mul_prod_erase _ _ (Finset.mem_univ i₀)]
     have hone : (1 : ℝ) ≤ ∏ k ∈ Finset.univ.erase i₀,
         Complex.normSq (1 - σ * ((v k : ℝ) : ℂ)) :=
-      Finset.one_le_prod hrest
+      Finset.one_le_prod₀ hrest
     nlinarith
   have := Complex.sq_norm (∏ k, (1 - σ * ((v k : ℝ) : ℂ)))
   nlinarith [norm_nonneg (∏ k, (1 - σ * ((v k : ℝ) : ℂ)))]

@@ -10,7 +10,7 @@ import SkewRibbonCoarsenings.NestedIdentity
 /-!
 # Realization at the original weight: packing
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:realization`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:realization`
 (`lem:packing`, `eq:packing-ledger`, `eq:packing-budget`, `eq:original-weight`).
 
 `PositiveDetector` is a positive labeled list of total `n` (the data `NestedData` of

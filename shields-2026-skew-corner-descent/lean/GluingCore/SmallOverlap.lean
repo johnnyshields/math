@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap.lean`. -/
 import GluingCore.SmallOverlap.SmallFinal
 
 /-!
 # Small overlaps: the gcd fold of a root of width zero or one
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`, `eq:gluing-singleton`).
 
 A *proper root* of period `p` of a diagram `F` is a `Chart` `χ` with `χ.IsProperLegal`,

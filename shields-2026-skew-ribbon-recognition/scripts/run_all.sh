@@ -6,12 +6,14 @@ for script in \
     check_landing_data_satisfiable.py \
     check_source_chart_support.py \
     check_mixed_baseline_det.py \
+    check_mixed_compress_record.py \
     check_row_mark_mixed_words.py \
     check_mixed_one_period_coframe.py \
     check_mixed_coframe_legal_marks.py \
     check_low_row_response.py \
     check_neutral_returns.py \
     check_coarse_adjugate_weight.py \
+    check_theta_prefix_vanishes.py \
     check_live_crossing.py \
     verify_transports.py \
     verify_rectangle_words.py \
@@ -38,6 +40,8 @@ for script in \
     verify_reflection.py \
     verify_structured_dual.py \
     verify_principal_star.py \
+    check_principal_star_coarse8.py \
+    check_phi_active_weight_w0.py \
     verify_zero_matrix.py \
     verify_signed_windows.py \
     verify_endpoint_consumer.py \
@@ -48,13 +52,176 @@ for script in \
     check_high_head.py \
     check_line_finer.py \
     check_coframes.py \
+    check_intercept_grade_two.py \
+    check_intercept_epsilon_grade.py \
     check_two_copy_equation.py \
     check_transpose.py \
     check_ordinary_zero.py \
     check_self_inner.py \
     check_mixed_empty.py \
     check_first_matrix.py \
-    verify_mark_determinants.py
+    verify_mark_determinants.py \
+    check_matched_transfer.py \
+    check_activation_current.py \
+    check_mixed_common_kt.py \
+    check_mixed_baseline_columns.py \
+    check_mixed_clock_relation.py \
+    check_gamma_gt.py \
+    check_private_head_z.py \
+    check_first_order_kernel.py \
+    check_den_pin.py \
+    check_dual_theta_coframe.py \
+    check_dual_coframe_transport.py \
+    check_dual_alphabet_reflection.py \
+    check_mixed_outside_constant_rank.py \
+    check_mixed_outside_constant_rank_tpos.py \
+    check_mixed_perturbation.py \
+    check_mixed_slope.py \
+    check_mixed_some_coordinate.py \
+    check_ordinary_clock.py \
+    check_ordinary_clock_cramer.py \
+    check_ordinary_clock_schur.py \
+    check_mixed_finite_block.py \
+    check_ordinary_readers.py \
+    check_ordinary_L_nonvanishing.py \
+    check_ordinary_low.py \
+    check_pair_derivative.py \
+    check_row_record_coframe.py \
+    check_theta_coframe.py \
+    check_mixed_private_children.py \
+    check_empty_finer_baseline_indices.py \
+    check_line_row_companions.py \
+    check_line_row_marks.py \
+    check_ordinary_activation_blocks.py \
+    check_mixed_compound.py \
+    check_mixed_interlace.py \
+    check_all_j_h_common.py \
+    check_j2_vanishing_pair.py \
+    check_landing_j2_graded.py \
+    check_landing_orientation.py \
+    check_landing_resum.py \
+    check_mixed_column_response.py \
+    check_ordinary_head.py \
+    check_ordinary_normalizers.py \
+    check_opposite_duality.py \
+    check_opposite_duality_entries.py \
+    check_opposite_duality_shift.py \
+    check_omega_det_dual.py \
+    check_opposite_duality_values.py \
+    check_cf_outside_free.py \
+    check_neutral_point_search.py \
+    check_neutral_interlacing.py \
+    check_coframe_low_letters.py \
+    check_coframe_block_triangular.py \
+    check_opposite_left_record.py \
+    check_left_record_defect.py \
+    check_left_record_defect_der.py \
+    check_shift_exceptional_case.py \
+    check_shift_symbolic.py \
+    check_shift_joint_affine.py \
+    check_shift_cross_terms.py \
+    check_shift_letter_classes.py \
+    check_high_block_structure.py \
+    check_block_split_columns.py \
+    check_shift_transversal.py \
+    check_dual_shift_sensitive.py \
+    check_schur_irreducible.py \
+    check_neutral_chart_dominant.py \
+    check_raised_trace_antitranspose.py \
+    check_two_copy_pair.py \
+    check_mixed_largest_term.py \
+    check_mixed_neutral_all.py \
+    check_mixed_neutral_boards.py \
+    check_mixed_neutral_consumed.py \
+    check_ordinary_low_decomp.py \
+    check_ordinary_low_clock.py \
+    check_ordinary_swap_minor.py \
+    check_pinch_ratio.py \
+    check_structured_dual_mates.py \
+    check_jt_source_reduction.py \
+    check_mark_wronskian.py \
+    check_self_inner_scalar.py \
+    check_pos_record_conventions.py \
+    check_pos_theta.py \
+    check_reflection_upper.py \
+    check_self_empty_extraction.py \
+    check_self_empty_restoration.py \
+    check_self_empty_scalar.py \
+    check_self_empty_schur.py \
+    check_self_positive_chart.py \
+    check_self_positive_cofactors.py \
+    check_self_positive_extraction.py \
+    check_self_positive_pairs.py \
+    check_self_positive_records.py \
+    check_self_positive_scalar.py \
+    check_mixed_empty_elim.py \
+    check_mixed_empty_window.py \
+    check_H1_reduction.py \
+    check_a_pair_sign.py \
+    check_amp_agreement.py \
+    check_amp_coframe.py \
+    check_amp_interlace.py \
+    check_coarse_H.py \
+    check_H_special.py \
+    check_J2_zero_pair.py \
+    check_K_nonhalf.py \
+    check_current_selfreflecting.py \
+    check_firstsplice_nonhalf.py \
+    check_halfturn_pair_nonself.py \
+    check_landing_c6_family.py \
+    check_landing_c8_specialize.py \
+    check_landing_nonhalf_pairs.py \
+    check_landing_pair_gradelow.py \
+    check_landing_splice_schur.py \
+    check_line_window_flags.py \
+    check_mask_raised_cost.py \
+    check_mixed_slots.py \
+    check_native_channel_A.py \
+    check_native_eta_witness.py \
+    check_ordinary_intercept.py \
+    check_ordinary_pair_ranges.py \
+    check_pair_bijection.py \
+    check_pair_closure.py \
+    check_pair_positions.py \
+    check_pair_positions_terminal.py \
+    check_pair_positive_endpoint.py \
+    check_pair_shape_diag.py \
+    check_pair_splice_first_grade.py \
+    check_pair_splice_nonzero.py \
+    check_pos_records_exact.py \
+    check_pos_sandwich_exact.py \
+    check_selfdata_frequency.py \
+    check_skew_eps.py \
+    check_matched_twocopy.py \
+    check_a_pair_sign0.py \
+    check_H_leading.py \
+    check_tail_identity.py \
+    check_order_one_native.py \
+    check_first_response_values.py \
+    check_endpoint_skew_parts.py \
+    check_nonhalf_splice_counterexample.py \
+    check_nonhalf_j2_symbolic.py \
+    check_nonhalf_first_splice.py \
+    check_nonhalf_first_cutoff.py \
+    check_rot_transport_flags.py \
+    check_baseline_same_chart.py \
+    check_cutoff_eq_same_chart.py \
+    check_cutoff_eq_constrained.py \
+    check_hmix_array_dependence.py \
+    check_active_line_arithmetic.py \
+    check_nonhalf_current_identity.py \
+    check_nonhalf_endpoint_landings.py \
+    check_endpoint_low_equation.py \
+    check_landing_low_equation.py \
+    check_psi_mark_cofactor.py \
+    check_empty_pside.py \
+    check_empty_g_intercept.py \
+    check_ordinary_g_intercept.py \
+    check_ordinary_clock_free.py \
+    check_private_positions_weight.py \
+    check_mixed_first_matrix.py \
+    check_mixed_landing_shape.py \
+    check_matrix_powers_cover.py
 do
     echo "== $script"
     python3 "$script"

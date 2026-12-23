@@ -444,7 +444,7 @@ theorem norm_weighted_ge {N : ℕ} {a : ℕ → ℝ} (ha : ∀ l, 0 ≤ a l)
       intro l _
       rcases Nat.eq_zero_or_pos l with rfl | hl
       · norm_num
-      · rw [if_neg (by omega)]
+      · rw [ite_eq_right (by omega)]
         have : ((l - 1 : ℕ) : ℝ) = (l : ℝ) - 1 := cast_pred_eq_sub_one hl
         rw [this]; ring
     rw [Finset.sum_congr rfl hpt, Finset.sum_add_distrib]
@@ -455,7 +455,7 @@ theorem norm_weighted_ge {N : ℕ} {a : ℕ → ℝ} (ha : ∀ l, 0 ≤ a l)
         exact Finset.sum_congr rfl fun l _ => by ring
       rw [this, h1, hd]; ring
     have hB : ∑ l ∈ R, (if l = 0 then a 0 else 0) = a 0 := by
-      rw [Finset.sum_ite_eq' R 0 (fun _ => a 0), if_pos (by simp [hR])]
+      rw [Finset.sum_ite_eq' R 0 (fun _ => a 0), ite_eq_left (by simp [hR])]
     rw [hA, hB, zero_add]
   have hX2 : ∑ l ∈ R, a l * geomQuot l (2 : ℝ)
       = (∑ l ∈ R, a l * 2 ^ l) - 2 := by

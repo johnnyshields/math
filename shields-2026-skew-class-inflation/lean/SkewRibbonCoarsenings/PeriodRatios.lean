@@ -10,7 +10,7 @@ import SkewRibbonCoarsenings.LiteralFactor
 /-!
 # Restrictions on period growth
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:depth` (`lem:ratios`).
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:depth` (`lem:ratios`).
 
 * `ratios_three`: for `e = 3`, both cut sets have a literal inner factor of weight three, the same
   one for both (a common inner factor, without a four-block test);

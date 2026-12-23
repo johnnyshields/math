@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/CornerCase/NoRightRibbons.lean
 import GluingCore.Local
 import GluingCore.OlsonHarris.Plan.CornerCase.RibbonEnds
@@ -6,7 +6,7 @@ import GluingCore.OlsonHarris.Plan.CornerCase.RibbonEnds
 /-!
 # No ribbon of size `μ q` is removable on the right: southeast-justified composites
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`) and «Diagonal geometry» (`lem:gluing-local`): the case-(d)
 form of thesis Lemma 5.5.2 and of Lemma 5.5.7 (iii) (`OlsonHarris2024HopfApplications`), in the
 rotated form needed for case (c).

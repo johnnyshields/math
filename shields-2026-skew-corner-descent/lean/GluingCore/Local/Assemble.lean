@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Local/Assemble.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Local/Assemble.lean
 import GluingCore.Composition
 
 /-!
 # Assembling a connected skew diagram from its diagonal classes
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3),
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3),
 via the diagonal criterion of `eq:gluing-bits`).
 
 A diagram `F` is presented by its diagonals in classes: the diagonal at the content

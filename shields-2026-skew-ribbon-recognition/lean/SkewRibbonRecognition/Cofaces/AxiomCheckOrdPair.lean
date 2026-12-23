@@ -1,0 +1,5 @@
+import SkewRibbonRecognition.Cofaces.ChartDenominatorSchur
+
+#print axioms SkewRibbonRecognition.chart_counts
+#print axioms SkewRibbonRecognition.base_chart_det_ne_zero
+#print axioms SkewRibbonRecognition.base_chart_cramer

@@ -12,7 +12,7 @@ import Shields.Combinatorics.Young.SkewSchurPolynomial
 /-!
 # The transpose of a profile
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Component keys» (`sec:minimal-fibers`), the
+Formalizes `shields-2026-skew-gluing.tex`, «Component keys» (`sec:minimal-fibers`), the
 diagram transpose `Dᵗ` of a connected diagram `D` and its antitranspose `AT(D)`.
 
 A profile `P` records a connected diagram up to translation, with rows indexed from the top.  The

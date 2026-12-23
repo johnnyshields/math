@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/InnerFactor/Windows.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/InnerFactor/Windows.lean`. -/
 import GluingCore.Aligned.InnerFactor.Factor
 import GluingCore.Aligned.InnerFactor.Locality
 
 /-!
 # Windows of the composite with the inner factor
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`prop:gluing-divisible`), via `eq:gluing-offsets` and locality of composition.
 
 For `V = innerFactor D a b Δ z₁` and a legal mark `ω` of period `q` and width `w`, the cells of

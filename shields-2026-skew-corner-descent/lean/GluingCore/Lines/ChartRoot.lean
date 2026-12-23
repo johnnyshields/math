@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Lines/ChartRoot.lean`. -/
+`skew-gluing/lean/SkewGluing/Lines/ChartRoot.lean`. -/
 import GluingCore.Lines.RootData
 import GluingCore.Lines.InnerLine
 
 /-!
 # The word data of a proper root
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-lines`), first assertion: the input of the word-level argument
 (`GluingCore.Lines.RootData`) is supplied by `lem:gluing-coding`, `lem:gluing-local` and the first
 window of the composite.

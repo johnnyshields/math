@@ -1,0 +1,60 @@
+
+BANK-92 PARTIAL.  The negative-ray route through the Pade table: ROUTED CORRECTLY
+        AT LAST, and the coordinator's framing refuted a third time.
+        SchoenbergSumPole.lean 1111 lines, 37 guards, sorry-free;
+        check_schoenberg_sum.py 174 checks; tree green at 8879 jobs.
+        THE ASYMMETRY, which is the finding.  Read off the SYMBOL a, the Pade
+        denominators CANNOT supply approximants to f: they exist, their roots are
+        on the ray, and they converge to the CONSTANT 1.  Read off the REFLECTED
+        RECIPROCAL b_k = (-1)^k (1/f)_k, the route reaches the entire factor and
+        then f.  So any downstream plan reading padeSLimitPoly a n as an
+        approximant to f is building on a constant, and the chain to Theorem A
+        must be routed through HasPropertyP.recip.  The object the Pade
+        multipliers reconstruct is the ZERO parameters alpha_j of the entire
+        factor, not anything on the a side.
+        A NEW COORDINATE WAS NEEDED, and this is not a re-wrapping.
+        isNegRayLimit_exp_mul_multiplierProd: for 0 <= gamma, 0 <= alpha_i,
+        Summable alpha, the function z -> exp(gamma z) * prod'(1 + alpha_i z) is
+        an IsNegRayLimit.  The existing rayPolyFinset /
+        isNegRayLimit_edreiEntirePart are written in 1 + z/x_i, which HAS NO
+        PRESENTATION FOR alpha_i = 0 -- and alpha_i = 0 is exactly what the Pade
+        data returns past the last zero, so a symbol with FINITELY MANY zeros was
+        unreachable in the old coordinate.  Built via Mathlib's
+        Summable.hasProdLocallyUniformlyOn_nat_one_add.
+        THE PADE SIDE INHABITS EVERY HYPOTHESIS BUT ONE.
+        recipMultiplier a j := padeBetaLimit (recipSeq a) j and
+        recipExpParam a := a 1 / a 0 - sum' recipMultiplier a j are nonnegative
+        and summable from HasPropertyP.recip and tsum_padeBetaLimit_recip_le, so
+        isNegRayLimit_of_padeMultiplierRepr needs only the single identity
+        f z = exp(recipExpParam a * z) * multiplierProd (recipMultiplier a) z.
+        Measured: alpha-recovery to 6 digits at m = 26, and
+        f / prod(1 + alpha_j z) = exp(gamma z) exactly to degree 56 with
+        gamma = a_1/a_0 - sum alpha_j exactly on five entire families
+        (e.g. 1/3 = 25/12 - 7/4).
+        A NEW EXACT PADE IDENTITY, not in PadeTable:
+        padeSCoeff_one_eq_sum_padeBeta, S^{(m,n+1)}_1 = sum_{j<=n} beta_{m+j}^{(n-j)},
+        by induction from HasPropertyP.padeBeta_eq_sub and padeSLimit_one.
+        A NEAR-MISS THE AGENT CAUGHT ITSELF, and it is the reason the hypothesis
+        is symbol-dependent.  The eventual antidiagonal monotonicity
+        padeBeta a m (n+1) <= padeBeta a m n for m >= m_0 is what item 5 rests on.
+        THE UNCONDITIONAL FORM IS FALSE, on symbols that DO satisfy property (P):
+        exp(z/3)(1+z)(1+z/2)(1+z/4) fails at m = 2 for every n in 4..8; a
+        five-zero gamma = 1/100 family fails at m in {3,4} for all n <= 8; a
+        2-zero/2-pole gamma = 1/50 family fails at m = 1.  No uniform m_0 serves
+        all of them.  The first sweep started at m >= 4 and read clean -- had that
+        shipped, padeSLimitPoly_eq_one_of_radius_eq_top would have been a VACUOUS
+        THEOREM WITH A GREEN GUARD.  Recorded in the module docstring, the theorem
+        docstring, and as an explicit Python refutation.
+        AND THE HYPOTHESIS IS A GENUINELY NEW DETERMINANTAL INEQUALITY, not
+        bookkeeping: Dodgson turns it, for m >= 1, into log-CONVEXITY of the
+        ratios A_{m+1}^{(n+1)}/A_m^{(n+1)} -- one order past the log-concavity
+        IsPF.toeplitzA_log_concave proves -- and the composition is refuted (a
+        decreasing ratio sequence need not be log-convex; the sign agreement is
+        checked, the composition is not).
+        STILL MISSING: the representation identity itself, which IS the Edrei
+        direction of ASWE for the entire case.  "Entire PF => IsNegRayLimit" is
+        NOT closed and is not claimed.  What changed is that the target has one
+        hypothesis instead of four, and that hypothesis is an identity between two
+        explicit analytic functions rather than a class membership.  Also missing:
+        HasPropertyP from IsPF for an entire symbol -- a real precondition, since
+        finite-parameter PF symbols genuinely fail (P).

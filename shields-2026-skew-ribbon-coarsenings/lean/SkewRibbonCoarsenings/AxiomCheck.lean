@@ -9,6 +9,13 @@ import SkewRibbonCoarsenings.SubsetDP
 import SkewRibbonCoarsenings.Nonlinear
 import SkewRibbonCoarsenings.LogarithmicCutoff
 import SkewRibbonCoarsenings.ClassInclusion
+import SkewRibbonCoarsenings.FullParityGcd
+import SkewRibbonCoarsenings.LabeledAlternative
+import SkewRibbonCoarsenings.ModularDepth
+import SkewRibbonCoarsenings.RingRecognition
+import SkewRibbonCoarsenings.RingRecovery
+import SkewRibbonCoarsenings.UnitRefinement
+import SkewRibbonCoarsenings.NestedInvariant
 
 /-!
 # Axiom regression guard
@@ -249,5 +256,89 @@ namespace SkewRibbonCoarsenings
 /-- info: 'SkewRibbonCoarsenings.rem_shallow_induction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms rem_shallow_induction
+
+/-- info: 'SkewRibbonCoarsenings.cumDepthMod_eq_cumDepth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms cumDepthMod_eq_cumDepth
+
+/-- info: 'SkewRibbonCoarsenings.cumDepthMod_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms cumDepthMod_one
+
+/-- info: 'SkewRibbonCoarsenings.arithBound_le_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms arithBound_le_self
+
+/-- info: 'SkewRibbonCoarsenings.ring_recognition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ring_recognition
+
+/-- info: 'SkewRibbonCoarsenings.ring_recognition_full' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ring_recognition_full
+
+/-- info: 'SkewRibbonCoarsenings.ring_recognition_zmod' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ring_recognition_zmod
+
+/-- info: 'SkewRibbonCoarsenings.ribbon_difference_coeff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ribbon_difference_coeff
+
+/-- info: 'SkewRibbonCoarsenings.signed_ring_recognition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms signed_ring_recognition
+
+/-- info: 'SkewRibbonCoarsenings.signed_ring_recognition_arithBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms signed_ring_recognition_arithBound
+
+/-- info: 'SkewRibbonCoarsenings.ribbon_image_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ribbon_image_eq_iff
+
+/-- info: 'SkewRibbonCoarsenings.two_factor_cancel_ring' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms two_factor_cancel_ring
+
+/-- info: 'SkewRibbonCoarsenings.two_factor_cancel_ring_full' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms two_factor_cancel_ring_full
+
+/-- info: 'SkewRibbonCoarsenings.labeledLocalAlternativeB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms labeledLocalAlternativeB
+
+/-- info: 'SkewRibbonCoarsenings.labeledLocalAlternativeOmega' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms labeledLocalAlternativeOmega
+
+/-- info: 'SkewRibbonCoarsenings.labeled_diff_repeated_unit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms labeled_diff_repeated_unit
+
+/-- info: 'SkewRibbonCoarsenings.thm_coarse_unit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms thm_coarse_unit
+
+/-- info: 'SkewRibbonCoarsenings.thm_main_recognition_unit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms thm_main_recognition_unit
+
+/-- info: 'SkewRibbonCoarsenings.coeffGcd_eq_one_or_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms coeffGcd_eq_one_or_two
+
+/-- info: 'SkewRibbonCoarsenings.fullParity_iff_primitive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms fullParity_iff_primitive
+
+/-- info: 'SkewRibbonCoarsenings.NestedData.deletion_invariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NestedData.deletion_invariant
+
+/-- info: 'SkewRibbonCoarsenings.NestedData.deletion_invariant_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NestedData.deletion_invariant_zero
 
 end SkewRibbonCoarsenings

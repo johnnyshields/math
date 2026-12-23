@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/SmallRoot.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/SmallRoot.lean`. -/
 import GluingCore.SmallOverlap.SmallWords
 import GluingCore.SmallOverlap.ConstructA
 import GluingCore.SmallOverlap.ConstructB
@@ -8,7 +8,7 @@ import GluingCore.SmallOverlap.ConstructD
 /-!
 # `lem:gluing-small`: the period-`g` root of a width-one root and a second root
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`).
 
 For a diagram with a proper root of width one and period `p` and another proper root of period

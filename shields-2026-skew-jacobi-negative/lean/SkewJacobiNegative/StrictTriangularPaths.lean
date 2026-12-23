@@ -12,8 +12,9 @@ import SkewJacobiNegative.PositiveEntries
 /-!
 # Strict common-beta chains
 
-Explicit finite ordered paths for `prop:path-expansion` and `eq:path-entry` of
-`shields-2026-skew-cofactor-independence.tex`.  An index is a nested tuple of
+Explicit finite ordered paths for
+`shields-2026-skew-cofactor-independence.tex#prop:path-expansion` and
+`shields-2026-skew-cofactor-independence.tex#eq:path-entry`.  An index is a nested tuple of
 common-beta positions, one for each intermediate vertex.  A separate strict
 chain predicate discards repetitions and all nondecreasing steps.  Equality
 has value zero in the auxiliary matrix, even though `complete 0 = 1`.
@@ -107,7 +108,8 @@ theorem orderedPathSum_map {S : Type*} [CommRing S] (f : R →+* S)
     orderedPathSum (fun d => f (h d)) Z r a b = f (orderedPathSum h Z r a b) := by
   simp only [orderedPathSum, map_sum, chainWeight_map]
 
-/-- The same sum indexed literally by the strict chains in `eq:path-entry`. -/
+/-- The same sum indexed by the strict chains in
+`shields-2026-skew-cofactor-independence.tex#eq:path-entry`. -/
 theorem orderedPathSum_eq_strict_sum (h : ℤ → R) (Z : Fin m → ℤ)
     (r : ℕ) (a b : ℤ) :
     orderedPathSum h Z r a b =
@@ -202,7 +204,8 @@ theorem reduced_entry (h : ℤ → R) (t : R) (A B : Fin k → ℤ)
           positiveMatrix h Z B) i j) = _
   simp only [exterior_power_entry]
 
-/-- Literal strict-chain version of the terminating ordered-path formula (`eq:path-entry`). -/
+/-- The strict-chain form of the terminating ordered-path formula
+(`shields-2026-skew-cofactor-independence.tex#eq:path-entry`). -/
 theorem reduced_entry_strict_paths (h : ℤ → R) (t : R) (A B : Fin k → ℤ)
     (Z : Fin m → ℤ) (i j : Fin k) :
     RestorationPaths.reduced t (positiveMatrix h A B) (positiveMatrix h A Z)

@@ -1,7 +1,7 @@
 # Lean 4 formalization — Canonical–microcanonical positivity and phase geometry for a Bessel–₀F₁ matrix Turán determinant
 
 Formalizes the core of `shields-2026-turan-bessel.tex` against Mathlib
-(`leanprover/lean4:v4.30.0-rc2`, namespace `TuranBessel`).  **The development is
+(`leanprover/lean4:v4.34.1`, namespace `TuranBessel`).  **The development is
 unconditional: no `sorry`, no project axiom anywhere in the tree.**  Every result
 below reports `[propext, Classical.choice, Quot.sound]` under `#print axioms`.
 
@@ -183,8 +183,8 @@ outside the paper's `lean/` directory.
 
 | Component | Used by | Description |
 |---|---|---|
-| `Vendor.MathlibPR.PR42760.Bessel` | `Hypergeometric`, for `Complex.besselJ` in `besselJ_eq_Zfun` | `J_ν` as `(x/2)^ν · ₀F̃₁(;ν+1;-(x/2)²)`, with its analyticity in the argument.  Vendored from Mathlib pull request #42760, *feat(Analysis/SpecialFunction): bessel function of the first kind*, by Weiyi Wang (GitHub `wwylele`).  Retires when that PR merges and the Mathlib pin is bumped past it |
-| `Vendor.MathlibPR.PR42760.RegularizedHypergeometric` | reached transitively, through `Bessel`; `Hypergeometric` names `Complex.regularizedHGFun`, `regularizedHGFunSeries` and `regularizedHGFunCoeff` from it in `ofReal_Zfun` | The generalized hypergeometric function and its regularization, by which `Zfun a` **is** `regularizedHGFun 0 {a}` rather than a private construction.  Upstream file by Moritz Doll.  It is already on Mathlib master but postdates our pin, so it retires on the same pin bump |
+| `Vendor.MathlibPR.PR42760.Bessel` | `Hypergeometric`, for `Complex.besselJ` in `besselJ_eq_Zfun` | `J_ν` as `(x/2)^ν · ₀F̃₁(;ν+1;-(x/2)²)`, with its analyticity in the argument.  Vendored from Mathlib pull request #42760, *feat(Analysis/SpecialFunction): bessel function of the first kind*, by Weiyi Wang (GitHub `wwylele`).  The PR has merged upstream, after the `v4.34` branch point; this retires when the Mathlib pin moves past it |
+| `Vendor.MathlibPR.PR42760.RegularizedHypergeometric` | reached transitively, through `Bessel`; `Hypergeometric` names `Complex.regularizedHGFun`, `regularizedHGFunSeries` and `regularizedHGFunCoeff` from it in `ofReal_Zfun` | The declarations #42760 adds to Mathlib's generalized hypergeometric file (Moritz Doll's), chiefly analyticity of `regularizedHGFun` in the argument.  The function itself, by which `Zfun a` **is** `regularizedHGFun 0 {a}` rather than a private construction, is Mathlib's at the pin.  Retires with `Bessel` |
 
 ## License
 

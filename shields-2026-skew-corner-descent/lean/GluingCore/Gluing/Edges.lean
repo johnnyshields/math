@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Gluing/Edges.lean`. -/
+`skew-gluing/lean/SkewGluing/Gluing/Edges.lean`. -/
 import GluingCore.EqualPeriods
 import GluingCore.CommonFactorGraph
 import GluingCore.OlsonHarris.Deductions
@@ -7,7 +7,7 @@ import GluingCore.OlsonHarris.Deductions
 /-!
 # An edge of the common-factor graph is a fiber membership
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`def:gluing-graph`) and «Completion of the gluing proof» (`thm:gluing`, the normalization of the
 two incident witnesses as proper roots of the middle diagram).
 

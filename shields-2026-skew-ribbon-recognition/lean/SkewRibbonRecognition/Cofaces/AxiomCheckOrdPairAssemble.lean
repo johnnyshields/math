@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Cofaces.OrdinaryPairAssemble
+
+#print axioms SkewRibbonRecognition.ordinaryPairRat_of_active

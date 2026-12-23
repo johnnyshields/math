@@ -9,7 +9,7 @@ import Mathlib
 /-!
 # Compositions, cut sets, and coarsening inventories
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, the section
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, the section
 `sec:algebra` (`eq:introG`, `eq:K`, `eq:composition-cuts`).
 
 A composition of weight `n` is represented by its cut set `S ⊆ {1, …, n-1}` (the proper

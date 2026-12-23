@@ -7,7 +7,7 @@
 \usepackage[nameinlink,capitalize]{cleveref}
 \hypersetup{
  pdftitle={Recognition of ribbon-outer skew Schur compositions},
- pdfauthor={John Shields},
+ pdfauthor={Johnny Shields},
  pdfkeywords={skew Schur function, marked composition, source-minimal factorization, ribbon outer, prescribed fiber, Jacobi--Trudi determinant, boundary reconstruction}}
 \pdfinfo{/ORCID (https://orcid.org/0009-0004-3882-4571)}
 \numberwithin{equation}{section}
@@ -35,8 +35,8 @@
 \newcommand{\ii}{\iota}
 
 \title[Ribbon-outer recognition]{Recognition of ribbon-outer\\skew Schur compositions}
-\author{John Shields}
-\date{October 22, 2026}
+\author{Johnny Shields}
+\date{October 29, 2026}
 \thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
 \hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
 \hspace*{\parindent}This work is archived at \href{https://doi.org/10.5281/zenodo.23644527}{doi:10.5281/zenodo.23644527}.}
@@ -53,7 +53,7 @@ an empty overlap, and their attachments; the period is their content
 displacement.  A composition is proper when both factors are connected
 and have at least two cells.  Minimality at a fixed parent first
 minimizes the overlap's diagonal span, then the inner diagram's.
-For Schur-equal minimal compositions of diagrams with at least 24 cells,
+For Schur-equal minimal compositions,
 assume the first has a ribbon outer and no smaller period.
 We recover its marked inner and outer Schur function on the other diagram,
 up to rotation of the full marking data and permitted attachment changes
@@ -78,7 +78,7 @@ and their horizontal or vertical attachments.  For nonempty \(W\), the
 copies contain the southwest and northeast cells of \(E\); for empty
 \(W\), the marks are boundary edges.  We retain \(E\) and these data as a
 \emph{marked inner} \(\omega\) and write \(D\circ_\omega E\), following
-\cite{Shields2026Gluing}.  Different assemblies can have the
+\cite{Shields2026SkewGluing}.  Different assemblies can have the
 same skew Schur function \cite{Reiner2007Coincidences}.  The recognition
 problem asks whether that function determines a prescribed marked inner,
 rather than only its Schur function.
@@ -92,7 +92,7 @@ McNamara and van Willigenburg imposed the additional attachment restriction
 of Hypothesis V \cite{McNamara2009Classification}.
 A marking is \emph{legal} if it satisfies I--IV.
 
-Following \cite{Shields2026Gluing}, a \emph{chart} of \(F\) is a chosen
+Following \cite{Shields2026SkewGluing}, a \emph{chart} of \(F\) is a chosen
 legal composition presentation \(F=D\circ_\omega E\), including its full
 marking data.  It is \emph{proper} when both connected factors have at
 least two cells.  The converse problem requires such charts on the
@@ -104,7 +104,7 @@ In a \emph{ribbon-outer} chart, \(D\) is a ribbon; the whole diagram
 The content of a cell \((i,j)\) is \(j-i\).  If translation by
 \(v=(v_1,v_2)\) sends the lower end mark to the upper one, the
 \emph{period} is their content displacement \(p=v_2-v_1\)
-\cite{Shields2026Gluing}.  Write \(N_A\) for the number of occupied
+\cite{Shields2026SkewGluing}.  Write \(N_A\) for the number of occupied
 content diagonals of a diagram \(A\), and \(w=N_W\) for the
 \emph{overlap width}, with \(w=0\) for the empty overlap.  Then
 \begin{equation}\label{eq:intro-span}
@@ -115,7 +115,7 @@ least among all proper charts of that same parent.  This is the
 minimal-factorization convention of McNamara and van Willigenburg
 \cite{McNamara2009Classification}.  The qualifier \emph{source} specifies
 that the parent \(F\) is held fixed, rather than varied over its Schur
-class \cite{Shields2026Gluing}.
+class \cite{Shields2026SkewGluing}.
 
 The attachments are \emph{ordinary} when both are horizontal or both
 vertical, and \emph{mixed} when they differ.  A permitted \emph{gauge
@@ -126,7 +126,7 @@ fundamental involution on the outer Schur function.
 The \emph{prescribed full marked fiber} \(\mathcal F(\omega,s_D)\) is
 the set of diagrams admitting proper compositions through the fixed
 marked inner \(\omega\), or its transported rotation, with outer Schur
-function \(s_D\) \cite{Shields2026Gluing}.  Transported rotation means
+function \(s_D\) \cite{Shields2026SkewGluing}.  Transported rotation means
 a half-turn of the inner and both end marks, interchanging the lower
 and upper ends and transporting their attachments.  The fiber includes
 the permitted gauge changes with their action on the outer function;
@@ -136,9 +136,9 @@ Precise conventions are given in \Cref{sec:charts}.
 A diagram is \emph{rooted} if it has a proper chart.  The \emph{key}
 of a source-minimal chart is its full marked inner and outer Schur
 function, modulo the rotations and gauges just described
-\cite{Shields2026Gluing}.  Area means the number of occupied cells.
+\cite{Shields2026SkewGluing}.  Area means the number of occupied cells.
 For the original cell count \(n\), we use the joint smaller-area
-hypothesis \(\Jlower\) of \cite{Shields2026RibbonPeriod}.
+hypothesis \(\Jlower\) of \cite{Shields2026SkewRibbonPeriod}.
 At each Schur class of area strictly less than \(n\), we assume that
 one rooted member implies all members are rooted; that a class with
 more than one rotation orbit contains a rooted member; and that
@@ -146,7 +146,7 @@ rooted members have the same source-minimal key.
 No assertion at area \(n\) is included.
 
 \begin{theorem}[Ribbon-outer recognition]\label{thm:recognition}
-Let \(n\ge24\), and assume \(\Jlower\).  Let
+Assume \(\Jlower\).  Let
 \begin{equation}\label{eq:original-charts}
  F=D\circ_\omega E,\qquad H=C\circ_\eta U,\qquad
  s_F=s_H,\qquad |F|=n
@@ -166,13 +166,13 @@ function.
 \end{theorem}
 
 The period equality is the ribbon-outer period-rigidity theorem of
-\cite{Shields2026RibbonPeriod}, under exactly these original chart and
+\cite{Shields2026SkewRibbonPeriod}, under exactly these original chart and
 strictly smaller-area hypotheses.  Once the periods agree, the assertion
 proved here constructs a proper chart of \(H\) through the prescribed
 marked inner of \(F\), with outer function \(s_D\), up to the full-mark
 rotations and gauges above.  Equal widths follow from
 \eqref{eq:intro-span}; an extreme Jacobi--Trudi cofactor comparison makes
-\(C\) a ribbon as well \cite{Shields2026CornerDescent}.
+\(C\) a ribbon as well \cite{Shields2026SkewCornerDescent}.
 The result does not assert uniqueness of all factorizations,
 choose a new fiber after the comparison, or supply rootedness transfer or
 root existence at the current area.
@@ -180,27 +180,27 @@ root existence at the current area.
 Two distinctions govern the proof.  First, factor-function recovery is not
 marked-factor recovery.  The ordinary and mixed ribbon inverses at a
 supplied period are the factor-recovery theorems of
-\cite{Shields2026Readout}.  They use Hall adjoints and a weighted derivation, respectively.
+\cite{Shields2026SkewMarkedFactor}.  They use Hall adjoints and a weighted derivation, respectively.
 If the recovered inner function has several realizations, its full mark
 has still to be placed on the second diagram.  Where the proof also
 supplies the function of a first-row deletion, reconstruction from these
 two boundary observations identifies the connected diagram up to
-translation \cite[Reconstruction from two boundary observations]{Shields2026SkewSchur}.
+translation \cite[Reconstruction from two boundary observations]{Shields2026SkewBoundaryReconstruction}.
 Second, same-parent gluing
 compares charts that already exist on one diagram
-\cite{Shields2026Gluing}.  It cannot supply the missing chart on another
+\cite{Shields2026SkewGluing}.  It cannot supply the missing chart on another
 Schur-equal parent.
 
 Corner descent compares the extreme Jacobi--Trudi cofactors.  The interior
 of a diagram consists of the northwest cells of its \(2\times2\) blocks.
-The corner transport theorem \cite{Shields2026CornerDescent} records the
+The corner transport theorem \cite{Shields2026SkewCornerDescent} records the
 compositions arising from connected components of the outer interior
 inside the whole composition's cofactor.  A ribbon has no \(2\times2\)
 block, so this descent provides no outer-interior child composition.
 
 Instead, we compare compositions whose outer diagram is a horizontal or
 vertical domino.  For a nonline inner, outer-independent minimality
-\cite{Shields2026CornerDescent} preserves a source-minimal chart when its
+\cite{Shields2026SkewCornerDescent} preserves a source-minimal chart when its
 connected proper outer is changed.  Whenever these test diagrams have fewer cells,
 \(\Jlower\) settles the comparison; the remaining original outers have
 two cells.  If the recovered inners \(E\) and \(U\) are not related by
@@ -217,7 +217,7 @@ for rational coefficient functions describing permitted variations of
 these determinants.  At the actual private gate, the aliases and fine
 weight make a nonzero response a positive integer power of the returned
 clock with constant rational amplitude.  Whole-field stationary descent
-\cite[Whole moving potential]{Shields2026Coframes} excludes such a response
+\cite[Whole moving potential]{Shields2026SkewCoframeRigidity} excludes such a response
 on distinct equal-function diagrams.  Its use here requires the actual
 coarse span, raw independence in each rebuilt field, the full moving
 homomorphism, and every coefficient through the terminal degree.
@@ -230,10 +230,10 @@ produces connected diagrams with equal whole Schur functions and strictly
 fewer cells.  Only after these smaller diagrams have been constructed is
 \(\Jlower\) applied to them.  Their two boundary words, the binary step
 records of the northwest and southeast boundaries, supply the native
-hypotheses of the decoder and residue folds in \cite{Shields2026Gluing}.
+hypotheses of the decoder and residue folds in \cite{Shields2026SkewGluing}.
 Those constructions retain I--IV, both full end marks and their
 attachments.  The resulting period divides that of the finer charts.
-The aligned composition theorem \cite{Shields2026Gluing} then places a new chart on
+The aligned composition theorem \cite{Shields2026SkewGluing} then places a new chart on
 the same diagram at which the relevant source minimum was chosen.
 Only this realized chart's score is compared with the minimum.
 The ordinary and mixed attachment cases require different boundary
@@ -243,7 +243,7 @@ arguments.
 \Cref{sec:reduction} gives factor readout, the literal-inner finish,
 the reduction to two-cell outers, and then the nonliteral common finer source.
 \Cref{sec:comparison} derives the actual finite equations and applies
-coframe separation \cite{Shields2026Coframes}.
+coframe separation \cite{Shields2026SkewCoframeRigidity}.
 \Cref{sec:children} specifies the imported geometric interfaces;
 \Cref{sec:boundary} constructs their actual inputs and outputs,
 and \Cref{sec:completion} completes recognition.
@@ -306,7 +306,7 @@ The four cases, listed as lower and upper attachments, are
 \end{equation}
 Cases (a) and (b) are ordinary; cases (c) and (d) are mixed.  A horizontal lower attachment uses the western neighbor of the southwest cell of \(O\), and a vertical lower attachment its southern neighbor.  The upper attachments use the eastern or northern neighbor of the northeast cell of \(O\).
 
-We use the following complete form of Hypotheses I--IV \cite{McNamara2009Classification,Shields2026Gluing}.
+We use the following complete form of Hypotheses I--IV \cite{McNamara2009Classification,Shields2026SkewGluing}.
 \begin{enumerate}
 \item[(I)] No strictly larger skew diagram containing \(W_-\) on the same content diagonals has translates at both ends of \(E\).
 \item[(II)] There is an occupied diagonal between the two copies meeting neither: \(0\le w<p\).
@@ -340,10 +340,10 @@ In case (c), respectively (d), a vertical pair on the same northwest, respective
 For a positive-width legal mark, \(W_-=E\cap(E-v)\).  The middle is thin on the marked diagonals, and the private diagonals \(w\) and \(p-1\) are singletons.  Its middle content interval has the form \([s,p+t-1]\), with \(1\le s\le w\), \(0\le t<w\); in the mixed cases \(t<s\).  A composition of outer span \(m\) has span \(mp+w\).  Its first and last \(p\) diagonals determine the inner, with the final copy translated by \((m-1)v\) in the mixed cases.
 \end{proposition}
 \begin{proof}
-These are the local geometry and copy-placement statements of \cite[Lemma \textup{(local geometry)}]{Shields2026Gluing}.  Here are the points used in subsequent constructions.  The intersection \(E\cap(E-v)\) is skew and contains the supplied connected end copy on every marked diagonal; maximality gives equality.  If a middle tail first has two cells on a marked diagonal, its northwest cell is hatted-middle and is edge-adjacent to the hatted mark on the preceding diagonal.  This contradicts IV.  At the first private diagonal either III gives a new extreme singleton, or the same adjacency excludes a second cell; rotation gives the other private singleton.  In a mixed mark the two thin tails cannot overlap at a relative marked content, by the full-intersection assertion, and the endpoint attachment rules exclude equality of their total span with \(p\).  Thus \(t<s\).  Finally, \eqref{eq:copy-origins} gives the span and the two extreme windows.  The private singleton in their overlap fixes the joining translation.
+These are the local geometry and copy-placement statements of \cite[Lemma \textup{(local geometry)}]{Shields2026SkewGluing}.  Here are the points used in subsequent constructions.  The intersection \(E\cap(E-v)\) is skew and contains the supplied connected end copy on every marked diagonal; maximality gives equality.  If a middle tail first has two cells on a marked diagonal, its northwest cell is hatted-middle and is edge-adjacent to the hatted mark on the preceding diagonal.  This contradicts IV.  At the first private diagonal either III gives a new extreme singleton, or the same adjacency excludes a second cell; rotation gives the other private singleton.  In a mixed mark the two thin tails cannot overlap at a relative marked content, by the full-intersection assertion, and the endpoint attachment rules exclude equality of their total span with \(p\).  Thus \(t<s\).  Finally, \eqref{eq:copy-origins} gives the span and the two extreme windows.  The private singleton in their overlap fixes the joining translation.
 \end{proof}
 
-We use the coding theorem of \cite[Boundary coding lemma]{Shields2026Gluing} with its endpoint convention.  The only possible nonperiodic residues of the words \(A,B\) are
+We use the coding theorem of \cite[Boundary coding lemma]{Shields2026SkewGluing} with its endpoint convention.  The only possible nonperiodic residues of the words \(A,B\) are
 \begin{equation}\label{eq:holes}
  \begin{array}{c|cc}
  &A&B\\\hline
@@ -386,10 +386,10 @@ The following facts hold for actual legal charts.
 \end{proposition}
 \begin{proof}
 Items (1)--(3) are the equal-period comparison, aligned-composition,
-and source-minimal domination results of \cite{Shields2026Gluing}.
+and source-minimal domination results of \cite{Shields2026SkewGluing}.
 The aligned statement includes the full descended mark and all mixed
 supplements.  Item (4) is the outer-independent minimality lemma of
-\cite{Shields2026CornerDescent}.  Its hypothesis is minimality of a chart
+\cite{Shields2026SkewCornerDescent}.  Its hypothesis is minimality of a chart
 already on its source.  None of the four statements supplies a chart on
 an arbitrary Schur-equal diagram.
 \end{proof}
@@ -403,7 +403,7 @@ ordinary marks.  Their displacements differ by \(e=(1,1)\), and
 The outer functions are \(h_2\) and \(e_2=\ii(h_2)\), not the same
 polynomial in a fixed gauge.  Each end mark has two cells adjacent to
 the middle, so this example uses I--IV without V.  These are the two
-full markings in the component-key example of \cite{Shields2026Gluing}.
+full markings in the component-key example of \cite{Shields2026SkewGluing}.
 In zero-based row and column coordinates their full copies are
 \[
  \begin{aligned}
@@ -501,7 +501,7 @@ Write \([G]\) for its connected Schur class.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-For (1), rootedness transfer makes every mate rooted, and key invariance, followed by source-minimal domination, gives membership in the prescribed fiber.  Forward sufficiency gives the reverse inclusion.  For (2), a second rotation orbit would give a rooted member by root existence, and then a root of \(G\) by transfer.  Part (3) follows by the same two assertions and then (1).  This is also the lower full-fiber consequence in \cite[Smaller-area full-fiber lemma]{Shields2026RibbonPeriod}.
+For (1), rootedness transfer makes every mate rooted, and key invariance, followed by source-minimal domination, gives membership in the prescribed fiber.  Forward sufficiency gives the reverse inclusion.  For (2), a second rotation orbit would give a rooted member by root existence, and then a root of \(G\) by transfer.  Part (3) follows by the same two assertions and then (1).  This is also the lower full-fiber consequence in \cite[Smaller-area full-fiber lemma]{Shields2026SkewRibbonPeriod}.
 \end{proof}
 
 \begin{lemma}\label{lem:strict-area}
@@ -522,7 +522,7 @@ An ordinary gauge exchanges the indicated row and column conventions
 together.  All three coefficients are nonnegative and a proper inner
 has \(p\ge2\), so \(|P|\ge2|A|>|A|\).  These are the full all-type
 identities, including the mixed supplements
-\cite{OlsonHarris2024HopfApplications,Shields2026CornerDescent}.
+\cite{OlsonHarris2024HopfApplications,Shields2026SkewCornerDescent}.
 A strict finite cell subset has smaller area.  Homogeneity of a skew
 Schur function transfers the area equality to every mate.  We invoke this
 lemma only after the actual cell object and its proper inclusion have
@@ -530,7 +530,7 @@ been established.
 \end{proof}
 \section{Factor readout and the two-copy reduction}\label{sec:reduction}
 
-Apply \cite[Ribbon-outer period rigidity]{Shields2026RibbonPeriod} to
+Apply \cite[Ribbon-outer period rigidity]{Shields2026SkewRibbonPeriod} to
 the original charts in \Cref{thm:recognition}.  It gives \(p=q\).
 Throughout this section \(p\) denotes this common original period.
 The span law gives equal widths and outer spans.  By corner transport,
@@ -547,7 +547,7 @@ Put
  \delta_k=p_k^\perp=\sum_{j\ge k}h_{j-k}\frac{\partial}{\partial h_j},\qquad
  \Vop_k=\sum_{j\ge1}j h_j\frac{\partial}{\partial h_{j+k}}.
 \]
-The two derivations have different roles.  In particular, \(\Vop_k h_k=0\), whereas \(\delta_k h_k=1\).  A mixed period-\(p\) chart has \(\delta_{kp}s_F=0\) for every \(k\ge1\): its complete fixed boundary word makes every shifted Jacobi--Trudi row either duplicate or zero.  A proper ordinary chart has \(\delta_p s_F\ne0\), by the ordinary readout theorem \cite[Factor recovery at a prescribed period and mixed-vanishing lemma]{Shields2026Readout}.  Thus the two original equal-period charts have the same ordinary or mixed category.  Empty marks belong to the ordinary category.
+The two derivations have different roles.  In particular, \(\Vop_k h_k=0\), whereas \(\delta_k h_k=1\).  A mixed period-\(p\) chart has \(\delta_{kp}s_F=0\) for every \(k\ge1\): its complete fixed boundary word makes every shifted Jacobi--Trudi row either duplicate or zero.  A proper ordinary chart has \(\delta_p s_F\ne0\), by the ordinary readout theorem \cite[Factor recovery at a prescribed period and mixed-vanishing lemma]{Shields2026SkewMarkedFactor}.  Thus the two original equal-period charts have the same ordinary or mixed category.  Empty marks belong to the ordinary category.
 
 For a nonzero rational multiple of a skew Schur polynomial, \(\operatorname{prim}\) clears denominators, divides the integer content, and makes the coefficient of the minimum-square monomial positive.  The ordinary readout gives
 \begin{equation}\label{rt:ordinary-readout}
@@ -557,7 +557,7 @@ For a nonzero rational multiple of a skew Schur polynomial, \(\operatorname{prim
 \end{equation}
 and the ratios \(\delta_{p\lambda}P/\delta_p^aP\), for \(\lambda\vdash a\), recover the complete outer character.  The recovered outer is \(s_D\) in case (a) and \(\ii(s_D)\) in case (b), exactly as required by \eqref{eq:gauge}.
 
-For the mixed case, rotate the whole chart to case (d).  In the notation of the mixed weighted covariance and mixed ribbon factor recovery theorems of \cite{Shields2026Readout}, put
+For the mixed case, rotate the whole chart to case (d).  In the notation of the mixed weighted covariance and mixed ribbon factor recovery theorems of \cite{Shields2026SkewMarkedFactor}, put
 \[
  \rho=s-t,\quad A=s_W,\quad B=s_{\widehat W},\quad
  C_0=s_{\widehat O},\quad \chi=(-1)^{-v_1}ABC_0,\quad
@@ -565,7 +565,7 @@ For the mixed case, rotate the whole chart to case (d).  In the notation of the 
 \]
 where \(0\le t<s\le w<p\).  The map is
 \(\phi(h_j)=A^{j-1}s_{\Row_j\circ_\omega E}\) for \(j\ge1\), with \(\phi(1)=1\).
-The following displayed specializations will also be used by the two-copy argument.  The weighted beta-move identity of \cite{Shields2026Readout} is
+The following displayed specializations will also be used by the two-copy argument.  The weighted beta-move identity of \cite{Shields2026SkewMarkedFactor} is
 \begin{equation}\label{rt:weighted-moves}
  \Vop_r s_{X/Y}=
  \sum_{x\in X}(x-r)\det\JT_{X:x\mapsto x-r,Y}
@@ -578,7 +578,7 @@ The lists remain in their original positions; subsequent sorting contributes its
  \ \sqcup\!
  \bigsqcup_{j=m-k+1}^{m}(\widehat W+jv+e).
 \end{equation}
-This is the mixed strip remainder of \cite{Shields2026Readout}, with the first term interpreted as \(W\) at \(m=k\), not as the algebraic unit.  Its marked intervals have heights differing from those of \(\widehat W\) by one precisely on residues \(t,\ldots,s-1\).
+This is the mixed strip remainder of \cite{Shields2026SkewMarkedFactor}, with the first term interpreted as \(W\) at \(m=k\), not as the algebraic unit.  Its marked intervals have heights differing from those of \(\widehat W\) by one precisely on residues \(t,\ldots,s-1\).
 For a homogeneous \(Q\) of weight \(m\), the mixed terminal evaluation of the same reference gives
 \begin{equation}\label{rt:weighted-top}
  \mathcal B_1^mQ=m!p^m Q(1^{\rho/p}).
@@ -594,7 +594,7 @@ If \(U=E\) or \(E^*\), transport its full upper mark to \(E\).  The fixed-width 
 If the original ribbon outer has at least three cells, then \Cref{thm:recognition} holds.  For a two-cell original outer, it also holds when the opposite domino probe is strictly smaller than the original parent.  In the mixed case only the row-two selector remains.
 \end{lemma}
 \begin{proof}
-Use the composition covariance of \cite{Shields2026Readout} on the actual original chart.  For an ordinary mark put
+Use the composition covariance of \cite{Shields2026SkewMarkedFactor} on the actual original chart.  For an ordinary mark put
 \(A=s_W\), \(B=s_{\widehat W}\), \(C_0=s_{\widehat O}\), and let
 \(\mathcal M_\omega(h_j)=A^{j-1}s_{\Row_j\circ_\omega E}\).
 Its algebraic value on one is one.  In the read-outer convention,
@@ -654,7 +654,7 @@ reads \(\Phi(p_2)\).  Newton's identity reads \(\Phi(h_2)\) and \(\Phi(e_2)\).  
 \[
  A s_{\Row_2\circ E},\qquad -B s_{\Col_2\circ E}.
 \]
-The minus sign is the column-domino specialization of the full mixed modifier in \cite[Mixed weighted covariance]{Shields2026Readout}.  Each expression has a unique connected prime factor of span greater than \(p\), namely the actual domino probe of span \(2p+w\).  Thus both original parents read the same two probe functions.
+The minus sign is the column-domino specialization of the full mixed modifier in \cite[Mixed weighted covariance]{Shields2026SkewMarkedFactor}.  Each expression has a unique connected prime factor of span greater than \(p\), namely the actual domino probe of span \(2p+w\).  Thus both original parents read the same two probe functions.
 
 Choose a domino contained in \(D\).  Its composition is a translated strict cell subset of \(F\).  For ordinary marks this is immediate from the affine origins \eqref{eq:copy-origins}.  For mixed marks, a ribbon has one cell on each diagonal, so the rank correction in \eqref{eq:copy-origins} vanishes; the supplemental mark of a contained vertical pair is exactly the one present in the whole composite.  The probe has smaller span and hence is a strict subset.  Its mate has the same smaller area.  Since \(E\) is not a line, outer-independent minimality makes the displayed probe chart source-minimal.  Lower full-fiber transport now puts the mate probe in its prescribed fiber.  The mate has two actual period-\(p\) charts, so same-parent equal-period comparison identifies the full marked inners up to the permitted gauge and rotation.  The recovered outer functions give \eqref{eq:main-fiber}.
 
@@ -695,7 +695,7 @@ If \(r\mid Q\), apply the complete aligned theorem to the actual finer chart and
 
 The wide case \(w>r\), the boundary case \(w=r\), and the literal line-finer case are proved in \Cref{rt:wide,rt:boundary,rt:line-finer}.  Their source constructions precede every comparison of scores.  They leave \eqref{rt:narrow-domain}; the equality \(w=v\) is already aligned.
 
-For \(0<w<r\), the first and last \(r\) source windows in \eqref{rt:common-finer} come from the same literal \(J\).  Their final-copy origins agree: in the ordinary cases the origin also reads the equal coarse row count, and in the mixed cases it is \((M-1)v_\mu\).  Supplements do not enter these extreme windows.  The complete windows \([0,w]\) and \([S-w-1,S-1]\) therefore agree as cell sets, and \(2w<S\).  The mark-locality lemma \cite[Locality of legal marks in the two end windows]{Shields2026Gluing} transfers the full upper mark, including both hatted clauses at every integer translate.  The fixed-width atlas permits only the ordinary double; applying its genuine gauge also changes the actual upper domino.
+For \(0<w<r\), the first and last \(r\) source windows in \eqref{rt:common-finer} come from the same literal \(J\).  Their final-copy origins agree: in the ordinary cases the origin also reads the equal coarse row count, and in the mixed cases it is \((M-1)v_\mu\).  Supplements do not enter these extreme windows.  The complete windows \([0,w]\) and \([S-w-1,S-1]\) therefore agree as cell sets, and \(2w<S\).  The mark-locality lemma \cite[Locality of legal marks in the two end windows]{Shields2026SkewGluing} transfers the full upper mark, including both hatted clauses at every integer translate.  The fixed-width atlas permits only the ordinary double; applying its genuine gauge also changes the actual upper domino.
 
 After this transfer the selectors agree.  If the source has \(t_E\) rows and the mark \(a\) rows, put \(d=t_E-a\).  The row-two parent has \(t_E+d\) rows.  An ordinary(a) column-two parent has \(t_E+d+1\); an ordinary(b) one has \(t_E+|d-1|\).  Both differ from the row count of the row-two parent, including \(d=0\).  In a mixed upper, the column-two parent has the same two copies as the row-two parent and a strictly positive supplemental patch.  The patch is determined by the common two end windows, so its area is the same on both sources.  Equal whole functions thus force the same selector by row count in the ordinary cases and by area in the mixed cases.  At \(w=0\), use the actual horizontal edges: the two selectors have different row counts, and converting a vertical edge applies \eqref{eq:gauge}.  No positive-width argument is used for this empty case.
 \end{proof}
@@ -803,9 +803,12 @@ For that upper overlap \(W\), of width \(w\), put
 with both lists decreasing.  This is the unsigned proper mark minor
 of \Cref{ph:mixed-compound}.  The complete corner has factorization
 \(k_t=b_t n\widehat A\), with the entire private determinant \(n\).
-The common top coefficient of \(e\), together with the common end data,
-fixes \(n\); hence \(k_t\) is common.  Its connected factors have smaller
-weight than \(e\).  Subtraction of \eqref{ph:compound-use} and connected
+Since \(w<r\), the complete initial and terminal windows, including
+the contacts, are common to the two sources.  The top-coefficient
+factorization in \Cref{ph:mixed-compound}, with the common source row
+rank, therefore fixes \(n\) and \(k_t\).
+Every connected factor of \(k_t\) has smaller weight than \(e\).
+Subtraction of \eqref{ph:compound-use} and connected
 primality give \(e\mid\Delta T_Q\).  A complete current has ordinary
 moment degree at most the number of source rows, equal to the ordinary
 degree of \(e\).  Its surplus weight is \(Q>0\), so the quotient must
@@ -913,7 +916,10 @@ and all columns \(jr+s\), \(0\le j\le M\).  Its determinant is
  C_{\rm priv}=\det\JT(B_-,C_-).
 \end{equation}
 Both factors are nonzero weak skew determinants; empty blocks have
-determinant one.  Its actual inverse sends the column \(kr+t\) to the
+determinant one.  The returned denominator shift begins at \(r+s>r\),
+and every outside wave begins above \(N_J\).  Thus the neutral and actual
+alphabets agree below \(r\), so these constant pivots are unchanged.
+The actual inverse sends the column \(kr+t\) to the
 \(jr+s\) coefficient \(R_{j-k}\).  The final partial mark block gives
 this coefficient also at \(j=M\): its constant inverse row has no private
 part.  Complementary-column expansion thus gives the complete coarse
@@ -987,8 +993,9 @@ actual returned phase zero and its independently constructed chart
 \eqref{ph:empty-chart}.
 
 \begin{proposition}\label{ph:finite-block}
-At the actual comparison above, write \(F_n=[u^n]F\).  At the supplied
-\(M\),
+At the actual comparison above, write \(F_n=[u^n]F\) for the response
+in each own neutral fine chart.  Whole returned substitutions are taken
+before coefficient extraction, as in the proof below.  At the supplied \(M\),
 \begin{equation}\label{ph:killing}
  F_M=0,\qquad \partial_xF_n=0\ (2\le n<M),\qquad
  F_1=A x+b,\quad A^T=-A,
@@ -1076,15 +1083,48 @@ For empty finers the outside coordinates already exhaust the fine field
 over the single weight-zero unit \(\nu\), and the positive weight
 \(nr-w-i\) gives the same conclusion without an alias of \(P_r\).
 
-For mixed finers the stationary responses are outside-constant before
-using these aliases, so all their nonreturned mark derivatives vanish.
-The same holds for the coefficients of \(F_1\).  The mixed clock has
-coherent degree zero, while a numerator response has degree \(-1\);
-therefore every positive-order numerator response vanishes.  The
-remaining \(GG\) coefficients and stationary values are rational
-functions of \(R_0\), as asserted.  The generic endpoint is \(F_M=0\),
-so at \(M=3\) it is \(F_3=0\).  No coefficient beyond the original
-horizon has been used.
+For mixed finers, temporarily write \(F_n^\circ=F_n\) for the neutral
+coefficients in \eqref{ph:killing} and \eqref{ph:mixed-finite}, and let
+\(\psi\) be the returned-clock substitution \(R_0\mapsto R(u)\),
+fixing the other neutral coordinates.  The constant matrix \(D_s(0)\)
+is block lower triangular across the mark and private bands.
+Its contact inverse row has no private part, so \(F_0^\circ\) is
+independent of every outside coordinate, but may depend on mark data.
+The whole substitution gives
+\[
+ F^{\mathrm{act}}_n=[u^n]\sum_{k=0}^n u^k\psi(F_k^\circ),\qquad
+ F^{\mathrm{act}}_1=[u]\psi(F^\circ_0)+F^\circ_1.
+\]
+
+The low/high aliases give
+\(\partial_{\rm low\,P}F^\circ_{1,P}
+ =\partial_{\rm high\,P}F^\circ_{2,P}=0\).
+Together with affineness, this makes every outside numerator derivative
+of \(F^\circ_{1,P}\) independent of all numerator coordinates, including
+the coherent unit \(\nu\).
+Its coherent degree \(-2\) forces it to vanish by Euler's identity;
+thus the neutral \(PP\) block is zero.
+Now \(F^\circ_{1,P}\) is stationary in all numerator coordinates,
+so its degree \(-1\) makes it zero as well.
+At order zero the same aliases give
+\(\partial_{\rm low\,P}F^\circ_{0,P}
+ =\partial_{\rm high\,P}F^\circ_{1,P}=0\).
+Together with outside-independence and degree \(-1\), this gives
+\(F^\circ_{0,P}=0\), and so also \([u]\psi(F^\circ_{0,P})=0\).
+For \(2\le n<M\), outside stationarity and the aliases into
+\(F^\circ_{n+1}\), including the zero endpoint \(F^\circ_M\), give
+the same numerator vanishing.  Every numerator coefficient of
+\(\sum_{n=0}^M u^n\psi(F^\circ_n)\) therefore vanishes through order \(M\).
+
+For the remaining neutral \(G\) responses, the aliases remove the
+nonreturned mark dependence of the stationary values and first-response
+coefficients, leaving rational functions of \(R_0\).
+Their whole returned coefficients are still obtained by \(\psi\);
+in particular, the \(G\) component of \([u]\psi(F_0^\circ)\) is retained.
+The finite endpoint used here is \(F_M^\circ=0\), hence \(F_3^\circ=0\)
+at \(M=3\); it does not set the order-\(M\) coefficient of the substituted
+\(G\) response to zero.  No coefficient beyond the original horizon
+has been used.
 \end{proof}
 
 \subsection{The ordinary and mixed first responses}
@@ -1139,10 +1179,11 @@ For an ordinary finer, substitute the full moving returned series in the
 one-wave equation and take its outside curl.  The exact equations are
 \(H_aC_{PP}=0\), \(J_aC_{GG}=0\), together with
 \(K_aC_{PG}=0\) when the coarse pair has not yet been reflected.
-\Cref{ph:gradient} proves that the \(J\) family is nonzero, and either
-the \(K\) family is nonzero, when the opposite own field excludes \(PP\),
-or every \(K\) vanishes, when the same-cap and linearized same-cap
-arguments make \(H_2\ne0\).  Thus the first matrix is pure \(PG\).
+\Cref{ph:gradient} excludes \(GG\) in each field.  For a coarse
+half-turn pair the cell-splice calculation gives \(H_2\ne0\).
+Otherwise the complete grouped cofactor deck forces some \(K_a\ne0\)
+in each orientation, and the column test after whole rotation excludes
+\(PP\).  Thus the first matrix is pure \(PG\).
 The actual zero-order vector is zero at negative \(\delta\) and at
 empty width; its genuine low aliases remove every terminal active input.
 
@@ -1155,21 +1196,28 @@ The full uncurled first-response equation then gives the finite Leibniz
 defect of \Cref{ph:intercept-exclusion}.  Its positive-power exclusion
 removes the unwanted active intercepts.  The permitted constant and
 linear returned terms are not active: their putative partners would be
-fixed low returns.  The actual one-period inverse row gives
-\eqref{ph:CF0}.  Clearing its full prefix and suffix denominators and
-using connected primality identifies the largest connected numerators,
-then the remaining \emph{complete} products.  The two equations give
-opposite actual signs.  The physical form and area inequalities are
-recorded in \Cref{ph:coface-data}.
+fixed low returns.  At the neutral one-period point the positive
+returns vanish, \(R_0\) is retained, and \(G'_k=G_k/g_t\).
+For \(d=j-\delta\in(0,r)\), the contact row in the proof of
+\Cref{ph:zero-matrix} annihilates all columns except possibly \(t\).
+The right null relation and \(G'_t=1\) force that residual to vanish.
+The contact row has terminal entry \(\eta\), so
+\([u]\Theta_d=\eta Q_{N_J-d}\) even when \(d\le v\).
+Since \(F_{G_j}=-\Theta_d\), the neutral
+affine equation gives the first identity in \eqref{ph:CF0} with
+\(c=-A_{G_j,G_k}\): the weight line gives \(N_J-d=k+\epsilon\).
+Exchanging \(j,k\) reverses the sign by skewness.
+\Cref{ph:coface-data} clears the full denominators and identifies
+the connected numerators and the remaining complete products.
 \end{proof}
 
 \subsection{The remaining mixed stationary response}
 The mixed first matrix may be nonzero.  Its active pairs supply the
 physical child comparison, while a second response is still retained.
 The complete finite identity now provides precisely the input to
-whole-field stationary descent \cite{Shields2026Coframes}.
+whole-field stationary descent \cite{Shields2026SkewCoframeRigidity}.
 
-We use the complete coframes of \cite{Shields2026Coframes} in the actual
+We use the complete coframes of \cite{Shields2026SkewCoframeRigidity} in the actual
 coarse alphabet.  For a board with full lists
 \(X=\{M\}\cup I\), \(Y=S\cup\{0\}\), put
 \[
@@ -1188,7 +1236,7 @@ For these application coordinates write
 \end{equation}
 The signed proper corner is the actual coefficient of the top letter,
 so the complete whole determinant is \(\kappa[HG]_M\).
-The coequal-data lemma of \cite{Shields2026Coframes} gives
+The coequal-data lemma of \cite{Shields2026SkewCoframeRigidity} gives
 \(\ord_zD\ge M+1\), \(\deg_zD\le2M-2\), and \(D\ne0\) for a distinct
 pair.  Here \(M\) is the supplied coarse span, never a smaller test
 span.  The whole returned series may retain its higher coefficients:
@@ -1312,7 +1360,7 @@ term, and moves every dependent coordinate and complete inverse entry;
 each nonzero denominator retains its original nonzero constant term.
 The amplitude \(c\) lies in the fixed field \(\Q^\times\), and the
 actual exponent \(a\ge3\) satisfies the imported requirement \(a\ge2\).
-Thus \cite[Whole moving potential]{Shields2026Coframes} applies to this
+Thus \cite[Whole moving potential]{Shields2026SkewCoframeRigidity} applies to this
 one response.  It would make the actual coarse diagrams equal, contrary
 to the nonself branch of \Cref{ph:first-response}.  Hence \(f=0\).
 The swapped active row has the same proof with its own weight and field.
@@ -1330,7 +1378,7 @@ coframe, are the input to the next section.
 
 A boundary identity becomes useful for recognition only after its factors
 have been realized as diagrams.  We use recovery from the generic words
-\cite[Recovery from the generic words]{Shields2026Gluing} on an already
+\cite[Recovery from the generic words]{Shields2026SkewGluing} on an already
 legal full marked inner and the two words of an actual connected parent.
 The phase and native-slot hypotheses are established at each use below.
 
@@ -1395,7 +1443,7 @@ fiber.
 \end{lemma}
 \begin{proof}
 The first assertion is the full aligned gluing lemma
-\cite[Aligned-composition lemma]{Shields2026Gluing}, applied to
+\cite[Aligned-composition lemma]{Shields2026SkewGluing}, applied to
 the two actual charts on \(J\).  Its equality is a cell equality, including
 both full mark copies, all hatted clauses and the supplements.  Applying
 the same descended operation to equal outer functions preserves equality
@@ -1409,7 +1457,7 @@ two.  The inner is a retained copy, and the full nonnegative composition
 area law makes each new outer strictly smaller than its parent.  Only
 now use same-full-mark injectivity of the composition map, recalled in
 \Cref{ge:remark:same-mark}, and then
-\cite[Source-minimal domination theorem]{Shields2026Gluing}.
+\cite[Source-minimal domination theorem]{Shields2026SkewGluing}.
 \end{proof}
 
 \begin{proposition}\label{ge:remark:same-mark}
@@ -1639,7 +1687,7 @@ in the positive shift direction.  A binary value cannot decrease strictly
 along a closed finite path; hence each foreign column class is full or
 empty.  The actual row values at residues zero and \(a\) exclude
 \(d=1\) and \(d\mid a\).  Native rank excludes coincident projected
-ports.  The full all-width construction in \cite[Mixed residue fold]{Shields2026Gluing} constructs
+ports.  The full all-width construction in \cite[Mixed residue fold]{Shields2026SkewGluing} constructs
 \(K'\) on the actual \(K\), or retains \(K\) when \(d=f\).
 Aligned gluing through its original period \(f\) then puts the same
 full \(K'\) on both children.
@@ -1649,7 +1697,7 @@ Since \(d\mid L\), their phases agree in \(P\).  Each edit in
 position: a generic position has equal fixed bits and could not carry
 its unit difference.  Restoring \eqref{ge:eq:two-cuts} changes only these
 variable strings.  The two cut windows cover \(P\), so both complete
-generic words agree with \(K'\).  Apply \cite[Recovery from the generic words]{Shields2026Gluing}.  Its cap
+generic words agree with \(K'\).  Apply \cite[Recovery from the generic words]{Shields2026SkewGluing}.  Its cap
 argument includes \(\alpha=H\) and \(\beta=L\); no untouched adjacent
 step is needed.  The child outer spans are at least two and the parent
 outer span is larger by \(L/d\ge1\).  The area proof in that theorem
@@ -1677,7 +1725,7 @@ mixed row word is constant along addition-\(L\) cycles.  On each class
 foreign to the two projected ports the column inequality compares native
 bits; following its finite cycle forces equality at every edge.  The
 native row values at zero and \(v\) exclude \(d=1\) and \(d\mid v\),
-and \(L<r\) gives \(d<r\).  Apply \cite[Mixed residue fold]{Shields2026Gluing} to \(J\),
+and \(L<r\) gives \(d<r\).  Apply \cite[Mixed residue fold]{Shields2026SkewGluing} to \(J\),
 including its small-width case, and then \Cref{ge:aligned-finish}.
 \end{proof}
 \subsection{A zero mixed second response produces a source factor}
@@ -1723,8 +1771,9 @@ normalization, gives \(s_S=s_T\), for the actual connected children
  Y_T&=((Y_Z\cap[L,2r+v))\cup\{b\})-L.
 \end{aligned}
 \end{equation}
-Their strict block cuts make them actual strict connected cell subsets
-of \(Z\) or its rotation.  The full composition area calculation gives
+Their block square cuts make them actual strict connected cell subsets
+of \(Z\) or its rotation.  The lowest-row domino inclusion proved in
+\Cref{ph:two-copy-equation} gives
 \[
  |S|=|T|<|Z|=2|J|-|W|<|E|,|U|<n.
 \]
@@ -1782,7 +1831,7 @@ window is canceled by the deletion of \(r+s\) in
 \eqref{ge:eq:restrict-J}.  This includes \(s=v\), when the deleted
 column is the true top.  The identities retain the actual translations
 of both end copies, not merely their height words.  Apply
-\cite[Recovery from the generic words]{Shields2026Gluing} to \(J\).  Its outer span is at least two since
+\cite[Recovery from the generic words]{Shields2026SkewGluing} to \(J\).  Its outer span is at least two since
 \(r/d\ge2\), and its proper factors are strict in occupied area.
 The score is \((v\bmod d,d+v\bmod d)\).  Now
 \Cref{ge:aligned-finish} constructs the improving charts on the held
@@ -2008,18 +2057,18 @@ For \(2\le d<g\), restore the actual positive mark's native
 row and column returns to one.  This changes only their respective
 exceptional \(d\)-classes, which are nonempty because they contain
 those returns; the native ranks remain equal.  The ordinary residue fold
-\cite[Ordinary residue fold]{Shields2026Gluing} therefore constructs
+\cite[Ordinary residue fold]{Shields2026SkewGluing} therefore constructs
 an actual root of a positive-width \(K\), including a zero remainder.
 If \(K\) is EMPTY, the cap table above has earned one common physical
 row and column fill, so its completed words satisfy
-\cite[Empty residue fold]{Shields2026Gluing}.  For \(d=g\), retain
+\cite[Empty residue fold]{Shields2026SkewGluing}.  For \(d=g\), retain
 the original full mark without folding.  The full
 aligned lemma puts this same root on both children.  Undo any lower-root
 antitransposition before restoring the parent cuts.  Because \(d\mid L\),
 the child phases agree.  Their signed defects force the restored row and
 column positions to be the corresponding real ports; a generic bit
 could not carry the defect.  The two cut windows cover the parent, so
-\cite[Recovery from the generic words]{Shields2026Gluing} gives the full chart and strict areas.
+\cite[Recovery from the generic words]{Shields2026SkewGluing} gives the full chart and strict areas.
 
 At \(d=1\), a zero-filled positive inner is
 \(\Row_{g+a}\), with \(\sigma=a,\tau=0\).  A positive one-filled
@@ -2099,11 +2148,11 @@ yields complete zero-filled native words and cap equations
 one-filled words and \(t=\sigma,s=v-a_0+\tau\).  Both completed
 words are \(r\)-periodic modulo \(L\).  Thus
 \(d=\gcd(L,r)\ge2\) gives an actual fold by
-\cite[Ordinary residue fold]{Shields2026Gluing} when \(a_0>0\):
+\cite[Ordinary residue fold]{Shields2026SkewGluing} when \(a_0>0\):
 restoring the true native returns changes only the nonempty exceptional
 classes.  At \(a_0=0\), the same cap calculation has supplied one common
 physical fill in both words, so use
-\cite[Empty residue fold]{Shields2026Gluing} instead.  The genuine
+\cite[Empty residue fold]{Shields2026SkewGluing} instead.  The genuine
 aligned lifts through \(L\) and \(r\) follow.  At \(d=1\), zero fill gives
 \(\Row_{L+a_0}\) with \(\sigma=a_0,\tau=0\); one fill can
 only give an EMPTY column.  Both cap equations give \(s=v,t=0\),
@@ -2237,7 +2286,7 @@ Swap the two actual own orientations when necessary so that
 normalizers are transported by this swap.  Only now form the actual
 \(Z=\Row_2\circ_\mu J\); it is not a row composite silently
 identified with the antitranspose of an earlier row composite.  The source-minimal propagation theorem
-\cite[Outer-independent minimality lemma]{Shields2026CornerDescent}
+\cite[Outer-independent minimality lemma]{Shields2026SkewCornerDescent}
 (applied at its nonline-inner gate) says that every proper root period
 of \(Z\) is divisible by \(r\).  For a positive ordinary mark write
 \(\alpha=|W|\), \(\beta=|\widehat W|\),
@@ -2296,7 +2345,7 @@ return is included, not inferred from a comparison on the first copy.  At EMPTY 
 \(v=0,V=p=r,q=0,L=r-h,D=h\), and the missing row is the actual
 middle row \(r\).  The comparisons are exactly
 \eqref{ge:eq:signed-W}--\eqref{ge:eq:signed-G}, with \(j=j_2\).
-Their strict cuts are \(h_Z(L-1)=h_Z(H)=1\).
+Their square cuts are \(h_Z(L-1)=h_Z(H)=1\).
 
 A reflected child pair gives \(Z=Z^*\), since the deleted columns lie
 past half its span.  The two genuine period-\(r\) end windows then give
@@ -2353,7 +2402,7 @@ We include the constant boundary rather than importing a positive-width
 endpoint theorem.  If the first window is unaligned, its constant
 completion gives either \(K=\Row_{g+a}\) with \(p=V,q=0\), or
 \(K=\Col_g\) with EMPTY mark and the exchanged order.  If \(g\mid L\),
-the shared phases already agree and \cite[Recovery from the generic words]{Shields2026Gluing} gives a proper
+the shared phases already agree and \cite[Recovery from the generic words]{Shields2026SkewGluing} gives a proper
 period-\(g\) root of \(Z\).  If \(g\nmid L\), use the true shared
 caps.  For the row inner, normal shared order would require
 \(\ell=H\), impossible; exchanged order forces
@@ -2450,14 +2499,14 @@ is transported with the outer involution and then transported back.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:recognition}]
-The ribbon-outer period-rigidity theorem of \cite{Shields2026RibbonPeriod}
+The ribbon-outer period-rigidity theorem of \cite{Shields2026SkewRibbonPeriod}
 applies because the original periods satisfy \(p\ge q\), the chart
 of the larger-period parent has ribbon outer, and all its original
 source and lower-area hypotheses are exactly those of the present theorem.
 It gives \(p=q\), not a marked-fiber conclusion.
 The Euclidean span formula at this common period gives equal widths
 and equal outer spans.  Corner transport
-\cite[Corner transport theorem]{Shields2026CornerDescent} shows that
+\cite[Corner transport theorem]{Shields2026SkewCornerDescent} shows that
 every connected prime of the proper corner of the ribbon-outer parent
 has generator span less than the common period \(p\).  If \(C^-\)
 had a nonempty connected component \(C_i\), its actual transported
@@ -2466,7 +2515,7 @@ child \(C_i\circ_\eta U\) would contribute a connected prime of span
 excludes this.  Hence \(C\) is also a ribbon.
 
 Read the two factor functions by mixed ribbon factor recovery
-\cite{Shields2026Readout} or \eqref{rt:ordinary-readout}.  The literal or rotated inner is settled
+\cite{Shields2026SkewMarkedFactor} or \eqref{rt:ordinary-readout}.  The literal or rotated inner is settled
 by the direct full-mark argument in \Cref{sec:reduction}, with its
 actual gauge.  Before constructing any finer chart, apply
 \Cref{rt:domino-probe}: an original ribbon of at least three cells,
@@ -2499,7 +2548,7 @@ For a positive finer put \(g=\gcd(r,v-w)\).
 If \(g\ge2\), then \(g<r\), every native cycle away from its own
 returned phase is full or empty, and both exceptional sets are
 nonempty at the true returns \(s,t\).  Their ranks are equal by the
-actual flags.  Thus \cite[Ordinary residue fold]{Shields2026Gluing}
+actual flags.  Thus \cite[Ordinary residue fold]{Shields2026SkewGluing}
 constructs a proper period-\(g\) chart of \(J\).  Because \(g\mid r\),
 \Cref{ge:aligned-finish} places it on the held sources with smaller
 score, a contradiction.  If \(g=1\),
@@ -2597,7 +2646,7 @@ complete boundary words convert those equalities into legal aligned
 charts.  This is where the marked information enters the conclusion.
 
 The algebraic coframe separation is supplied by
-\cite{Shields2026Coframes}; it is not itself chart recognition.
+\cite{Shields2026SkewCoframeRigidity}; it is not itself chart recognition.
 Here the physical comparison supplies its whole finite input and turns
 the resulting vanishing into equal whole functions of actual smaller
 diagrams.  The terminal coefficient and the independently rebuilt
@@ -2611,10 +2660,12 @@ not proved here.
 \begin{lemma}\label{rt:transports}
 Antitransposition carries a positive ordinary(b) source to an ordinary(a) source with the same coarse outer, and a mixed(c) source to mixed(d) with the same coarse outer.  All upper marks, supplements, and both hatted clauses are transported.  For empty marks,
 \begin{equation}\label{rt:empty-transports}
- V\circ_{\mathrm{EMPTY}_V}J=\AT(V)\circ_{\mathrm{EMPTY}_H}J,
- \qquad
- \AT(V\circ_{\mathrm{EMPTY}_H}\Col_r)
-   =\AT(V)\circ_{\mathrm{EMPTY}_H}\Row_r.
+ \begin{aligned}
+ V\circ_{\mathrm{EMPTY}_V}J
+   &=\AT(V)\circ_{\mathrm{EMPTY}_H}J,\\
+ \AT(V\circ_{\mathrm{EMPTY}_H}J)
+   &=\AT(V)\circ_{\mathrm{EMPTY}_H}\AT(J).
+ \end{aligned}
 \end{equation}
 These identities preserve properness, area, period, width, and source scores.
 \end{lemma}
@@ -2628,8 +2679,13 @@ Write \(\mathcal A(i,j)=(-j,-i)\), so \(\mathcal A(e)=-e\).  For positive ordina
 Indeed the substitution \(y=\mathcal A(x+e)\) interchanges the two marked clauses and reverses every middle pair.  Their common translation preserves adjacency at every integer translate.  I--III are preserved by the cell isometry.
 
 For the first empty identity, \(v_V=v_H-e\) and
-\(jv_V-ie=jv_H-(i+j)e\); the antitransposed coarse cell has row \(-i-j\) and unchanged content \(j\).  For the second, the horizontal empty displacement of \(\Col_r\) is \((1-r,1)\), whose image is \((-1,r-1)=(0,r)-e\).  Hence
-\(\mathcal A(j(1-r,1)+ie)=j(0,r)-(i+j)e\).
+\(jv_V-ie=jv_H-(i+j)e\); the antitransposed coarse cell has row
+\(-i-j\) and unchanged content \(j\).  For the second,
+\(\mathcal A(v_H(J))=v_H(\mathcal A(J))-e\), so
+\[
+ \mathcal A(jv_H(J)+ie)=jv_H(\mathcal A(J))-(i+j)e.
+\]
+For \(J=\Col_r\), the image inner is \(\Row_r\).
 These are cellwise identities before taking unions.  On functions, the whole change is the invertible involution \(h_j\mapsto e_j\).  Every field, normalization, and inverse used after a nontrivial transport is rebuilt on the image board.
 \end{proof}
 \subsection{A line finer and the complete grouped cofactor deck}
@@ -2752,7 +2808,7 @@ As \(\mathrm{wt}(c)<\mathrm{wt}(e)\), connected primality gives
 Thus \(c\,\Delta C_{-k}=e\,\Delta D_{-k}\) implies
 \(e\mid\Delta C_{-k}\).  In the physical ordinary(a) moment alphabet,
 all actual units have value one.  The positive row-degree lemma of
-\cite{Shields2026Coframes} gives degree \(m\) for \(e\), whereas every
+\cite{Shields2026SkewCoframeRigidity} gives degree \(m\) for \(e\), whereas every
 cofactor has degree at most \(m-1\).  Thus both differences vanish.
 For positive \(q\), the groups are the derivatives of \(e,c\).
 For \(q=0\) they are
@@ -2774,7 +2830,7 @@ for two rows the middle determinant is \(1\).  Connected primality,
 with repeated factors retained, identifies their unordered Schur pair.
 After rotating the mate if necessary, the first-row deletion functions
 match.  The boundary-reconstruction theorem of
-\cite[Reconstruction from two boundary observations]{Shields2026SkewSchur}
+\cite[Reconstruction from two boundary observations]{Shields2026SkewBoundaryReconstruction}
 now gives \(V'=V\) or \(V'=V^*\).
 
 The line inner and its full mark are self-reflecting.  Composition
@@ -2898,6 +2954,7 @@ Initial caps force \(\Delta\le-1\); each terminal channel has capacity at most \
 \]
 Both phases cannot be zero.  If \(u=0\), positivity at the last class \(g-1\) forces both phases zero and \(P_{g-1}=0\).
 
+\medskip
 For \(u>0\), use the actual antitransposition if needed so that \(T\le B_0'\).  The two word roles are complemented and exchanged; all cells and marks are transported.  If both phases are positive, put
 \(\Omega_a=1+P_a+\one_{a\ge T}\); if \(T=0\), put \(\Omega_a=1+P_a\).
 Before the first switch and between the switches, these are actual lower-window heights; after the second switch they are actual upper-window heights.  Hence they are positive.  Their ends are singletons; in particular \(T<u\).  With \(b=\sum\beta\), put \(\nu=(1-b,g+1-b)\).  Match the actual private singleton to align the two end windows, and construct \(G\) with lower and upper marked heights
@@ -2937,7 +2994,7 @@ At \(i=r-1\), positivity and \(H_{r-1}=1\) force the larger phase to be \(r\).  
 Under the notation of \Cref{rt:wide}, suppose \(w=r\) and \(r\nmid Q\).  A mixed finer cannot carry the upper mark.  A positive ordinary finer is either a literal line or has an actual proper empty-overlap chart on \(E\) with strictly better score.  An empty finer is already aligned.
 \end{lemma}
 \begin{proof}
-For a mixed(d) finer the complete fixed word has \(B_r=0\) and \(B_Q=B_v=1\).  The full end-window cap argument gives no legal width-\(r\) mark: if \(x\) is the private singleton on \(r-1\) and \(y\) the one on \(S-r\), its displacement would have to equal both \(y-\operatorname{sw}(E)\) and \(\operatorname{ne}(E)-x\).  Their row components differ by \(B_v-B_r=1\), a contradiction.  This is the width-equals-period exclusion in \cite[Mark-transfer corollary for mixed marked inners]{Shields2026Gluing}, whose domain is a legal mixed inner and connected equal-span outers, as supplied here.  Transport handles mixed(c).
+For a mixed(d) finer the complete fixed word has \(B_r=0\) and \(B_Q=B_v=1\).  The full end-window cap argument gives no legal width-\(r\) mark: if \(x\) is the private singleton on \(r-1\) and \(y\) the one on \(S-r\), its displacement would have to equal both \(y-\operatorname{sw}(E)\) and \(\operatorname{ne}(E)-x\).  Their row components differ by \(B_v-B_r=1\), a contradiction.  This is the width-equals-period exclusion in \cite[Mark-transfer corollary for mixed marked inners]{Shields2026SkewGluing}, whose domain is a legal mixed inner and connected equal-span outers, as supplied here.  Transport handles mixed(c).
 
 For a positive ordinary(a) finer, the actual end windows give
 \(H_{r-1}=H_Q=1\), \(A_Q=0\), and \(B_r=0\).  The private caps exclude mixed(c), mixed(d), and ordinary(b) uppers, leaving ordinary(a).  Its marked end heights force upper phases \(t_\omega=0,s_\omega=r\), so the marks are the entire first and last \(r\)-bands.  Removing the lower mark gives a connected complement beginning at \(r\), whose extreme diagonal is singleton.  That diagonal still contains the initial finer copy, so its upper thin tail must be absent: \(t_\mu=0\).  Removing the upper mark gives \(s_\mu=v\) by the same argument at \(Q-1\).
@@ -2957,7 +3014,7 @@ In its ordinary(a) reading put
 \(B=X_W\sqcup B_-\), \(C=Y_W\sqcup C_-\), with the actual
 private row and column lists in \((v,r)\).  These are the equal-rank
 completed native sets of the ordinary residue fold
-\cite[Ordinary residue fold]{Shields2026Gluing}; in particular
+\cite[Ordinary residue fold]{Shields2026SkewGluing}; in particular
 \(s\in B\), \(t\in C\), \(0\notin B\), and \(v\notin C\).
 Suppose the actual no-eligible implications are
 \[
@@ -3003,7 +3060,7 @@ row classes and every foreign column class in both actual fields, for
 either sign of \(\delta\).  Its row caps give
 \(2\le g<r\) and \(g\nmid v\); its square-rank identity retains
 both exceptional column subsets.  These are exactly the hypotheses of
-\cite[Mixed residue fold]{Shields2026Gluing}.  That construction covers \(g\le v\) and
+\cite[Mixed residue fold]{Shields2026SkewGluing}.  That construction covers \(g\le v\) and
 \(g>v\), in the latter case keeping the literal original mark.
 It gives an actual proper chart \(J=A_J\circ_\kappa K\), with
 all four legality conditions, both all-integer hatted tests, both words,
@@ -3023,7 +3080,7 @@ independently to the two actual upper marks.  It constructs both whole
 charts through the same full \((K,\kappa)\); their descended upper
 marks need not be identical.  Every constructed factor is proper and
 strict by the retained-copy and composition area arguments in
-\Cref{lem:strict-area} and \cite[Recovery from the generic words]{Shields2026Gluing}.  Only after these two charts exist
+\Cref{lem:strict-area} and \cite[Recovery from the generic words]{Shields2026SkewGluing}.  Only after these two charts exist
 apply \Cref{ge:remark:same-mark} to the original whole-function
 equality, obtaining equality of their genuine outer Schur functions.
 Source-minimal domination at the original parent \(F\) then puts
@@ -3099,7 +3156,7 @@ besides \(h_K(a)=h_K(g-1)=1\).
 At \(\sigma=a\) the actual low row bit is \(B_a=0\);
 at \(\tau=0\) the completed upper column bit is \(A_g=0\).
 These are all the hypotheses of
-\cite[Ordinary cell criterion]{Shields2026Gluing}, which constructs
+\cite[Ordinary cell criterion]{Shields2026SkewGluing}, which constructs
 a full type-(a) mark.  If
 \(\sigma<\tau\), perform that construction on the actual
 antitranspose; its mark height is
@@ -3124,7 +3181,7 @@ itself is the rectangle.
 \subsection{Endpoint cap splices and the genuine gcd-one exit}
 
 The auxiliary splice notation is that of
-\cite[Fixed-cap rigidity]{Shields2026Coframes}: for a child \(A\) of
+\cite[Fixed-cap rigidity]{Shields2026SkewCoframeRigidity}: for a child \(A\) of
 span \(c\) and a cap \(K\),
 \[
  X_{K\triangleleft A}=(c+X_K)\cup(X_A\setminus\{c\}),\qquad
@@ -3183,7 +3240,7 @@ for a column above \(\delta\), and the genuine high window at
 put a column at the true absent position \(r\).  The row assertion
 uses the opposite window in the same way.  Thus every foreign residue
 cycle modulo \(d=\gcd(r,\delta)\) is full or empty.  If \(d\ge2\),
-\cite[Ordinary residue fold]{Shields2026Gluing} and \Cref{ge:aligned-finish} give the claimed
+\cite[Ordinary residue fold]{Shields2026SkewGluing} and \Cref{ge:aligned-finish} give the claimed
 strict source improvement.  If \(d=1\),
 \Cref{ge:primitive-cycle} gives full reflection.
 
@@ -3235,7 +3292,7 @@ would give the same-type displacement on this one inner; equal-period
 mark uniqueness gives the same full mark.  If they were crossed mixed,
 they would give two incompatible mixed displacements on that same inner,
 forbidden by the same full gluing theorem
-\cite[Equal-period comparison lemma]{Shields2026Gluing}.
+\cite[Equal-period comparison lemma]{Shields2026SkewGluing}.
 Together with the preceding mixed exclusion this leaves a carried
 ordinary or EMPTY chart, still with the original equal outer functions.
 
@@ -3347,11 +3404,11 @@ The two actual zero seams give \(A_d=B_{a_0}=0\), and the
 zero drift gives \(h(d)=h(a_0)=h(d-1)=1\).
 On the marked band \(c<a_0\), the required retained height is
 the positive actual height \(h(c)\).  Thus
-\cite[Ordinary cell criterion]{Shields2026Gluing} applies with
+\cite[Ordinary cell criterion]{Shields2026SkewGluing} applies with
 \((\sigma,\tau)=(a_0,0)\).  At \(a_0=0\), take the connected
 first \(d\)-window with its genuine horizontal edges; its joining
 bits are both zero, as required by
-\cite[Empty residue fold]{Shields2026Gluing} when \(K\) was already
+\cite[Empty residue fold]{Shields2026SkewGluing} when \(K\) was already
 EMPTY, or by the zero-remainder ordinary fold otherwise.
 Their full words give
 \(K=\Row_{g/d+\lfloor a/d\rfloor}\circ K_0\).
@@ -3372,7 +3429,7 @@ and whole rotation give
  \qquad s_J=s_{J^*}.
 \]
 These are the two observations of
-\cite[Fixed-cap rigidity]{Shields2026Coframes}.  The cap is the same
+\cite[Fixed-cap rigidity]{Shields2026SkewCoframeRigidity}.  The cap is the same
 literal connected row \(B\) on both sides, and the actual connected
 children are \(J,J^*\); equality of cap functions alone is not being used.
 It follows that \(J=J^*\).  The mark is the entire end intersection,
@@ -3454,7 +3511,7 @@ The positive overlap has length at least \(g\), and the same lemma
 aligns the two child row ports.  In a crossed chart its full reflection
 argument makes the mark carried.  Thus \(f\mid L\).  The two real
 column defects are then at actual column-return positions.  Restoring
-them leaves every generic word unchanged, so \cite[Recovery from the generic words]{Shields2026Gluing} sews
+them leaves every generic word unchanged, so \cite[Recovery from the generic words]{Shields2026SkewGluing} sews
 \(J\) through that same full \(K\).  Its two extreme windows are
 actual: \(k>v>g\ge f\) leaves the first intact, and
 \(b<r<N-f\) leaves the last intact.  Since \(f\mid g\mid r\),
@@ -3468,7 +3525,7 @@ with two holes \(0\le\tau<\sigma\le a\).  Its real initial
 values are both zero and its terminal values both one.  The internal
 word on \(1,\ldots,H-1\) has length
 \(mf+a-1\ge2f+a-1\).  The finite two-hole period lemma
-\cite[Finite-period lemma, part (iii)]{Shields2026Gluing}
+\cite[Finite-period lemma, part (iii)]{Shields2026SkewGluing}
 gives full internal period \(e=\gcd(f,g)\).  If \(\tau>0\),
 the two internal positions \(\tau,mf+\tau\) contradict that
 period.  If \(\tau=0\), the actual closed \(g\)-period gives
@@ -3681,13 +3738,31 @@ The whole matrix is
 \]
 Here \(A_0\) has \(a\) rows and \(a-1\) columns.  Delete the first row
 of \(H\) to obtain determinant \(h\), and put \(n=\det N\).
+Put \(G_t=\JT(X_W,F\setminus\{t\})\) and
+\(D_0=\det\JT(X_W,F\setminus\{0\})\).
+Deleting the source top row and column zero gives
+\[
+ \partial_{h_{Q+w}}s_E=(-1)^{b+1}hnD_0\ne0.
+\]
+Thus \(h,n,D_0\) are nonzero.  Write the complete decreasing mark flags
+as \(X_W=(x_1,\ldots,x_k)\), \(Y_W=(y_1,\ldots,y_k)\).
+Replacing \(t\) by \(s>t\) in the mark columns leaves weakly feasible
+flags, since \(s\le w=x_1\) and \(x_i\ge y_{i-1}\) for \(i>1\).
+Hence \(\det G_t\ne0\).
+The identity \(k_t=hn\det G_t\) then shows that the common end
+data, top coefficient, and source row rank determine \(n\) and \(k_t\).
 Let \(B_s=[A_0\mid j_s]\) and
 \(r=e_a^T\operatorname{adj}B_s\).  Then
 \(rA_0=0\), \(rj_s=\det B_s\), and
 \(r_1=(-1)^{a+1}hn\).
-Write \(L\) for the actual raised high-column block, \(v_s\) for the
-actual source column vector at \(s\), and
-\(\chi_s=(-1)^{|\{c\in C_0:c>s\}|}\).
+Write
+\[
+ L=(h_{Q+x-y})_{x\in(Q+X_W)\sqcup B,\ y\in Y_E},\qquad
+ v_s=(h_{x-Q-s})_{x\in X_E}.
+\]
+Thus \(L\) consists of the first \(a\) rows of the complete raised
+matrix, and \(v_s\) is the virtual column at \(Q+s\), absent from the
+source.  Put \(\chi_s=(-1)^{|\{c\in C_0:c>s\}|}\).
 Expansion of the full two-copy rectangular matrix gives
 \[
  R_{\rm row}:=s_{\Row_2\circ_\omega E}
@@ -3697,8 +3772,9 @@ Indeed the fixed rectangular columns force one omitted row; their
 signed maximal-minor vector is \(r\).  Expansion on that row leaves
 the full source adjugate, so this equality contains every mark component.
 
-Set \(\rho=r/r_1\),
-\(\alpha=\rho v_s=\chi_s\det G_t/h\), where \(G_t=W^+\setminus t\).
+Set \(k_s=(h_{x-s})_{x\in X_W}\), \(\rho=r/r_1\), and
+\(\alpha=\rho(v_s)_{\rm top}=\chi_s\det G_t/h\), where the subscript
+restricts \(v_s\) to the first \(a\) rows.
 There is a unique solution \(H\eta=k_s-\alpha e_1\).
 Extend \(\eta\) to the source vector \(b_0\) on its high fixed columns.
 Then
@@ -3760,7 +3836,7 @@ one has \(C_{1,d}=C_{M-d,d}\ne0\) and
 \(C_{b,d}=0\) for \(b>M-d\).
 \end{lemma}
 \begin{proof}
-The positive row-degree lemma of \cite{Shields2026Coframes} makes the
+The positive row-degree lemma of \cite{Shields2026SkewCoframeRigidity} makes the
 number \(n\) of nonempty rows equal.  With the same coherent unit
 \(R_0=\rho\ne0\), the whole determinants are their degree-\(n\)
 homogenizations and are equal.  Remove all common row and column flags
@@ -3794,7 +3870,7 @@ If both boundaries agreed for all \(d\ge\lceil M/2\rceil\), the full
 left and right coframes would agree through \(\lfloor M/2\rfloor\).
 Their convolutions with \(H\) would agree there too.
 The native-support and numerator-zero assertions of the complete
-coframe atlas \cite{Shields2026Coframes}, with this same coherent
+coframe atlas \cite{Shields2026SkewCoframeRigidity}, with this same coherent
 normalization, apply separately at both ends.  They recover the lower
 row and column halves and the upper row and column halves.  These
 exhaust all proper positions, including the even middle.
@@ -3965,6 +4041,15 @@ In the complete coarse array of \(V\), set
  C_{a,D}=\sum_{j-k=D}\mathcal A_V(j,k)
              ([k<a]-[j>M-a]).
 \]
+Since \(V'=V^*\), reflection of the coarse indices gives
+\[
+ C_{a,D}
+ =\sum_{\substack{j-k=D\\k<a}}\Delta\mathcal A(j,k)
+ =-\sum_{\substack{j-k=D\\k\ge a}}\Delta\mathcal A(j,k).
+\]
+Thus these coefficients agree with the difference prefixes of
+\Cref{ph:all-J}.  Applying the signed operator to
+\(\Delta\mathcal A\) instead of \(\mathcal A_V\) would give \(2C_{a,D}\).
 Every surviving term has \(2\le D+a\le M\).
 With \(U(u)=1/R(u)\), put
 \[
@@ -3982,12 +4067,45 @@ the actual source row
 \((\ell+k-M-\tau)r+\beta\).  It exists precisely for
 \(M-k+\tau\le\ell\le M\), and its entire left coefficient is
 \(-T_{M+j-k+\tau-\ell}\).
-Thus the full no-wave comparison, after summing the two coarse
-orientations, is
+Here \(V'=V^*\), and
+\(\mathcal A_{V^*}(j,k)=\mathcal A_V(M-k,M-j)\).
+Subtract the second coarse contribution and reindex it by
+\((j,k)\mapsto(M-k,M-j)\), keeping the same finer chart,
+returned coefficients, and moving row record \(T\).
+The coefficient of \(T_n\) is, up to the common response sign,
+\(J_{M-n+1+\tau}\).  For \(\tau=0\) this is a direct reindexing;
+for \(\tau=1\) the boundary terms are the duplicate-column replacement
+by column zero and the duplicate-row replacement by row \(M\), and vanish.
+Thus the full no-wave comparison is
 \begin{equation}\label{ph:ordinary-baseline}
  \sum_{n=2+\tau}^{M-1+\tau}J_{M-n+1+\tau}T_n(H_R)=0.
 \end{equation}
 Every returned series and inverse in this formula is moving.
+With the high waves zero, let \(P,G\) be the full source polynomials
+of \eqref{ph:ordinary-source-chart}, retaining every returned numerator
+coefficient.  For a genuine outside denominator coordinate
+\(g\in Y_J\), \(v<g<N_J\), and \(1\le a<M\), write
+\[
+ G_\varepsilon=G+\varepsilon z^{(M-a)r+g},\qquad
+ H_\varepsilon=P/G_\varepsilon=\sum_dh_d(\varepsilon)z^d.
+\]
+In the record \(z^{kr}G_\varepsilon\), the wave column has label
+\(c=(M-a+k)r+g\).  It lies beyond \(S=Mr+v\) exactly when \(k\ge a\),
+since \(g>v\); otherwise it is an actual fixed source column.
+Clipping the record to the source therefore gives
+\[
+ \sum_{y\in Y_E}[z^y](z^{kr}G_\varepsilon)\,
+       h_{Q+x-y}(\varepsilon)
+ =[z^{Q+x-kr}]P-\varepsilon[k\ge a]h_{Q+x-c}(\varepsilon).
+\]
+At unraised source rows the omitted term is zero, so the clipped
+records still give the same coarse Schur complement.
+The common fixed-block trace cancels in the whole current comparison,
+giving \eqref{ph:effective-current} on this wave chart.
+Applying the moving left elimination to the displayed residual yields
+the denominator response with cutoff \(k\ge a\).
+Its derivative also differentiates the old returned baseline through
+the complete fixed inverse.
 A genuine high wave at cutoff \(a\) shifts the complete native variation
 by \(u^{M-a}\).  Differentiation of the full baseline, including the
 inverse variation against its old crossing, gives
@@ -4024,7 +4142,7 @@ Let \(\mu\) be the first complete adjugate grade and
 \(\lambda=\mu+1\).  If the zero-free cores differ, their whole
 functions agree.  Rotating the first cell splice makes its cap the
 same literal cell as the second.  Fixed-cap rigidity
-\cite{Shields2026Coframes} therefore makes the degree-\(\lambda\)
+\cite{Shields2026SkewCoframeRigidity} therefore makes the degree-\(\lambda\)
 term nonzero.  If the cores agree and the restored unit masks differ,
 the complete unit expansion gives the constant rational weights
 \(\rho_b=\one_{U_V}(b)-\one_{U_V}(M-b)\), not arbitrary rational
@@ -4032,13 +4150,15 @@ functions of the raw alphabet.  A zero degree-\(\lambda\) cell-cap
 term, together with the whole equal-core identity, would make both
 variations vanish.  The child core and the literal cell cap are
 actual connected zero-free diagrams, so
-\cite[Zero-free linearized fixed-cap rigidity]{Shields2026Coframes}
+\cite[Zero-free linearized fixed-cap rigidity]{Shields2026SkewCoframeRigidity}
 makes every vacancy weight zero, a contradiction.  The complete-array
 grade is the first cell-splice grade of that same reference, with
 the coherent factor \(R_0\) retained.
 Thus \(J_2^{[\lambda]}\ne0\) in both cases.
+The prefix identity above gives \(C_{2,D}^{[g]}=0\) for \(g<\mu\).
 Since \(U_n=-R_n/R_0^2+\) terms of positive-return degree at
-least two for \(n>0\), the same first whole grade gives
+least two for \(n>0\), those nonlinear terms contribute only above
+grade \(\mu+1=\lambda\).  Hence
 \(H_2^{[\lambda]}=-R_0^{-2}J_2^{[\lambda]}\ne0\).
 This proves pure \(PG\).
 
@@ -4063,6 +4183,14 @@ needed below.  The exact substitution is
 \(T(u;H_R)=T(u;R(u))\).
 If the preceding neutral outside gradients are constants, its lower
 substitution corrections have zero outside gradient.
+At order zero the native matrix is block lower triangular across the
+mark and private bands, and the contact row has zero private part.
+Hence \(L(0)\) has an outside-independent mark part and zero private
+part, giving \(\nabla_xT_0=0\) for either value of \(\tau\).
+For \(\tau=0\), cutoff \(a=1\) is
+\(J_2(\nabla_xT_0+d_0)=0\), so \(d_0=0\).
+For \(\tau=1\), the same base step makes cutoff \(a=1\) give
+\(J_2(\nabla_xT_1+d_0)=0\).
 For \(\tau=0\), cutoffs \(1,2,\ldots,M-1\) in
 \eqref{ph:row-potential} successively give
 \(d_0=0\), \(\nabla T_1=-d_1\), and
@@ -4128,15 +4256,15 @@ The actual terminal mark solve has returned-row coefficient one and
 \eqref{ph:P-borders}.  Its normalization is
 \(c_R=A_{v,t}(W)/A_{s,t}(W)=1/g_t^*\), not \(1/g_t\).
 
-We finish the negative and empty cases, where no coarse-star hypothesis
-is available or needed.  When \(\delta=-k<0\), the genuine order-zero
+We finish the negative and empty cases without assuming coarse-star
+reduction.  When \(\delta=-k<0\), the genuine order-zero
 response is zero, and the complete first response is
 \[
  F_1=Ax-e_1+R_0d_1,\qquad
  e_1=P_{r+s-k},\quad d_1=G_{r+t-k}.
 \]
-Keep the unfurled difference prefix.  For \(D+a\le1\) it equals
-\(K_{1-D}\), where
+Here \(H_a,J_a\) use the unfurled difference prefixes of
+\Cref{ph:all-J}.  For \(D+a\le1\) the prefix equals \(K_{1-D}\), where
 \[
  K_a=-\sum_{j-q=1-a}\Delta\mathcal A(j,q).
 \]
@@ -4157,30 +4285,71 @@ Taking the whole curl gives
  H_aC_{PP}=0,\qquad J_aC_{GG}=0,\qquad K_aC_{PG}=0.
 \]
 By \Cref{ph:all-J}, \(C_{GG}=0\), separately in both fields.
-If some \(K_a\ne0\), then \(C_{PG}=0\).
-A surviving \(PP\) entry would give, at its two genuine coface outputs,
+Suppose first that all \(K_a=0\).
+At physical normalization \(R_0=1\), put \(e=s_V=s_{V'}\) and write
+the complete decreasing coarse flags as
+\(X_V=(x_1,\ldots,x_m)\), \(Y_V=(y_1,\ldots,y_m)\), with
+\(x_1=M\), \(y_m=0\).  Their common row count satisfies \(m\ge2\),
+since a one-row coequal pair would be literal.
+Define the complete grouped cofactors
 \[
- G^{*'}_{N_J+\delta-i}=-(c/R_0)P'_j,\qquad
- G^{*'}_{N_J+\delta-j}=(c/R_0)P'_i.
+ \mathcal C_q(V)=\sum_{j-k=q}\mathcal A_V(j,k).
 \]
-Neither output can be absent or mark-only, by independence of the
-outside inputs.  Thus they are two genuine opposite outside \(G\)
-coordinates.  The opposite first-response equation would have a
-nonzero \(GG\) entry, contradicting the already proved opposite
-\(C_{GG}=0\).  Hence \(PP=0\).
-If all \(K_a=0\), every lower-support exception disappears; all prefixes
-have \(2\le D+a\le M\).  The same full cell-cap and unit-variation argument
-above gives \(H_2^{[\lambda]}=-R_0^{-2}J_2^{[\lambda]}\ne0\), so again
-\(PP=0\).
+For \(q>0\) these are \(\partial_{R_q}e\), while
+\(\mathcal C_0=me-\sum_{\ell>0}R_\ell\partial_{R_\ell}e\).
+For \(q<0\), equality follows from
+\(K_{1-q}=-(\mathcal C_q(V)-\mathcal C_q(V'))=0\).
+All negative labels satisfy \(q\ge2-M\), so their cutoffs lie in the
+available range.  The entire grouped cofactor decks therefore agree.
+Their least nonzero index is the least raw label \(q_*=x_m-y_1\):
+it occurs uniquely at the bottom-left entry, whose cofactor is a
+nonzero feasible Jacobi--Trudi minor.  Thus \(q_*\) and
+\(\mathcal C_{q_*}\) are common.  So are
+\(c=\partial_{R_M}e\) and \(\partial_{R_M}\mathcal C_{q_*}\).
+The identity \eqref{rt:tail-product} gives the common product
+\[
+ s_{T_+(V)}s_{T_-(V)}
+   =c\mathcal C_{q_*}(V)-e\partial_{R_M}\mathcal C_{q_*}(V).
+\]
+The two row deletions are nonempty and connected.  Connected primality
+identifies their unordered Schur pair, with multiplicities.
+After a possible rotation of \(V'\), the first-row-deletion functions
+agree; \cite[Reconstruction from two boundary observations]{Shields2026SkewBoundaryReconstruction}
+then gives \(V'=V\) or \(V'=V^*\).
+The landing excludes \(V'=V\).
+
+Thus a coarse pair other than a half-turn pair has some nonzero \(K_a\).
+If \(V'=V^*\), the difference prefixes are the single-board signed
+coefficients above.  In the coherent alphabet the cell-splice
+calculation gives
+\(H_2^{[\lambda]}=-R_0^{-2}J_2^{[\lambda]}\ne0\), so \(C_{PP}=0\).
+
+Suppose instead that \(V'\ne V^*\).  Then \(C_{PG}=0\) by the curl.
+If a \(P_i\) row had a nonzero \(PP\) entry, \(b=i-\delta\) would be
+an actual native row below \(r\): an absent row gives zero, the
+returned row gives the constant \(-1\), and for \(b\ge r\) the carry
+in \(\Lambda_b=u\Lambda_{b-r}\) gives an outside-independent first
+coefficient.  Rotate both whole presentations and rebuild the chart.
+The coarse pair is still not a half-turn pair, so \(PG\) and \(GG\)
+vanish there.  The reflected row is an actual column \(y=N_J-b\).
+Since \(i>v\), \(b<r\), and \(\delta<0\), we have
+\(v<y<r+\delta\) and \(v<y-\delta=N_J-i<r\).
+Thus \(G_y\) is private and is below the returned intercept
+\(r+\delta+t^*\).  Its first response is zero.  The private-column
+test in the proof of \Cref{ph:ordinary-zero} makes \(N_J-i\) a
+column of the rotated finer, hence \(i\) a row of \(J\), contrary
+to availability of \(P_i\).
 
 At empty width the separately constructed chart
-\eqref{ph:empty-chart} has \(R_0=\nu\), \(F_0=0\), and the identical
-unfurled argument applies.  Positive weights remove the stationary
-values; no alias for the returned \(P_r\) is inserted.
-In both negative and empty cases the zero-order aliases kill every
-terminal column of \(A\) in each own field.  Every active pair and its
-opposite pair therefore lie in the private interval.  This proves all
-claims.
+\eqref{ph:empty-chart} has \(R_0=\nu\) and \(F_0=0\).
+The curl and the grouped-deck argument apply with \(v=s=t=0\).
+A half-turn pair uses \(H_2^{[\lambda]}\ne0\); otherwise the rotated
+column \(y\) satisfies \(0<y<r-w\), and the empty column test at
+\(y+w\) gives the same contradiction.  The outside derivatives fix
+\(\nu\); positive weights remove the stationary values without an
+alias for the returned \(P_r\).  In both negative and empty cases
+the zero-order aliases kill the terminal columns in each own field,
+so both inputs of an active pair and both opposite inputs are private.
 \end{proof}
 
 \subsection{The complete mixed returned baseline}
@@ -4238,18 +4407,39 @@ At the mixed finite block, every matrix entry is constant in the returned
 clock.  If the matrix is nonzero, the actual coarse mate is \(V^*\).
 \end{lemma}
 \begin{proof}
-Fine weight and coherent degree make a nonzero entry \(cR_0^p\) with
-\(p\in\Z\).  Use the complete all-wave current, before extracting a
-coefficient:
+Fine weight and coherent degree make a nonzero entry
+\(\partial_{x_k}F^\circ_{1,G_j}=cR_0^p\), \(p\in\Z\).
+The neutral zeroth response and those of orders \(2,\ldots,M\)
+are outside-independent.
+Since returned substitution fixes every outside coordinate and commutes
+with its derivative, the complete substituted response satisfies
+\[
+ \partial_{x_k}F^{\mathrm{act}}_{G_j}(u)
+       \equiv c\,uR(u)^p\pmod{u^{M+1}}.
+\]
+This is a derivative identity; the returned zeroth-response contribution
+to the value is retained.  Use the complete all-wave current, before
+extracting a coefficient:
 \[
  \sum_nB_nT_n(H_{\rm full})
        -\sum_{a,D,i}C_{a,D}\alpha_{a,i}F_{D+a,i}(H_{\rm full})=0.
 \]
-The genuine second derivative at cutoffs \(a=M-d\), \(b=1\),
-\(1\le d<M\), kills its entire baseline by order.  In the sole
-borderline case \(\tau=1,d=1\), the surviving second derivative is that
-of the actual mark-only \(T_0\), hence is zero.
-The two explicit wave assignments, with opposite skew entries, give
+An outside denominator label \(g\) satisfies \(v<g<r+v\), hence
+\(0<g-\delta<r+w\).  If \(g-\delta=r+\beta\) with \(\beta\ge0\),
+then \(\mathcal H_{b-r-\beta}=u\mathcal H_{b-\beta}\) for every
+native row \(b<r\).  The first response is \(-\Theta_\beta(0)\),
+which is mark-only.  Its outside row, and by skewness its column,
+vanish.  Thus active targets are unwrapped, even for an input \(g\ge r\).
+
+In coarse column \(k\) the wave label \((M-a+k)r+g\) exceeds
+\(Mr+v\) exactly when \(k\ge a\).  Fix cutoffs \(a,b\) and subtract
+the second derivatives for the two assignments of the outside inputs
+to these waves.  The baseline cancels: the total order shift is
+\((M-a)+(M-b)\) in both assignments, and the mixed partials of the
+same moving record commute.  The response derivatives are opposite
+by skewness, with the same substituted factor \(uR(u)^p\).
+Dividing by twice the nonzero entry amplitude and taking
+\((a,b)=(M-d,1)\), \(1\le d<M\), gives
 \[
  R_0^p(L_d+R_d^{\rm bd})
        +\sum_{D>d}[u^{D-d}]R(u)^pL_D=0,
@@ -4284,14 +4474,19 @@ In the latter assignment use the independent own reflected atlas
  G'=[Q^pC^{1-p}]_{<M},\qquad
  P'=[Q^{p+1}C^{-p}]_{<M}.
 \]
-If \(p\ge1\), every nonzero coefficient of \(Q/C\) contains a coordinate
-monomial of \(Q\)-degree zero or one.  Its coefficient in
-\(Q^{p+1}C^{-p}\) remains nonzero: the binomial coefficients are nonzero,
-and all terms of a fixed coordinate monomial have the same sign.
-Every positive \(P'_n\), \(n<M\), is therefore nonzero.
+For \(0<n<M\), the coefficient \([z^n](Q/C)=\bar H_n\) is a
+free lower letter; neutralizing the top does not change it.
+The coefficient \([z^n](C/Q)\) is
+\(-\bar H_n\) plus a polynomial in earlier letters, so it too is nonzero.
+If \(p\ge1\), a coordinate monomial witnessing a nonzero coefficient
+of \(Q/C\) has \(Q\)-degree zero or one.  It survives in
+\(Q^{p+1}C^{-p}\): the binomial coefficients are nonzero, and
+all terms with that coordinate monomial have the same sign.
+Thus every \(P'_n\), \(0<n<M\), is nonzero.
 The actual numerator support makes \(V'\) a row; equal rank makes
-\(V\) the same row.  If \(p\le-1\), use the same argument on \(C/Q\):
-every positive coefficient of \(Q^pC^{1-p}\) is nonzero.
+\(V\) the same row.  If \(p=-k\le-1\), interchange \(Q,C\) and
+apply the same argument to \(C/Q\) and \(C^{k+1}Q^{-k}\).
+Every positive coefficient below \(M\) of \(G'\) is then nonzero.
 Thus every proper column is present, squareness makes \(V'\) a column,
 and equal rank makes the pair literal.  Both contradict the hypothesis.
 Only \(p=0\) remains.  Its crossed assignment is \(G'=C,C'=G\);
@@ -4303,7 +4498,7 @@ makes no such assertion.
 Use the actual coarse coframes and operator of
 \eqref{ph:coframe-operator}, with the coherent clock
 \(\vartheta=R_0\ne0\) and independent positive coarse letters.
-The opposite-end unshifted exclusion of \cite{Shields2026Coframes}
+The opposite-end unshifted exclusion of \cite{Shields2026SkewCoframeRigidity}
 applies only after the physical comparison has earned \(V'=V^*\).
 It is distinct from shifted stationary separation: commuting \(z\)
 through the clipped operator contributes the whole cap polynomial
@@ -4311,7 +4506,7 @@ through the clipped operator contributes the whole cap polynomial
  -z^M\{G[HC]_{M-1}-C[HG]_{M-1}\}.
 \]
 This is the \(u=H\) specialization of the exact shift-cap identity
-in \cite{Shields2026Coframes}.  No separate scalar-cap zero is assumed
+in \cite{Shields2026SkewCoframeRigidity}.  No separate scalar-cap zero is assumed
 in the physical argument below.
 
 \begin{lemma}\label{ph:intercept-exclusion}
@@ -4340,21 +4535,46 @@ At negative \(\delta\) the same direct test has \(\tau=0\) and
 \(\beta=s-\delta\in(0,r)\); its actual order-zero response is zero.
 Thus no positive-shift baseline is being transported by notation.
 
-Separate genuine coarse weights, holding the neutral fine field fixed.
-The part containing \(b_1\) at cutoff two and at the first
-nonzero \(J_2\) grade gives
-\(\nabla T_{\tau+1}=-b_1'(\vartheta)\).
-The remaining cutoffs and the whole terminal baseline give
+Give the positive coarse letter \(R_l\) weight \(l\), with the neutral
+fine field fixed.  Then \(C_{a,D}\) has weight \(|V|-D\) and
+\(J_k\) has weight \(|V|+k-1\).  Writing \(T_q^\circ\) for the
+neutral residual coefficient, the whole substitution is
+\[
+ T_m(H_R)=\sum_{q=0}^{m}[z^{m-q}]\mathcal R(T_q^\circ).
+\]
+The term with neutral index \(q\) in the cutoff potential has weight
+\(|V|+a+\tau-q\), whereas the \(b_n\) term has weight
+\(|V|+a-n\).  Thus the component containing \(b_1\) selects
+exactly \(q=\tau+1\).
+For one outside component put \(U=\partial_xT^\circ_{\tau+1}\) and
+\(\mathcal L_a[f]=\sum_DC_{a,D}[z^{D+a-1}]f(H)\).
+The projected gradient and terminal baseline are
+\[
+ \mathcal L_a[b_1]+\sum_{k=2}^{a}J_k[z^{a-k}]\mathcal R(U)=0,
+ \qquad
+ \sum_{k=2}^{M-1}J_k[z^{M-k}]\mathcal R(U)=0.
+\]
+At cutoff two the potential is \(J_2U\).  Let \(\mu\) be the first
+nonzero grade of \(\Delta\mathcal A\) in the positive returns.
+Every prefix \(C_{2,D}\) starts at grade at least \(\mu\), and
+\(D+1>0\) on its support.  The linear part of
+\([z^{D+1}]b_1(H)\) is \(b_1'(\vartheta)R_{D+1}\), so the
+grade-\((\mu+1)\) equation is
+\(J_2^{[\mu+1]}(U+b_1'(\vartheta))=0\).
+Since \(V'=V^*\) by \Cref{ph:matrix-powers}, the splice calculation
+in \Cref{ph:gradient} gives \(J_2^{[\mu+1]}\ne0\).  Thus
+\(U=-b_1'(\vartheta)\) in the neutral field, and whole substitution
+gives \(\mathcal R(U)=-b_1'(H)\) at every required order.  Hence
 \[
  \mathcal{L}_a[b_1]
    =\sum_{b=2}^{a}J_b[z^{a-b}]b_1'(H),\quad 1\le a<M,
  \qquad
  \sum_{b=2}^{M-1}J_b[z^{M-b}]b_1'(H)=0,
 \]
-where \(\mathcal{L}_a[f]=\sum_DC_{a,D}[z^{D+a-1}]f(H)\).
-No \(b_n\), \(n\ge2\), has been suppressed; it lies in a different
-homogeneous component.  The actual fine grading makes an active
-nonzero intercept \(c\vartheta^p\).  Its weight is
+componentwise.  No \(b_n\), \(n\ge2\), has been suppressed: its
+coarse weight differs from that of \(b_1\).
+The actual fine grading makes an active nonzero intercept
+\(c\vartheta^p\).  Its weight is
 \(r+s+\delta-j=k-t>\rho=s-t\), so \(p\) is an integer at least two.
 The constant and linear possibilities occur only at the returned
 locations \(r+s+\delta\), \(r+t+\delta\); their partners would be the
@@ -4385,7 +4605,7 @@ board \(V\), because the nonzero matrix branch has already earned
 \(V'=V^*\).  The active exponent is the integer \(p\ge2\) obtained
 above, the span is this board's supplied \(M\), and the actual cutoffs
 include the terminal coefficient.  Thus the opposite-end unshifted
-exclusion \cite{Shields2026Coframes} applies to
+exclusion \cite{Shields2026SkewCoframeRigidity} applies to
 \eqref{ph:unshifted-defect} and excludes the active exponent.
 The genuine constant and linear returns remain intact.
 This argument is carried out separately in both rebuilt fields.
@@ -4430,8 +4650,9 @@ For an active ordinary \(PG\) pair the complete physical identities are
  P^{*'}_{i+\epsilon}=\sigma P'_i,\quad \sigma\in\{1,-1\}.
 \end{equation}
 They give both whole connected-child equalities and both complete
-denominator-product equalities.  For a mixed active pair the corresponding
-identities are \eqref{ph:CF0}; their signs are opposite.
+denominator-product equalities in the respective normalized coframes.
+For a mixed active pair the corresponding identities are
+\eqref{ph:CF0}; their signs are opposite.
 \end{lemma}
 \begin{proof}
 The full triangular solve for \(G_k\) cancels exactly the blocks above
@@ -4463,19 +4684,47 @@ The full one-period mark solve gives
  g_t^*=\Gamma/A_{v,t}(W),\qquad
  R_0=s_W/\Gamma,\quad \Gamma=A_{s,t}(W),
 \]
-and returned-row coefficient \(1/g_t^*\).
-Consequently the ordinary first-response equations are exactly
-\(F_{1,P_i}=-G^{*'}_{N_J+\delta-i}\) and
-\(F_{1,G_j}=P^{*'}_{N_J+\delta-j}\).
-Pure \(PG\), actual weights, and the absence of an active returned
-intercept give \eqref{ph:ordinary-pair} with an initially nonzero rational
-constant.  Clear the two complete proper denominators.
-The largest connected numerator cannot divide a mark factor of ceiling
-at most \(v\) or a proper component of smaller span.  Connected
-primality identifies the two actual numerators.  Primitivity and positive
-specialization then make the remaining rational constant a sign.
-This also proves the complete component-product equality; no ordering
-of coequal components is inferred from a product.
+so the opposite coframe, normalized to one at its top, is multiplied
+by \(1/g_t^*\) to have value one at \(r+s\).
+Let \(q=A_{P_i,G_j}\ne0\).  Both shifted targets lie in \((0,r)\):
+a carry makes the first coefficient outside-independent, and skewness
+applies this test to both rows.
+Passing from neutral to actual order one adds only the clock
+variation of the mark-only zeroth response.  Thus the neutral
+matrix has the same entry \(q\).  The weight line fixes the partner;
+the possible intercepts at \(i=r+s+\delta\) and \(j=r+t+\delta\)
+would require a carry.  The neutral responses are therefore
+\(qG'_j\) and \(-qP'_i\), respectively.
+
+At \(h_0=1\) the fixed-column equations give the one-period left
+row normalized at \(r+s\).  Its only possible residual is at \(t\),
+and that vanishes since \(G'_t=1\) and \(HG'=P'\) vanishes on
+every row of \(J\).  The two neutral readings are consequently
+\(-G^{*'}_{N_J+\delta-i}\) and \(P^{*'}_{N_J+\delta-j}\), also
+for targets at most \(v\).  Both proper solves and these
+positive-target contractions omit \(h_{N_J}\), the only raw letter
+fixed by \(s_J=0\).  Thus the identities hold in the full lower
+alphabet with common multiplier \(c=-q\).  Write the two unprimed
+cofaces as \(\sigma_Ss_S/\Pi\) and \(\sigma_Ts_T/\Pi_*\), with
+their actual sorting signs.  Since \(G'=G/g_t\) and \(P'=P/g_t\),
+clearing the respective normalizers gives
+\[
+ \sigma_Ts_T A_{v,t}(W)\Pi
+   =c\,\sigma_Ss_S A_{s,0}(W)\Pi_*.
+\]
+The larger connected head exceeds \(v\).  Its Schur prime cannot divide
+a mark minor, whose ceiling is at most \(v\), or a component of its
+own proper product, whose span is smaller.  It therefore divides the
+other connected numerator.  Primitivity and positive specialization give
+\(s_S=s_T\); primitivity of the remaining products gives \(c=\pm1\).
+Writing \(\overline A\) for the corresponding unsigned mark minor,
+the remaining equality is
+\(\overline A_{v,t}(W)\Pi=\overline A_{s,0}(W)\Pi_*\).
+Both equal heads exceed \(v\), so the two proper products contain their
+entire low marked blocks, respectively \(\overline A_{s,0}(W)\) and
+\(\overline A_{v,t}(W)\).  Canceling them leaves equal complete products
+with the common normalized factor \(\Gamma\).  No equality of the two
+mark normalizers, or ordering of coequal components, is inferred.
 
 For the mixed normalization, the actual full proper corner has diagonal
 blocks
@@ -4590,6 +4839,16 @@ Its returned normalization and clock are
 and the opposite field uses \(s^*=v-t\) and its own \(g_t^*\).
 \end{lemma}
 \begin{proof}
+First work at physical \(h_0=1\).
+The generic neutral chart solves only the unique top letter
+\(h_{N_J}\) from \(s_J=0\); all lower letters remain free.
+The proper corner and each boundary cofactor \(A_{x,0}(J)\) or
+\(A_{N_J,y}(J)\) used below omit that top letter and are nonzero
+feasible Jacobi--Trudi minors.  They therefore remain nonzero in this
+chart.  The involution is invertible on the lower alphabet, so the
+same holds in the rebuilt antitransposed field.
+This proves generic nonvanishing of the proper inverses and returned
+normalizers, not nonvanishing at every special neutral point.
 Actual antitranspose has complete flags
 \(X^\dagger=(0,N_J]\setminus Y_J\),
 \(Y^\dagger=[0,N_J)\setminus X_J\).
@@ -4740,9 +4999,13 @@ row or column and the two compensators are identically zero.
 Its corner is \((\det D_0)^2\), its whole determinant is that corner
 times \(R_2\), and the same full chart has
 \(P_{\rm full}=P+R_1z^r+R_2z^{2r}+\) its real waves.
-The active relation is \(i+j=r-w\); its returned intercept cannot be
-active.  The preceding calculation proves the two equations and
-strict-area statement with the actual empty conventions.
+Here \(G_j\) has weight \(j\), while
+\([u]\Lambda_{i-\delta}\) has weight \(r+\delta-i\).
+Its nonzero constant \(G_j\)-derivative therefore forces
+\(i+j=r+\delta=r-w\).  The returned intercept cannot be active,
+and no derivative of the returned \(P_r\) is used.
+The preceding calculation proves the two equations and strict-area
+statement with the actual empty conventions.
 \end{proof}
 
 \begin{lemma}\label{ph:two-copy-equation}
@@ -4834,7 +5097,13 @@ The original earned equality
 When \(b_{2,j}=0\), connected primality and the actual sorting signs
 give \(s_S=s_T\).
 
-For head \(h<r\), \(L=N_J-h\), the full flags are
+Let \(H\) be the enlarged column-child head.  The displayed flags
+have one more column than row below \(2r\), so
+\(h_Z(2r-1)=1\).  Since the deleted column \(r+k\) is at most
+\(2r-1\), a head \(H\ge2r\) would give height zero at the interior
+diagonal \(2r-1\), contradicting connectedness.
+Also \(H\ge r+k>r+v\).  Thus \(H=r+h\) with \(v<h<r\).
+For \(L=N_J-h\), the full flags are
 \[
  \begin{aligned}
  X_S&=X_Z\cap(0,r+h],&
@@ -4849,8 +5118,19 @@ Their closed row defect is zero and their column defect is
 The original end comparison on \([0,v]\) has the two actual column
 defects \(-[x=t]-[x=s]\); both full words and all four cap values
 are inherited from the displayed lists.
-The children have smaller occupied area than \(Z\), and the full
-composition area law gives \(|Z|<|E|<n\).
+The children have smaller occupied area than \(Z\).
+The coarse outer is not a column, so choose a horizontal domino in
+its lowest row containing one.  Both of its content diagonals end in
+that row: a cell farther down either diagonal would give a southeast
+neighbor in the next row, whose western neighbor is present by the
+skew row-start inequalities, producing a lower horizontal domino.
+The two diagonal maxima therefore agree.  The case \((d)\) placement
+in \eqref{eq:copy-origins} puts the two copies at consecutive origins
+\(jv_\mu,(j+1)v_\mu\), where \(v_\mu\) is the marked displacement.
+Their union is a translate of \(Z\), contained in \(E\).
+Any supplemental copies only enlarge \(E\).
+Since \(Mr+v>2r+v\), this containment is strict, giving
+\(|Z|<|E|<n\).  The same argument applies to \(U\).
 Thus lower full recognition is applied only after these actual whole
 equalities and strict area bounds have been earned.
 \end{proof}
@@ -4904,9 +5184,20 @@ or has a positive carry.  Hence \(F_0=0\).
 The genuine zero-order aliases kill the entire matrix column at each
 high mark input \(r+c\), including the combined \(c=0\) case because
 the \(P\) block is zero.  Thus active \(j,k\) lie in \((v,r)\).
-The coface head argument in \Cref{ph:coface-data} gives
-\(N_J+\delta-j>v\), hence \(j-\delta<r\); since \(\delta<0\),
-also \(j-\delta>v\).  The swapped row gives the other two inequalities.
+Suppose an outside denominator input \(g\) has
+\(g-\delta=r+\beta\), \(0\le\beta<r\).  Every native row satisfies
+\(0<b<r\), so negative raw indices give
+\[
+ \mathcal H_{b-r-\beta}(u)=u\mathcal H_{b-\beta}(u),\qquad
+ F^\circ_{1,G_g}=-\Theta_\beta(0).
+\]
+The constant contact-inverse row has no private part; its mark part
+uses only letters of index at most \(v\).  The last value is therefore
+mark-only, even when \(\beta=0\).  Its entire outside Jacobian row
+vanishes, and skewness kills the column.  Thus an active input has
+\(g-\delta<r\).  Together with \(v<g<r\) and \(\delta<0\), this gives
+\(v<g-\delta<r\) for both members of the pair, without using the
+active weight line or a coface equation.
 At positive \(\delta\), the two genuine heads satisfy
 \[
  h_k\ge\max(k,N_J+\delta-j),\qquad
@@ -4943,10 +5234,31 @@ proposed root flags supplied to that constructor are
 No divisor chart or upper divisibility is assumed in this lemma.
 \end{lemma}
 \begin{proof}
-The entire left coframe and its numerator below \(N_J\) are independent
-of the unique top raw letter.  The neutral source solve only solves
-that fresh letter; the prefix below \(N_J\) remains the full free raw
-field.  Thus the zero-matrix equation
+Put \(\ell_0=[u^0]\ell\) and \(\ell_1=[u]\ell\).
+On the full row list \(X_J=\mathcal B\sqcup(r+X_W)\), form the row
+\(\lambda\) with coefficients \(\ell_1\) on \(\mathcal B\) and
+\(\ell_0|_{X_W}\) on \(r+X_W\).
+Since \(\ell_0\) has zero private part, the block equations show that
+\(\lambda\) annihilates every source
+column except \(t\), where its residual is \(R_1=[u]\Theta_t\);
+its top coefficient is \(\eta\).
+The right coframe normalized to one at column zero has only the top
+residual \(s_J/\kappa_J\), so
+\[
+ R_1g_t=\eta s_J/\kappa_J.
+\]
+In the neutral fine chart, \(HG'=P'\) vanishes at all finer rows
+and \(\deg P'<N_J\), hence \(s_J=0\).
+Since \(g_t\ne0\), this gives \(R_1=0\).
+Uniqueness of the complete left coframe now makes \(\lambda\) equal
+to \(\eta\) times that coframe.  Reading a column label \(j\) gives
+\([u]\Theta_j=\eta Q_{N_J-j}\) for \(0<j<r\), including low targets
+when \(t>0\).
+
+The left coframe and its numerator below \(N_J\) are independent of
+the unique top raw letter.  The neutral solve fixes only that letter,
+so the prefix below \(N_J\) remains the full free raw field.
+Thus the zero-matrix equation
 \(-\eta Q_{N_J+\delta-i}=b_i(\vartheta)\) is a whole prefix identity.
 When \(v<A<N_J\), a nonzero \(Q_A\) has an actual connected numerator
 with head at least \(A>v\), and every denominator factor has smaller
@@ -4997,7 +5309,7 @@ If \(d=0\), \(a=v<g\), so the actual mark flags are
 \(X_W=R\cap[0,a]\) and \(Y_W=(T\cap[0,a])\cup\{t\}\).
 The displayed root flags therefore use this same literal mark.
 Their actual construction and legality, including the short-width
-case, are supplied in \cite[Mixed residue fold]{Shields2026Gluing}.
+case, are supplied in \cite[Mixed residue fold]{Shields2026SkewGluing}.
 \end{proof}
 
 \begin{lemma}
@@ -5022,9 +5334,24 @@ All are actual two-sided conditions, with the indicated returns retained.
 \begin{proof}
 For \(\delta>0\), a nonreturned row \(b\) with \(b+\delta>v\)
 uses the available-input test \(i=b+\delta\), just as in
-\Cref{ph:mixed-native}.  If \(b+\delta\le v\), use its actual high
-mark row and input \(r+b+\delta\), treating the true top separately.
-The absent initial returned row \(s\) is precisely the exception.
+\Cref{ph:mixed-native}.  If \(b+\delta\le v\), then
+\(b\in X_W\setminus\{s\}\).  Use its actual high mark row \(r+b\)
+and input \(r+b+\delta\), treating the true top separately.
+The coefficient read there is
+\[
+ [u]\Lambda_{r+b}=[u^0]L_b
+ =\pm\frac{\det\JT(X_W\setminus\{b\},Y_W\setminus\{t\})}
+               {\det\JT(X_W\setminus\{s\},Y_W\setminus\{t\})}\ne0.
+\]
+Indeed the constant fixed block is lower triangular across the mark
+and private bands, so Cramer's rule reduces to the displayed mark minors.
+Writing the complete decreasing mark flags as
+\(X_W=(x_1,\ldots,x_k)\), \(Y_W=(y_1,\ldots,y_k)\), connectedness
+gives \(x_{i+1}\ge y_i\).  Thus every one-row, one-column deletion
+is weakly feasible, and both minors are nonzero.
+This assertion concerns high mark rows, not private rows, where
+\([u^0]L_b\) may vanish.  The absent initial returned row \(s\) is
+precisely the exception.
 For a private column \(c\), use \(j=c\); for a nonreturned mark column,
 use the actual high \(j=r+c\).
 The zero response forces \(j-\delta\) to be an actual column except
@@ -5156,9 +5483,21 @@ Consequently
 \[
  [z^K]\{P'(G^{*'}-z^{t^*})-(G'-z^t)P^{*'}\}=0.
 \]
-Using only \(P'=[HG']_{<N}\) and
-\(P^{*'}=[HG^{*'}]_{<N}\), expand the exact discarded tails.
-The identity becomes
+Since \(P'=[HG']_{<N}\) and \(P^{*'}=[HG^{*'}]_{<N}\), both
+discarded tails start in degree \(N\).  The multiplier against either
+tail therefore contributes only degrees at most \(\delta\):
+\[
+ [z^K](HG'-P')G^{*'}
+   =[z^K]HG'(G^{*'})_{\le\delta}.
+\]
+The same identity holds with the two coframes exchanged.
+The returned monomial contributes
+\[
+ [z^K]P'z^{t^*}
+   =[t^*>\delta]\,[z^K]HG'z^{t^*},
+\]
+and similarly for \(z^tP^{*'}\).  Subtracting the two tail identities
+and multiplying the preceding zero equation by \(-1\) gives
 \[
  [z^K]H(G'A^*-G^{*'}A)=0,\quad
  A=G'_{\le\delta}+[t>\delta]z^t,\quad
@@ -5168,12 +5507,31 @@ A returned monomial above the truncation is visibly retained.
 
 Now \(s=v,t=0\), so \(t^*=0\), both normalizers are one, and the
 small coframes are the actual \(G_W,C_W\).
-The returned \(n=0\) value gives \(C_{W,\delta}=G_{W,\delta}\);
-if the row is absent both coefficients are absent, and at \(w=0\)
-their degree \(v\) slots are absent.
+For \(0<w<v\), put \(\Gamma=A_{v,0}(W)\ne0\).
+Read a mark cofactor as zero when its row or column label is absent.
+The complete mark solves give
+\[
+ L_w(0)=-A_{w,0}(W)/\Gamma,\qquad
+ G'_\delta=A_{v,\delta}(W)/\Gamma.
+\]
+The \(n=0\) case of \eqref{ph:row-value} is \(L_w(0)=-G'_\delta\),
+so \(A_{w,0}(W)=A_{v,\delta}(W)\), equivalently
+\(C_{W,\delta}=G_{W,\delta}\).
+Every existing mark cofactor is nonzero by weak feasibility of a
+single-row, single-column deletion of the connected mark.
+Their equality therefore also proves
+\(w\in X_W\Longleftrightarrow\delta\in Y_W\), or, by
+\eqref{ph:ordinary-flags},
+\(w\in X_J\Longleftrightarrow\delta\in Y_J\).
+At \(w=0\), both degree-\(v\) coframe slots are absent.
 The genuine source top coefficients
 \([HG_J]_N=[HC_J]_N=s_J/\kappa_J\) agree.
-Thus the degree-\(\delta\) tail cancels as a whole, and the scalar is
+Replacing the two low truncations \(\le\delta\) by \(<\delta\)
+changes the scalar by
+\[
+ C_{W,\delta}[HG_J]_N-G_{W,\delta}[HC_J]_N=0.
+\]
+Thus the scalar is
 \begin{equation}\label{ph:endpoint-scalar}
  [z^{N+\delta}]H
    \{G_J(C_W)_{<\delta}-C_J(G_W)_{<\delta}\}=0.
@@ -5365,8 +5723,7 @@ Its four complete cuts are those of \Cref{ge:terminal-signed}.
 The genuine high mark column has \(c\in Y_W\setminus t\).
 If \(c\ge t\), then \(\ell\le s\) and its strict block starts at
 \(L\le s\).  If \(c<t\), then \(s<\ell<v\); the low source height
-on \([s,v)\) is \(h_W+1\ge2\), so there is no intervening strict cut
-and that same block still starts at or below \(s\).
+on \([s,v)\) is \(h_W+1\ge2\), so there is no intervening square cut and that same block still starts at or below \(s\).
 Thus
 \[
  1\le L\le s\le v-t,\quad \ell\le v,\quad
@@ -5873,18 +6230,21 @@ The main pair \(q=x-y\) has coarse cofactor-product weight
 needs positive kernel weight \(q+d\).
 After multiplication by \(C^d\), every such coefficient vanishes
 modulo \(A\) by \eqref{rt:principal-mask-budget}.
-The native-left channel has coarse weight \(2a-M+y\), hence
-needs weight \(d-y\); its factor \(\sigma_y^{-1}\) has
-\(C\)-depth \(y\).  The native-right channel has coarse weight
-\(2a-x\), needs weight \(x-M+d\), and its factor
-\(\rho_M\rho_x^{-1}\) has \(C\)-depth \(M-x\).
-A negative required weight contributes nothing.  Otherwise the
-same marked-path argument, with a local native selector in place
-of one port, gives total depth \(d\) in each channel.
-Both have the additional genuine \(\eta=\epsilon A/B\).
-Their local seeds and \(L_W^{-1},R_W^{-1}\) are \(A\)-regular,
-so both entire cleared coefficients vanish modulo \(A\), even
-at free weight zero.
+The native-left and native-right coarse weights are \(2a-M+y\)
+and \(2a-x\), respectively.  Put \(j=y\) on the left and
+\(j=M-x\) on the right.  The required kernel weight is \(K=d-j\);
+a negative \(K\) contributes nothing.  A selected endpoint has zero
+native seed.  Otherwise the seed is local with denominator a power
+of \(B\), and the critical marked paths put each weight-\(K\)
+coefficient of the differentiated kernel in
+\(A^{|\nu|}C^{-K}\mathcal O_A\) for its monomial \(f^\nu\).
+The diagonal factor is
+\(\sigma_y^{-1}\) or \(\rho_M\rho_x^{-1}\), respectively, hence
+\(C^{-j}\) times an \(A\)-unit.  Since \(K+j=d\), clearing \(C^d\)
+makes their product regular; the remaining \(\eta=\epsilon A/B\)
+makes it zero modulo \(A\), even at \(K=0\).  Multiplication by the
+coarse cofactors in the independent \(f\)-alphabet preserves this
+vanishing; \(\nu\) indexes only the kernel monomial.
 The native/native restored indices are at most \(2v-w<t_*\);
 its seeds and scales are local, so its compensated derivative
 is exactly zero.
@@ -5926,7 +6286,7 @@ fix the scalar signs.  Rotate \(V'\) if the matching is exchanged;
 rotation exchanges the two deletion functions.  We then have
 both the common whole function and the common first-row-deletion
 function.  The theorem
-\cite[Reconstruction from two boundary observations]{Shields2026SkewSchur}
+\cite[Reconstruction from two boundary observations]{Shields2026SkewBoundaryReconstruction}
 identifies these connected diagrams up to translation.  Hence
 \(V'=V\) or \(V'=V^*\).
 
@@ -6173,27 +6533,30 @@ If \(d\notin B_0\), its independent coefficient
 exactly \(\Delta[A_VB_V]_K\), for \(0\le K\le2M-2\).
 The only matching native phase is the fixed \(t\)-coefficient one,
 and the cap seed has no \(t\)-coordinate.
-If instead \(c\in C_0\), \(d\notin B_0\), \(d\ne s\), and
-\(d+c=\tau-er\), take the coefficient of \(q_{d,\ell}\) and then
-its constant term in all positive-level \(p\)'s.  With the same
-\(K=2M+e-\ell\), the result is
+Otherwise choose \(c\in C_0\) and
+\(d=(\tau-c)\bmod r\notin B_0\cup\{s\}\), and put
+\[
+ e=(\tau-c-d)/r,\qquad
+ \ell_c=\begin{cases}1,&c<v,\\0,&c>v.\end{cases}
+\]
+There is no \(c=v\).  For every \(n,m\ge1\), the slot \(\ell_cr+c\)
+lies below both \(nr+v\) and \(mr+v\), so its coefficient in
+\(P_n+P_m-P\) is one.  Extract \(p_{c,\ell_c}\) first.
+This variation fixes all \(h_{<v}\), hence the cap \(Z\), and fixes
+\(\Phi_0,f_V\) and every \(q\)-coordinate.  The cap term contributes
+nothing, leaving
 \begin{equation}\label{rt:self-reader-correction}
- p_{c,0}\,\Delta[A_VB_V]_K
-       =\Phi_0 f_V Z_c\,\Delta[A_V+B_V]_{K-M}.
+ \sum_{K=0}^{2M-2}\Delta[A_VB_V]_K\,
+       q_{d,\,2M+e-\ell_c-K}=0.
 \end{equation}
-For a private \(c>v\), \(Z_c=0\), and the independent nonzero
-coefficient \(p_{c,0}\) can be canceled.  The possible carry \(e=-2\)
-then uses independent low private data at \(\ell=0\), never the
-returned-zero relation.  For a marked \(c<v\), \(e\ge-1\), so
-\(\ell\ge1\) at every required \(K\), and the low cap is fixed
-during extraction.  Divide by the true \(\Phi_0\) and use
-\eqref{rt:self-low-values}.  The left coefficient becomes \(C_{sc}/A\),
-with a genuine pole at the connected prime \(A\); its nonzero cofactor
-has smaller ordinary degree.  The right coefficient \(f_VZ_c\) is
-regular at \(A\), since the cap uses only \(h_{<v}\) and \(f_V\)
-belongs to the independent coarse field.  Therefore
-\(\Delta[A_VB_V]_K=0\).  This proves the entire product equality
-whenever either reader exists, with all carries and cap terms retained.
+For marked \(c<v\), \(e\ge-1\); for private \(c>v\), \(e\ge-2\).
+Thus all displayed levels are nonnegative and distinct.  If a level is
+zero, then either \(\ell_c=1,e=-1,d=r+\tau-c>v\), or
+\(\ell_c=0,e=-2,d=2r+\tau-c>v\).  It is therefore a free private
+coordinate, not the relation \(q_{0,0}=p_{0,0}\).
+All other displayed coordinates are independent as well, and none is
+the returned \(q_{s,\ell}\).  Hence every
+\(\Delta[A_VB_V]_K\) vanishes whenever either reader exists.
 
 If no reader exists, the complete residue conditions give
 \[
@@ -6203,7 +6566,7 @@ Reflection gives the full dual column condition.  Thus \(\mathcal B\)
 is a union of complete cycles of this shift.  Since \(v\in\mathcal B\)
 and \(0\notin\mathcal B\), the number
 \(g=\gcd(r,|v-w|)\) satisfies \(2\le g<r\) and \(g\nmid v\).
-The full ordinary fold in \cite[Ordinary residue fold]{Shields2026Gluing} constructs on \(J\)
+The full ordinary fold in \cite[Ordinary residue fold]{Shields2026SkewGluing} constructs on \(J\)
 a proper period-\(g\), width-\(v\bmod g\) chart, with both words,
 all four legality conditions, and strict factors.  One aligned lift
 through the supplied finer mark contradicts its minimum held on \(E\).
@@ -6285,7 +6648,7 @@ Let \(B\subseteq\{1,\ldots,r-1\}\) be the occupied row residues of
 the mixed finer; \(v\in B\).  Its two returned column phases satisfy
 \(0\le t_0<s_0\le v\).  To avoid conflict with the source row count,
 we use \(t_0,s_0\) for these phases.  The complete mixed coding of
-\cite[Boundary coding lemma]{Shields2026Gluing} gives
+\cite[Boundary coding lemma]{Shields2026SkewGluing} gives
 \begin{equation}\label{rt:mixed-empty-flags}
  \begin{split}
  X_E={}&\{rj+b:0\le j<M,\ b\in B\}
@@ -6374,6 +6737,13 @@ whole data determine
        =\sum_{b\in I}\kappa_bQ_b .
 \end{equation}
 Here \(\kappa_b=\kappa_{b+(L_*-1)r}\).
+Clear the common short-letter denominator in the \(\kappa_b\).
+The equal pencil coefficients then give a polynomial identity with
+the common nonzero corner cofactor \(\alpha\) as a factor.
+Cancel \(\alpha\) in the moment ring before making further substitutions.
+Thus the comparison
+\(\sum_{b\in I}\kappa_b(Q_b^E-Q_b^U)=0\) is used in a localization
+at short-letter factors only; all are fixed by the substitution below.
 
 \paragraph{Complete fixed-block elimination.}
 We give the finite elimination behind the terminal reader, including
@@ -6572,7 +6942,7 @@ EMPTY selectors finish the original marked-parent conclusion.
 \noindent\textbf{Data availability.} No datasets were generated or analyzed.
 
 \smallskip
-\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/papers}.
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/math}.
 
 \smallskip
 \noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6 Astra, GPT-6.1 Sol) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
@@ -6603,35 +6973,36 @@ V.~Reiner, K.~M.~Shaw, and S.~van Willigenburg,
 Adv. Math. \textbf{216} (2007), no.~1, 118--152,
 DOI: \href{https://doi.org/10.1016/j.aim.2007.05.006}{10.1016/\allowbreak j.aim.2007.05.006}.
 
-\bibitem{Shields2026SkewSchur}
+\bibitem{Shields2026SkewBoundaryReconstruction}
 J.~Shields,
 \emph{Boundary reconstruction and cofactor rigidity for skew Schur functions},
 preprint, September 11, 2026,
 DOI: \href{https://doi.org/10.5281/zenodo.22723463}{10.5281/\allowbreak zenodo.22723463}.
 
-\bibitem{Shields2026Coframes}
+\bibitem{Shields2026SkewCoframeRigidity}
 J.~Shields,
 \emph{Coframe rigidity and finite stationary separation for skew Schur functions},
 preprint, 2026.
 
-\bibitem{Shields2026CornerDescent}
+\bibitem{Shields2026SkewCornerDescent}
 J.~Shields,
 \emph{Corner descent and repeated inners in skew Schur compositions},
 preprint, 2026,
 DOI: \href{https://doi.org/10.5281/zenodo.23133721}{10.5281/\allowbreak zenodo.23133721}.
 
-\bibitem{Shields2026Readout}
+\bibitem{Shields2026SkewMarkedFactor}
 J.~Shields,
 \emph{Factor Schur functions of marked compositions from differential operators},
-preprint, 2026.
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.23665183}{10.5281/\allowbreak zenodo.23665183}.
 
-\bibitem{Shields2026Gluing}
+\bibitem{Shields2026SkewGluing}
 J.~Shields,
 \emph{Local common-factor gluing and reduction of composition necessity for skew Schur functions},
 preprint, 2026,
 DOI: \href{https://doi.org/10.5281/zenodo.23133702}{10.5281/\allowbreak zenodo.23133702}.
 
-\bibitem{Shields2026RibbonPeriod}
+\bibitem{Shields2026SkewRibbonPeriod}
 J.~Shields,
 \emph{Minimal-period rigidity for ribbon-outer skew Schur compositions},
 preprint, October 19, 2026,

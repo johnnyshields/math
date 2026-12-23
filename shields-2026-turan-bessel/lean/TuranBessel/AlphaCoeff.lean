@@ -174,7 +174,7 @@ theorem hasDerivAt_gammaPairInv2 {u v d : ℝ} (h₁ : 0 < u + d) (h₂ : 0 < v 
   have hG2 : Real.Gamma (v - d) ≠ 0 := (Real.Gamma_pos_of_pos h₂).ne'
   have hu : HasDerivAt (fun e : ℝ => (Real.Gamma (u + e))⁻¹)
       (-realDigamma (u + d) / Real.Gamma (u + d)) d := by
-    simpa using (hasDerivAt_inv_Gamma h₁).comp d ((hasDerivAt_id d).const_add u)
+    simpa [Function.comp_def] using (hasDerivAt_inv_Gamma h₁).comp d ((hasDerivAt_id d).const_add u)
   have hv : HasDerivAt (fun e : ℝ => (Real.Gamma (v - e))⁻¹)
       (realDigamma (v - d) / Real.Gamma (v - d)) d := by
     have hcomp := (hasDerivAt_inv_Gamma h₂).comp d ((hasDerivAt_id d).const_sub v)
@@ -202,13 +202,13 @@ theorem hasDerivAt_scoreMul_gammaPairInv2 {u v : ℝ} (hu : 0 < u) (hv : 0 < v) 
     rw [← deriv_realDigamma_eq_trigamma hu]
     exact hasDerivAt_realDigamma' hu
   have hs1 : HasDerivAt (fun d : ℝ => realDigamma (u + d)) (trigamma u) 0 := by
-    simpa using hb1.comp (0 : ℝ) ((hasDerivAt_id (0 : ℝ)).const_add u)
+    simpa [Function.comp_def] using hb1.comp (0 : ℝ) ((hasDerivAt_id (0 : ℝ)).const_add u)
   have hb2 : HasDerivAt realDigamma (trigamma v) (v - id (0 : ℝ)) := by
     simp only [id_eq, sub_zero]
     rw [← deriv_realDigamma_eq_trigamma hv]
     exact hasDerivAt_realDigamma' hv
   have hs2 : HasDerivAt (fun d : ℝ => realDigamma (v - d)) (-trigamma v) 0 := by
-    simpa using hb2.comp (0 : ℝ) ((hasDerivAt_id (0 : ℝ)).const_sub v)
+    simpa [Function.comp_def] using hb2.comp (0 : ℝ) ((hasDerivAt_id (0 : ℝ)).const_sub v)
   have hscore : HasDerivAt (fun d : ℝ => -realDigamma (u + d) + realDigamma (v - d))
       (-trigamma u - trigamma v) 0 := by
     have h := hs1.neg.add hs2
@@ -362,21 +362,23 @@ theorem hasSum_Afun (ha : 0 < a) (lam : ℝ) :
   have hnddz : Summable (fun k => ‖ddz k‖) := summable_norm_ddzterm ha lam
   -- the two Cauchy products
   have hprod1 : Zparam1 a lam ^ 2
-      = ∑' n : ℕ, ∑ kl ∈ Finset.antidiagonal n, dz kl.1 * dz kl.2 := by
+      = ∑' n : ℕ, ∑ kl ∈ Finset.HasAntidiagonal.antidiagonal n, dz kl.1 * dz kl.2 := by
     rw [Zparam1_eq ha lam, sq]
     exact tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm hndz hndz
   have hprod2 : Zfun a lam * Zparam2 a lam
-      = ∑' n : ℕ, ∑ kl ∈ Finset.antidiagonal n, z kl.1 * ddz kl.2 := by
+      = ∑' n : ℕ, ∑ kl ∈ Finset.HasAntidiagonal.antidiagonal n, z kl.1 * ddz kl.2 := by
     rw [Zparam2_eq ha lam, Zfun]
     exact tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm hnz hnddz
-  have hs1 : Summable (fun n : ℕ => ∑ kl ∈ Finset.antidiagonal n, dz kl.1 * dz kl.2) :=
+  have hs1 : Summable (fun n : ℕ => ∑ kl ∈ Finset.HasAntidiagonal.antidiagonal n,
+      dz kl.1 * dz kl.2) :=
     (summable_norm_sum_mul_antidiagonal_of_summable_norm hndz hndz).of_norm
-  have hs2 : Summable (fun n : ℕ => ∑ kl ∈ Finset.antidiagonal n, z kl.1 * ddz kl.2) :=
+  have hs2 : Summable (fun n : ℕ => ∑ kl ∈ Finset.HasAntidiagonal.antidiagonal n,
+      z kl.1 * ddz kl.2) :=
     (summable_norm_sum_mul_antidiagonal_of_summable_norm hnz hnddz).of_norm
   -- coefficientwise identification
   have hcoeff : ∀ n : ℕ,
-      (∑ kl ∈ Finset.antidiagonal n, dz kl.1 * dz kl.2)
-        - (∑ kl ∈ Finset.antidiagonal n, z kl.1 * ddz kl.2)
+      (∑ kl ∈ Finset.HasAntidiagonal.antidiagonal n, dz kl.1 * dz kl.2)
+        - (∑ kl ∈ Finset.HasAntidiagonal.antidiagonal n, z kl.1 * ddz kl.2)
       = sweight a n * trigamma (a + (n : ℝ)) * lam ^ n := by
     intro n
     rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk,
@@ -445,8 +447,8 @@ theorem hasSum_Afun (ha : 0 < a) (lam : ℝ) :
     ring
   -- assemble
   have hfe : (fun m : ℕ => sweight a m * trigamma (a + (m : ℝ)) * lam ^ m)
-      = fun n : ℕ => (∑ kl ∈ Finset.antidiagonal n, dz kl.1 * dz kl.2)
-          - ∑ kl ∈ Finset.antidiagonal n, z kl.1 * ddz kl.2 := by
+      = fun n : ℕ => (∑ kl ∈ Finset.HasAntidiagonal.antidiagonal n, dz kl.1 * dz kl.2)
+          - ∑ kl ∈ Finset.HasAntidiagonal.antidiagonal n, z kl.1 * ddz kl.2 := by
     funext n
     exact (hcoeff n).symm
   rw [Afun, hprod1, hprod2, hfe]

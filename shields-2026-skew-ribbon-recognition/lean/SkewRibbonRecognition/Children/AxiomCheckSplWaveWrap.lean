@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.SplWaveWrap
+
+#print axioms SkewRibbonRecognition.no_hwave_wrapped

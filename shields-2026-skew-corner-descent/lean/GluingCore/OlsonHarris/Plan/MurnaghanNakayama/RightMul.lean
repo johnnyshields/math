@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/MurnaghanNakayama/RightMul.lean
 import GluingCore.OlsonHarris.Plan.MurnaghanNakayama.Shift
 import GluingCore.OlsonHarris.Plan.MurnaghanNakayama.LeftDeriv
@@ -6,7 +6,7 @@ import GluingCore.OlsonHarris.Plan.MurnaghanNakayama.LeftDeriv
 /-!
 # The multiplication form of the Murnaghan–Nakayama rule on Ferrers shapes
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): thesis §5.1.3 (`OlsonHarris2024HopfApplications`), Thm. 5.1.13
 for one power sum.
 

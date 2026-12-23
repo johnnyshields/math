@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/Lattice.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/Lattice.lean`. -/
 import GluingCore.Local
 
 /-!
 # The lattice map of an ordinary mark and reassociation of ordinary compositions
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, `eq:gluing-reassociation`, `eq:gluing-offsets`, `eq:gluing-gauge`).
 
 For an ordinary mark `ω` (case (a) or (b)) the copy origin of `eq:gluing-offsets` is the value at

@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/LowerLegal.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/LowerLegal.lean`. -/
 import GluingCore.Aligned.LowerGlue
 
 /-!
 # Legality of the lower mark `μ = (V, V ∩ (V - z), z)`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, ordinary case, `b > 0`: the legality checks for `Z`).
 
 From the hypotheses `GlueData V z` this file proves the case-free clauses of the legality of

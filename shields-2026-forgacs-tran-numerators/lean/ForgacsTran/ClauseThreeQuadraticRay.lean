@@ -302,7 +302,7 @@ theorem ray_denominator_recurrence {q0 q1 q2 : ℝ} (hq0 : 0 < q0) {M : ℕ} (hM
     rw [← Finset.sum_subset hsub hzero, Finset.sum_pair hpair]
     congr 2 <;> [skip; skip] <;> congr 1 <;> omega
   have hMcoeff : ((1 : Polynomial ℂ).coeff M) = 0 := by
-    rw [Polynomial.coeff_one, if_neg (by omega)]
+    rw [Polynomial.coeff_one, ite_eq_right (by omega)]
   have hrec : H M = C ((quadPoly q0 q1 q2).coeff 0)⁻¹
       * (C ((1 : Polynomial ℂ).coeff M)
         - ∑ i ∈ Finset.range M, ftDenCoeff Q 2 (M - i) * H i) := ftCoeffPoly_eq Q 1 2 M
@@ -491,9 +491,9 @@ theorem ftCoeffPoly_mem_range (q0 q1 q2 : ℝ) : ∀ M : ℕ,
     obtain ⟨x, hx⟩ := hcoeff j
     rw [ftDenCoeff, hx]
     by_cases hj : j = 2
-    · rw [if_pos hj]
+    · rw [ite_eq_left hj]
       exact Subring.add_mem _ (hCmem x) ⟨Polynomial.X, by simp⟩
-    · rw [if_neg hj, add_zero]
+    · rw [ite_eq_right hj, add_zero]
       exact hCmem x
   intro M
   induction M using Nat.strong_induction_on with

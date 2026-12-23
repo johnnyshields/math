@@ -135,7 +135,7 @@ A row marked **⚠️ Partial** or **❌ Missing** below reflects the state of t
 ## Dependencies
 
 The build imports the shared `_lean_shared/` tree directly.  The copied local
-`SkewJacobiNegative`, `SkewSchurReconstruction`, and `SkewGluing` modules supply
+`SkewJacobiNegative`, `SkewBoundaryReconstruction`, and `SkewGluing` modules supply
 determinant, irreducibility, reconstruction, and marked-cell geometry inputs
 from [2], [3], and [5].  The copied local `SkewRibbonCoarsenings` modules are the
 Lean tree of [7], reproducing the factor-reversal classification of [6]; they are
@@ -145,7 +145,7 @@ used only by `SkewClassInflation.FactorGeneration` and retire into `_lean_shared
 |---|---|---|
 | `Shields.LinearAlgebra.Matrix.CauchyBinet` | `SkewJacobiNegative.Overlaps.ShiftedDeterminant` | The Cauchy--Binet formula and the discrete Andréief identity. Shared core mathematics reused by the skew-diagram formalizations [2,3,5]. |
 | `Shields.LinearAlgebra.Matrix.DesnanotJacobi` | `SkewJacobiNegative.CornerMinors` | Desnanot--Jacobi condensation. Shared core mathematics reused by the skew-diagram formalizations [2,3,5]. |
-| `Vendor.AlgebraicCombinatorics.DeterminantsBasic` | `SkewJacobiNegative.Base.MongeMinors`, `SkewJacobiNegative.WeightedReadings`, `SkewSchurReconstruction.MongeMinors` | Determinants: Basic Properties. Fabian Gloeckle and the Meta AlgebraicCombinatorics contributors’ formalization of Grinberg [4], upstream `b6022318e986a0c20764569208ba8ebbe1c04dbf`. |
+| `Vendor.AlgebraicCombinatorics.DeterminantsBasic` | `SkewJacobiNegative.Base.MongeMinors`, `SkewJacobiNegative.WeightedReadings`, `SkewBoundaryReconstruction.MongeMinors` | Determinants: Basic Properties. Fabian Gloeckle and the Meta AlgebraicCombinatorics contributors’ formalization of Grinberg [4], upstream `b6022318e986a0c20764569208ba8ebbe1c04dbf`. |
 
 ## License
 

@@ -32,6 +32,14 @@ fails for every p != 0, and the crossed assignment G' = [Hbar^p C] fails for p !
 ph:intercept-exclusion, eq. T(H^p) = p [H^(p-1) D] holds exactly at p = 1 and fails for p = 2, 3
 on a nonself board without the cutoff equations, so the exclusion has content.
 
+Exact symbolic checks on a fixed small family also verify coarse-star reflection, the
+prefix/signed-single/signed-pair identities, both baseline orientations, grouped-cofactor
+derivatives and Euler recovery, and the extremal cofactor tail-product identity.  An explicit
+span-seven coequal pair that is not related by half-turn has distinct negative decks.
+These finite checks do not assert a universal pair-splice principle.
+The constant mark/private row solve and the row-potential recursions are also checked
+symbolically for both values of tau and M = 3..8, using only cutoffs 1 through M-1.
+
 Uncovered: the response equations in the fine field (T_m(H_R), the aliases), the unshifted-defect identity
 itself (it follows from the cutoff equations, not from the operator alone), the exclusion theorem
 of the cited coframe paper, and the principal values P', G' of the ordinary chart.
@@ -102,7 +110,152 @@ def op(A, B, u, M, n):
     return [a - b for a, b in zip(left, right)]
 
 
+def symbolic_cofactor_data(board, letters):
+    """Generic-clock determinant, position cofactors, and grouped label deck."""
+    X, Y = board
+    A = sp.Matrix([[letters[x - y] if x >= y else 0 for y in Y] for x in X])
+    cof = {(x, y): sp.expand(A.cofactor(i, j))
+           for i, x in enumerate(X) for j, y in enumerate(Y)}
+    deck = {d: sp.expand(sum(c for (x, y), c in cof.items() if x - y == d))
+            for d in range(1 - X[0], X[0] + 1)}
+    return A, sp.expand(A.det()), cof, deck
+
+
+def symbolic_boards():
+    """Small connected flags, including a coequal non-half-turn pair."""
+    V = ((7, 5, 3, 1), (4, 3, 1, 0))
+    W = ((7, 5, 3, 1), (5, 2, 1, 0))
+    return profiles(3) + [V, W, tuple(map(tuple, rotate(*V))),
+                         tuple(map(tuple, rotate(*W)))]
+
+
+def check_coarse_star_identities():
+    """Check the signed formulas as polynomial identities, not specializations."""
+    letters = sp.symbols('R0:15')
+    wrong_sign = False
+    count = 0
+    for board in symbolic_boards():
+        M = board[0][0]
+        _, _, A, _ = symbolic_cofactor_data(board, letters)
+        _, _, star, _ = symbolic_cofactor_data(rotate(*board), letters)
+        for j in range(1, M + 1):
+            for k in range(M):
+                assert sp.expand(star.get((j, k), 0) - A.get((M - k, M - j), 0)) == 0
+        for a in range(1, M + 1):
+            for d in range(1 - M, M + 1):
+                def signed(cof):
+                    return sum(c * (int(k < a) - int(j > M - a))
+                               for (j, k), c in cof.items() if j - k == d)
+
+                prefix = -sum(A.get((j, k), 0) - star.get((j, k), 0)
+                              for j in range(1, M + 1) for k in range(a, M) if j - k == d)
+                single = signed(A)
+                assert sp.expand(prefix - single) == 0
+                assert sp.expand(signed(A) - signed(star) - 2 * single) == 0
+                wrong_sign |= sp.expand(prefix + single) != 0
+            if 1 < a < M:
+                J = sum(c * (int(k < a) - int(j > M - a)) * letters[j - k + a - 1]
+                        for (j, k), c in A.items() if 0 <= j - k + a - 1 < len(letters))
+                for tau in (0, 1):
+                    threshold = M - a + 1 + tau
+
+                    def baseline(cof):
+                        return sum(c * letters[j - k + a - 1] for (j, k), c in cof.items()
+                                   if j >= threshold and 1 <= j - k + a - 1 <= M)
+
+                    assert sp.expand(baseline(A) - baseline(star) + J) == 0
+                    count += 1
+    assert wrong_sign, 'control: reversing the prefix sign must fail'
+    return count
+
+
+def check_grouped_negative_deck():
+    """Derivative/Euler recovery and extremal Desnanot--Jacobi tails on fixed flags."""
+    letters = sp.symbols('R0:15')
+    data = {}
+    for board in symbolic_boards():
+        X, Y = board
+        M, n = X[0], len(X)
+        A, e, cof, deck = symbolic_cofactor_data(board, letters)
+        data[board] = (e, deck)
+        for d in range(M + 1):
+            assert sp.expand(deck[d] - sp.diff(e, letters[d])) == 0
+        assert sp.expand(n * e - sum(letters[d] * deck[d] for d in range(M + 1))) == 0
+        assert sp.expand(letters[0] * deck[0] -
+                         (n * e - sum(letters[d] * deck[d] for d in range(1, M + 1)))) == 0
+        if n > 1:
+            q = X[-1] - Y[0]
+            assert [(x, y) for x in X for y in Y if x - y == q] == [(X[-1], Y[0])]
+            cross = cof[X[-1], Y[0]]
+            assert cross != 0 and deck[q] == cross
+            assert all(deck[d] == 0 for d in range(1 - M, q))
+            tails = A.minor_submatrix(0, 0).det() * A.minor_submatrix(n - 1, n - 1).det()
+            assert sp.expand(cof[M, 0] * cross - e * sp.diff(cross, letters[M]) - tails) == 0
+    V, W = ((7, 5, 3, 1), (4, 3, 1, 0)), ((7, 5, 3, 1), (5, 2, 1, 0))
+    assert data[V][0] == data[W][0]
+    assert W != tuple(map(tuple, rotate(*V)))
+    assert any(sp.expand(data[V][1][d] - data[W][1][d]) != 0 for d in range(-6, 0))
+    coequal = 0
+    for V, W in itertools.combinations(data, 2):
+        if V[0][0] != W[0][0] or data[V][0] != data[W][0]:
+            continue
+        M = V[0][0]
+        negative_equal = all(sp.expand(data[V][1][d] - data[W][1][d]) == 0
+                             for d in range(1 - M, 0))
+        if negative_equal:
+            assert all(sp.expand(data[V][1][d] - data[W][1][d]) == 0
+                       for d in range(1 - M, M + 1))
+        assert negative_equal == (W == tuple(map(tuple, rotate(*V))))
+        coequal += 1
+    assert coequal > 0
+    return coequal
+
+
+def check_row_potential_cutoffs():
+    """Exact triangular base and cutoff recursion of ph:row-potential."""
+    a, b, c, d, e, f, q, p0, p1 = sp.symbols('a b c d e f q p0 p1')
+    mark = sp.Matrix([[a, b], [c, d]])
+    native = sp.Matrix([[a, b, 0], [c, d, 0], [e, f, q]])
+    low = sp.Matrix([[p0, p1]]) * mark.inv()
+    row = sp.Matrix([[low[0], low[1], 0]])
+    assert all(sp.cancel(x) == 0 for x in row * native - sp.Matrix([[p0, p1, 0]]))
+    assert all(sp.diff(x, private) == 0 for x in row for private in (e, f, q))
+    cases = 0
+    for M in range(3, 9):
+        J = [sp.S.Zero, sp.S.Zero] + list(sp.symbols(f'J2:{M + 2}'))
+        J[M] = sp.S.Zero
+        d0, d1 = sp.symbols('d0 d1')
+        for tau in (0, 1):
+            gradients = list(sp.symbols(f'e0:{M + tau}'))
+            solution = {gradients[0]: sp.S.Zero}
+            for cutoff in range(1, M):
+                equation = sum(J[cutoff + tau + 1 - n] * gradients[n]
+                               for n in range(cutoff + 1))
+                equation += J[cutoff + 1] * d0 + J[cutoff] * d1
+                target = d0 if tau == 0 and cutoff == 1 else gradients[cutoff - 1 + tau]
+                solved = sp.solve(sp.expand(equation.subs(solution)), target)
+                assert len(solved) == 1
+                solution[target] = solved[0]
+            if tau == 0:
+                assert solution[d0] == 0
+                assert solution[gradients[1]] == -d1
+                assert all(solution[gradients[n]] == 0 for n in range(2, M - 1))
+            else:
+                assert solution[gradients[1]] == -d0
+                assert solution[gradients[2]] == -d1
+                assert all(solution[gradients[n]] == 0 for n in range(3, M))
+            baseline = sum(J[M - n + 1 + tau] * gradients[n]
+                           for n in range(2 + tau, M + tau))
+            assert sp.expand(baseline.subs(solution) -
+                             J[2] * gradients[M - 1 + tau]) == 0
+            cases += 1
+    return cases
+
+
 def main():
+    print('symbolic coarse-star baselines:', check_coarse_star_identities())
+    print('symbolic grouped-deck coequal pairs:', check_grouped_negative_deck())
+    print('symbolic row-potential recursions:', check_row_potential_cutoffs())
     tested = distinct = 0
     for M in range(2, MMAX + 1):
         for X, Y in profiles(M):

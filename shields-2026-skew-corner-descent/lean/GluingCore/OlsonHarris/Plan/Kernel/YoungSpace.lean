@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/Kernel/YoungSpace.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/Kernel/YoungSpace.lean
 import GluingCore.OlsonHarris.Plan.Kernel.Independence
 import GluingCore.OlsonHarris.Plan.Kernel.Ribbons
 
 /-!
 # Ribbon addition on Young diagrams and ribbon removal on skew shapes
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): thesis §5.2 (`OlsonHarris2024HopfApplications`).
 
 The free space `YoungSpace` on Young diagrams carries the operators `addRibbon m` (the

@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/MarkFacts/Band.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/MarkFacts/Band.lean
 import GluingCore.Diagram
 
 /-!
 # Skew diagrams cut by a band of contents
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local`), the
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local`), the
 diagonal criterion for skew diagrams: three general facts used to show that the hatted shapes of
 a legal mark are skew.
 

@@ -111,7 +111,7 @@ theorem coeff_ftCoeffPoly_cubic (M : ℕ) :
           = (-1 : ℂ) ^ M' := by
         rw [Finset.sum_eq_single M']
         · rw [show M - M' = 1 by omega, ftDenCoeff]
-          simp only [if_true, Polynomial.coeff_add, Polynomial.coeff_C_mul, add_mul,
+          simp only [ite_true, Polynomial.coeff_add, Polynomial.coeff_C_mul, add_mul,
             Polynomial.coeff_add]
           have h1 : (ftCoeffPoly cubicQ witB 1 M').coeff M = 0 :=
             Polynomial.coeff_eq_zero_of_natDegree_lt
@@ -125,7 +125,7 @@ theorem coeff_ftCoeffPoly_cubic (M : ℕ) :
           have hgap : 2 ≤ M - i := by omega
           have hne1 : M - i ≠ 1 := by omega
           rw [ftDenCoeff]
-          simp only [if_neg hne1, add_zero, Polynomial.coeff_C_mul]
+          simp only [ite_eq_right hne1, add_zero, Polynomial.coeff_C_mul]
           rw [Polynomial.coeff_eq_zero_of_natDegree_lt
             (lt_of_le_of_lt (natDegree_ftCoeffPoly_cubic_le i) hiM), mul_zero]
         · intro h

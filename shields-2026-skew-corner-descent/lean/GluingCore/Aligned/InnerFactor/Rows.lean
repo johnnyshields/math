@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/InnerFactor/Rows.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/InnerFactor/Rows.lean`. -/
 import GluingCore.Local
 
 /-!
 # Diagrams given by their diagonal rows
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`prop:gluing-divisible`), via the diagonal criterion of `eq:gluing-bits`.
 
 `rowsDiagram m M ℓ h` is the cell set whose diagonal of content `k ∈ [m, M]` has the rows

@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.Setting
 /-!
 # Cut functions at natural-number arguments
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:detector` (`thm:nested`): the
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:detector` (`thm:nested`): the
 pointwise facts about `b`, the mask `𝓑_p`, and `w` that the nested marked identity consumes.
 All arguments are natural numbers (block sums) cast into `ℤ/n`.  The facts are: off the `p`-grid
 the mask equals `b`, on it the mask vanishes, a period of the mask moves the argument by any

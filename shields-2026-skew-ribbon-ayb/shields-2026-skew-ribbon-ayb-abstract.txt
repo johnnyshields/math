@@ -1,0 +1,21 @@
+Title
+-----
+A common-factor proof of ribbon Schur equivalence
+
+Keywords
+--------
+ribbon Schur function
+skew-equivalence
+composition of compositions
+factor reversal
+coarsening
+Jacobi–Trudi identity
+associative Yang–Baxter equation
+
+Abstract (Plain)
+----------------
+We give an alternative proof of Billera, Thomas and van Willigenburg's classification of ribbon Schur equivalence. For two connected ribbons with equal Schur functions that are neither translates nor rotations of one another, a polarized associative Yang–Baxter identity gives periodicity of the cut word away from a subgroup of positions. Whole-ribbon coarsening coefficients extend the periodicity. After at most one rotation, this gives a common inner factor and two outer ribbons with equal Schur functions, each of the three factors having weight at least three and strictly less than the original weight. A separate divisor-lattice argument proves uniqueness of the canonical factorization. Independent reversals of its factors exhaust the ribbon class, giving exactly 2^r distinct members up to translation, where r is the number of factors that differ from their reversals.
+
+Abstract (Rich Text)
+--------------------
+We give an alternative proof of Billera, Thomas and van Willigenburg's classification of ribbon Schur equivalence. For two connected ribbons with equal Schur functions that are neither translates nor rotations of one another, a polarized associative Yang–Baxter identity gives periodicity of the cut word away from a subgroup of positions. Whole-ribbon coarsening coefficients extend the periodicity. After at most one rotation, this gives a common inner factor and two outer ribbons with equal Schur functions, each of the three factors having weight at least three and strictly less than the original weight. A separate divisor-lattice argument proves uniqueness of the canonical factorization. Independent reversals of its factors exhaust the ribbon class, giving exactly \(2^r\) distinct members up to translation, where \(r\) is the number of factors that differ from their reversals.

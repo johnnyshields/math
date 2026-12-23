@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Profile.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Profile.lean
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Data.Int.Notation
@@ -19,7 +19,7 @@ import GluingCore.Tactics
 /-!
 # Profiles of connected diagrams and their beta lists
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Local common-factor gluing» (`sec:gluing`,
+Formalizes `shields-2026-skew-gluing.tex`, «Local common-factor gluing» (`sec:gluing`,
 the paragraph on profiles before `lem:gluing-row-action`, and the arithmetic half of
 `lem:gluing-row-action`).
 

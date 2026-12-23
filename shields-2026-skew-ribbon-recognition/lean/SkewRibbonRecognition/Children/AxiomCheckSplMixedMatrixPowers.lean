@@ -1,0 +1,7 @@
+import SkewRibbonRecognition.Children.SplMixedMatrixPowers
+
+#print axioms SkewRibbonRecognition.mixedMatrixPowersOutcome_private_of_line
+#print axioms SkewRibbonRecognition.privateMixed_neg_of_gate
+#print axioms SkewRibbonRecognition.mixedMatrixPowers_of_line
+#print axioms SkewRibbonRecognition.mixedMatrixPowersPrivate_of_line
+#print axioms SkewRibbonRecognition.mixedPrivateChildrenA_of_halfTurn_private

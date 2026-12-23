@@ -26,6 +26,10 @@ lean_lib Shields where
 lean_lib SkewCofactorIndependence where
   globs := #[.submodules `SkewCofactorIndependence]
 
+-- Copied from `skew-parity-word`; see `_docs/copied-sources.md`.
+lean_lib SkewParityWord where
+  globs := #[.submodules `SkewParityWord]
+
 @[default_target]
 lean_lib SkewCoframeRigidity where
   globs := #[.andSubmodules `SkewCoframeRigidity]

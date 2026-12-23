@@ -58,7 +58,7 @@ noncomputable def ftTauArc {n : ℕ} (a : Fin n → ℝ) (r l : ℕ) (x₁ : ℝ
 
 theorem ftTauArc_eq_lower {n : ℕ} (a : Fin n → ℝ) (r l : ℕ) (x₁ : ℝ) {θ : ℝ}
     (hθ : θ < Real.pi / r) : ftTauArc a r l x₁ θ = ftTauLower a r l x₁ θ := by
-  rw [ftTauArc, if_pos hθ]
+  rw [ftTauArc, ite_eq_left hθ]
 
 theorem ftTauArc_agree {n : ℕ} (a : Fin n → ℝ) (r l : ℕ) (x₁ : ℝ) {θ : ℝ}
     (hθ0 : 0 < θ) (hθ : θ < Real.pi / r) : ftTauArc a r l x₁ θ = ftTau a r l θ := by
@@ -66,7 +66,7 @@ theorem ftTauArc_agree {n : ℕ} (a : Fin n → ℝ) (r l : ℕ) (x₁ : ℝ) {�
 
 @[simp] theorem ftTauArc_arc_end {n : ℕ} (a : Fin n → ℝ) (r l : ℕ) (x₁ : ℝ) :
     ftTauArc a r l x₁ (Real.pi / r) = 0 := by
-  rw [ftTauArc, if_neg (lt_irrefl _)]
+  rw [ftTauArc, ite_eq_right (lt_irrefl _)]
 
 @[simp] theorem ftPrincipal_ftTauArc_arc_end {n : ℕ} (a : Fin n → ℝ) (r l : ℕ) (x₁ : ℝ) :
     ftPrincipal (ftTauArc a r l x₁) (Real.pi / r) = 0 := by
@@ -385,7 +385,7 @@ theorem norm_eval_ftRootPoly_le_of_norm_le {n : ℕ} {c : ℝ} {a : Fin n → �
     ‖(ftRootPoly c a).eval t‖ ≤ |c| * ∏ k, (a k + R) := by
   rw [eval_ftRootPoly, norm_mul, Complex.norm_real, Real.norm_eq_abs, norm_prod]
   refine mul_le_mul_of_nonneg_left ?_ (abs_nonneg c)
-  refine Finset.prod_le_prod (fun k _ => norm_nonneg _) fun k _ => ?_
+  refine Finset.prod_le_prod₀ (fun k _ => norm_nonneg _) fun k _ => ?_
   calc ‖((a k : ℝ) : ℂ) - t‖ ≤ ‖((a k : ℝ) : ℂ)‖ + ‖t‖ := norm_sub_le _ _
     _ ≤ a k + R := by
         rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos (ha k)]; linarith

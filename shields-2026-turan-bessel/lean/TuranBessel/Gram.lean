@@ -57,7 +57,7 @@ theorem slack_identity (ha : 0 < a) {m : ℕ} (hm : 2 ≤ m) :
   have hmr : (2 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
   have hd1 : (2 * a + 2 * (m : ℝ) - 3) ≠ 0 := by nlinarith
   unfold ccoef gramP
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
   rw [show a + (m : ℝ) - 3 / 2 = (2 * a + 2 * (m : ℝ) - 3) / 2 from by ring, inv_div]
   field_simp
   linear_combination (1 - 2 * a) * inv_mul_cancel₀ hd1
@@ -132,7 +132,7 @@ theorem βcoef_eq_gram (ha : 0 < a) {m : ℕ} (hm : 1 ≤ m) :
     have : 0 < a + (m : ℝ) - 1 := by linarith
     exact this.ne'
   unfold βcoef gramP
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
   field_simp
 
 /-- The Cauchy--Schwarz half of `thm:gram`, stated without reference to the `(2,2)`

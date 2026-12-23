@@ -9,7 +9,7 @@ import Mathlib
 /-!
 # Skew-ternary matrices: constant cuts, clans, small cores, and deletion
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:balance`, subsection
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:balance`, subsection
 `subsec:support` (`lem:small-core`, `lem:deletion`).
 
 A skew-ternary matrix on a type `X` is a function `A : X → X → ℤ` with `A y x = -A x y` and

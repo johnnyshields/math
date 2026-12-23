@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/MarkLocality.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/MarkLocality.lean
 import GluingCore.Composition
 
 /-!
 # Window locality of legal marks, and the structure of equal-period marks
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
+Formalizes `shields-2026-skew-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
 `lem:gluing-mark-locality` with the sharpness remark after it, and the width-zero and the
 structural parts of `lem:gluing-equal`.
 

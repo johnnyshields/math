@@ -10,9 +10,9 @@ import SkewJacobiNegative.OrdinaryReadings
 /-!
 # Exact marked determinants of sorted restorations
 
-The actual permutation regrouping, terminating path expansion, and ordinary
-components in `prop:path-expansion` and `eq:first-components` of
-`shields-2026-skew-cofactor-independence.tex`.
+The permutation regrouping, terminating path expansion, and ordinary components in
+`shields-2026-skew-cofactor-independence.tex#prop:path-expansion` and
+`shields-2026-skew-cofactor-independence.tex#eq:first-components`.
 -/
 
 namespace SkewJacobiNegative
@@ -287,7 +287,8 @@ theorem positiveMatrix_eq_matrix (C : BetaDiagram k) (hZero : C.ZeroFree) :
   intro i j
   exact positiveGap_complete_of_ne (hZero i j)
 
-/-- The terminating determinant path expansion in `prop:path-expansion`. -/
+/-- The terminating determinant path expansion in
+`shields-2026-skew-cofactor-independence.tex#prop:path-expansion`. -/
 theorem restoration_path_expansion (C : BetaDiagram k) (hZero : C.ZeroFree)
     (Z : Finset ℤ) (hr : Disjoint C.rowSet Z) (hc : Disjoint C.colSet Z)
     (D : BetaDiagram (k + Z.card))
@@ -308,7 +309,8 @@ theorem restoration_path_expansion (C : BetaDiagram k) (hZero : C.ZeroFree)
     rw [positiveMatrix_strictUpper complete (descending Z rfl)
       (descending_strictAnti Z rfl) i j hij, Polynomial.C_0]
 
-/-- The lowest and next components in `eq:first-components`, including the deletion sign. -/
+/-- The lowest two components, including the deletion sign
+(`shields-2026-skew-cofactor-independence.tex#eq:first-components`). -/
 theorem restoration_first_coefficients (C : BetaDiagram (k + 1)) (hZero : C.ZeroFree)
     (Z : Finset ℤ) (hr : Disjoint C.rowSet Z) (hc : Disjoint C.colSet Z)
     (D : BetaDiagram (k + 1 + Z.card))
@@ -381,7 +383,8 @@ theorem restore_first_coefficients (C : BetaDiagram (k + 1)) (hC : C.Connected)
           ∑ z ∈ Z, C.unitVariation z :=
   C.restoration_first_coefficients hZero Z _ _ _ _ _
 
-/-- Literal strict-chain entries of the reduced actual restoration matrix (`eq:path-entry`). -/
+/-- Strict-chain entries of the reduced restoration matrix
+(`shields-2026-skew-cofactor-independence.tex#eq:path-entry`). -/
 theorem restoration_path_entry (C : BetaDiagram k) (hZero : C.ZeroFree)
     (Z : Finset ℤ) (i j : Fin k) :
     RestorationPaths.reduced Polynomial.X (C.matrix.map Polynomial.C)

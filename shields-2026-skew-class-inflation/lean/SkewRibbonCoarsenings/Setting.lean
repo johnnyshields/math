@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.Defs
 /-!
 # The normalized setting and the support-separation statement
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:balance`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:balance`
 (`eq:uv`, `eq:FE`, `thm:support`, `prop:normalization`, `eq:mask`, `eq:mask-odd`).
 
 `NormalizedSetting` is the setting the sections `sec:detector` and `sec:realization` retain

@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/CornerCase/Crem/LeftCount.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.Crem.LeftCells
 import GluingCore.OlsonHarris.Plan.CornerCase.Crem.RightCount
@@ -6,7 +6,7 @@ import GluingCore.OlsonHarris.Plan.CornerCase.Crem.RightCount
 /-!
 # Counting the diagonals, rows and columns lost by removing a left ribbon
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the exponents of thesis Lemma 5.5.8
 (`OlsonHarris2024HopfApplications`), "counting boxes as in the proof of Lemma 5.4.6", for a ribbon
 `leftStrip D j₀ m` removable on the left from `D`.

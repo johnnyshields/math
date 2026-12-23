@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Local/ComposeRows.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Local/ComposeRows.lean
 import GluingCore.Local.Caps
 import GluingCore.Local.Assemble
 
 /-!
 # The rows of a composite diagram
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3),
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3),
 via `eq:gluing-offsets`).
 
 For a connected outer `D` with contents `[m, M]` and diagonal rows `[dl j, dh j]`, the copy of `E`

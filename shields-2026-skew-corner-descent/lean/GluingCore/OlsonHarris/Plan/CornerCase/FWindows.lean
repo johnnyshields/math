@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/FWindows.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/FWindows.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.FWords
 import GluingCore.OlsonHarris.Plan.CornerCase.WordWindows
 import GluingCore.OlsonHarris.Plan.CornerCase.Windows
@@ -6,7 +6,7 @@ import GluingCore.OlsonHarris.Plan.CornerCase.Windows
 /-!
 # The southeast word of a corner composite reads the outer
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
 `eq:gluing-holes`, `eq:gluing-caps`, `eq:gluing-interface`) as used in thesis Lemma 5.5.5
 (`OlsonHarris2024HopfApplications`).
 

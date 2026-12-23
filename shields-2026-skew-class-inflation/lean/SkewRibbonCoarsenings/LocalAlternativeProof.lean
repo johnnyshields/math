@@ -16,7 +16,7 @@ import SkewRibbonCoarsenings.Nonlinear
 /-!
 # Proof of the local alternative
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:realization`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:realization`
 (`prop:local-alternative`, `eq:coarse-local-budget`).
 
 `localAlternative_of_budget` proves `LocalAlternative H` for every budget `H` covering the

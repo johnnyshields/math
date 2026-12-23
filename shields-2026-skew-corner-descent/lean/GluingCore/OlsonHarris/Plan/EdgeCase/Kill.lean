@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/Kill.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/Kill.lean
 import GluingCore.OlsonHarris.Plan.EdgeCase.TFun
 import GluingCore.OlsonHarris.Plan.EdgeCase.HatShapes
 import GluingCore.OlsonHarris.Plan.MarkFacts.HatMark
@@ -9,7 +9,7 @@ import GluingCore.Local.Statements
 /-!
 # `p_{mq}^⊥` kills the hat factors
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): thesis Lemma 5.4.4
 (`OlsonHarris2024HopfApplications`): `W`, `\overline W` and `\overline O` have no removable
 ribbon of size divisible by `q`.

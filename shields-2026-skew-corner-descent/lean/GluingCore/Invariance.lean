@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Invariance.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Invariance.lean
 import Mathlib.Data.Int.Notation
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Common
@@ -9,7 +9,7 @@ import GluingCore.Composition
 /-!
 # Translation of marked inners
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`), the convention that diagrams and marked inners are read up
 to translation.
 

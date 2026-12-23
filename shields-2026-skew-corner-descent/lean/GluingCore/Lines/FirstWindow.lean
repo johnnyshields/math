@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Lines/FirstWindow.lean`. -/
+`skew-gluing/lean/SkewGluing/Lines/FirstWindow.lean`. -/
 import GluingCore.Lines.WordFacts
 import GluingCore.Local
 
 /-!
 # The first window of a composite, read on its boundary words
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3):
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3):
 "its first `q` diagonals are those of `E`").
 
 For a legal mark `ω` and a connected outer `D`, the first `q` diagonals of `D ∘_ω E` are those of

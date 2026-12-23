@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/CornerCase/CSign/LiftHeight.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.CSign.FHeight
 import GluingCore.OlsonHarris.Plan.CornerCase.Lift
@@ -6,7 +6,7 @@ import GluingCore.OlsonHarris.Plan.CornerCase.Lift
 /-!
 # The heights of the lifted border strips
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`): thesis Lemma 5.5.11 (`OlsonHarris2024HopfApplications`).
 
 For a legal mark `ω` of case (c) with phases `s`, `t`, a connected outer `D` of span `r`, and a

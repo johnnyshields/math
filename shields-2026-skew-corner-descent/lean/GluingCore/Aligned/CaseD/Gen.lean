@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/Gen.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/Gen.lean`. -/
 import GluingCore.Aligned.CaseD.ProfD
 
 /-!
 # Aligned marks, case (d): the marked heights of a composite with a case-(d) mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`eq:gluing-mixed-profile`, `eq:gluing-nested-count`).
 
 For any legal case-(d) mark `ω` with a nonempty copy and a connected outer `C`, the height of

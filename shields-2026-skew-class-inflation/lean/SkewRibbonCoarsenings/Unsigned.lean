@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.LiteralFactor
 /-!
 # Unsigned composition as substitution
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:algebra`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:algebra`
 (`prop:unsigned` with `eq:seam`, `eq:substitution`, `eq:Psi-laws`, `eq:projection`, `eq:split`,
 and `cor:reversal-suffices`).
 

@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Lines/Words.lean`. -/
+`skew-gluing/lean/SkewGluing/Lines/Words.lean`. -/
 import GluingCore.PeriodWords
 
 /-!
 # Words with two periods: the generic value and the mixed contradictions
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-lines`), first assertion, the part that concerns the boundary words only.
 
 A word is a function `ℤ → ℤ` on the positions `1, …, L`.  This file collects what the proof of

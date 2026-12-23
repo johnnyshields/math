@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/EsDiff/Defs.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/EsDiff/Defs.lean
 import GluingCore.OlsonHarris.Plan.EdgeCase.TFun
 import GluingCore.OlsonHarris.Plan.EdgeCase.HatShapes
 
 /-!
 # The three pieces of a copy
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): thesis §5.3.3 and §5.4
 (`OlsonHarris2024HopfApplications`), Lemma 5.4.3.
 

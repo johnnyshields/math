@@ -283,8 +283,8 @@ theorem panelDenomCoeff_eq_ftDenom (i : ℕ) :
   | 2 => rw [panelDenomCoeff, ftDenom, hc]; norm_num
   | 3 => rw [panelDenomCoeff, ftDenom, hc]; norm_num
   | (k + 4) =>
-      rw [panelDenomCoeff, ftDenom, hc, if_neg (by omega), if_neg (by omega),
-        if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+      rw [panelDenomCoeff, ftDenom, hc, ite_eq_right (by omega), ite_eq_right (by omega),
+        ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
       simp
 
 /-- Above the initial data the panel's denominator sequence is supported on

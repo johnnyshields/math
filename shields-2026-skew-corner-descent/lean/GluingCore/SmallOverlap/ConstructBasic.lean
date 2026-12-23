@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/ConstructBasic.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/ConstructBasic.lean`. -/
 import GluingCore.SmallOverlap.Construct
 
 /-!
 # The composite of a singleton mark: the basic facts
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`), the singleton construction.
 
 For the singleton mark `singletonMark (fromBits (g + 1) a b) cs` of `SingletonInnerData g a b`

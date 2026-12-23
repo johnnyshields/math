@@ -135,7 +135,7 @@ theorem ftTauArc_eq_cubicTau_of_mem {θ : ℝ} (hθ : θ ∈ Ioo (0 : ℝ) π) :
 `cubicTau 0 = 1`. -/
 theorem ftTauArc_eq_cubicTau_zero : ftTauArc ![1, 1, 1] 1 2 1 0 = cubicTau 0 := by
   have hlt : (0 : ℝ) < π / ((1 : ℕ) : ℝ) := by rw [pi_div_natCast_one]; exact pi_pos
-  rw [ftTauArc_eq_lower _ _ _ _ hlt, ftTauLower, if_neg (lt_irrefl 0), cubicTau_zero]
+  rw [ftTauArc_eq_lower _ _ _ _ hlt, ftTauLower, ite_eq_right (lt_irrefl 0), cubicTau_zero]
 
 /-- **`τ ≥ 1/2` on the open arc**, from the closed form: `cos ψ ≤ 1`. -/
 theorem half_le_ftTauArc_cubic {θ : ℝ} (hθ : θ ∈ Ioo (0 : ℝ) π) :

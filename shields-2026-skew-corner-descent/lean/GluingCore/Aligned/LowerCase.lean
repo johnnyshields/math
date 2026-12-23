@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/LowerCase.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/LowerCase.lean`. -/
 import GluingCore.Aligned.LowerAttach
 
 /-!
 # The case of the lower mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, ordinary case, `b > 0`: "the attachment case is fixed by which of the
 joining constructions is skew").
 

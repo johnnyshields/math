@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/HoleFormulas.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/HoleFormulas.lean`. -/
 import GluingCore.SmallOverlap.SingletonEnds
 
 /-!
 # The outer bits in the boundary words of a width-one composite
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
 `eq:gluing-ordinary-endpoints`, `eq:gluing-interface`), at width one.
 
 For a legal mark `ω` of width one (phases `s = 1`, `t = 0`) and a connected outer `D`, the

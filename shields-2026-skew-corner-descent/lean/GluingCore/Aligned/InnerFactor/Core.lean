@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/InnerFactor/Core.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/InnerFactor/Core.lean`. -/
 import GluingCore.Aligned.InnerFactor.AgreeOrd
 import GluingCore.Aligned.InnerFactor.AgreeD
 import GluingCore.Aligned.InnerFactor.Period
@@ -7,7 +7,7 @@ import GluingCore.Aligned.InnerFactor.Period
 /-!
 # The inner factor of a divisible chart: the case of `ω` not of case (c)
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`prop:gluing-divisible`).
 
 Let `F = D ∘_ω E = C ∘_η B` with `ω`, `η` legal, `q` the period of `ω`, `Q = a q` that of `η`,

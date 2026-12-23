@@ -1,0 +1,21 @@
+Title
+-----
+Common divisors and restoration at a given pitch for skew Schur functions
+
+Keywords
+--------
+skew Schur function
+marked composition
+Schur equivalence
+skew diagram
+Jacobi–Trudi determinant
+shift tensor
+cyclic group
+
+Abstract (Plain)
+----------------
+Under Hypotheses I–IV of McNamara and van Willigenburg, we prove that if two proper marked compositions of equal pitch have equal skew Schur functions, so do their inners. Unless the inners agree up to translation and half-turn, both composites and both inners admit proper compositions at a divisor strictly between one and the pitch, sharing an inner up to half-turn. Every connected skew diagram Schur-equivalent to a proper marked composition admits one of the same pitch and overlap span. If the inner admits no smaller divisor pitch above one, varying the outer within its Schur class and allowing a half-turn of the marked inner gives the entire connected class. Its size equals that of the outer class if a half-turn fixes the inner, and twice that otherwise. This covers prime pitches, source-minimal presentations and minimal dividing pitches. Comparison uses Jacobi–Trudi shift tensors and Fourier-free cyclic-group separation; restoration uses closed-path traces.
+
+Abstract (Rich Text)
+--------------------
+Under Hypotheses I–IV of McNamara and van Willigenburg, we prove that if two proper marked compositions of equal pitch have equal skew Schur functions, so do their inners. Unless the inners agree up to translation and half-turn, both composites and both inners admit proper compositions at a divisor strictly between one and the pitch, sharing an inner up to half-turn. Every connected skew diagram Schur-equivalent to a proper marked composition admits one of the same pitch and overlap span. If the inner admits no smaller divisor pitch above one, varying the outer within its Schur class and allowing a half-turn of the marked inner gives the entire connected class. Its size equals that of the outer class if a half-turn fixes the inner, and twice that otherwise. This covers prime pitches, source-minimal presentations and minimal dividing pitches. Comparison uses Jacobi–Trudi shift tensors and Fourier-free cyclic-group separation; restoration uses closed-path traces.

@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/OrdinaryFold/Empty.lean`. -/
+`skew-gluing/lean/SkewGluing/OrdinaryFold/Empty.lean`. -/
 import GluingCore.OrdinaryFold.Realize
 import GluingCore.OrdinaryDrift
 
 /-!
 # The fold at remainder zero: the empty root
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Two ordinary roots» (`prop:gluing-ordinary-fold`,
+Formalizes `shields-2026-skew-gluing.tex`, «Two ordinary roots» (`prop:gluing-ordinary-fold`,
 the case `w_g = 0`): the parent is an empty composition of the inner `G` formed by its first `g`
 diagonals with a connected outer read at the multiples of `g`.
 

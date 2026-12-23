@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Children.SplLinePrivateCtx
+
+#print axioms SkewRibbonRecognition.activeOnLine_private_ctx
+#print axioms SkewRibbonRecognition.mixedFirstResponse_neg_of_gate

@@ -1,0 +1,510 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage[nameinlink,capitalize]{cleveref}
+\hypersetup{pdftitle={Which ribbon Schur equivalences survive uniform thickening?},
+ pdfauthor={Johnny Shields},pdfkeywords={skew Schur equivalence, ribbon Schur function, row overlap, composition factorization, Jacobi-Trudi determinant, skew diagram, marked composition}}
+\pdfinfo{/ORCID (https://orcid.org/0009-0004-3882-4571)}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cuts}{\mathcal C}
+\newcommand{\Ecal}{\mathcal E}
+\title[Ribbon Schur equivalence under uniform thickening]
+{Which ribbon Schur equivalences\\
+survive uniform thickening?}
+\author{Johnny Shields}
+\date{November 25, 2026}
+\thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
+\hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
+\hspace*{\parindent}This work is archived at \href{https://doi.org/10.5281/zenodo.24683588}{doi:10.5281/zenodo.24683588}.}
+\subjclass[2020]{Primary 05E05; Secondary 05A17, 15A15}
+\keywords{skew Schur equivalence, ribbon Schur function, row overlap, composition factorization, Jacobi--Trudi determinant, skew diagram, marked composition}
+\begin{document}
+\begin{abstract}
+We determine all skew diagrams with the same Schur function as a uniformly thickened ribbon.  Thickening by \(w\) adds \(w\) cells to every row and increases every adjacent row overlap from one to \(w+1\).  Below the length of the shorter end row of the original ribbon, its entire equivalence class survives.  At that length and thereafter, only the diagram and its half-turn remain.  Thus the class decreases exactly when the canonical ribbon factorization has at least two factors distinct from their reversals.  Below the threshold, each positive-width class larger than the rotation orbit is realized by two orientations of one marked inner diagram.  At the threshold, the terminal row of a Jacobi--Trudi determinant distinguishes the outer compositions that ribbon equivalence had identified.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+Which ribbons with equal Schur functions remain equivalent when their rows are thickened uniformly?  Among \emph{all} skew diagrams, every ribbon equivalence survives below the length of the shorter end row, and from that width on only rotation survives.  This is an actual loss exactly when at least two canonical ribbon factors can be reversed nontrivially.  The easy direction runs from thick diagrams to ribbons.  Row-overlap invariance forces a mate to have the same overlap, and removing one cell from every row preserves equality.  Nothing in this argument says that equality can be restored when the cells are put back.
+
+We identify finite skew diagrams up to translation, not rotation.  Write \(D^*\) for the half-turn of \(D\), and \([D]=\{F:s_F=s_D\}\) for its skew Schur equivalence class.  For a composition \(\alpha=(\alpha_1,\ldots,\alpha_q)\) (all parts positive), let \(T_w\alpha\) have row lengths \(\alpha_i+w\), read from bottom to top, and let every pair of adjacent rows overlap in \(w+1\) columns.  These instructions determine a unique skew diagram.  When \(q\ge2\), \(w\ge1\) and every internal part exceeds \(w\), \(T_w\alpha\) contains no \(3\times2\) block; it is then the \((w+1)\)-regular thickened ribbon \((\alpha_1+w)\boxdot\cdots\boxdot(\alpha_q+w)\) of Jin and Li \cite{Jin2024ThickenedRibbon}, with a \(2\times(w+1)\) block at every joint.  At \(w=0\) this is the ribbon with row word \(\alpha\); write \(r_\alpha=s_{T_0\alpha}\).  Star on words means reversal, so \(T_w(\alpha^*)=(T_w\alpha)^*\).
+
+For example, consider the two row words
+\[
+ (2,3,2,5,3)=(1,2)\circ(2,3),\qquad
+ (2,5,3,2,3)=(2,1)\circ(2,3).
+\]
+Here \(\circ\) is ribbon composition: each cell of the first ribbon is replaced by the second ribbon, merging end parts at east steps and concatenating at north steps.  These two words and their reversals give four equivalent ribbons.  Adding one cell to every row and making every overlap two still gives four equivalent diagrams.  With one more cell per row and overlap three, the first diagram is equivalent only to its own turn, not to either orientation of the second.  The diagrams have not merged; their Schur functions have separated.
+
+The canonical factorization below is that of Billera, Thomas, and van Willigenburg \cite[Thms.~3.6 and~4.1, Cor.~4.2]{Billera2006DecomposableCompositions}.  It describes ribbon equivalence by independent reversals of composition factors.  A factor is \emph{nonselfreflecting} if its word differs from its reversal.  All canonical factors are retained, including selfreflecting rows and columns; the identity \((1)\) is omitted.
+
+\begin{theorem}[Endpoint threshold]\label{thm:threshold}
+Let \(\alpha\) have \(q\ge2\) parts, let \(b=\min(\alpha_1,\alpha_q)\), and let \(t\) be the number of nonselfreflecting factors of its complete reduced canonical factorization.  For every integer \(w\ge0\), the class among arbitrary skew diagrams and its cardinality are
+\[
+\begin{array}{c|c|c}
+ & [T_w\alpha] & |[T_w\alpha]|\\ \hline
+ 0\le w<b & \{T_w\delta:r_\delta=r_\alpha\} & 2^t\\[2pt]
+ w\ge b & \{T_w\alpha,(T_w\alpha)^*\} & 2^{\min(t,1)}.
+\end{array}
+\]
+In particular, there is a strict decrease at \(w=b\) if and only if \(t\ge2\).
+\end{theorem}
+
+\begin{corollary}\label{cor:drop}
+If \(r_\delta=r_\alpha\) and \(\delta\notin\{\alpha,\alpha^*\}\), then \(s_{T_w\delta}=s_{T_w\alpha}\) holds exactly at the widths \(0,\ldots,b-1\).
+\end{corollary}
+\begin{proof}
+The ordered row lengths of \(T_w\delta\) recover \(\delta\) at each fixed width.  Apply \cref{thm:threshold}.
+\end{proof}
+
+A one-part word gives a single row and a singleton class; without adjacent rows there is no intrinsic overlap parameter.  For \(q\ge2\), the theorem includes internal parts smaller than either end.  Only the end lengths govern the transition.  At positive width below the threshold, \cref{prop:marked-fiber} gives more than a count: whenever the class is larger than the rotation orbit, a single marked diagram and its turn realize the entire class with both factors of strictly smaller occupied area.
+
+\begin{remark}\label{rem:scope}
+Jin and Li \cite{Jin2024ThickenedRibbon} classify diagrams with a single maximal \(2\times m\) or \(m\times2\) block, with class sizes one, two, or four.  At \(q=2\) and \(w\ge1\), \(T_w\alpha\) has exactly one such block, and \cref{thm:threshold} is then a special case of their classification.  They ask whether replacing the last marked product of a presented ribbon factorization by ordinary ribbon composition preserves class size.  On our explicit marked products, erasing the added cells gives that ordinary product.  Constant overlap can occur at many seams, however, and even a \(3\times2\) block is possible, unlike the horizontal \(m\)-regular case.  Jin and Li's closing remarks name several blocks as the case in which the possible cancellation patterns in their \(h\)-expansion grow; \cref{thm:threshold} classifies one such family.  Row erosion here does not decide their question for a general presented factorization.  Nor does the existence of our marked products decide the general necessity conjecture of McNamara and van Willigenburg \cite[Conj.~5.7]{McNamara2009Classification}.
+\end{remark}
+
+\Cref{sec:lifts} admits arbitrary mates and constructs all lifts below the threshold.  At the boundary the resulting problem is to recover an outer ribbon when the inner word and its orientation have been fixed.  \Cref{sec:boundary} expresses its cuts in a determinant, and \cref{sec:distinct} recovers them when the ends or their component spans differ.  For equal ends, \cref{sec:caps} distinguishes connected end components by extending one row.  When even these components agree in reflection, \cref{sec:reflection} detects an asymmetric cut farther inside and completes the proof at the original width.
+
+\section{Erosion and the lifts of a ribbon class}\label{sec:lifts}
+
+\begin{lemma}\label{lem:admission}
+Let \(q\ge2\).  Every mate of \(T_w\alpha\) has the form \(T_w\delta\) for a unique positive word of length \(q\), and \(r_\delta=r_\alpha\).  More generally, for \(0\le v\le w\),
+\begin{equation}\label{eq:erosion}
+ (e_q^\perp)^{w-v}s_{T_w\alpha}=s_{T_v\alpha}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A disconnected diagram has a product of nonconstant component functions \cite[Cor.~6.3]{Reiner2007Coincidences}, whereas the function of the connected source is irreducible in \(\Z[h_1,h_2,\ldots]\) \cite[Thm.~1]{Barekat2009CoincidencesCorrigendum}.  Any mate is therefore connected.  Its one- and two-row overlap partitions agree with those of the source \cite[Cor.~8.11]{Reiner2007Coincidences}: there are \(q\) rows and every overlap is \(w+1\).  Subtracting \(w\) from each row length in order leaves positive parts.  Given these and the overlap, each next row has a prescribed left endpoint relative to the preceding row.  This proves uniqueness.
+
+For the Hall adjoint of the elementary function \(e_q\), the skew coproduct and vertical-strip Pieri rule \cite{Macdonald1995SymmetricFunctions} give \(e_q^\perp s_{\lambda/\mu}=\sum_\nu s_{\lambda/\nu}\), over \(\mu\subseteq\nu\subseteq\lambda\) with \(\nu/\mu\) a vertical strip of size \(q\).  There is only one choice in \(q\) nonempty rows: increase each inner row endpoint by one.  In a step from positive width each row and each overlap loses one cell and remains nonempty.  Iteration gives \eqref{eq:erosion}, and at \(v=0\) gives the ribbon equality.  This also proves the one-row assertion of the introduction by the row partition alone.
+\end{proof}
+
+For a composition \(\lambda\) write \(|\lambda|\) for its sum, \(\ell(\lambda)\) for its number of parts, and \(\Cuts(\lambda)\) for its proper partial sums.  Concatenation \(\cdot\) and near-concatenation \(\odot\) differ only in whether the adjoining parts are merged.  Thus \(\lambda\circ\rho=\rho^{\odot\lambda_1}\cdot\ldots\cdot\rho^{\odot\lambda_\ell}\).  If \(m=|\lambda|\) and \(d=|\rho|\), then
+\begin{equation}\label{eq:cuts}
+ \Cuts(\lambda\circ\rho)=d\Cuts(\lambda)\ \sqcup\ \bigsqcup_{j=0}^{m-1}(jd+\Cuts(\rho)).
+\end{equation}
+Indeed, the internal cuts occur in every copy and only a north step keeps a cut between copies.  Reflection of all cuts in the midpoint gives \((\lambda\circ\rho)^*=\lambda^*\circ\rho^*\), without changing factor order.
+
+In a reduced factorization each factor has only trivial factorizations and no adjacent product is trivial.  A two-factor product is trivial if one factor is \((1)\), both are rows, or both are columns.  The uniqueness and reversal theorem cited above gives precisely the \(2^t\) literal words of the ribbon class; for an independent necessity proof via short coarsenings see \cite{Shields2026SkewRibbonCoarsenings}.  In particular, when \(t\le1\), admission leaves only the two whole orientations, and both are always mates.  Indeed rotation reverses and transposes the Jacobi--Trudi matrix without changing the determinant.
+
+Suppose \(t\ge2\).  Split the factorization immediately before its rightmost nonselfreflecting factor, writing \(\alpha=\lambda\circ\rho\).  Both consecutive products are reduced factorizations in their own right, and independent reversals preserve row and column types.  Thus the complete list is
+\begin{equation}\label{eq:aligned-list}
+ \delta=\lambda'\circ\rho\quad\text{or}\quad \delta=\lambda'\circ\rho^*,\qquad r_{\lambda'}=r_\lambda.
+\end{equation}
+The suffix includes \emph{all} trailing selfreflecting factors, so it need not be irreducible.  It is nonpalindromic by canonical uniqueness.  Neither factor is a row, and the two end parts of \(\rho\) are exactly those of \(\alpha\), since near-concatenation can merge only internal ends in a product with a nonrow inner.
+
+\begin{lemma}\label{lem:end-marks}
+Suppose \(w\ge1\), \(\rho\) has \(l\ge2\) parts, and its two end parts exceed \(w\).  On \(B=T_w\rho\) mark the first \(w\) cells of the bottom row and the last \(w\) cells of the top row.  This is a legal horizontal-horizontal mark \(\omega\) of span \(w\) with empty hatted marks.  For every ribbon outer the marked composition is, as a cell set up to translation,
+\begin{equation}\label{eq:lift}
+ (T_0\gamma)\circ_\omega B=T_w(\gamma\circ\rho).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use the marked composition of \cite[Def.~3.11]{McNamara2009Classification}, in the cell coordinates of \cite{Shields2026SkewGluing}.  Set \(S_i=\rho_1+\cdots+\rho_i\), \(S_0=0\), \(d=S_l\).  With row coordinate increasing downwards the \(i\)th row has coordinates
+\[
+ (1-i,j),\qquad S_{i-1}-i+2\le j\le S_i+w-i+1.
+\]
+The bottom mark is \(W_-=\{(0,j):1\le j\le w\}\), the top mark is \(W_+=W_-+\xi\), with \(\xi=(1-l,d-l+1)\).  Their content displacement is \(d\).  For Hypothesis I, the first and last \(w\) content diagonals each contain only their marked cells, by the two endpoint inequalities; no simultaneous enlargement on these diagonals is possible.  There is an occupied diagonal strictly between the marks since \(d>2w\) (II).  Deleting either mark leaves the adjacent overlap unchanged, preserves the weak order of row endpoints and gives a connected skew diagram (III).  The middle attaches horizontally at both ends.
+
+For IV put \(e=(1,1)\) and \(\boldsymbol B=\bigcup_{k\in\Z}(B+k\xi)\).  The hatted mark belonging to a copy \(W\) is \(\{x\in\boldsymbol B:x+e\in W\}\cup\{x\in W:x+e\in\boldsymbol B\}\); it must not be edge-adjacent to any hatted middle.  Northwest of \(W_-\) the possible columns in row \(-1\) are at most \(w-1\), but the next row starts at \(\rho_1>w\).  Southeast of it, in row \(1\), the possible columns are at least two, but the preceding copy ends there at \(w-\rho_l+1\le0\).  For \(l=2\) the additional row in either test is still farther out (starting at \(d\), respectively ending at \(w-d+1\)).  Hence the hatted mark is empty throughout the periodic union.  No restriction was placed on the middle rows.
+
+Number the outer cells from southwest to northeast by \(j=0,\ldots,|\gamma|-1\), and let \(b_j\) count the proper cuts at most \(j\).  The horizontal-horizontal composition places the copies at \(j\xi-b_j e\), independently of \(w\), with no supplementary cells.  First place \(T_0\rho\) at those origins.  Its northeast cell is \(\xi\) and its southwest cell is \((0,1)\), so the next copy starts just east or just north of the preceding endpoint, according as the displacement is \(\xi\) or \(\xi-e\).  These steps give near-concatenation and concatenation, respectively, so the union is the ribbon of \(\gamma\circ\rho\).  Adding the cell segment \(\{(0,k):k=0,\ldots,w\}\) commutes with translation and union.  Applied to each copy it gives \(T_w\rho\), and applied to the union it extends the right endpoint of every row by \(w\).  This proves \eqref{eq:lift}.
+\end{proof}
+
+\begin{proposition}\label{prop:marked-fiber}
+For \(0<w<b\) and \(t\ge2\), use \(\lambda,\rho\) from \eqref{eq:aligned-list} and the mark on \(B=T_w\rho\) from \cref{lem:end-marks}.  Then
+\[
+ [T_w\alpha]=\{A\circ_\omega B,\ A\circ_{\omega^*}B^*: A\text{ connected},\ s_A=r_\lambda\}.
+\]
+The two families are disjoint up to translation.  Both factors in each presentation are noncells of strictly smaller occupied area than \(T_w\alpha\).
+\end{proposition}
+\begin{proof}
+By \cref{lem:admission}, every mate is on the list of thickenings of \eqref{eq:aligned-list}.  Conversely, \eqref{eq:lift} realizes that list by the two marked orientations, transporting both marked copies and interchanging their roles under rotation.  Olson-Harris's composition and reversal theorems \cite[Thms.~5.3.9 and~5.3.10, Rem.~5.3.6]{OlsonHarris2024HopfApplications} make all these functions equal: I--IV suffice, without the additional hypothesis V in \cite[Thm.~3.31]{McNamara2009Classification}.  Any connected \(A\) with the indicated function is itself a ribbon by its overlaps.  Thus no restriction on the outer is implicit in the formula.
+
+At fixed width, the ordered row lengths recover the word.  By \eqref{eq:cuts}, its cuts in \((0,d)\), where \(d=|\rho|\), are exactly the cuts of the chosen suffix.  The two suffixes have weight \(d\) and different cut sets, since \(\rho\ne\rho^*\).
+
+Let \(r=\ell(\rho)-1\), \(\ell=\ell(\lambda)\).  By \eqref{eq:cuts} there are \(mr+\ell\) parent rows, so
+\[
+ |T_w\alpha|=md+(mr+\ell)w,\qquad |B|=d+(r+1)w,\qquad |A|=m.
+\]
+Here both \(d,m>1\).  The difference from \(|B|\) is \((m-1)(d+rw)+(\ell-1)w>0\); the parent also exceeds \(m\).  These comparisons are at the original width, in either orientation.
+\end{proof}
+
+This proves the classification for \(w<b\).  At zero width it is the ribbon theorem itself, with no positive mark asserted.  A class consisting only of the rotation orbit need not be without a proper marked presentation.
+
+\section{The determinant at the first excluded width}\label{sec:boundary}
+
+After turning the source if necessary, the smaller end part is its first part.  In \eqref{eq:aligned-list}, turning a mate with suffix \(\rho^*\) gives one with suffix \(\rho\) and outer \((\lambda')^*\).  By \eqref{eq:erosion} we need compare such words only at the smaller endpoint width.  We prove the following statement even for outers not initially known to be ribbon-equivalent.
+
+\begin{theorem}[Recovery with fixed inner orientation]\label{thm:aligned-inverse}
+Let \(\rho\ne\rho^*\) have first part \(a\), last part \(b'\ge a\), and arbitrary positive internal parts.  For all positive compositions \(\lambda,\nu\),
+\[
+ s_{T_a(\lambda\circ\rho)}=s_{T_a(\nu\circ\rho)}
+ \quad\Longrightarrow\quad \lambda=\nu .
+\]
+\end{theorem}
+
+For a row word \(\gamma\) with partial sums \(c_0=0,c_1,\ldots,c_q\), the Jacobi--Trudi formula reads
+\begin{equation}\label{eq:jt}
+ X=(c_1+w,\ldots,c_q+w),\quad Y=(0,c_1,\ldots,c_{q-1}),
+ \qquad s_{T_w\gamma}=\det(h_{x-y})_{x\in X,\,y\in Y}.
+\end{equation}
+Indeed, the two increasing lists are the right and inner row endpoints shifted by their bottom-to-top row indices, equivalently the usual Jacobi--Trudi lists in reverse order.  Throughout, \(h_0=1\), \(h_j=0\) for \(j<0\), and equal positive indices denote a single generator in \(\Q[h_1,h_2,\ldots]\).  In particular the appearance of a unit at width \(a\) is not a change of variables in the ribbon determinant.
+
+Write \(d=|\rho|\), \(r=\ell(\rho)-1\), and let \(a=S_1<\cdots<S_r=d-b'\) denote its proper cuts (for \(r=1\) there is just \(S_1\)).  Write \(0=t_0<t_1<\cdots<t_\ell=m\) for the partial sums of the outer.  Equations \eqref{eq:cuts} and \eqref{eq:jt} give the lists of \(T_a(\lambda\circ\rho)\):
+\begin{equation}\label{eq:parent-lists}
+\begin{aligned}
+ X&=\bigcup_{j=0}^{m-1}\{jd+a+S_i:1\le i\le r\}
+          \ \sqcup\ \{dt_i+a:1\le i\le\ell\},\\
+ Y&=\bigcup_{j=0}^{m-1}\{jd+S_i:1\le i\le r\}
+          \ \sqcup\ \{dt_j:0\le j<\ell\}.
+\end{aligned}
+\end{equation}
+The repeated cuts occur in every period; only the grid cuts vary with the outer.  The number \(q=mr+\ell\) of rows and the area \(N=md+aq\) are determined by the row partition.  Thus equality of two functions in \cref{thm:aligned-inverse} determines \(m=(N-aq)/d\) and \(\ell=q-mr\) before we try to locate a cut.
+
+To eliminate the repeated cuts define, for each integer \(n\),
+\begin{equation}\label{eq:blocks}
+\begin{aligned}
+ G_n&=(h_{nd+a+S_i-S_j})_{i,j=1}^r,& A_n&=(h_{nd+a+S_i})_{i=1}^r,\\
+ C_n&=(h_{nd+a-S_j})_{j=1}^r,& U_n&=h_{nd+a}.
+\end{aligned}
+\end{equation}
+Here \(A_n\) is a column and \(C_n\) a row.  Let \(p=e_1^{\mathsf T}\) be the first coordinate row.  At the smaller endpoint,
+\[
+ C_0=p,\qquad
+ v:=A_{-1}=\begin{cases}0 & a<b',\\ e_r & a=b'.\end{cases}
+\]
+All \(G_n,C_n,U_n\) for \(n<0\) and all \(A_n\) for \(n<-1\) vanish.  The two coordinate vectors come from actual entries \(h_0\): in particular the second cannot be omitted at equal ends.
+
+The square \(G_0\) is lower block triangular, with a break after cut \(S_i\) exactly when \(S_{i+1}-S_i>a\).  Its diagonal blocks are Jacobi--Trudi matrices of connected skew diagrams with all row lengths \(a\): on cuts \(S_i,\ldots,S_j\), subtract \(S_i\) from the column flags and take the row flags to be those translated column flags plus \(a\).  Connectivity is exactly that every internal cut difference is at most \(a\); equality leaves a unit and an overlap of one.  We call such a diagonal diagram an end component when the block is first or last.  All entries below the diagonal blocks are still present.
+
+For any such connected block \(G_J\) with normalized flags \(X=(a=x_1<\cdots<x_s=L)\), \(Y=X-a\), the span \(L=x_s\) is its largest entry index.  Its determinant \(g_J=s_J\) is nonzero, and its upper right inverse entry is
+\begin{equation}\label{eq:corner}
+ \theta_J=(G_J^{-1})_{1s}=\frac{[h_L]g_J}{g_J}\ne0 .
+\end{equation}
+In fact \(h_L\) occurs just at \((s,1)\); its cofactor has increasing lists with nonnegative diagonal differences by connectivity.  For any such square the diagonal matching uniquely minimizes the sum of squares of differences, by strict rearrangement of the two strictly increasing lists.  Its monomial cannot cancel even when a diagonal difference is zero: unit factors have score zero.  This proves nonvanishing also for the empty cofactor.  In particular \(G_0\) is invertible.
+
+Use generating series in \(z\) over the rational function field in the \(h_j\).  Unsubscripted \(G,C,U\) are the series in nonnegative powers with coefficients from \eqref{eq:blocks}; set \(D=G^{-1}\), \(D_0=G_0^{-1}\), \(A_+=\sum_{n\ge0}A_nz^n\), \(A^{\rm L}=z^{-1}v+A_+\).  There are four scalar series corresponding to two choices at each boundary:
+\begin{equation}\label{eq:streams}
+\begin{aligned}
+ Z&=U-CDA^{\rm L}, & P&=U-CDA_+,\\
+ Q&=U-(C-p)DA^{\rm L}, & T&=U-(C-p)DA_+ .
+\end{aligned}
+\end{equation}
+Write, for example, \(Z_n=[z^n]Z\).  These are rational functions of the actual complete symmetric functions, not additional data imposed on the diagram.
+
+\begin{proposition}\label{prop:complement}
+Set \(\Gamma=(-1)^r\det G_0\).  Then \(s_{T_a(\lambda\circ\rho)}=\Gamma^m\Ecal_\lambda\), where \(\Ecal_\lambda\) has rows \(t_1,\ldots,t_\ell\), columns \(t_0,\ldots,t_{\ell-1}\), and is the determinant of the matrix
+\begin{equation}\label{eq:outer-matrix}
+ M_{i,j}=\begin{cases}
+ P_{t_i},&i<\ell,\ j=0,\\
+ Z_{t_i-t_j},&i<\ell,\ j>0,\\
+ Q_{m-t_j},&i=\ell,\ j>0,\\
+ T_m,&i=\ell,\ j=0 .
+ \end{cases}
+\end{equation}
+\end{proposition}
+\begin{proof}
+In \eqref{eq:parent-lists} put the repeated rows and columns first, preserving order within each set.  Moving a grid cut \(t\) past later repeated flags takes \(r(m-t)\) exchanges in either list.  The proper grid cuts occur in both lists; the initial column contributes \(rm\) more and the terminal row contributes none.  The combined sign is \((-1)^{mr}\).  On the repeated flags the matrix is lower block Toeplitz, with blocks \(G_{i-j}\), \(0\le i,j<m\); its determinant is \((\det G_0)^m\), and its inverse consists of the corresponding coefficients of \(D\).  Multiplication for its Schur complement is therefore series convolution restricted to these \(m\) periods.  A grid column \(u>0\) can use the forcing \(A_{-1}\) at period \(u-1\); at column zero that period is absent.  A grid row \(t<m\) can use \(C_0\) in its own period; at the terminal row that period is absent.  No other term is lost: the inverse is lower triangular, \(C\) has no negative coefficient, and the forcing begins at degree \(-1\).  These two omissions are exactly the choices in \eqref{eq:streams}, proving \eqref{eq:outer-matrix}.
+\end{proof}
+
+For \(v=0\) there are only two distinct series, and we handle that case first below.  For \(v=e_r\), a last-row cofactor explains precisely what independence the four series must have.
+
+\begin{lemma}\label{lem:cut-support}
+Suppose the positive coefficients of \(T,P,Z,Q\) are jointly algebraically independent over a field \(K\), with the possible exception \(Q_1=P_1-c\) for some \(c\in K\).  Suppose \(Z_j\in K\) for \(j<0\), and either \(Z_0\in K^\times\) or \(Z_0\) is independent over \(K\) jointly with the independent positive coefficients.  For known \(m,\ell\), the determinant \eqref{eq:outer-matrix} determines all the cuts of \(\lambda\).
+\end{lemma}
+\begin{proof}
+If \(\ell=1\) there are no cuts.  Otherwise an independent terminal variable \(Q_{m-t}\) can occur only if \(t\) is a proper cut.  If it is, the coefficient of \(P_t\) in its last-row cofactor is, up to sign, the principal \(Z\)-determinant on the other proper cuts.  In this minor set all positive \(Z_j\) to zero, and set \(Z_0=1\) if it is independent.  The minor is then upper triangular in increasing cut order, since every entry below the diagonal has positive index.  Its diagonal product is nonzero, including the empty product.  Thus the cofactor is nonzero.  The independent \(Q\)'s locate every cut except possibly \(m-1\); in the exceptional case the known total of \(\ell-1\) cuts decides that position.
+\end{proof}
+
+\section{Unequal ends and separated end components}\label{sec:distinct}
+
+An index bound \(k\) for a rational function means that it belongs to \(\Q(h_1,\ldots,h_k)\).  The index bounds below provide changes of coordinates: if the largest index of each of several expressions is new, occurs affinely, and has nonzero slope in earlier indices, solving in increasing order proves algebraic independence over the field of all unselected variables.  We use this argument on finite sets of successive periods; independence of an infinite list means independence of every finite sublist.
+
+\subsection{One terminal unit}
+Suppose \(a<b'\), so \(v=0\), \(P=Z\) and \(Q=T\).  Put \(V=DA_+\).  If the first component ends at the cut \(L\), then \(pD_0\) is supported on that block, with last entry \(\theta=\theta_J\) from \eqref{eq:corner}.  Its first cut is \(a\), so \(L\) is the span of the block.  In \(f=Z_0=h_a-pD_0 A_0\), the last forcing entry on the block is \(h_{a+L}\); the other entries of \(A_0\) on the block have smaller index, and the inverse row uses indices at most \(L\).  Thus \(f\) is affine in \(h_{a+L}\) with slope \(-\theta\ne0\).  Both \(f\) and \(\theta\) have index bound below \(d\), since \(a+L\le d+a-b'<d\).
+
+For every \(n\ge1\), in increasing order the two leading indices are
+\begin{align}
+ T_n&=h_{nd+a}+\text{terms of index at most }nd,\notag\\
+ Z_n&=-\theta h_{nd+a+L}+\text{terms of smaller index}.\label{eq:two-leading}
+\end{align}
+To see this, take coefficients in \(GV=A_+\):
+\begin{equation}\label{eq:V-recursion}
+ V_n=D_0\left(A_n-\sum_{k=1}^n G_k V_{n-k}\right).
+\end{equation}
+The bounds for \(A_k,G_k\) are \((k+1)d+a-b'\) and \((k+1)d-b'\); thus every coordinate of \(V_n\) has bound \((n+1)d+a-b'\).  In \(T_n=U_n-\sum_{k=1}^n C_k V_{n-k}\) each subtracted factor has bound at most \(nd\).  In \(Z_n=T_n-pV_n\) the contraction \(pD_0 A_n\) has last term \(\theta h_{nd+a+L}\), while \(pD_0G_k\) has bound \(kd+L\) and the multiplying \(V_{n-k}\) uses only indices below \(nd\).  This proves \eqref{eq:two-leading}.  The selected indices lie strictly between \(nd\) and \((n+1)d\), hence all positive \(T_n,Z_n\) are independent over the remaining field containing \(f\).
+
+In \eqref{eq:outer-matrix} the last row now uses \(T_{m-t_i}\) even for \(i=0\); every preceding row uses \(Z\) only.  Delete the terminal row and column \(t_i\), \(0\le i<\ell\).  Against row \(t_k\), \(1\le k<\ell\), the \(k\)th remaining column is \(t_{k-1}\) for \(k\le i\) and \(t_k\) otherwise.  The increasing matching therefore uses only nonnegative differences and, as in \eqref{eq:corner}, uniquely minimizes the sum of their squares.  Its monomial in the independent positive \(Z_j\) cannot cancel: a zero difference contributes the nonzero scalar \(f\) and has score zero, and terms using a negative difference vanish.  The empty cofactor is one.  Hence the terminal support is exactly \(\{m-t_i:0\le i<\ell\}\), which determines \(\lambda\) and proves \cref{thm:aligned-inverse} for unequal ends.
+
+\subsection{The largest indices at two ends}
+Suppose henceforth \(a=b'\); thus \(S_r=d-a\).  Each coefficient of \(D\) is a sum of signed products of \(D_0,G_{k_1},D_0,\ldots,G_{k_h},D_0\), where all \(k_i>0\) and their sum is the series degree.  We first locate the largest indices when the first and last components of \(G_0\) are distinct.  Call them \(J_L,J_R\), with spans \(L,R\).  The last cut of \(J_L\) is \(L\); the first cut of \(J_R\) is \(d-R\).  At least one intervening gap exceeds \(a\), so
+\begin{equation}\label{eq:span-gap}
+ a+L+R<d .
+\end{equation}
+The row \(pD_0\) is supported on the first block with end value \(\theta_L=\theta_{J_L}\); the column \(D_0v\) is supported on the last block with initial value \(\theta_R=\theta_{J_R}\).  Consequently \(Z_{-1}=-pD_0v=0\); lower coefficients vanish as well.
+
+\begin{lemma}\label{lem:four-leading}
+For distinct end components and each \(n\ge1\), the largest indices of the following coefficients occur affinely, with the indicated slopes:
+\[
+\begin{array}{c|cccc}
+ & T_n &P_n &Q_n & Z_n\\ \hline
+ \text{index}&nd+a&nd+a+L&nd+a+R&nd+a+L+R\\
+ \text{slope}&1&-\theta_L&-\theta_R&\theta_L\theta_R .
+\end{array}
+\]
+Moreover \(Z_0\ne0\) and has index bound \(a+L+R<d\).
+\end{lemma}
+\begin{proof}
+Formula \eqref{eq:V-recursion} with \(b'=a\) bounds \(V_n\) by \((n+1)d\); the proofs for \(T_n,P_n=T_n-pV_n\) are as for \eqref{eq:two-leading}.  For \(Q_n\) reflect the cuts \(S_i\) to \(d-S_i\) and reverse their order.  If \(J\) is the coordinate reversal matrix, the reflected data are \(JG^{\mathsf T}J,\ z(A^{\rm L})^{\mathsf T}J,\ z^{-1}J(C-p)^{\mathsf T}\) for \(G,C,A_+\), respectively.  Thus \(P\) for the reflected word is \(Q\), while \(T,Z\) are unchanged; \eqref{eq:corner} is invariant under reflection.
+
+For \(Z_n\), a product in \(CDA^{\rm L}\) has outside degrees \(i\ge0,\ j\ge-1\) and positive matrix degrees summing to \(n-i-j\).  The product with \(i=0,j=-1\) and the single positive matrix \(G_{n+1}\) contributes
+\begin{equation}\label{eq:high-term}
+ pD_0G_{n+1}D_0v
+\end{equation}
+to \(Z_n\), with positive sign.  Its two supports restrict it to rows at most \(L\) and columns at least \(d-R\).  The extreme pair gives the stated affine term with coefficient \(\theta_L\theta_R\).  In fact every other summand has bound at most \(nd+a+\max(L,R)\).  Here are the bounds, including the products with two positive matrix factors.  Outside factors \(C_i\) for \(i\le n\) and \(A_j\) for \(j<n\) have bound \(nd\).  The exceptional \(C_{n+1}\) or \(A_n\) forces a right or left end support, giving bound \(nd+a+R\) or \(nd+a+L\).  A matrix \(G_k\) for \(k<n\) has bound \(nd-a\).  If \(k=n\), the remaining degrees either give \((i,j)=(0,0),(1,-1)\), or give \((0,-1)\) with one additional \(G_1\).  In each order of factors \(G_n\) meets at least one end support and has bound \(nd+L\) or \(nd+R\).  These possibilities exhaust the products; \(D_0\) has bound \(d-a\).
+
+At degree zero the exact formula is
+\begin{equation}\label{eq:Z-zero}
+ Z_0=h_a-pD_0A_0-C_1D_0v+pD_0G_1D_0v.
+\end{equation}
+Only the last term reaches \(h_{a+L+R}\), with the same nonzero slope.  Its inverse entries, like those of the middle two terms after contraction, use only the corresponding end blocks.  This proves the bound and nonvanishing.
+\end{proof}
+
+When \(L\ne R\), the four indices lie in the open period \((nd,(n+1)d)\) and are distinct.  The slopes depend on neither this nor any later period.  Solving by increasing index establishes joint independence of all four positive sequences over the remaining field, which contains \(Z_0\).  Now \cref{lem:cut-support,prop:complement} prove \cref{thm:aligned-inverse} for distinct end components with unequal spans.  When \(L=R\), the two indices for \(P_n,Q_n\) coincide in the actual alphabet.  Treating them as two variables would give a false independence argument.
+
+\section{Distinguishing equal-span ends by a row extension}\label{sec:caps}
+
+At equal ends the two boundary values \(P_0,Q_0\) involve only the first and last components of \(G_0\), respectively.  To compare them we need to recognize a connected constant-row diagram from the effect of extending its bottom row.  This recognition concerns the explicit functions in \eqref{eq:streams}; no equality of extended diagrams is assumed of a mate.
+
+\begin{lemma}\label{lem:cap}
+Let \(J\) be a nonempty connected skew diagram all of whose rows have length \(a\).  Fix \(c>0\) integral, and let \(C_c(J)\) be the Schur function obtained by extending its bottom row \(c\) cells to the left.  Each of \(C_c(J)\) and \(u_c(J)=C_c(J)/s_J\) determines \(J\) up to translation.
+\end{lemma}
+\begin{proof}
+In the normalized flags \(a=x_1<\cdots<x_s=L,\ Y=X-a\), the successive differences \(\beta_i=x_{i+1}-x_i\) satisfy \(1\le\beta_i\le a\).  The extension moves the first column flag from zero to \(-c\); its determinant replaces column one of \(G_J=(h_{a+x_i-x_j})\) by \(H=(h_{c+x_i})_i\).  Thus \(u_c(J)=(G_J^{-1}H)_1\).
+
+Set \(h_j=1\) for \(0\le j<a\), \(h_a=-1\), and \(h_j=0\) for \(j>a\), retaining zero at negative indices.  At this point \(G_J=-I+U\), where \(U\) is strictly upper triangular with nonnegative entries and ones on the first superdiagonal.  Its inverse \(N=-(I+U+\cdots+U^{s-1})\) is strictly negative on and above the diagonal.  Since \(H=0\) at the point, differentiating before evaluation gives
+\[
+ \mathrm{d}u_c(J)=\sum_{i=1}^s N_{1i}\,\mathrm{d}h_{c+x_i}.
+\]
+The term from differentiating the inverse vanishes because it multiplies \(H\).  The differential has support exactly \(c+X\), which determines \(X\) and \(Y=X-a\).  Since \(u_c(J)=0\) and \(s_J=(-1)^s\) at the point, \(\mathrm{d}C_c(J)=(-1)^s\mathrm{d}u_c(J)\) there, with the same support.
+\end{proof}
+
+For a block \(J\) write \(u(J)=u_a(J)\).  Read the first component as \(J_L\) from the bottom and the last as \(J_R^*\) from the top.  The definitions and reflection in the proof of \cref{lem:four-leading} give
+\begin{equation}\label{eq:base}
+ P_0=h_a-pD_0 A_0=h_a-u(J_L),\qquad
+ Q_0=h_a-C_1D_0v=h_a-u(J_R^*).
+\end{equation}
+The same formula holds when these are the two readings of one block.  Write \(W=P-Q\) and \(C^+=(C-p)/z\); then
+\begin{equation}\label{eq:W}
+ W=C^+Dv-pDA_+.
+\end{equation}
+
+\subsection{Translating derivatives to the next period}
+For \(n\ge1\) write \(\partial_{n,j}=\partial/\partial h_{nd+j}\), \(0<j<d\); write \(\partial_j=\partial/\partial h_j\).  A common calculation applies whether or not \(G_0\) splits:
+\begin{equation}\label{eq:translate}
+\begin{aligned}
+ \partial_{n,j}T_n&=\partial_j h_a,&
+ \partial_{n,j}P_n&=\partial_j P_0,&
+ \partial_{n,j}Q_n&=\partial_j Q_0,\\
+ \partial_{n,j}Z_{n-1}&=\partial_j(-pD_0v).
+\end{aligned}
+\end{equation}
+All four left-hand coefficients are affine in the variables of the open period \((nd,(n+1)d)\); they use no variable of index greater than \((n+1)d\).  To check this, in \eqref{eq:V-recursion} a variable of that period can enter \(V_n\) only in \(A_n\) or \(G_nV_0\).  Earlier \(A_i,V_i\) have bound \(nd\) and earlier \(G_i\) have bound \(nd-a\).  In \(T_n\) only \(U_n\) reaches the period.  The derivative of \(P_n=T_n-pV_n\) is therefore
+\[
+ {\bf1}_{j=a}-pD_0(\partial_j A_0)
+       +pD_0(\partial_j G_0)D_0 A_0.
+\]
+This is the derivative of \(P_0\), including every occurrence of the index \(j\) in the inverse.  Reflection gives the \(Q_n\) formula.  In \(Z_{n-1}\) the only term reaching above \(nd\) is \(pD_0G_nD_0v\), because using a degree \(n\) matrix requires the degree \(-1\) forcing and degree zero row; all other matrices and outside factors have bound \(nd\).  Its derivative is that of \(-pD_0v\).  In all these expressions a second new-period variable cannot multiply the first.  At the right endpoint \(h_{(n+1)d}\), only the last entry of \(A_n\) and the first of \(C_{n+1}\) can contribute.  The slope in each of \(P_n,Q_n\) is \(-pD_0v\); this variable is absent in \(T_n,Z_{n-1},W_n\).
+
+\subsection{One connected block}
+If no internal part exceeds \(a\), the normalized flags of the single component \(J\) are \(X=\{S_1,\ldots,S_r\},Y=X-a\).  Its reflection has row flags \(d-X\), so \(J=J^*\) would say exactly \(\rho=\rho^*\).  By \cref{lem:cap} and \eqref{eq:base},
+\[
+ W_0=u(J^*)-u(J)\ne0,\qquad Z_{-1}=-\theta,\qquad \theta=pD_0v\ne0 .
+\]
+The first nonzero negative Laurent coefficient thus lies in the interior of the outer matrix when consecutive cuts are present.  We keep it.
+
+\begin{lemma}\label{lem:connected-rank}
+In this connected case \(h_a,-\theta,W_0\) are algebraically independent over \(\Q\).
+\end{lemma}
+\begin{proof}
+All three functions have index bound \(d-1\): the two cap ratios have the same slope at \(h_d\), by reflection of the inverse corner, and these terms cancel in \(W_0\).  Choose a flag \(x\) in exactly one of \(X,d-X\).  Both sets contain \(d-a\), so \(a<u=a+x<d\).  At the point used in the proof of \cref{lem:cap}, the cap differentials give \(\partial_u W_0\ne0\), whereas \(\partial_j W_0=0\) for \(0<j<a\).  Some adjacent gap \(\beta_i\) is less than \(a\), since otherwise the flags would be reflection invariant.  Put \(\eta=a-\beta_i\), so \(0<\eta<a\).  At the same point
+\[
+ \partial_\eta(-\theta)=\bigl(N(\partial_\eta G_J)N\bigr)_{1r}>0.
+\]
+Every summand is nonnegative, and the entry \((i,i+1)\) of \(\partial_\eta G_J\) contributes a positive summand.  The Jacobian on columns \(a,\eta,u\) has first row \((1,0,0)\) and lower minor \(\partial_\eta(-\theta)\partial_u W_0\ne0\).  The cap determinants are nonzero at the point, so this minor is nonzero as a rational function.  The characteristic-zero Jacobian criterion gives the assertion.
+\end{proof}
+In period \(n\), \eqref{eq:translate} gives the same minor for \((T_n,Z_{n-1},W_n)\) in the three translated variables.  Append the variable \(h_{(n+1)d}\) and the response \(P_n\), whose slope there is \(-\theta\ne0\).  This affine system has nonzero determinant and its slopes come from the base variables \(h_1,\ldots,h_d\).  Solving successively for the four variables of each period proves independence of
+\[
+ (T_n,P_n,Q_n)_{n\ge1},\qquad (Z_n)_{n\ge0},
+\]
+over the field of the unselected variables, using \(Q_n=P_n-W_n\).  In particular \(Z_0\) is independent whereas \(Z_{-1}\) stays at its actual value in that field.  The second case of \cref{lem:cut-support} now proves the fixed-orientation inverse.
+
+\subsection{Different components of equal span}
+Suppose \(J=J_L\) and \(K=J_R^*\) have common span \(L\) but are different normalized diagrams.  Then \(a+2L<d\) by \eqref{eq:span-gap}.  We need a third coordinate below the largest index for \(Z_n\).
+
+\begin{lemma}\label{lem:distinct-rank}
+For distinct connected constant-row diagrams \(J,K\) of row length \(a\) and common span \(L\), the three functions \(h_a,h_a-u(J),h_a-u(K)\) are algebraically independent.
+\end{lemma}
+\begin{proof}
+The row flag sets differ and share their largest flag \(L\).  Choose \(x\) in exactly one set and put \(u=a+x,\ v'=a+L\), so \(a<u<v'\).  At the point used in the proof of \cref{lem:cap}, exactly one cap complement has nonzero derivative at \(h_u\), while both do at \(h_{v'}\).  Thus their two-column minor is nonzero.  Appending the row for \(h_a\) and column \(a\) gives a nonzero Jacobian minor for the triple.  The two cap determinants are nonzero at the point, so the characteristic-zero Jacobian criterion applies in the rational function field.
+\end{proof}
+
+By \eqref{eq:base}, the three independent functions are \(h_a,P_0,Q_0\); all have index bound \(a+L\).  By \eqref{eq:translate}, the three columns just exhibited solve the translated affine system for \(T_n,P_n,Q_n\) in each period.  None of these sees the fourth index \(nd+a+2L\); \cref{lem:four-leading} solves for this last variable from \(Z_n\) with slope \(\theta_L\theta_R\ne0\).  Solving period by period again gives joint independence of the four positive sequences.  The interior has fixed \(Z_0\ne0\) and zero negative coefficients, so \cref{lem:cut-support} applies.  What remains is equality of the two end components themselves, not just of their spans.
+
+\section{Reflected end components and restoration}\label{sec:reflection}
+
+Suppose the two extreme blocks are distinct components but \(J_L=J_R^*=J\) as normalized diagrams, of span \(L\).  For instance, \(\rho=(2,4,5,2)\) at width two has proper cuts \(2,6,11\).  Each end component is a single row of length two, and the reflected row-extension ratios agree.  Nevertheless \((1,2)\circ\rho\) and \((2,1)\circ\rho\) must be distinguished at this width.  The internal cuts, not the two end components, distinguish these outers.
+
+Write \(\rho=(a,\beta_1,\ldots,\beta_k,a)\), \(B=\sum_i\beta_i\), so \(d=2a+B\), and let \(\mathcal I\) consist of all partial sums of the interior word, including \(0,B\).  Thus the proper cuts of \(\rho\) are \(a+\mathcal I\).  Set
+\[
+ \Delta(u)={\bf1}_{\mathcal I}(u)-{\bf1}_{\mathcal I}(B-u)
+ \qquad (u\in\Z).
+\]
+Since \(\rho\ne\rho^*\), this difference is not identically zero.  Its first nonzero index \(u_0\) satisfies
+\begin{equation}\label{eq:first-asymmetry}
+ L<u_0<B/2.
+\end{equation}
+Indeed the cuts of the first component end at \(L-a\) in the interior coordinate, and the next cut, across a gap greater than \(a\), exceeds \(L\).  The reflected component has the same complete list and the same exclusion up to \(L\).  The upper bound follows from antisymmetry about \(B/2\).
+
+\subsection{The first unequal coefficient}
+We have \(W_0=0\) by \eqref{eq:base}.  The two direct terms in degree one of \eqref{eq:W} also cancel: \(C_2D_0v=pD_0 A_1\), since in the outside readings of the two identical blocks each is the sum of \((G_J^{-1})_{1,i}h_{d+a+x_i}\) over the row flags of \(J\).  Using \(D_1=-D_0G_1D_0\) leaves
+\begin{equation}\label{eq:W-one}
+ W_1=pD_0G_1D_0 A_0-C_1D_0G_1D_0v .
+\end{equation}
+Write \(t=h_a\); \(G_0=tI+K\) with \(K\) independent of \(t\), and none of \(G_1,A_0,C_1\) involves \(t\).  Expanding \(D_0=t^{-1}I+O(t^{-2})\) formally at infinity therefore gives
+\begin{equation}\label{eq:quadratic}
+ W_1=t^{-2}\mathcal S+O(t^{-3}),\qquad
+ \mathcal S=\sum_{u\in\Z}\Delta(u)h_{3a+B-u}h_{2a+u}.
+\end{equation}
+Indeed the two products at this order are \(pG_1A_0\) and \(C_1G_1v\); substituting the cuts \(a+\mathcal I\) in the second and changing \(u\) to \(B-u\) gives the difference shown.  By \eqref{eq:first-asymmetry} all surviving indices are strictly between \(a+L\) and \(d\): the support of \(\Delta\) lies in \([u_0,B-u_0]\) and \(u_0>L\ge a\).
+
+The Hessian of \(\mathcal S\) in these high variables has rank at least two.  Put \(k_0=3a+B-u_0\), \(j_0=2a+u_0\), so \(j_0<k_0\).  Two summands can have the same product only by exchanging its factors, at index \(B+a-u_0\).  That term has coefficient \(-\Delta(u_0-a)=0\).  The mixed monomial \(h_{k_0}h_{j_0}\) therefore has coefficient \(\Delta(u_0)\ne0\).  There is no \(h_{k_0}^2\) term: every product has index sum \(5a+B<2k_0\).  The principal Hessian minor on these two variables is \(-\Delta(u_0)^2\).  In particular the actual first difference \(W_1\) is nonzero despite the equality at order zero.
+
+To use this difference we need two independent derivatives, not just a nonzero polynomial.  Write \(R_x\) for the entry of the first row of \(G_J^{-1}\) at flag \(x\in X_J\); \(R_L=\theta_J\ne0\).  Reading both supports in \eqref{eq:Z-zero} from the outside gives
+\begin{equation}\label{eq:matched-zero}
+ Z_0=h_a-2\sum_x R_x h_{a+x}+\sum_{x,y}R_x R_y h_{a+x+y}.
+\end{equation}
+For \(a+L<j<d\), put \(g_j=\partial_jZ_0=\sum_{a+x+y=j}R_xR_y\).  These derivatives belong to \(\Q(h_1,\ldots,h_L)\), so they are independent of all the high variables.  At \(j_*=a+2L<d\) the derivative is \(\theta_J^2\ne0\).  The principal Hessian determinant of \(W_1\) on \(j_0,k_0\) has leading term \(-\Delta(u_0)^2t^{-4}\) by \eqref{eq:quadratic}, since differentiation in the high variables acts coefficientwise in \(t^{-1}\).
+
+If the two Jacobian minors pairing \(j_*\) with \(j_0\) and with \(k_0\) both vanished, then \(\partial_jW_1=(g_j/g_{j_*})\partial_{j_*}W_1\) for \(j=j_0,k_0\).  Differentiating these identities in \(h_{j_0},h_{k_0}\) would make both rows of that principal Hessian scalar multiples of the same row, contradicting its nonzero determinant.  Thus for some \(j_1\in\{j_0,k_0\}\),
+\begin{equation}\label{eq:high-minor}
+ \det\frac{\partial(Z_0,W_1)}{\partial(h_{j_*},h_{j_1})}\ne0.
+\end{equation}
+
+\subsection{Why the first difference occurs one period later}
+For every \(n\ge1\) and \(a+L<j<d\), we claim
+\begin{equation}\label{eq:matched-jet}
+ \partial_{n,j}Z_n=\partial_jZ_0,\qquad
+ \partial_{n,j}W_{n+1}=\partial_jW_1.
+\end{equation}
+Both responses are affine in these high variables of period \(n\).  For the first identity, the bounds in the proof of \cref{lem:four-leading} leave only \eqref{eq:high-term} above \(nd+a+L\).  The coefficient at \(h_{nd+j}\) in that term is precisely \(\sum_{a+x+y=j}R_xR_y\), as in \eqref{eq:matched-zero}.  This argument requires affinity only in the indicated high variables of \(Z_n\), not in the entire period.
+
+For the delayed identity it is important that the two end components agree before specializing their units to one.  Introduce \(F_j(z)=\sum_{k\ge0}h_{kd+j}z^k\) for \(0\le j<d\).  An entry of \(G\) whose offset is \(j\ge0\) is \(F_j\); a negative offset is represented by \(zF_{d+j}\).  All offsets have absolute value less than \(d\).  In \eqref{eq:W} the first entry of \(C^+\) and the last of \(A_+\) are both \((F_0-1)/z\), multiplying the very same entry \(pDv\) with opposite signs.  Cancel these two contributions.  All other forcing entries have offsets strictly between zero and \(d\).  We can thus express \(W\) as a rational function \(H(z,Y)\) evaluated at \(Y_j=F_j(z)\): use \(Y_j\) or \(zY_{d+j}\) in \(G\) as appropriate and the remaining \(Y_j\)'s in the forcings.  Its denominator at \(z=0\) remains nonzero upon setting \(Y=(1,h_1,\ldots,h_{d-1})\), since it is \(\det G_0\).
+
+In fact \(H(0,Y)=0\) as a rational identity with \(Y_0\) still indeterminate.  The matrix at explicit \(z=0\) has the same lower triangular block pattern; the first inverse row and last inverse column are confined to the two end blocks.  Those blocks reflect literally, entry for entry, including occurrences of \(Y_0\), and the reflected forcings agree.  The deleted pair already canceled identically.  We may therefore expand \(H(z,Y)=\sum_{k\ge1}z^k H_k(Y)\), with denominators powers of the determinant at explicit \(z=0\).  In particular \(W_1=H_1(1,h_1,\ldots,h_{d-1})\) has index bound below \(d\); this bound would not follow merely from the unreduced expression \eqref{eq:W-one}.
+
+For any such rational \(H_k\), the part of \([z^n]H_k(F(z))\) containing an index strictly between \(nd\) and \((n+1)d\) is exactly
+\[
+ \sum_{j=1}^{d-1}(\partial_{Y_j}H_k)(1,h_1,\ldots,h_{d-1})\,h_{nd+j}.
+\]
+In its Taylor expansion about the constant vector, every product of two or more positive-degree increments has each degree at most \(n-1\); the degree-\(n\) increment in \(F_0\) is \(h_{nd}\), also outside the open period.  This proves affinity, with the full derivative of the quotient.  In \([z^{n+1}]H(z,F(z))\) only \(zH_1(F(z))\) can reach the open period in question.  The others have bound \(nd-1\).  This proves the second identity of \eqref{eq:matched-jet} and shows why a difference of degree one, rather than a difference of constants, suffices.
+
+\begin{proof}[Completion of the proof of \cref{thm:aligned-inverse}]
+In the reflected-component case use the four variables with offsets \(a,a+L,j_*,j_1\) in each positive period.  By \cref{lem:four-leading}, \(T_n,P_n\) determine the first two successively with slopes \(1,-\theta_J\), without involving the other two.  Once these are known, \eqref{eq:matched-jet} solves the affine system for the last two from \(Z_n,W_{n+1}\), with determinant \eqref{eq:high-minor}.  All other current-period variables can be put in the coefficient field, and earlier periods have already been solved.  This proves joint independence of the positive \(T_n,P_n,Z_n\) and \(W_n\) for \(n\ge2\) (with \(T_1,P_1,Z_1\) included).  Replace \(W_n\) for \(n\ge2\) by \(Q_n=P_n-W_n\).  The exceptional relation is exactly \(Q_1=P_1-W_1\), with \(W_1\ne0\) in the base field, not a free terminal coefficient.  The fixed \(Z_0\) is nonzero and the negative interior entries vanish.  Thus \cref{lem:cut-support} recovers the proper cuts, using the known length for the last possible cut \(m-1\).
+
+At equal ends a connected proper matrix was treated in \cref{sec:caps}.  For distinct extreme components, unequal spans were treated in \cref{sec:distinct}, unequal outside readings at equal span in \cref{sec:caps}, and identical outside readings above.  These alternatives and the unequal-end calculation exhaust the hypotheses.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:threshold} at and above the threshold]
+Take any \(F\) with \(s_F=s_{T_w\alpha}\), \(w\ge b\).  By \cref{lem:admission}, \(F=T_w\delta\) with \(r_\delta=r_\alpha\).  For \(t\le1\) this already gives the rotation orbit.  Otherwise \eqref{eq:aligned-list} applies.  Turn the source if needed to put its shorter end first, and turn the candidate if needed to align its completed suffix with that of the source.  By \eqref{eq:erosion}, their equality descends to
+\[
+ s_{T_b(\lambda\circ\rho)}=s_{T_b(\nu\circ\rho)} .
+\]
+The nonpalindromic suffix has first part \(b\) and last part at least \(b\); \cref{thm:aligned-inverse} gives \(\nu=\lambda\).  Thus the aligned words agree, and restoring \(w\) to their row lengths with adjacent overlap \(w+1\) gives the same diagram at the \emph{original} width.  Undoing any turns, \(F\) is the source or its half-turn.  Both have its Schur function.
+
+Below \(b\), the ribbon count transfers without identifications, since \(T_w\) is injective on ordered words.  Above and at \(b\), canonical uniqueness makes \(\alpha=\alpha^*\) equivalent to selfreflection of every factor.  Hence the orbit has size one for \(t=0\) and two otherwise, proving the counts and the criterion for a strict decrease.
+\end{proof}
+
+\section*{Declarations}
+{\footnotesize
+\noindent\textbf{Funding.} This research received no external funding.
+
+\smallskip
+\noindent\textbf{Competing interests.} The author has no relevant interests to disclose.
+
+\smallskip
+\noindent\textbf{Data availability.} No datasets were generated or analyzed.
+
+\smallskip
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/math}.
+
+\smallskip
+\noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6.2 Astra, GPT-6.2 Sol) and Anthropic's Claude (Opus 5.5, Sonnet 5.5) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
+
+\begin{thebibliography}{99}
+\bibitem{Barekat2009CoincidencesCorrigendum}
+F.~Barekat, V.~Reiner, and S.~van Willigenburg,
+\emph{Corrigendum to ``Coincidences among skew Schur functions'' [Adv. Math. 216 (1) (2007) 118--152]},
+Adv. Math. \textbf{220} (2009), no.~5, 1655--1656.
+\href{https://doi.org/10.1016/j.aim.2008.10.010}{doi:10.1016/j.aim.2008.10.010}.
+
+\bibitem{Billera2006DecomposableCompositions}
+L.~J.~Billera, H.~Thomas, and S.~van Willigenburg,
+\emph{Decomposable compositions, symmetric quasisymmetric functions and equality of ribbon Schur functions},
+Adv. Math. \textbf{204} (2006), no.~1, 204--240.
+\href{https://doi.org/10.1016/j.aim.2005.05.014}{doi:10.1016/j.aim.2005.05.014}.
+
+\bibitem{Jin2024ThickenedRibbon}
+E.~Y.~Jin and S.~X.~Li,
+\emph{Towards equivalent thickened ribbon Schur functions},
+preprint, 2024; version~3, 2026.  \url{https://arxiv.org/abs/2403.01843}.
+
+\bibitem{Macdonald1995SymmetricFunctions}
+I.~G.~Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed.,
+Oxford Mathematical Monographs, Clarendon Press, Oxford, 1995.
+\href{https://doi.org/10.1093/oso/9780198534891.001.0001}{doi:10.1093/oso/9780198534891.001.0001}.
+
+\bibitem{McNamara2009Classification}
+P.~R.~W.~McNamara and S.~van Willigenburg,
+\emph{Towards a combinatorial classification of skew Schur functions},
+Trans. Amer. Math. Soc. \textbf{361} (2009), no.~8, 4437--4470.
+\href{https://doi.org/10.1090/S0002-9947-09-04683-2}{doi:10.1090/S0002-9947-09-04683-2}.
+
+\bibitem{OlsonHarris2024HopfApplications}
+N.~Olson-Harris,
+\emph{Some applications of combinatorial Hopf algebras to integro-differential equations and symmetric function identities},
+Ph.D. thesis, University of Waterloo, 2024.
+\url{https://hdl.handle.net/10012/20710}.
+
+\bibitem{Reiner2007Coincidences}
+V.~Reiner, K.~M.~Shaw, and S.~van Willigenburg,
+\emph{Coincidences among skew Schur functions},
+Adv. Math. \textbf{216} (2007), no.~1, 118--152.
+\href{https://doi.org/10.1016/j.aim.2007.05.006}{doi:10.1016/j.aim.2007.05.006}.
+
+\bibitem{Shields2026SkewGluing}
+J.~Shields,
+\emph{Local common-factor gluing and reduction of composition necessity for skew Schur functions},
+preprint, 2026.
+\href{https://doi.org/10.5281/zenodo.23133702}{doi:10.5281/zenodo.23133702}.
+
+\bibitem{Shields2026SkewRibbonCoarsenings}
+J.~Shields,
+\emph{Short coarsenings determine ribbon Schur equivalence},
+preprint, 2026.
+\href{https://doi.org/10.5281/zenodo.23644543}{doi:10.5281/zenodo.23644543}.
+\end{thebibliography}
+\end{document}

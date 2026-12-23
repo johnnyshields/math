@@ -1,0 +1,51 @@
+/-
+Copyright (c) 2026 Johnny Shields. All rights reserved.
+Released under the MIT license as described in the file LICENSE.txt.
+Authors: Johnny Shields
+-/
+import SkewRibbonRecognition.Cofaces.CoframeOfFull
+import SkewRibbonRecognition.Cofaces.MixedZCoframes
+import SkewRibbonRecognition.Cofaces.MixedBaselineSolution
+import SkewRibbonRecognition.Cofaces.AmpChartMixed
+import SkewRibbonRecognition.Cofaces.AmpChartMixedSupp
+import SkewRibbonRecognition.Cofaces.BlockTriangularInverse
+import SkewRibbonRecognition.Cofaces.MixedBaselineInverse
+import SkewRibbonRecognition.Cofaces.MixedZRecords
+
+/-! Axiom footprint of the coframes from the adjugate.  Sorry-free. -/
+
+#print axioms SkewRibbonRecognition.adjugate_last_zero
+#print axioms SkewRibbonRecognition.neg_inv_mulVec_eq_adjugate
+#print axioms SkewRibbonRecognition.neg_vecMul_inv_eq_adjugate
+#print axioms SkewRibbonRecognition.coframeVecOf_eq_adjugate
+#print axioms SkewRibbonRecognition.leftVecOf_eq_adjugate
+#print axioms SkewRibbonRecognition.adjugate_submatrix_id_equiv
+#print axioms SkewRibbonRecognition.coframeVecOf_label
+#print axioms SkewRibbonRecognition.leftVecOf_label
+#print axioms SkewRibbonRecognition.det_baseline_ne_zero'
+#print axioms SkewRibbonRecognition.t_notMem_mixCols
+#print axioms SkewRibbonRecognition.coframes_twoCopy_d
+#print axioms SkewRibbonRecognition.coframes_twoCopy_d_inv
+#print axioms SkewRibbonRecognition.eq_neg_inv_of_row_equations
+#print axioms SkewRibbonRecognition.solution_of_dense_chart
+#print axioms SkewRibbonRecognition.inv_mulVec_apply_eq_neg_coeff
+#print axioms SkewRibbonRecognition.ampGm_landing
+#print axioms SkewRibbonRecognition.ampPm_landing
+#print axioms SkewRibbonRecognition.mem_mixCols_lowG
+#print axioms SkewRibbonRecognition.mem_mixCols_outside
+#print axioms SkewRibbonRecognition.mem_mixCols_returned
+#print axioms SkewRibbonRecognition.ampGcm_supp
+#print axioms SkewRibbonRecognition.ampPcm_rows_zero
+#print axioms SkewRibbonRecognition.ampGcm_coeff_t
+#print axioms SkewRibbonRecognition.Z_solution_d
+#print axioms SkewRibbonRecognition.Cofaces.inv_fromBlocks_lowerLeft_zero
+#print axioms SkewRibbonRecognition.Cofaces.inv_mulVec_lower_zero
+#print axioms SkewRibbonRecognition.jt_inv_zero_of_threshold
+#print axioms SkewRibbonRecognition.card_filter_two_baseSet
+#print axioms SkewRibbonRecognition.card_filter_one_baseSet
+#print axioms SkewRibbonRecognition.mixBaseline_inv_zero_two
+#print axioms SkewRibbonRecognition.mixBaseline_inv_zero_one
+#print axioms SkewRibbonRecognition.Q_col_lower
+#print axioms SkewRibbonRecognition.Q_col_alpha
+#print axioms SkewRibbonRecognition.Z_right_coframe_lower
+#print axioms SkewRibbonRecognition.Z_left_coframe_upper

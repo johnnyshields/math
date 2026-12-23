@@ -1,4 +1,4 @@
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/PeriodWords/Residues.lean
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/PeriodWords/Residues.lean
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Data.Int.CardIntervalMod
 import Mathlib.Data.Int.Notation
@@ -11,7 +11,7 @@ import SkewGluing.Tactics
 /-!
 # Residue lengths after restricting to a gcd class
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-periods`, the paragraph on residue lengths after the lemma).
 
 Let `g = gcd p Q`, `Q = c g`, `u = d g + w_g`, and `N = M g + w_g` with `0 ≤ w_g < g`.  The

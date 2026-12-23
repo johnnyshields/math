@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/Pieces.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/Pieces.lean
 import GluingCore.OlsonHarris.Plan.Defs
 
 /-!
 # Edge-disjoint unions of diagrams
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): bookkeeping for thesis §5.4 (`OlsonHarris2024HopfApplications`),
 Lemma 5.4.3 and Lemma 5.4.6.
 

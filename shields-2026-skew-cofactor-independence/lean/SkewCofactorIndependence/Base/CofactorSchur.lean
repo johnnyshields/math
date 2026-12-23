@@ -3,7 +3,7 @@ Copyright (c) 2026 Johnny Shields. All rights reserved.
 Released under the MIT license as described in the file LICENSE.txt.
 Authors: Johnny Shields
 -/
--- TODO-COPIED: skew-boundary-reconstruction/lean/SkewSchurReconstruction/CofactorSchur.lean
+-- TODO-COPIED: skew-boundary-reconstruction/lean/SkewBoundaryReconstruction/CofactorSchur.lean
 import SkewCofactorIndependence.Base.CappedDiagrams
 import SkewCofactorIndependence.Base.BoundaryOperations
 

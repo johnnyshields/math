@@ -53,6 +53,8 @@ import SkewMarkedFactor.MixedReadout
 import SkewMarkedFactor.TwoSidedWeighted
 import SkewMarkedFactor.OrdinaryWeighted
 import SkewMarkedFactor.Covariance
+import SkewMarkedFactor.DiscreteComparison
+import SkewMarkedFactor.RealWeightedActivity
 import SkewMarkedFactor.AxiomCheck
 
 /-!

@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/MurnaghanNakayama/Raise.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/MurnaghanNakayama/Raise.lean
 import GluingCore.OlsonHarris.Plan.MurnaghanNakayama.RowMove
 import GluingCore.SchurBridge
 
 /-!
 # Raising one β-number of a Young diagram
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): thesis §5.1.3 (`OlsonHarris2024HopfApplications`).
 
 For a Young diagram `μ` with the β-numbers `b_i = μ_i - i`, raising `b_j` by `m` to a value not

@@ -343,7 +343,7 @@ theorem amplitude_local_zero {Q B : Polynomial ℂ} (hB : B ≠ 0) {r : ℕ} {γ
     · have hne : ((θ : ℂ) - (θ₀ : ℂ)) ≠ 0 := by
         simpa [sub_eq_zero, Complex.ofReal_inj] using hθ
       rw [hh]
-      simp only [if_neg hθ]
+      simp only [ite_eq_right hθ]
       field_simp
   have hhc : ContinuousAt h θ₀ := by
     refine continuousWithinAt_compl_self.mp ?_
@@ -351,7 +351,7 @@ theorem amplitude_local_zero {Q B : Polynomial ℂ} (hB : B ≠ 0) {r : ℕ} {γ
       refine (hasDerivAt_iff_tendsto_slope.mp hγ).congr' ?_
       filter_upwards [self_mem_nhdsWithin] with θ hθ
       have hθ' : ¬ (θ = θ₀) := hθ
-      simp only [hh, if_neg hθ', slope_def_module, Complex.real_smul,
+      simp only [hh, ite_eq_right hθ', slope_def_module, Complex.real_smul,
         Complex.ofReal_inv, Complex.ofReal_sub, div_eq_inv_mul]
     have : ContinuousWithinAt h ({θ₀}ᶜ : Set ℝ) θ₀ := by
       rw [ContinuousWithinAt, hval]; exact hlim
@@ -421,7 +421,7 @@ theorem amplitude_endpoint_form {Q B : Polynomial ℂ} (hB : B ≠ 0) {r : ℕ} 
     by_cases hδ : δ = 0
     · simp [hh, hδ, hγ0]
     · have hne : ((δ : ℂ)) ≠ 0 := by simpa [Complex.ofReal_eq_zero] using hδ
-      rw [hh]; simp only [if_neg hδ]; field_simp
+      rw [hh]; simp only [ite_eq_right hδ]; field_simp
   have hhc : ContinuousWithinAt h (Set.Ici (0 : ℝ)) 0 := by
     have hγ' : HasDerivWithinAt γ γe (Set.Ioi (0 : ℝ)) 0 :=
       hγ.mono Set.Ioi_subset_Ici_self
@@ -429,7 +429,7 @@ theorem amplitude_endpoint_form {Q B : Polynomial ℂ} (hB : B ≠ 0) {r : ℕ} 
       refine ((hasDerivWithinAt_iff_tendsto_slope' (by simp)).mp hγ').congr' ?_
       filter_upwards [self_mem_nhdsWithin] with δ hδ
       have hδ' : ¬ (δ = 0) := ne_of_gt hδ
-      simp only [hh, if_neg hδ', slope_def_module, Complex.real_smul,
+      simp only [hh, ite_eq_right hδ', slope_def_module, Complex.real_smul,
         Complex.ofReal_inv, div_eq_inv_mul, hγ0,
         sub_zero]
     have hIoi : ContinuousWithinAt h (Set.Ioi (0 : ℝ)) 0 := by
@@ -833,11 +833,11 @@ theorem exists_amplitude_divisor_lower_bound {a b : ℝ} {W : ℝ → ℂ} {S : 
     rw [hDpdef]
     calc (1 : ℝ) = ∏ _θk ∈ S, (1 : ℝ) := by simp
       _ ≤ ∏ θk ∈ S, D ^ ν θk :=
-          Finset.prod_le_prod (fun _ _ => zero_le_one) fun θk _ => one_le_pow₀ hD1
+          Finset.prod_le_prod₀ (fun _ _ => zero_le_one) fun θk _ => one_le_pow₀ hD1
   have hDp0 : (0 : ℝ) < Dp := lt_of_lt_of_le one_pos hDp1
   have hprodle : ∀ θ ∈ Set.Icc a b, ∏ θk ∈ S, |θ - θk| ^ ν θk ≤ Dp := by
     intro θ hθ
-    refine Finset.prod_le_prod (fun θk _ => by positivity) fun θk hk => ?_
+    refine Finset.prod_le_prod₀ (fun θk _ => by positivity) fun θk hk => ?_
     exact pow_le_pow_left₀ (abs_nonneg _) (hDbd θ hθ θk hk) _
   -- collars on which each cofactor stays above half its value at the zero
   have hball : ∀ θj : ℝ, ∃ ρj : ℝ, 0 < ρj ∧ (θj ∈ S → ∀ θ ∈ Set.Icc a b,
@@ -896,7 +896,7 @@ theorem exists_amplitude_divisor_lower_bound {a b : ℝ} {W : ℝ → ℂ} {S : 
     have herase : ∏ θk ∈ S.erase θj, |θ - θk| ^ ν θk ≤ Dp := by
       calc ∏ θk ∈ S.erase θj, |θ - θk| ^ ν θk
           ≤ ∏ θk ∈ S.erase θj, D ^ ν θk :=
-            Finset.prod_le_prod (fun θk _ => by positivity)
+            Finset.prod_le_prod₀ (fun θk _ => by positivity)
               (fun θk hk => pow_le_pow_left₀ (abs_nonneg _)
                 (hDbd θ hθ θk (Finset.mem_of_mem_erase hk)) _)
         _ ≤ ∏ θk ∈ S, D ^ ν θk := by

@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Children.SplMatrixPowersGeneral
+
+#print axioms SkewRibbonRecognition.boxArr_adjArr2
+#print axioms SkewRibbonRecognition.matrixPowers_general

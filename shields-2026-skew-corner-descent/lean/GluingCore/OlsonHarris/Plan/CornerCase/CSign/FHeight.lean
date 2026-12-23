@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/CornerCase/CSign/FHeight.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.CSign.Height
 import GluingCore.OlsonHarris.Plan.CornerCase.FWindows
@@ -6,7 +6,7 @@ import GluingCore.OlsonHarris.Plan.CornerCase.FWindows
 /-!
 # The last rows of a corner composite
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3),
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3),
 `eq:gluing-mixed-profile`) as used in thesis Lemma 5.5.11 (`OlsonHarris2024HopfApplications`).
 
 For a legal mark `ω` of case (c) with phases `s`, `t`, a connected outer `D` of span `r` and

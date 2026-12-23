@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Local/Final.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Local/Final.lean
 import GluingCore.Local.EmptyMark
 import GluingCore.Local.Injective
 
 /-!
 # Composition with a legal mark: connectedness and injectivity for every legal mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3), the
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3), the
 paragraph after `eq:gluing-mixed-profile`).
 
 Combines the nonempty and the empty marks: for every legal marked inner `ω` and connected outer

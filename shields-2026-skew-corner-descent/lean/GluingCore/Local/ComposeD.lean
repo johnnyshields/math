@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Local/ComposeD.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Local/ComposeD.lean
 import GluingCore.Local.ComposeMixed
 
 /-!
 # Case-(d) composites are connected skew
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3):
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3):
 `D ∘_ω E` is a connected skew diagram for a connected outer and a legal case-(d) mark;
 `eq:gluing-mixed-profile` and the southeast endpoint `se_E(a) + j v`).
 

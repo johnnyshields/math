@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/OrdinaryFold/Interval.lean`. -/
+`skew-gluing/lean/SkewGluing/OrdinaryFold/Interval.lean`. -/
 import GluingCore.Diagram
 
 /-!
 # Diagrams described by their diagonal intervals
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (the diagonal criterion
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (the diagonal criterion
 after `eq:gluing-bits`), in the form used to build the inner of the fold in
 `prop:gluing-ordinary-fold`.
 

@@ -1,10 +1,10 @@
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/PeriodWords/Core.lean
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/PeriodWords/Core.lean
 import SkewGluing.PeriodWords.Cycle
 
 /-!
 # Gcd classes of a two-period system
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-periods`).
 
 For two periods `s, ℓ` with `s ∤ ℓ`, an equivalence relation `J` containing the period edges

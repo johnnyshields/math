@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Local/Injective.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Local/Injective.lean
 import GluingCore.Local.Windows
 
 /-!
 # Fixed-chart injectivity
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (the paragraph after
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (the paragraph after
 `eq:gluing-mixed-profile`): composition with a fixed legal marked inner is injective on connected
 outers (up to translation).  Ordinary marks are read on the private diagonal `w`, mixed marks on
 the private diagonal `w` and on a marked residue meeting neither middle tail.

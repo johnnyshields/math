@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Coding/Caps.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Coding/Caps.lean
 import GluingCore.Coding.Periodic
 
 /-!
 # End caps and the interface of the parent boundary words
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
 `eq:gluing-caps`, `eq:gluing-interface`, and the bits `B_w = 1`, `B_q = 0` of case (d)).
 
 Positions are the southwest-normalized contents, `N = N_F = r q + w`.  A bit at the content `0`

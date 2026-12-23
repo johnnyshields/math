@@ -1,0 +1,5 @@
+import SkewRibbonRecognition.Completion.LineDeckOppAnti
+
+#print axioms SkewRibbonRecognition.Comparison.availableCols_anti
+#print axioms SkewRibbonRecognition.Comparison.availableRows_anti
+#print axioms SkewRibbonRecognition.Comparison.landingBranchI_of_opposite_anti

@@ -10,7 +10,7 @@ import SkewRibbonCoarsenings.Defs
 /-!
 # The functional `𝓙_y` and antichain contraction
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:detector` (`eq:J`) and the
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:detector` (`eq:J`) and the
 antichain contraction used in the proof of `thm:nested`.
 
 `Jcal` is `eq:J` for a labeled list `m : Fin k → ℕ`; `JJ` is the same difference of chain sums over

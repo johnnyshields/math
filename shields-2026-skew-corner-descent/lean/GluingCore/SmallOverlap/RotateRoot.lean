@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/RotateRoot.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/RotateRoot.lean`. -/
 import GluingCore.SmallOverlap.RootFacts
 
 /-!
 # Rotation of a proper root
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`), the reduction of case (c) to case (d) by rotation.
 
 `Chart.IsProperRoot.rotate`: a proper root of period `p` of `F` rotates to a proper root of the

@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/TransposeSchur.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/TransposeSchur.lean
 import Mathlib.Data.Int.Notation
 import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.Common
@@ -9,7 +9,7 @@ import GluingCore.Transpose
 /-!
 # `ι(s_D) = s_{Dᵗ}` and the transpose of a Schur class
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Component keys» (`sec:minimal-fibers`), the
+Formalizes `shields-2026-skew-gluing.tex`, «Component keys» (`sec:minimal-fibers`), the
 sentence `ι(s_D) = s_{Dᵗ} = s_{AT(D)}`, and its use in `lem:gluing-equal`: `s_{AT(D)}` is the
 image of `s_D` under the usual involution.
 

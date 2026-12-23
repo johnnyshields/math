@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Cofaces.OrdinaryPairIndex
+
+#print axioms SkewRibbonRecognition.ordinary_active_index

@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/OrdinaryEdge.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/OrdinaryEdge.lean`. -/
 import GluingCore.Aligned.Statement
 import GluingCore.Aligned.Lattice
 import Mathlib.Tactic.LinearCombination
@@ -7,7 +7,7 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # Ordinary charts: the extreme cells of a composite and the edge displacement
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, the case `b = 0` for ordinary marks).
 
 The diagonals of an ordinary composite `V ∘_ω E` on its first and last windows

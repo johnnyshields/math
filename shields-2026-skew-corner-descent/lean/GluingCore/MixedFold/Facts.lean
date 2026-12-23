@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedFold/Facts.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedFold/Facts.lean`. -/
 import GluingCore.MixedFold.Heights
 
 /-!
 # The word data of the period-`g` root
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Pairs involving mixed charts»
+Formalizes `shields-2026-skew-gluing.tex`, «Pairs involving mixed charts»
 (`prop:gluing-mixed-fold`: `eq:gluing-mixed-phases`, the pinches, and the generic words).
 
 `MixFoldFold A B N g M v α β` is what the parent's bit words satisfy once the two case-(d) charts

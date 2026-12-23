@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/Legal2.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/Legal2.lean`. -/
 import GluingCore.Aligned.CaseD.Legal1
 
 /-!
 # Aligned marks, case (d): legality of the lower mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`).
 
 `alD_case V a θ` is the attachment case read off the tails, `alD_lowerMark V a θ` the lower mark

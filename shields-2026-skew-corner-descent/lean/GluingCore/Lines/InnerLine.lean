@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Lines/InnerLine.lean`. -/
+`skew-gluing/lean/SkewGluing/Lines/InnerLine.lean`. -/
 import GluingCore.Lines.FirstWindow
 import GluingCore.Lines.Mates
 
 /-!
 # The inner of a root is a line when the first period of the parent is constant
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-lines`), first assertion: "the upper horizontal attachment therefore
 completes a row inner" and "generic value one gives columns by the complementary argument".
 

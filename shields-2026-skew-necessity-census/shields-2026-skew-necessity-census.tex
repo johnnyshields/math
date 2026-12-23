@@ -9,7 +9,7 @@
 
 \hypersetup{
   pdftitle={Skew Schur classes through thirty-five cells and composition necessity},
-  pdfauthor={John Shields},
+  pdfauthor={Johnny Shields},
   pdfkeywords={skew Schur function, skew-equivalence, McNamara--van Willigenburg conjecture, computer-assisted proof,
     marked composition, exact enumeration, Jacobi--Trudi determinant}
 }
@@ -37,7 +37,7 @@
 {Skew Schur classes through thirty-five cells\\
 and composition necessity}
 
-\author{John Shields}
+\author{Johnny Shields}
 \date{October 9, 2026}
 \thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
 \hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
@@ -61,7 +61,7 @@ For a skew diagram \(D=\lambda/\mu\), the skew Schur function \(s_D\) is the Jac
 
 McNamara and van Willigenburg extended this to arbitrary skew diagrams.  They defined a composition \(D\circ_W E\), in which every cell of \(D\) is replaced by a copy of \(E\) and neighboring copies are amalgamated along a marked subdiagram \(W\) \cite[Def.~3.11]{McNamara2009Classification}, and proved that reversing any factor of an iterated composition preserves the skew Schur function when the factors satisfy their Hypotheses I--V \cite[Thm.~5.3]{McNamara2009Classification}.  They conjectured that, with Hypotheses I--IV, such factor reversals account for every equality, and that a class has \(2^r\) elements for \(r\) the number of nonsymmetric factors of an irreducible factorization \cite[Conj.~5.7]{McNamara2009Classification}; they verified the conjecture for all skew diagrams with at most 20 cells.  Olson-Harris proved the sufficiency direction without Hypothesis V \cite[Thms.~5.3.9 and~5.3.10]{OlsonHarris2024HopfApplications}.  Necessity remains open.
 
-This paper settles necessity for every connected skew diagram with at most 35 cells.  The proof is a finite computation whose algorithms are proved here, together with a short induction that turns its output into the factorizations the conjecture asks for.  Write \([F]\) for the set of skew diagrams \(H\) with \(s_H=s_F\), identified up to translation, and \(F^*\) for the rotation of \(F\).  A \emph{proper chart} of \(F\) is a composition \(F=D\circ_\omega E\) with connected factors of at least two cells each and a marked inner \(\omega=(E,W)\) satisfying Hypotheses I--IV \cite{Shields2026Gluing}; these are exactly the nontrivial factorizations of \cite[Def.~5.5]{McNamara2009Classification}.  A chart is \emph{minimal} when its cost \((N_W,N_E)\), the numbers of diagonals occupied by \(W\) and \(E\), is least.  Its \emph{key} is its marked inner up to rotation together with the outer function \(s_D\).  These notions are made precise in \Cref{sec:composition,sec:keys}.
+This paper settles necessity for every connected skew diagram with at most 35 cells.  The proof is a finite computation whose algorithms are proved here, together with a short induction that turns its output into the factorizations the conjecture asks for.  Write \([F]\) for the set of skew diagrams \(H\) with \(s_H=s_F\), identified up to translation, and \(F^*\) for the rotation of \(F\).  A \emph{proper chart} of \(F\) is a composition \(F=D\circ_\omega E\) with connected factors of at least two cells each and a marked inner \(\omega=(E,W)\) satisfying Hypotheses I--IV \cite{Shields2026SkewGluing}; these are exactly the nontrivial factorizations of \cite[Def.~5.5]{McNamara2009Classification}.  A chart is \emph{minimal} when its cost \((N_W,N_E)\), the numbers of diagonals occupied by \(W\) and \(E\), is least.  Its \emph{key} is its marked inner up to rotation together with the outer function \(s_D\).  These notions are made precise in \Cref{sec:composition,sec:keys}.
 
 \begin{theorem}\label{thm:main}
 The following hold for the \(2{,}758{,}249{,}011{,}429\) connected skew diagrams with at most 35 cells.
@@ -73,7 +73,7 @@ The following hold for the \(2{,}758{,}249{,}011{,}429\) connected skew diagrams
 \end{enumerate}
 \end{theorem}
 
-Part (iv) is the necessity direction for these diagrams; its converse is Olson-Harris's theorem, and nothing beyond it is used for sufficiency.  Necessity reduces, by an induction on outer prefixes \cite{Shields2026Gluing}, to two assertions at smaller spans: \emph{terminal rigidity}, that a diagram without proper charts is alone in its class up to rotation, and \emph{rooted-key invariance}, that Schur-equal diagrams with proper charts have the same keys of minimal charts.  Parts (ii) and (iii) establish these two assertions for diagrams of at most 35 cells.
+Part (iv) is the necessity direction for these diagrams; its converse is Olson-Harris's theorem, and nothing beyond it is used for sufficiency.  Necessity reduces, by an induction on outer prefixes \cite{Shields2026SkewGluing}, to two assertions at smaller spans: \emph{terminal rigidity}, that a diagram without proper charts is alone in its class up to rotation, and \emph{rooted-key invariance}, that Schur-equal diagrams with proper charts have the same keys of minimal charts.  Parts (ii) and (iii) establish these two assertions for diagrams of at most 35 cells.
 
 Disconnected diagrams are omitted, as in \cite{McNamara2009Classification}: the problem for arbitrary diagrams reduces to the connected case \cite[Prop.~3.2]{McNamara2009Classification}, and \Cref{rem:disconnected} records what the census says about them.  Ribbons are included and treated like every other diagram.
 
@@ -192,7 +192,7 @@ all & 2{,}758{,}249{,}011{,}429 & 1{,}379{,}126{,}771{,}922 & 4{,}646{,}881 & 1{
 
 \section{Marked composition and the conjecture}\label{sec:composition}
 
-We use the composition of McNamara and van Willigenburg \cite[Def.~3.11]{McNamara2009Classification} in its cell form, as in \cite{Shields2026Gluing}.  Let \(E\) be connected.  A connected subdiagram \(W\) lies in the bottom (top) of \(E\) when a translate of it contains the southwesternmost (northeasternmost) cell of \(E\); write \(W_-\) and \(W_+=W_-+v\) for the two copies.  The pair is a \emph{legal mark} when the following hold \cite[Hyps.~3.8 and~3.22]{McNamara2009Classification}.
+We use the composition of McNamara and van Willigenburg \cite[Def.~3.11]{McNamara2009Classification} in its cell form, as in \cite{Shields2026SkewGluing}.  Let \(E\) be connected.  A connected subdiagram \(W\) lies in the bottom (top) of \(E\) when a translate of it contains the southwesternmost (northeasternmost) cell of \(E\); write \(W_-\) and \(W_+=W_-+v\) for the two copies.  The pair is a \emph{legal mark} when the following hold \cite[Hyps.~3.8 and~3.22]{McNamara2009Classification}.
 \begin{enumerate}
 \item[(I)] No strictly larger skew diagram containing \(W_-\), on the same contents, lies in the top and bottom of \(E\).
 \item[(II)] Some content strictly between the copies meets neither.
@@ -323,7 +323,7 @@ For a chart of period \(q\), \Cref{lem:copies}(iii) gives the cost \((N_W,N_E)=(
 The \emph{key} of a proper chart \(F=D\circ_\omega E\) is the pair consisting of \(\omega\) up to rotation and the polynomial \(s_D\in\Lam\).  Write \(K(F)\) for the set of keys of the minimal charts of \(F\).
 \end{definition}
 
-The rotation of a chart is a chart of \(F^*\) \cite[Lem.~3.19(ii)]{McNamara2009Classification}, with the same cost and key, so \(K(F^*)=K(F)\).  The key does not identify the ordinary gauge: when an inner carries two ordinary marks of one width whose displacements differ by \(e\), formula \eqref{eq:offsets} gives \(D\circ_{\omega_a}E=\operatorname{AT}(D)\circ_{\omega_b}E\) with \(\operatorname{AT}(i,j)=(-j,-i)\) \cite{Shields2026Gluing}, and the two charts have the same cost, so both keys lie in \(K(F)\).  Reading every case-(b) chart through its case-(a) partner, with \(s_D\) replaced by \(s_{D^{\mathsf t}}\), leaves every member of a nonrotation class of at most 35 cells with a single key; so the key of any one minimal chart is well defined there.
+The rotation of a chart is a chart of \(F^*\) \cite[Lem.~3.19(ii)]{McNamara2009Classification}, with the same cost and key, so \(K(F^*)=K(F)\).  The key does not identify the ordinary gauge: when an inner carries two ordinary marks of one width whose displacements differ by \(e\), formula \eqref{eq:offsets} gives \(D\circ_{\omega_a}E=\operatorname{AT}(D)\circ_{\omega_b}E\) with \(\operatorname{AT}(i,j)=(-j,-i)\) \cite{Shields2026SkewGluing}, and the two charts have the same cost, so both keys lie in \(K(F)\).  Reading every case-(b) chart through its case-(a) partner, with \(s_D\) replaced by \(s_{D^{\mathsf t}}\), leaves every member of a nonrotation class of at most 35 cells with a single key; so the key of any one minimal chart is well defined there.
 
 \begin{proposition}\label{prop:induction}
 Let \(n\ge1\).  Suppose that \(K(X)\cap K(Y)\ne\varnothing\) for every connected \(X\) with at most \(n\) cells and every \(Y\in[X]\setminus\{X,X^*\}\).  Then the necessity direction of \Cref{conj:mvw} holds for every connected diagram with at most \(n\) cells.
@@ -457,7 +457,7 @@ Within its range, the computation confirms the two statements a general inductio
 \noindent\textbf{Data availability.} The class lists and tables are generated by the scripts referenced below; no other data were used.
 
 \smallskip
-\noindent\textbf{Computational verification.} The proof of \Cref{thm:main} rests on the computation described in \Cref{sec:census,sec:results}, carried out by the algorithms proved in \Cref{thm:census,thm:searches}.  These theorems and their inputs are formalized in Lean~4.  The census algorithm implementation, the Lean source, and scripts used for verification and figures are available at \url{https://github.com/johnnyshields/papers}.
+\noindent\textbf{Computational verification.} The proof of \Cref{thm:main} rests on the computation described in \Cref{sec:census,sec:results}, carried out by the algorithms proved in \Cref{thm:census,thm:searches}.  These theorems and their inputs are formalized in Lean~4, and the census algorithm implementation and the Lean source sit in the same repository as the scripts.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/math}.
 
 \smallskip
 \noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6 Astra, GPT-5.6 Sol) and Anthropic's Claude (Opus 5.5, Opus 5) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
@@ -494,7 +494,7 @@ V.~Reiner, K.~M. Shaw and S.~van Willigenburg,
 Adv. Math. \textbf{216} (2007), no.~1, 118--152,
 DOI: \href{https://doi.org/10.1016/j.aim.2007.05.006}{10.1016/\allowbreak j.aim.2007.05.006}.
 
-\bibitem{Shields2026Gluing}
+\bibitem{Shields2026SkewGluing}
 J.~Shields,
 \emph{Local common-factor gluing and reduction of composition necessity for skew Schur functions},
 preprint, 2026,

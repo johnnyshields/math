@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedFold/Outer.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedFold/Outer.lean`. -/
 import GluingCore.MixedFold.Inner
 
 /-!
 # The outer of the period-`g` root
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Pairs involving mixed charts»
+Formalizes `shields-2026-skew-gluing.tex`, «Pairs involving mixed charts»
 (`prop:gluing-mixed-fold`, `eq:gluing-mixed-inverse`).
 
 The outer `D = mixFoldOuter A g M v α β` is the connected skew diagram of span `M` with bits

@@ -1,0 +1,21 @@
+Title
+-----
+Testing ribbon Schur equivalence with a pinned gap
+
+Keywords
+--------
+ribbon Schur function
+coarsening inventory
+skew-equivalence
+multiplication tensor
+common inner factor
+composition of compositions
+factor reversal
+
+Abstract (Plain)
+----------------
+We give two tests for equality of ribbon Schur functions using coarsening counts with prescribed gap lengths. For ribbons distinct up to translation and reversal, agreement through three parts determines an orientation and a grid of m equal intervals. If the counts agree whenever the grid spacing divides every gap length, the cut columns select at most m−2 further families in total. Each family fixes three off-grid lengths and allows every partition of the remaining weight on the grid. One length stays fixed within each reflection orbit of nonconstant columns. Alternatively, fixing two lengths gives a test with m−1 families per orbit. In the first test, the columns and grid cuts yield a single distinguishing multiset for unequal functions, with logarithmically many parts and discrepancy one or two in absolute value. Agreement gives a common inner factor and recovers the classification by factor reversals.
+
+Abstract (Rich Text)
+--------------------
+We give two tests for equality of ribbon Schur functions using coarsening counts with prescribed gap lengths. For ribbons distinct up to translation and reversal, agreement through three parts determines an orientation and a grid of \(m\) equal intervals. If the counts agree whenever the grid spacing divides every gap length, the cut columns select at most \(m-2\) further families in total. Each family fixes three off-grid lengths and allows every partition of the remaining weight on the grid. One length stays fixed within each reflection orbit of nonconstant columns. Alternatively, fixing two lengths gives a test with \(m-1\) families per orbit. In the first test, the columns and grid cuts yield a single distinguishing multiset for unequal functions, with logarithmically many parts and discrepancy one or two in absolute value. Agreement gives a common inner factor and recovers the classification by factor reversals.

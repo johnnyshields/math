@@ -9,7 +9,7 @@ import Mathlib
 /-!
 # The arithmetic optimization of ratio lists
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:depth`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:depth`
 (`eq:T`, `lem:arithmetic-optimization`).
 
 `arithT e D` is the quantity `T_e(D)` of `eq:T`, and `IsRatioList e D l` says that `l` is a list

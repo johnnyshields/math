@@ -1,0 +1,5 @@
+import SkewRibbonRecognition.Children.SplQ1Specialize
+
+#print axioms SkewRibbonRecognition.Comparison.Q1Sum_map
+#print axioms SkewRibbonRecognition.Comparison.q1Raw_specialize
+#print axioms SkewRibbonRecognition.Comparison.Q1Sum_congr_lt

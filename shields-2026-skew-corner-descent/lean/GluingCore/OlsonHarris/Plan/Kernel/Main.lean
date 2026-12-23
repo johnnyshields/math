@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/Kernel/Main.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/Kernel/Main.lean
 import GluingCore.OlsonHarris.Plan.Kernel.YoungSpace
 
 /-!
 # The kernel of `schur` on the shape space
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): thesis Thm. 5.2.2 (`OlsonHarris2024HopfApplications`): an
 element of the shape space supported on skew diagrams with Schur function zero is a combination of
 the relations `[X] = [X + v]` and `p_ν ⇀ [Z] = [Z] ↼ p_ν`.

@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Lines/Mates.lean`. -/
+`skew-gluing/lean/SkewGluing/Lines/Mates.lean`. -/
 import GluingCore.Lines.ColumnMates
 import GluingCore.MarkLocality
 import GluingCore.CommonFactorGraph
@@ -8,7 +8,7 @@ import GluingCore.OlsonHarris.FiberClique
 /-!
 # Mates of a diagram with a proper line inner
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-lines`), second assertion.
 
 A *line inner* is a marked inner whose diagram is a row or a column (read horizontally).

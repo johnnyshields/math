@@ -17,7 +17,7 @@ namespace SkewClassInflation
 
 open SkewGluing
 
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/RowInner.lean, row-interval interface;
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/RowInner.lean, row-interval interface;
 -- adapted only to the SkewClassInflation namespace.
 /-- The row of cells `(0, j)`, `s ≤ j < e`. -/
 def rowCells (s e : ℤ) : Diagram := (Finset.Ico s e).image fun j => ((0 : ℤ), j)

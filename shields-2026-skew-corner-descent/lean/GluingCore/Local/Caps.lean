@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Local/Caps.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Local/Caps.lean
 import GluingCore.Local.Middle
 
 /-!
 # End caps of a legal mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
 `eq:gluing-caps`, the bits `B_w = 1`, `B_q = 0` of case (d)) and the endpoint conditions used in
 `lem:gluing-local` (3).
 

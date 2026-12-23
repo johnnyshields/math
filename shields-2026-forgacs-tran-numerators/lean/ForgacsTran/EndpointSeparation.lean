@@ -132,7 +132,7 @@ theorem ftNextRoot_le {n : ℕ} {a : Fin n → ℝ} {x₁ : ℝ} {k : Fin n} (hk
   have hmem : a k ∈ (Finset.univ.filter fun k => a k ≠ x₁).image a :=
     Finset.mem_image.2 ⟨k, Finset.mem_filter.2 ⟨Finset.mem_univ k, hk⟩, rfl⟩
   have hne : ((Finset.univ.filter fun k => a k ≠ x₁).image a).Nonempty := ⟨a k, hmem⟩
-  rw [ftNextRoot, dif_pos hne]
+  rw [ftNextRoot, dite_eq_left hne]
   exact Finset.min'_le _ _ hmem
 
 /-- `x_1` sits strictly below the next zero.  This is where `hmin` is spent: the
@@ -140,13 +140,13 @@ smallest zero is `x_1`, so anything different from it is larger. -/
 theorem lt_ftNextRoot {n : ℕ} {a : Fin n → ℝ} {x₁ : ℝ} (hmin : ∀ k, x₁ ≤ a k) :
     x₁ < ftNextRoot a x₁ := by
   by_cases hne : ((Finset.univ.filter fun k => a k ≠ x₁).image a).Nonempty
-  · rw [ftNextRoot, dif_pos hne]
+  · rw [ftNextRoot, dite_eq_left hne]
     obtain ⟨k, hk, hka⟩ := Finset.mem_image.1 (Finset.min'_mem _ hne)
     have h1 : a k ≠ x₁ := (Finset.mem_filter.1 hk).2
     have h2 : x₁ ≤ a k := hmin k
     rw [← hka]
     exact lt_of_le_of_ne h2 (Ne.symm h1)
-  · rw [ftNextRoot, dif_neg hne]; linarith
+  · rw [ftNextRoot, dite_eq_right hne]; linarith
 
 /-- The separating radius: the midpoint of `x_1` and the next zero. -/
 noncomputable def ftSepRadius {n : ℕ} (a : Fin n → ℝ) (x₁ : ℝ) : ℝ :=
@@ -224,7 +224,7 @@ theorem ftSepFloor_le_norm_eval {n : ℕ} {c : ℝ} {a : Fin n → ℝ} {x₁ : 
   calc ftSepGap a x₁ ^ n
       = ∏ _k : Fin n, ftSepGap a x₁ := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
     _ ≤ ∏ k : Fin n, ‖((a k : ℝ) : ℂ) - t‖ :=
-        Finset.prod_le_prod (fun k _ => (ftSepGap_pos hmin).le)
+        Finset.prod_le_prod₀ (fun k _ => (ftSepGap_pos hmin).le)
           (fun k _ => ftSepGap_le_dist ha hmin k ht)
 
 /-- The window on the spectral parameter over which the circle stays clear: half
@@ -428,7 +428,7 @@ theorem card_rootsIn_ftRootPoly {n : ℕ} {c : ℝ} {a : Fin n → ℝ} {x₁ : 
     rw [Multiset.count_replicate_self]
   have hfil : Multiset.count ((x₁ : ℝ) : ℂ) M
       = Multiset.count ((x₁ : ℝ) : ℂ) (ftRootPoly c a).roots := by
-    rw [hM, Shields.rootsIn, Multiset.count_filter, if_pos]
+    rw [hM, Shields.rootsIn, Multiset.count_filter, ite_eq_left]
     simpa [Complex.dist_eq, sub_zero, Complex.norm_real, Real.norm_eq_abs,
       abs_of_pos hx₁] using hR
   rw [← hcount, hfil, Polynomial.count_roots, hmult]
@@ -514,7 +514,7 @@ theorem simple_and_complete_of_count {P : Polynomial ℂ} (hP : P ≠ 0) {R : �
   refine ⟨fun w hw hderiv => ?_, fun w hwR hw0 => ?_⟩
   · have hcnt : Multiset.count w P.roots = 1 := by
       have hfil : Multiset.count w M = Multiset.count w P.roots := by
-        rw [hMdef, Shields.rootsIn, Multiset.count_filter, if_pos]
+        rw [hMdef, Shields.rootsIn, Multiset.count_filter, ite_eq_left]
         simpa [Complex.dist_eq, sub_zero] using (hT w hw).2
       rw [← hfil]; exact hTone w hw
     rw [Polynomial.count_roots] at hcnt
@@ -611,7 +611,7 @@ theorem norm_eval_ftRootPoly_le {n : ℕ} {c : ℝ} {a : Fin n → ℝ} {x₁ : 
     ‖(ftRootPoly c a).eval t‖ ≤ ftUpperCeil c a x₁ := by
   rw [eval_ftRootPoly, norm_mul, Complex.norm_real, Real.norm_eq_abs, norm_prod, ftUpperCeil]
   refine mul_le_mul_of_nonneg_left ?_ (abs_nonneg c)
-  refine Finset.prod_le_prod (fun k _ => norm_nonneg _) fun k _ => ?_
+  refine Finset.prod_le_prod₀ (fun k _ => norm_nonneg _) fun k _ => ?_
   calc ‖((a k : ℝ) : ℂ) - t‖ ≤ ‖((a k : ℝ) : ℂ)‖ + ‖t‖ := norm_sub_le _ _
     _ = a k + ftUpperRadius x₁ := by
         rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos (ha k), ht]
@@ -828,7 +828,7 @@ theorem card_diskRoots_eq_card_rootsIn {P : Polynomial ℂ} (hP : P ≠ 0) {R : 
     by_cases hw : w ∈ M
     · obtain ⟨hw0, hwR⟩ := (hmemM w).1 hw
       have hcnt : Multiset.count w M = Multiset.count w P.roots := by
-        rw [hMdef, Shields.rootsIn, Multiset.count_filter, if_pos]
+        rw [hMdef, Shields.rootsIn, Multiset.count_filter, ite_eq_left]
         simpa [Complex.dist_eq, sub_zero] using hwR
       rw [hcnt, Polynomial.count_roots]
       by_contra hgt

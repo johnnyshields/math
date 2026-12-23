@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedFold/Classes.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedFold/Classes.lean`. -/
 import GluingCore.MixedPairs
 
 /-!
 # Period words on one gcd class, with a general hole pattern
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Pairs involving mixed charts»
+Formalizes `shields-2026-skew-gluing.tex`, «Pairs involving mixed charts»
 (`prop:gluing-mixed-fold`), as the application of `lem:gluing-periods` (i)–(iii) to the words of
 two case-(d) charts, one gcd class at a time.
 

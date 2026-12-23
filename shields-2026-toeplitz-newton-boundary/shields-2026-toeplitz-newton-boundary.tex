@@ -1,0 +1,2832 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{longtable}
+\usepackage{pgfplots}
+% compat is version-pinned deliberately: without it pgfplots warns and may change
+% default axis behavior between installations.
+\pgfplotsset{compat=1.18}
+% Figure colors.  Three separated levels: data darkest, the highlighted series
+% mid, guides and annotation lightest.  Each hue is pinned to its level, so the
+% three survive a grayscale conversion 0.15 apart in luminance, and a reader
+% with a color vision deficiency keeps full discrimination from lightness
+% alone.  Color carries no information by itself here: every series is also set
+% apart by line style and marker.
+\definecolor{cblue}{RGB}{0,79,170}
+\definecolor{cred}{RGB}{214,85,11}
+\definecolor{cgreen}{RGB}{101,174,171}
+% Monochrome fallback, for a journal that asks for grayscale figures.  These
+% levels are chosen for separation, not obtained by converting the colors
+% above: a direct conversion puts cgreen within three points of cred, and the
+% two stop being distinguishable.
+%   \definecolor{cblue}{gray}{0.13}
+%   \definecolor{cred}{gray}{0.42}
+%   \definecolor{cgreen}{gray}{0.58}
+
+\usepackage{microtype}
+% Keep protrusion but disable font expansion: microtype's automatic expansion
+% aborts on the scaled Euler-Fraktur/script math fonts (\mathfrak, \mathscr) at
+% script sizes on some TeX installations ("pdfTeX error: auto expansion is only
+% possible with scalable fonts"). Disabling expansion keeps the build portable.
+\microtypesetup{expansion=false}
+% With expansion off a few lines that it had absorbed become overfull; a little
+% emergency stretch takes them up without altering any prose.
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Newton faces and boundary degenerations of exterior Toeplitz spectra},
+  pdfauthor={Johnny Shields}
+}
+\pdfinfo{ /ORCID (https://orcid.org/0009-0004-3882-4571) }
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Res}{\operatorname*{Res}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\what}{\widehat}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Xfrak}{\mathfrak X}
+\newcommand{\Rfrak}{\mathfrak R}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+\begin{document}
+
+\title[Newton faces and exterior Toeplitz spectra]{Newton faces and boundary degenerations\\ of exterior Toeplitz spectra}
+
+\author{Johnny Shields}
+\thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
+\hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
+\hspace*{\parindent}This work is archived at \href{https://doi.org/10.5281/zenodo.21925554}{doi:10.5281/zenodo.21925554}.}
+\date{August 14, 2026}
+\subjclass[2020]{Primary 41A60; Secondary 15B48, 26C10, 30D30}
+\keywords{P\'olya-frequency sequences, Toeplitz determinants, Newton polyhedron, Mittag-Leffler functions, arcsine law, sinc profile, Laguerre--P\'olya class}
+
+\begin{abstract}
+The parameter zeros of the staircase Toeplitz determinants of an exterior pencil over a normalized Schoenberg--Edrei symbol accumulate on a band with microscopic laws fixed by the reflected symbol's dominant pole packets.  This paper determines those laws at the finite-packet boundaries of the meromorphic class: each limit is named by the collapsing packet's Newton polyhedron, or, at the M\"obius stratum, by the first strict Toeplitz defect.  At fixed exterior rank \(k\), let one isolated packet collapse at a finite point in a finite-dimensional analytic family, along a fixed-power admissible scaling that holds the whole packet on the coefficient scale.  The local limit is the contour profile \(\mathcal J_k\) of the pair the scaling selects, read from the orders to which the packet's coefficients vanish along it, and every exposed face is realized by its own monomial scaling.  The named strata are the sinc profile, the Mittag-Leffler profiles \(\Gamma(m)E_{m,m}\), and the coalescence profiles, faces of one polyhedron rather than unrelated universality classes.  The classification is complete at principal order along the paths carrying a fixed-power profile; structural hook atoms and what a vanishing profile leaves at lower order lie outside it.  The M\"obius symbols \((1+\alpha z)/(1-\beta z)\) are the unique two-sided stratum whose rank-one limiting zero measure is a point mass.  Unfolding a crossed pair of factors off it produces Chebyshev arrays, an arcsine band of width \(p_+-p_-\sim4\sqrt{\mathfrak d}\) in the first strict Toeplitz defect \(\mathfrak d\), and two sinc edges; the exponent \(1/2\) is rigid along regular transverse rank-one approaches.
+\end{abstract}
+
+\maketitle
+
+Throughout, \(\sinc z=\sin z/z\) with \(\sinc0=1\); the edge limits below are this
+elementary scalar profile, not the determinantal sine kernel of random-matrix theory.  Products and multisets of Schoenberg--Edrei parameters are understood with multiplicity.
+
+\section{Introduction}\label{sec:introduction}
+
+The Schoenberg--Edrei theorem classifies the generating functions of one-sided P\'olya-frequency sequences~\cite[Eq.~(7) and Thm.~1]{Aissen1952GeneratingFunctions},~\cite[Thm.~A]{Edrei1952GeneratingFunctions},~\cite[\S4]{Edrei1953ProofConjecture}: after normalization they are precisely
+\begin{equation}\label{eq:intro-SE}
+ D(z)=e^{\gamma z}
+ \frac{\prod_{i\ge1}(1+\alpha_i z)}
+      {\prod_{j\ge1}(1-\beta_j z)},
+ \qquad
+ \alpha_i,\beta_j,\gamma\ge0,
+ \qquad
+ \sum_i\alpha_i+\sum_j\beta_j<\infty.
+\end{equation}
+Such symbols lie simultaneously in total positivity, symmetric-function theory, meromorphic function theory, and Toeplitz spectral analysis~\cite{Karlin1968TotalPositivity,Macdonald1995SymmetricFunctions,Pinkus2010TotallyPositive}.  We study a parameter pencil built from the reflected symbol
+
+\begin{equation}\label{eq:intro-f}
+ f(t)=D(-t)
+ =e^{-\gamma t}
+ \frac{\prod_i(1-\alpha_i t)}
+      {\prod_j(1+\beta_j t)}
+\end{equation}
+and, for a spectral parameter \(p\in(0,1)\), its reciprocal coefficients
+\begin{equation}\label{eq:intro-pencil}
+ F_p(t)=\frac1{1-p+pf(t)}=\sum_{n\ge0}B_n(p)t^n.
+\end{equation}
+For \(n\ge k\ge1\) form the staircase Toeplitz determinant
+\begin{equation}\label{eq:intro-staircase}
+ \cD_{n,k}(p)=\det[B_{n-i+j}(p)]_{i,j=1}^{k}.
+\end{equation}
+Its first exterior level is the coefficient polynomial \(B_n=\cD_{n,1}\).
+
+
+The companion classification preprint~\cite{Shields2026EdreiSpectralClassification} determines the macroscopic spectrum at fixed odd rank \(k\): on the generic bi-infinite stratum the zeros of \(\cD_{n,k}(\,\cdot\,)\) accumulate on a compact band \([p_{k,-},p_{k,+}]\Subset(0,1)\) with positive analytic density and inverse-square-root ends, and the microscopic law at either end is \(\sinc\).  This paper determines what replaces that law at the finite-packet boundaries of the class, where the dominant packet of poles of the reflected symbol degenerates with the degree.  Each degeneration treated here is a local problem in one packet of zeros of the pencil denominator \(H_p\), and each has the same shape: an analytic family of symbols, a scaling of the family with \(n\), and a limiting profile whose zeros are the limits of the zeros of the finite arrays.
+
+A packet of finitely many poles collapsing at a nonzero point is classified here completely at principal order, by the Newton polyhedron of the collapsing packet.  Two analytic boundaries of the class break that hypothesis, and the two are not alike.  At the M\"obius stratum the packet stays finite but the band has already collapsed to a point, so there is no edge to magnify until the symbol is unfolded; that exit is worked out below.  In the other a denominator pole escapes to infinity and the packet ceases to be finite at all; that exit is the subject of the companion preprint~\cite{Shields2026HardEdgeEdrei}.  Figure~\ref{fig:stratum-map} maps the two treated here and the local laws they produce.
+
+\subsection{Newton faces}\label{subsec:intro-newton}
+
+Let a finite packet of \(r\) poles of the reflected symbol collapse at a nonzero point \(\tau\) as a parameter \(\mathbf u\in\C^d\) tends to \(\mathbf0\).  Weierstrass preparation turns the packet into a monic degree-\(r\) polynomial in the local coordinate, and the coefficients of that polynomial carry a Newton polyhedron in \((\text{degree},\text{parameter weights})\).  A scaling \(u_\ell=\lambda_\ell n^{-\mu_\ell}\) that holds the whole packet on the coefficient scale selects one exposed face, provided no least-weight contribution cancels on the stratum it runs in.  A scaling carrying a further term of its expansion selects instead the pair recorded by the orders to which the coefficients vanish along it, which agrees with that face when no cancellation occurs and otherwise need not lie on the polyhedron at all.  Theorem~\ref{thm:Newton-face} identifies the rank-\(k\) limit with the profile \(\mathcal J_k\) of the selected pair whenever the scaling is fixed-power admissible, and identifies the pairs that occur.  The list is complete at principal order for the regime it covers, and Remark~\ref{rem:Newton-scope} states what that regime excludes.  Every limit here is taken at fixed exterior rank.  If the rank grows with the degree, no bounded set of packet roots dominates the exterior determinant, and a collective background can modify or replace the finite-face profile.
+
+Three strata carry names.  A transverse face \(z^m+\kappa\lambda\) gives the Mittag-Leffler profile \(\Gamma(m)E_{m,m}\), whose \(m=2\) case is \(\sinc\); its zeros are simple and positive (Theorem~\ref{thm:ML-spectrum}), and obey an exponentially accurate spacing law~\cite[Thms.~2.1.4 and~3.1.1]{PopovSedletskii2013Distribution} inherited from the dominant conjugate pair of \(m\)th roots of unity, which Theorem~\ref{thm:repeated-factor} reads off a repeated extremal factor.  A face that splits into distinct real factors gives the coalescence profile \(\cE_{\mathbf s}\) (Theorem~\ref{thm:coalescence}), and the two-factor case interpolates exactly between the quadratic Mittag-Leffler point and separated sinc zeros (Corollary~\ref{cor:two-factor-crossover}).  The three are faces of one polyhedron (Corollary~\ref{cor:Newton-strata}), not unrelated universality classes.
+
+\subsection{The M\"obius stratum and the point-to-band opening}\label{subsec:intro-mobius}
+
+The M\"obius symbols are the unique two-sided stratum on which the rank-one staircase polynomials collapse to a pure power and the limiting measure is a point mass (Theorem~\ref{thm:mobius-rigidity}).  The first strict Toeplitz defect is the normalized determinant \(\mathfrak d=(d_2^2-d_1d_3)/d_1^4\) of \eqref{eq:mobius-defect}, which vanishes exactly there.  Unfolding a crossed pair of factors gives an explicit Chebyshev array, whose two edges resolve to the same sinc profile (Corollary~\ref{cor:Cheb-sinc}); the general transverse approach gives the same arcsine limit with the same square-root width law (Theorem~\ref{thm:square-root-opening}), and the exponent cannot be changed along regular transverse rank-one approaches (Remark~\ref{rem:mobius-rigidity}).
+
+\subsection{Escaping the meromorphic class}\label{subsec:intro-entire}
+
+Removing the denominator sends the meromorphic theory to the entire one of the preprint~\cite{Shields2026ExteriorSincHierarchies}, where the lower edge is at the origin.  Carrying a single pole \(1/\eps\) off to infinity with \(n\) closes the lower edge, and the packet ceases to be finite in the process: the saddle index \(a(\eps_n^{-1})\) of \eqref{eq:ar-growth} counts the poles competing with the escaping one, and once that index is comparable with \(n\) no fixed-degree selected pair describes the packet.  Section~\ref{sec:beyond-finite-packets} fixes the index and states the three regimes it separates.  All three profiles are settled in the preprint~\cite{Shields2026HardEdgeEdrei}, at exterior rank one and for every symbol with a zero and unbounded index: the middle one is an infinite tangent packet at noninteger \(\Lambda^{-1}\), the \(o(n)\) regime is \(\sinc\) jointly in \(n\) and \(\eps_n\), and beyond \(\Lambda=1\) two powers survive.  What is not class-wide is the scale each profile sits on, and the threshold \(\Lambda=1\).
+
+\subsection{Relation to neighboring work}\label{subsec:intro-relation}
+
+Real-rootedness of the rank-one arrays is known in greater generality: Br\"and\'en and Leite~\cite[Thm.~4.4]{Branden2026TotallyNonnegative} prove real-rootedness, confinement and interlacing for the polynomials generated by \(1/(1-t(g(x)-g(0)))\) whenever \(g\) is of the form \eqref{eq:intro-SE}, and their Theorem~4.5 settles a problem of Forg\'acs and Tran~\cite[Problem~13]{Forgacs2016RationalGenerating},~\cite{Forgacs2017RationalDenominator}.  Those results are macroscopic and rank-one; what is at stake here is the scale \(n^{-1}\) at a boundary point and at every fixed odd rank.  In the notation of~\cite{Forgacs2016RationalGenerating,Forgacs2017RationalDenominator} the pencil denominator is their \(D_{n,r}\) or \(P\), and \(P_{n,k}\) plays the role of their \(P_m\), \(H_m\).
+
+Limiting spectra of banded and rational Toeplitz matrices are described by equal-modulus loci~\cite[Thm.~1]{Schmidt1960LaurentPolynomial}, by an explicit limiting density~\cite[Thm.~11.16]{Bottcher2005SpectralBanded}, and by equilibrium problems~\cite{Delvaux2010RationalToeplitz,Duits2008BandedToeplitz}; the limit taken here is in the degree \(n\) of a staircase minor of the reciprocal pencil, with the spectral parameter \(p\) as the argument, so it is a different limit and no Szeg\H{o}-type asymptotic is used.  Asymptotics uniform across a merging pair of symbol singularities are known for genuine Toeplitz determinants: at two Fisher--Hartwig singularities approaching each other on the unit circle the transition is governed by a Painlev\'e~V function~\cite[Thm.~1.8]{Claeys2015ToeplitzDeterminants}.  The singularities merging here are poles of the reflected symbol, enclosed by the contour rather than lying on it, the determinant stays \(k\times k\) instead of growing with \(n\), and what is described is the zero set in \(p\) rather than the value of the determinant.
+
+Determining a principal asymptotic term from the Newton polyhedron of a local expansion is Varchenko's method for oscillating integrals~\cite[\S0.4]{Varchenko1976NewtonPolyhedra}, where a nondegeneracy condition on the face polynomials makes the diagram bound the oscillation index, with equality beyond distance one.  The face is selected here by the scaling exponents rather than by the distance from the diagram to the origin, so one analytic family exposes different faces along different scalings, and what the face determines is the profile itself rather than an exponent.  The determinantal step is Andr\'eief's identity~\cite{Andreief1886Relation,Forrester2019Andreief}, and the squared Vandermonde it produces is what makes every collision internal to a selected packet removable.
+
+\subsection{Organization}\label{subsec:intro-organization}
+
+Section~\ref{sec:prelim} fixes notation and restates, without proof, the facts from the companion classification preprint~\cite{Shields2026EdreiSpectralClassification} and from the reconstruction preprint~\cite{Shields2026ZeroReconstructionEdrei} that the arguments below consume.  Section~\ref{sec:profiles} states the Newton-face theorem and its named strata at arbitrary fixed exterior rank \(1\le k\le r\), and Section~\ref{sec:mobius-opening} treats the M\"obius opening, which is rank-one throughout; the higher odd-rank analogue of that boundary is open.  Section~\ref{sec:beyond-finite-packets} says where the finite-packet hypotheses fail, at an escaping pole and at a rank growing with the degree, and separates in each case what the companion preprints settle from what stays open.  Section~\ref{sec:conclusion} collects the Newton-geometric reading of the whole.  Appendix~\ref{app:Newton-proof} proves the Newton-face theorem, both the asymptotic expansion and the exhaustiveness of the selected-pair list at principal order along a fixed-power admissible scaling.
+
+\begin{figure}[htbp]
+\centering
+% Layout: three columns, the Newton pair at a 3.5cm pitch and the M\"obius branch a
+% further 5cm right of kC, so the two branches read as separate groups and the Newton
+% column kN stays the midpoint of kB and kC.  The top
+% node sits at kT, the horizontal midpoint of the drawn extent, so it is centered over
+% the figure rather than over either branch.  Rows are top-aligned, 0.9cm of clear
+% space between one row and the next, and each box is only as tall as its own text, so
+% a two-line box hugs its text; each row is therefore hung off the tallest box of the
+% row above.  Both branch arrows leave the top node's bottom edge to either side of
+% center and land inboard of the target's top edge, since aiming at the center would
+% clip them to a top corner.  Each edge label is set at the midpoint of its own arrow
+% and drawn after it, so the white fill masks the segment it sits on.
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  top/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,font=\footnotesize},
+  bx/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,font=\footnotesize,text width=3.1cm},
+  st/.style={draw,fill=cgreen!18,rounded corners=2pt,align=center,inner sep=3pt,font=\footnotesize,text width=2.5cm},
+  op/.style={font=\scriptsize,fill=white,inner sep=1.5pt,align=center},
+  ar/.style={->,>=stealth,thin},
+  rw/.style={anchor=north},
+]
+  \coordinate (kB) at (-1.5,0);  \coordinate (kC) at (2.0,0);
+  \coordinate (kN) at (0.25,0);  \coordinate (kA) at (7.0,0);
+  \coordinate (kT) at (2.9,0);
+
+  \node[top,rw] (B) at (kT) {rank-\(k\) band \([p_{k,-},p_{k,+}]\Subset(0,1)\)\\ positive density, two sinc edges};
+
+  \coordinate (r1) at ([yshift=-9mm]B.south);
+  \node[bx,rw] (MO) at (kA |- r1) {M\"obius point mass\\ \(\mathfrak d=0\)\\ (rank one)};
+  \node[bx,rw] (NF) at (kN |- r1) {exposed Newton face\\ \(j+\langle\boldsymbol\mu,\boldsymbol\kappa\rangle=r\)};
+
+  \coordinate (r2) at ([yshift=-9mm]MO.south);
+  \node[st,rw] (CH) at (kA |- r2) {Chebyshev arrays\\ \(Q_n\propto U_{n-1}\)};
+  \node[st,rw] (ML) at (kB |- r2) {\(\Gamma(m)E_{m,m}\)\\ transverse face\\ \(z^m+\kappa\lambda\)};
+  \node[st,rw] (CO) at (kC |- r2) {\(\cE_{\mathbf s}\)\\ split face};
+
+  \coordinate (r3) at ([yshift=-9mm]CH.south);
+  \node[st,rw] (AR) at (kA |- r3) {arcsine band\\ \(p_+-p_-\sim4\sqrt{\mathfrak d}\)};
+  \node[st,rw] (SI) at (kB |- r3) {\(\sinc\)\\ \(m=2\)};
+
+  \draw[ar] ([xshift=-6mm]B.south) -- ([xshift=6mm]NF.north)  node[op,pos=0.5] {scale one packet};
+  \draw[ar] ([xshift=6mm]B.south)  -- ([xshift=-9mm]MO.north) node[op,pos=0.5] {\(\mathfrak d\downarrow0\)};
+  \draw[ar] (MO) -- (CH)                                         node[op,pos=0.5] {unfold};
+  \draw[ar] (NF) -- (ML);
+  \draw[ar] (NF) -- (CO);
+  \draw[ar] (CH) -- (AR);
+  \draw[ar] (ML) -- (SI);
+\end{tikzpicture}
+\caption{The two finite-packet degenerations of the rank-\(k\) band treated here and the local laws they produce.  Shaded boxes are limiting profiles.  The Newton branch is Section~\ref{sec:profiles} and the M\"obius branch Section~\ref{sec:mobius-opening}.  A third degeneration carries a denominator pole off to infinity, so that the packet ceases to be finite; it lies outside Theorem~\ref{thm:Newton-face} and is the subject of the preprint~\cite{Shields2026HardEdgeEdrei}, with \S\ref{sec:beyond-finite-packets} recording where it begins.  The top node is a theorem at fixed odd rank; the Newton branch holds at arbitrary fixed \(k\), and the M\"obius branch is a rank-one theorem.}
+\label{fig:stratum-map}
+\end{figure}
+
+\section{Symbols, pencils, and inherited facts}\label{sec:prelim}
+
+This section fixes the objects used throughout and restates the results of the companion preprints that the boundary analysis consumes; Appendix~\ref{app:notation} indexes the recurring symbols with their defining sites.  Nothing here is proved; each statement is quoted in the form in which it is proved in the preprint.  Theorems~\ref{thm:sturm}, \ref{thm:first-staircase}, \ref{thm:mobius-rigidity} and~\ref{thm:riesz}, Corollary~\ref{cor:phase-density}, Lemmas~\ref{lem:pick-rigidity}, \ref{lem:circular-rigidity} and~\ref{lem:radial-rank}, and Propositions~\ref{prop:app-atomic-masses} and~\ref{prop:app-L1-rational} are, in that order, \cite[Thm.~5.2, Thm.~5.4, Thm.~3.6, Thm.~8.2, Cor.~8.4, Lem.~7.1, Lem.~7.2, Lem.~7.3, Prop.~B.14, Prop.~B.15]{Shields2026EdreiSpectralClassification}; Corollary~\ref{cor:variance-defect} is \cite[Cor.~3.4]{Shields2026ZeroReconstructionEdrei}.  The unnumbered facts quoted below carry their own citations.  Of the imported statements, Theorems~\ref{thm:sturm} and~\ref{thm:first-staircase} carry the real-rootedness the local limits are read against, Theorem~\ref{thm:riesz} and Corollary~\ref{cor:phase-density} carry the band and the phase law used in \S\ref{sec:mobius-opening}, and Corollary~\ref{cor:variance-defect} carries the variance identity behind \eqref{eq:width-defect}; the remainder fixes the geometry of the strata and is consumed by the proofs of \S\ref{sec:mobius-opening}.
+
+\subsection{Normalized symbols and staircase arrays}\label{subsec:prelim-symbols}
+
+Write
+\begin{equation}\label{eq:SE-symbol}
+ D(z)=e^{\gamma z}\frac{A_+(z)}{C_+(z)}
+ =e^{\gamma z}\frac{\prod_i(1+\alpha_i z)}{\prod_j(1-\beta_j z)}
+ =\sum_{n\ge0}d_nz^n,
+\end{equation}
+where \(d_0=1\), and set
+\begin{equation}\label{eq:fAC}
+ f(t)=D(-t)=\frac{A(t)}{C(t)},
+ \qquad
+ A(t)=e^{-\gamma t}\prod_i(1-\alpha_i t),
+ \qquad
+ C(t)=\prod_j(1+\beta_jt).
+\end{equation}
+Then
+\begin{equation}\label{eq:Hp}
+ F_p(t)=\frac{C(t)}{H_p(t)},
+ \qquad
+ H_p(t)=(1-p)C(t)+pA(t).
+\end{equation}
+The poles of \(f\) are removable zeros of \(F_p\); all coefficient asymptotics are controlled by zeros of \(H_p\).
+
+Let \(a\) and \(b\) be the numbers of parameters \(\alpha_i\) and \(\beta_j\), counted with multiplicity, each possibly infinite.  Call \(D\) \emph{two-sided} if \(a\ge1\) and \(b\ge1\).  With the rectangular Toeplitz minors
+\[
+ \Delta_{n,k}=\det[d_{k+j-i}]_{i,j=0}^{n-1},
+ \qquad
+ \Delta_{k,n}=\det[d_{n+j-i}]_{i,j=0}^{k-1},
+\]
+rank \(k\) \emph{survives at degree \(n\)} if \(\Delta_{n,k}>0\) and \(\Delta_{k,n}>0\); by the preprint~\cite{Shields2026EdreiSpectralClassification} this is exactly the condition making \(P_{n,k}\) of degree \(n-k\) with all its zeros simple and in \((0,1)\) for odd \(k\), and both minors are positive for every \(n,k\ge1\) when \(D\) is nonrational.  The hierarchy \emph{survives} at rank \(k\) if this holds for every \(n\ge k\), and the \emph{full odd hierarchy survives} if it holds for every odd \(k\).  The \emph{generic bi-infinite simple-factor stratum} consists of the symbols with \(a=b=\infty\), all \(\alpha_i\) distinct, all \(\beta_j\) distinct, and both rank-\(k\) extremal collisions simple; it is abbreviated to the generic bi-infinite stratum where the rank is fixed.
+
+Extend \(d_n=0\) for \(n<0\) and define
+\begin{equation}\label{eq:candD}
+ c_0(p)=1,
+ \qquad
+ c_m(p)=pd_m\quad(m\ge1),
+ \qquad
+ \cD_{n,k}(p)=\det[c_{k+j-i}(p)]_{i,j=0}^{n-1}.
+\end{equation}
+Dual Jacobi--Trudi~\cite[Ch.~I, Eqs.~(3.4)--(3.5)]{Macdonald1995SymmetricFunctions} gives
+\begin{equation}\label{eq:dualJT-main}
+ \cD_{n,k}(p)=\det[B_{n-i+j}(p)]_{i,j=1}^{k}.
+\end{equation}
+Set
+\begin{equation}\label{eq:Pnk}
+ P_{n,k}(p)=\frac{\cD_{n,k}(p)}{p^k}
+\end{equation}
+for every \(n\ge k\).  The division is exact on every stratum: every entry of \eqref{eq:dualJT-main} has index at least \(n-k+1\ge1\), and \(B_m\) is divisible by \(p\) for \(m\ge1\) because \(f(0)=1\) makes \(F_p=1/(1-p(1-f))\) in \eqref{eq:intro-pencil} a power series in \(p(1-f)\) with \(1-f\) vanishing at the origin.  Hence \(P_{n,k}\) is defined also where \(\cD_{n,k}\equiv0\), being there the zero polynomial.
+
+Put \(h=1-f\).  Near the origin, let \(\chi_1(w)\) be the principal inverse of \(h\) and order the remaining analytic continuation values by modulus.  For every surviving odd rank define
+\[
+ \Xfrak_k(w)=\prod_{\nu=1}^{k}\chi_\nu(w).
+\]
+The modulus-selected product is single-valued through all collisions internal to the selected cluster.
+
+The zeros of \(P_{n,k}\), listed in decreasing order, are written \(\rho_{n,j}^{(k)}\), and \(\rho_{n,j}\) at rank one.  The zeros of \(f\) on the positive axis are \(x_i=\alpha_i^{-1}\) and its poles on the negative axis are \(-y_j=-\beta_j^{-1}\), both listed in increasing modulus.  For a rational symbol, \(R=\max(a,b)\) and \(\what\cD_{n,k}\) denotes the residual factor of \(\cD_{n,k}\) left after the structural zeros at \(0\) and \(1\), of multiplicities \(\delta_0(n,k)\) and \(\delta_1(n,k)\), are divided out.
+
+Set
+\begin{equation}\label{eq:hchi}
+ h(t)=1-f(t)=d_1t+O(t^2),
+ \qquad
+ h(\chi(w))=w,
+ \qquad
+ \chi(w)=\frac{w}{d_1}+O(w^2).
+\end{equation}
+
+\subsection{Finite arrays}\label{subsec:prelim-sturm}
+
+Let \(S_n\) be the nilpotent lower shift and put
+\[
+ T_{n,k}=[d_{k+j-i}]_{i,j=0}^{n-1}.
+\]
+Then
+\begin{equation}\label{eq:pencil-matrix}
+ [c_{k+j-i}(p)]_{i,j=0}^{n-1}=pT_{n,k}+(1-p)S_n^k.
+\end{equation}
+A rectangular Toeplitz block is \emph{strict} when the corresponding minor is
+strictly positive, so that all blocks are strict exactly when every rank survives
+at every degree in the sense of \S\ref{subsec:prelim-symbols}.
+
+\begin{theorem}\label{thm:sturm}
+If all rectangular Toeplitz blocks are strict, then for every odd \(k\) the polynomials \(P_{n,k}\), \(n\ge k\), form a strict Sturm array: \(P_{n,k}\) has \(n-k\) simple zeros in \((0,1)\) and consecutive degrees strictly interlace.
+\end{theorem}
+
+At rank one the array is the coefficient polynomial itself, and the normalization used throughout is the following.
+
+\begin{theorem}\label{thm:first-staircase}
+Let \(D\) be two-sided and non-M\"obius.  Then
+\[
+ Q_n(p)=\frac{B_n(p)}{pd_1^n}
+\]
+is monic of degree \(n-1\), has \(n-1\) simple zeros in \((0,1)\), and the sequence \((Q_n)\) is strictly interlacing.
+\end{theorem}
+
+\subsection{Limiting measures}\label{subsec:prelim-measures}
+
+Let \(D\) be two-sided and non-M\"obius with rank one surviving at every degree, so that \(P_{n,1}\) has \(n-1\) simple zeros \(\rho_{n,j}\in(0,1)\) and the structural zeros at \(0\) and \(1\) are already divided out.  The empirical measures
+\[
+ \mu_n=\frac1{n-1}\sum_{j=1}^{n-1}\delta_{\rho_{n,j}}
+\]
+converge weakly to a probability measure \(\mu_f\) on \([0,1]\), and its power sums, moments and moment transform are computed from the local inverse \(\chi\) of \eqref{eq:hchi} in~\cite[Thm.~3.2]{Shields2026ZeroReconstructionEdrei}.
+
+\begin{corollary}\label{cor:variance-defect}
+The limiting variance is
+\begin{equation}\label{eq:variance-defect}
+ \operatorname{Var}(\mu_f)
+ =2\frac{d_2^2-d_1d_3}{d_1^4}.
+\end{equation}
+For a two-sided symbol it vanishes if and only if \(D\) is M\"obius.
+\end{corollary}
+
+The vanishing locus of that variance is a single explicit family.  The \emph{mixed
+second staircase} below is the determinant \(\det(T_{n,2}+qS_n^2)\) of item
+\textup{(ii)}, read as a polynomial in \(q\).
+
+\begin{theorem}[M\"obius rigidity]\label{thm:mobius-rigidity}
+For a two-sided Schoenberg--Edrei symbol the following are equivalent:
+\begin{enumerate}
+\item \(d_2^2-d_1d_3=0\);
+\item \(\det(T_{n,2}+qS_n^2)=0\) for some \(n\ge2\) and some \(q>0\);
+\item the mixed second staircase vanishes identically for every \(n\);
+\item \(D(z)=(1+\alpha z)/(1-\beta z)\) with \(\alpha,\beta>0\).
+\end{enumerate}
+Outside this stratum every mixed second-staircase determinant is strictly positive.
+\end{theorem}
+
+The M\"obius family is also the rank-one end of the rational theory.  For a rational symbol with \(a=b=R\) and \(R\) odd, the terminal staircase collapses onto the single point \(p_*=B_*/(A_*+B_*)\), where \(A_*=\prod_i\alpha_i\) and \(B_*=\prod_j\beta_j\)~\cite[Cor.~B.11]{Shields2026EdreiSpectralClassification}; at \(a=b=R=1\) this is the \(p_*=\beta/(\alpha+\beta)\) of \eqref{eq:mobius-Q}.  The M\"obius symbol therefore has \(R=1\), so no exterior rank \(k\ge3\) survives on the limiting stratum itself, and approach to it at fixed \(k\ge3\) is outside Theorem~\ref{thm:square-root-opening}.
+
+\subsection{Inverse geometry and band endpoints}\label{subsec:prelim-geometry}
+
+\begin{lemma}[Pick--Edrei critical rigidity]\label{lem:pick-rigidity}
+The logarithmic derivative
+\begin{equation}\label{eq:PickR}
+ \mathcal R(z)=-z\frac{f'(z)}{f(z)}
+ =\gamma z-\sum_i\frac{z}{z-x_i}+\sum_j\frac{z}{z+y_j}
+\end{equation}
+maps the upper half-plane into itself.  At every real regular point,
+\begin{equation}\label{eq:Rprime}
+ \mathcal R'(x)
+ =\gamma+\sum_i\frac{x_i}{(x-x_i)^2}
+          +\sum_j\frac{y_j}{(x+y_j)^2}>0.
+\end{equation}
+Consequently every nonzero critical point \(\tau\) of \(f\) with \(0<|f(\tau)|<\infty\) is real and nondegenerate, with at most one such critical point in each interval between consecutive zeros and poles.
+\end{lemma}
+
+\begin{lemma}\label{lem:circular-rigidity}
+Let \(D\) be nonconstant, so that at least one Schoenberg--Edrei factor is present.  Then for every \(r>0\),
+\begin{equation}\label{eq:angular-monotone}
+ \frac{\partial}{\partial\theta}\log|f(re^{i\theta})|>0,
+ \qquad 0<\theta<\pi.
+\end{equation}
+Hence \(\theta\mapsto|f(re^{i\theta})|\) is strictly increasing on \([0,\pi]\) as a map into \([0,\infty]\), and if \(|f(z)|=|f(w)|\) with \(|z|=|w|\), then \(w=z\) or \(w=\overline z\).
+\end{lemma}
+
+For \(q=(1-p)/p>0\) the level equation is \(A(t)+qC(t)=0\), equivalently \(f(t)=-q\), and the radial rank of a real double level point is fixed by the number of zeros or poles inside its modulus circle.
+
+\begin{lemma}\label{lem:radial-rank}
+Let \(\tau\) be a real critical point with \(f(\tau)<0\).
+\begin{enumerate}
+\item If \(\tau>0\) and exactly \(k\) numerator zeros lie in \((0,\tau)\), then the double level point at \(\tau\) occupies modulus ranks \(k\) and \(k+1\).
+\item If \(\tau<0\) and exactly \(k\) denominator poles lie in \((-|\tau|,0)\), then the double level point at \(\tau\) occupies modulus ranks \(k\) and \(k+1\).
+\end{enumerate}
+\end{lemma}
+
+For odd \(k\), suppose \(a\ge k+1\), \(b\ge k+1\), \(x_k<x_{k+1}\) and \(y_k<y_{k+1}\).  Then exactly one critical point of radial rank \(k\) with negative critical value exists on each half-axis, namely \(\tau_{k,+}\in(x_k,x_{k+1})\) and \(\tau_{k,-}\in(-y_{k+1},-y_k)\)~\cite[Lem.~7.8]{Shields2026EdreiSpectralClassification}.  The generic bi-infinite simple-factor stratum satisfies the hypothesis at every odd \(k\).  Define
+\begin{equation}\label{eq:pkpm}
+ p_{k,\pm}=\frac1{1-f(\tau_{k,\pm})}.
+\end{equation}
+
+For complex \(z\) the finite zeros of \(H_z\) are ordered by modulus as \(t_1(z),t_2(z),\ldots\) whenever the ordering is strict; the first \(k\) of them are the selected cluster, and \(\Rfrak_k(z)=\prod_{\nu\le k}t_\nu(z)=\Xfrak_k(1/z)\) is their product.  Define the rank-\(k\) switching set
+
+\begin{equation}\label{eq:Sigma-k}
+ \Sigma_k=\{z:|t_k(z)|=|t_{k+1}(z)|\}.
+\end{equation}
+
+The limit
+\[
+ a_k=\lim_{w\to0}\frac{\Xfrak_k(w)}{w}
+\]
+exists and is nonzero for every odd \(k\)~\cite{Shields2026EdreiSpectralClassification}, and only \(|a_k|\) enters the exterior inverse-root potential
+\begin{equation}\label{eq:Uk}
+ \cU_{f,k}(z)
+ =-\log\left|\frac{\Xfrak_k(1/z)}{a_k}\right|,
+\end{equation}
+which satisfies \(\cU_{f,k}(z)=\log|z|+o(1)\) as \(z\to\infty\).
+
+The selected product is a symmetric function of the modulus-minimal packet, and at least \(k+1\) zeros of \(H_z\) stay finite on the range at issue: for nonrational \(D\) no minimum-modulus \(k\)-cluster escapes to infinity at any \(z\in\C\setminus\{0,1\}\)~\cite[Lem.~7.7]{Shields2026EdreiSpectralClassification}, and for rational \(D\) with \(R>k\) the coefficient of \(t^{k+1}\) in \(H_z\) is \((1-z)\) times the \((k+1)\)st elementary symmetric function of the \(\beta_j\) plus \(z\) times that of the \(\alpha_i\), whose summands are nonnegative because \(k+1\) is even and not both zero because \(R>k\), so it is positive on \((0,1)\).  Since \(H_z(0)=1\) keeps a disk about the origin free of zeros, Rouch\'e's theorem on a circle enclosing \(k+1\) of them makes the first \(k+1\) ordered moduli continuous, so \(\Xfrak_k(1/z)\) is single-valued through every permutation of labels inside the packet and \(\cU_{f,k}\) is well defined and continuous there, across \(\Sigma_k\) included.
+
+\subsection{Riesz measures and the phase law}\label{subsec:prelim-riesz}
+
+\begin{theorem}[Exterior Riesz-measure theorem]\label{thm:riesz}
+Let \(D\) be nonrational and let \(k\) be an odd surviving rank.  If, for \(n>k\),
+\[
+ \mu_{n,k}=\frac1{n-k}\sum_{j=1}^{n-k}\delta_{\rho_{n,j}^{(k)}},
+\]
+then
+\begin{equation}\label{eq:weak-exterior}
+ \mu_{n,k}\Longrightarrow\mu_{f,k}
+ :=\frac1{2\pi}\Delta\cU_{f,k}.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:potential-identity}
+ \cU_{f,k}(z)=\int\log|z-p|\,d\mu_{f,k}(p),
+\end{equation}
+and
+\begin{equation}\label{eq:support-switching}
+ \supp\mu_{f,k}\subset\Sigma_k\cup\{0,1\}\subset[0,1],
+\end{equation}
+with equality to the closure of the active part of \(\Sigma_k\) when \(\min(a,b)\ge k\), the active part being the set of \(z\in\Sigma_k\) across which the two competing \(k\)-subsets exchange dominance.  The endpoint \(0\) carries no mass when \(b\ge k\), and the endpoint \(1\) carries no mass when \(a\ge k\).  On the generic bi-infinite simple-factor stratum the active part is \(\Sigma_k\) less its two endpoints, so its closure is \(\Sigma_k\).
+\end{theorem}
+
+On a real band, let \(\zeta_k(p)\) be the upper-half-plane member of the active pair and let \(\vartheta_k(p)=\arg\zeta_k(p)\).  The jump of the logarithmic derivative across the band gives the phase law.
+
+\begin{corollary}\label{cor:phase-density}
+Suppose the critical points \(\tau_{k,\pm}\) exist and the closure of the active switching set is the interval \([p_{k,-},p_{k,+}]\) they determine through \eqref{eq:pkpm}.  With the orientation \(\vartheta_k(p_{k,+})=0\) and \(\vartheta_k(p_{k,-})=\pi\),
+\begin{equation}\label{eq:phase-law}
+ \mu_{f,k}([p,p_{k,+}])=\frac{\vartheta_k(p)}{\pi},
+ \qquad
+ \mu_{f,k}'(p)=-\frac{\vartheta_k'(p)}{\pi}>0.
+\end{equation}
+For \(z\notin[p_{k,-},p_{k,+}]\), where the selected product is a single branch, the Stieltjes transform is
+\begin{equation}\label{eq:Gk}
+ G_{f,k}(z)
+ :=\int\frac{d\mu_{f,k}(p)}{z-p}
+ =-\frac{d}{dz}\log\Xfrak_k(1/z).
+\end{equation}
+\end{corollary}
+
+\subsection{Rational strata}\label{subsec:prelim-rational}
+
+\begin{proposition}\label{prop:app-atomic-masses}
+For fixed odd \(k<R\),
+\begin{align}
+ \frac{\delta_0(n,k)}{n-k}&\longrightarrow
+ \theta_0=
+ \begin{cases}
+ \dfrac{k-b}{a-b},&a>b,\ k>b,\\
+ 0,&\text{otherwise},
+ \end{cases}
+ \label{eq:app-theta0}\\
+ \frac{\delta_1(n,k)}{n-k}&\longrightarrow
+ \theta_1=
+ \begin{cases}
+ \dfrac{k-a}{b-a},&b>a,\ k>a,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+ \label{eq:app-theta1}
+\end{align}
+The residual mass is
+\[
+ \omega_k=1-\theta_0-\theta_1.
+\]
+Hence the limiting measure is
+\[
+ \mu_{f,k}
+ =\theta_0\delta_0+
+  \omega_k\mu_{f,k}^{\mathrm{cont}}+
+  \theta_1\delta_1,
+\]
+where \(\mu_{f,k}^{\mathrm{cont}}\) is normalized to be a probability measure, so that \(\theta_0+\omega_k+\theta_1=1\).  At terminal rank the limiting measure is \(\delta_0\), \(\delta_1\), or \(\delta_{p_*}\), according to the sign of \(a-b\)~\cite{Shields2026EdreiSpectralClassification}.
+\end{proposition}
+
+\begin{proposition}\label{prop:app-L1-rational}
+Let \(D\) be rational, \(R=\max(a,b)\), and \(k<R\) odd.  With \(\what\rho_{n,1}>\cdots>\what\rho_{n,m_{n,k}}\) the zeros of \(\what\cD_{n,k}\), put, for those \(n\) with \(m_{n,k}>0\),
+\[
+ \nu_{n,k}=\frac1{m_{n,k}}\sum_{j=1}^{m_{n,k}}\delta_{\what\rho_{n,j}}.
+\]
+Then \(\mu_{n,k}\Rightarrow\mu_{f,k}=\frac1{2\pi}\Delta\cU_{f,k}\), and, \(\omega_k>0\) making \(m_{n,k}>0\) for all large \(n\),
+\[
+ \nu_{n,k}\Longrightarrow
+ \mu_{f,k}^{\mathrm{cont}}
+ :=\frac1{\omega_k}\bigl(\mu_{f,k}-\theta_0\delta_0-\theta_1\delta_1\bigr),
+\]
+a probability measure on \([0,1]\).
+\end{proposition}
+
+\section{Finite Newton-face classification of local profiles}\label{sec:profiles}
+
+\subsection{Isolated finite pole packets}\label{subsec:Newton-packets}
+
+The named endpoint functions below are strata of one finite-packet classification.  Let
+\[
+ F(t,\mathbf u)=\frac{\mathcal N(t,\mathbf u)}{\mathcal Q(t,\mathbf u)}
+ =\sum_{m\ge0}c_m(\mathbf u)t^m
+\]
+be analytic in \(\mathbf u=(u_1,\ldots,u_d)\) and meromorphic in \(t\) near \((\tau,\mathbf0)\), where \(\tau\ne0\).  Assume that \(\mathcal Q(\cdot,\mathbf0)\) has an isolated dominant zero of order \(r\) at \(\tau\) and that the numerator does not remove the whole packet.
+
+\subsection{Weierstrass preparation and exposed faces}\label{subsec:Newton-Weierstrass}
+
+With \(t=\tau(1-x)\), Weierstrass preparation gives
+\begin{equation}\label{eq:Weierstrass-packet}
+ \mathcal Q(\tau(1-x),\mathbf u)=U(x,\mathbf u)W(x,\mathbf u),
+ \qquad
+ W=x^r+\sum_{j=0}^{r-1}\sum_{\boldsymbol\kappa\ne0}
+ a_{j,\boldsymbol\kappa}x^j\mathbf u^{\boldsymbol\kappa},
+\end{equation}
+where \(U(0,\mathbf0)\ne0\).  Write
+\[
+ \frac{\mathcal N(\tau(1-x),\mathbf u)}{U(x,\mathbf u)}
+ =\sum_{j,\boldsymbol\kappa}
+ b_{j,\boldsymbol\kappa}x^j\mathbf u^{\boldsymbol\kappa}.
+\]
+Choose a positive weight \(\boldsymbol\mu\) such that
+\[
+ j+\langle\boldsymbol\mu,\boldsymbol\kappa\rangle\ge r
+\]
+for every denominator monomial, with equality for at least one parameter-dependent term.  Define the exposed face polynomials
+\begin{align}
+ P_{\boldsymbol\lambda}(z)
+ &=z^r+\sum_{j+\langle\boldsymbol\mu,\boldsymbol\kappa\rangle=r}
+ a_{j,\boldsymbol\kappa}z^j\boldsymbol\lambda^{\boldsymbol\kappa},
+ \label{eq:Newton-P}\\
+ H_{\boldsymbol\lambda}(z)
+ &=\sum_{j+\langle\boldsymbol\mu,\boldsymbol\kappa\rangle=\nu}
+ b_{j,\boldsymbol\kappa}z^j\boldsymbol\lambda^{\boldsymbol\kappa},
+ \label{eq:Newton-H}
+\end{align}
+where \(\nu\) is the least numerator weight.  Figure~\ref{fig:newton-face} shows the exposed face and the monomials it selects.
+
+\begin{figure}[ht]
+\centering
+% One-parameter slice of the Newton diagram of the prepared denominator
+% \eqref{eq:Weierstrass-packet}: horizontal j is the power of x, vertical kappa
+% the power of u.  Units are uniform, so both level lines have canvas slope
+% arctan(-1/\mu) = -26.57 degrees; the two rotated labels use that angle.
+\begin{tikzpicture}[x=2.2cm,y=2.2cm]
+  \fill[cblue!14] (0,1) -- (2,0) -- (2.8,0) -- (2.8,1.9) -- (0,1.9) -- cycle;
+  \draw[->] (0,0) -- (2.95,0) node[right] {\(j\)};
+  \draw[->] (0,0) -- (0,2.05) node[above] {\(\kappa\)};
+  \foreach \j in {1,2}{\draw (\j,-0.025) -- (\j,0.025);
+    \node[below,scale=0.8] at (\j,-0.03) {\(\j\)};}
+  \draw (-0.025,1) -- (0.025,1);
+  \node[left,scale=0.8] at (-0.03,1) {\(1\)};
+  \node[below left,scale=0.8] at (0,0) {\(0\)};
+  \draw[cblue,thick] (0,1) -- (2,0);
+  \draw[cred,dashed] (0,0.5) -- (1,0);
+  \node[above=1pt,rotate=-26.57,scale=0.85] at (0.70,0.65) {\(j+\mu\kappa=r\)};
+  \node[below=1pt,rotate=-26.57,scale=0.80] at (0.40,0.30) {\(j+\mu\kappa=\nu\)};
+  \fill (2,0) circle (2.3pt);
+  \node[above right,scale=0.85] at (2,0) {\(x^{2}\)};
+  \fill (0,1) circle (2.3pt);
+  \node[above right,scale=0.85] at (0,1) {\(a_{0,1}u\)};
+  \draw[fill=white] (1,1) circle (2.3pt);
+  \node[above right,scale=0.85] at (1,1) {\(a_{1,1}xu\)};
+  \draw (0.955,0.205) -- (1.045,0.295) (0.955,0.295) -- (1.045,0.205);
+  \fill (0.972,-0.028) rectangle (1.028,0.028);
+  \node[right,scale=0.85] at (1.04,0.075) {\(b_{1,0}x\)};
+  \node[scale=0.85] at (1.42,1.70) {\(P_{\boldsymbol\lambda}(z)=z^{2}+a_{0,1}\lambda\)};
+  \node[scale=0.85] at (1.42,1.33) {\(H_{\boldsymbol\lambda}(z)=b_{1,0}z\)};
+  \node[scale=0.85] at (2.20,0.72) {\(j+\mu\kappa\ge r\)};
+\end{tikzpicture}
+\caption{The exposed face \(j+\mu\kappa=r\) of one isolated finite packet under the scaling \(u_n=\lambda n^{-\mu}\), drawn for \(r=2\), \(\mu=2\).  Monomials on the face contribute to \(P_{\boldsymbol\lambda}\); those above it vanish in the limit, and one below would force a different packet scale.  The least numerator weight \(\nu\) selects \(H_{\boldsymbol\lambda}\) in the same way.}\label{fig:newton-face}
+\end{figure}
+
+\subsection{Scalar and exterior Newton profiles}\label{subsec:Newton-profiles}
+
+The terms quantified over in the converse below are fixed in Appendix~\ref{app:Newton-proof}.  An isolated finite packet is Hypothesis~\ref{hyp:appNF-packet}.  A regular monomial or Puiseux scaling is \eqref{eq:appNF-regular-path}, and the packet-scale requirement on it is the hypothesis of Proposition~\ref{prop:app-Newton-completeness}.  An all-local contribution is the term of the \(2^k\)-fold contour expansion of Lemma~\ref{lem:appNF-outer} in which every variable lies on the local contour \(C_n\).  The nonzero constant and nonvanishing exponential factor are the recentering ambiguity \(e^{k\alpha}\) of \eqref{eq:appNF-translation}, which fixes the profile's zero set.  The adapted pair of a path is \eqref{eq:appNF-adapted-P}, \eqref{eq:appNF-adapted-H}, read from the orders \eqref{eq:appNF-adapted-orders} to which the coefficients of \eqref{eq:appNF-W} and \eqref{eq:appNF-B} vanish along it; secondary exposure after cancellation is carried by those orders.
+
+\begin{theorem}[Finite Newton-face classification]\label{thm:Newton-face}
+Put \(u_{\ell,n}=\lambda_\ell n^{-\mu_\ell}\).  Uniformly for \(\boldsymbol\lambda\) in compact sets,
+\begin{equation}\label{eq:Newton-scalar}
+ c_n(\mathbf u_n)
+ =\tau^{-n}n^{r-\nu-1}
+ \left(\mathcal J_1(\boldsymbol\lambda)+O(n^{-\delta})\right),
+\end{equation}
+where
+\begin{equation}\label{eq:J1-Newton}
+ \mathcal J_1(\boldsymbol\lambda)
+ =\frac1{2\pi i}\int_\Gamma
+ e^z\frac{H_{\boldsymbol\lambda}(z)}{P_{\boldsymbol\lambda}(z)}\,dz
+\end{equation}
+and \(\delta>0\) is the smaller of \(1\) and the first weighted gap above the exposed numerator and denominator faces.  For fixed \(1\le k\le r\),
+\begin{equation}\label{eq:Newton-exterior}
+ \det[c_{n-i+j}(\mathbf u_n)]_{i,j=1}^k
+ =\sigma_k\tau^{-kn}n^{k(r-\nu-k)}
+ \left(\mathcal J_k(\boldsymbol\lambda)+O(n^{-\delta})\right),
+\end{equation}
+where \(\sigma_k=(-1)^{k(k-1)/2}\) and
+\begin{equation}\label{eq:Jk-Newton}
+ \mathcal J_k(\boldsymbol\lambda)
+ =\frac1{k!(2\pi i)^k}
+ \int_{\Gamma^k}e^{z_1+\cdots+z_k}
+ \prod_{1\le a<b\le k}(z_b-z_a)^2
+ \prod_{a=1}^k
+ \frac{H_{\boldsymbol\lambda}(z_a)}{P_{\boldsymbol\lambda}(z_a)}\,dz_a.
+\end{equation}
+Here \(\Gamma\) is a positively oriented circle enclosing every zero of \(P_{\boldsymbol\lambda}\), chosen once for all \(\boldsymbol\lambda\) in the given compact set.  The integral extends holomorphically through all collisions internal to the packet, by Lemma~\ref{lem:appNF-collision}, whose proof uses that fixed enclosing contour rather than the separated-root residue formula.
+
+Conversely, let \(1\le k\le r\).  After finite Puiseux ramification and an \(O(n^{-1})\) recentering, a regular monomial or Puiseux scaling of one fixed isolated finite packet that keeps the complete \(r\)-pole packet on the scale \(x=O(n^{-1})\) determines the adapted pair \eqref{eq:appNF-adapted-P}, \eqref{eq:appNF-adapted-H} of that path, and, when the path is fixed-power admissible there, if the denominator has degree at least \(k\) after removal of its common factor with the numerator, counted with multiplicity, the locally uniform rank-\(k\) limit is, up to a nonzero constant and a nonvanishing exponential factor, the profile \(\mathcal J_k(H^\sharp,P^\sharp)\) of that pair.  Below that degree, and when the numerator is path-flat, the principal rank-\(k\) profile vanishes; the factor removed need not divide the analytic pair, so what survives at lower order combines several numerator faces and is not classified here.  Along a monomial scaling whose least-weight contributions do not cancel on the stratum carrying it the adapted pair is an exposed Newton face of the family, and every exposed face meeting the weight balance is realized by its own monomial scaling; along a path whose leading parameter lies on a cancellation stratum the adapted pair is read from the orders \eqref{eq:appNF-adapted-orders} to which the coefficients actually vanish, and need not be a face of the Newton polyhedron in the original parameters.
+\end{theorem}
+
+\begin{proof}
+Under \(t=\tau(1-z/n)\) and \(\mathbf u=\boldsymbol\lambda n^{-\boldsymbol\mu}\), the prepared denominator and numerator satisfy
+\[
+ n^rW(z/n,\mathbf u_n)=P_{\boldsymbol\lambda}(z)+O(n^{-\delta_D}),
+ \qquad
+ n^\nu\frac{\mathcal N}{U}(z/n,\mathbf u_n)
+ =H_{\boldsymbol\lambda}(z)+O(n^{-\delta_N}).
+\]
+Moreover \(t^{-n-1}=\tau^{-n-1}e^z(1+O(n^{-1}))\).  Deforming the coefficient contour to isolate the dominant packet gives \eqref{eq:Newton-scalar} with an additive error and \(\delta=\min(1,\delta_D,\delta_N)\).  Andr\'eief's identity applied to the \(k\) coefficient integrals gives \eqref{eq:Newton-exterior}; the squared Vandermonde makes all apparent residue singularities at internal collisions removable.
+
+For completeness, after a Puiseux reparametrization every monomial has size
+\(n^{-j-\langle\boldsymbol\mu,\boldsymbol\kappa\rangle}\).  Retention of the monic \(x^r\) term on the \(x=O(n^{-1})\) packet scale forces all denominator weights to be at least \(r\), with the surviving terms exactly those on the exposed face; the identical weighted-minimum argument selects the numerator face.  Lower weights move the packet to a different scale, higher weights disappear, and a leading parameter lying in the vanishing locus of the face coefficients selects a face exposed only after restriction to that locus.  Conversely, the prescribed monomial scaling realizes every face.  A translation of the face polynomial only multiplies \(\mathcal J_k\) by a nonvanishing exponential and does not change its zero set.  Appendix~\ref{app:Newton-proof} carries both halves out in full: Proposition~\ref{prop:app-Newton-expansion} proves \eqref{eq:Newton-scalar} and \eqref{eq:Newton-exterior}, and Proposition~\ref{prop:app-Newton-completeness} the converse.
+\end{proof}
+
+\subsection{Completeness, collision regularity, and scope}\label{subsec:Newton-completeness}
+
+\begin{remark}\label{rem:Newton-scope}
+Theorem~\ref{thm:Newton-face} classifies finite collision points, fixed finite packets, fixed exterior rank, and regular finite-dimensional analytic scalings that hold the whole packet on the coefficient scale.  It does not include packets escaping to infinity, exact hook atoms, interference between several equal-modulus packets, or growing rank, and it asserts a fixed-power profile only along a fixed-power admissible path.  None of those regimes is treated here.  The last exclusion is substantive: when \(k=k_n\to\infty\), a growing family of exterior subsets may contribute at leading order, so a single finite-face profile need not remain the complete local object.
+\end{remark}
+
+\begin{remark}\label{rem:fugacity-transport}
+Whenever a local law is expressed in the spectral parameter at a base point \(p_\bullet\in(0,1]\), set
+\begin{equation}\label{eq:boundary-fugacity-map}
+ v=-\frac{1-p}{p},
+ \qquad
+ v_\bullet=-\frac{1-p_\bullet}{p_\bullet}.
+\end{equation}
+Since \(p=(1-v)^{-1}\),
+\begin{equation}\label{eq:boundary-fugacity-linearization}
+ p-p_\bullet=p_\bullet^2(v-v_\bullet)+O\bigl((v-v_\bullet)^2\bigr).
+\end{equation}
+Thus a scaling \(p=p_\bullet+a_n\lambda\), \(a_n\to0\), is equivalent to \(v=v_\bullet+a_n\lambda/p_\bullet^2+o(a_n)\), and the locally uniform profile and its zero law are unchanged up to this deterministic rescaling and the nonvanishing normalizations already allowed in Theorem~\ref{thm:Newton-face}.  The map is singular at \(p_\bullet=0\), so this observation does not transport the lower hard-edge limits of the preprint~\cite{Shields2026HardEdgeEdrei}.
+\end{remark}
+
+\subsection{Canonical Mittag-Leffler stratum}\label{subsec:Newton-ML}
+
+Repeated extremal factors move a band endpoint to \(0\) or \(1\) and change its branch order.  The basic function is
+\begin{equation}\label{eq:Phi-m}
+ \Phi_m(\lambda)=\Gamma(m)E_{m,m}(-\lambda)
+ =\Gamma(m)\sum_{j\ge0}\frac{(-\lambda)^j}{\Gamma(mj+m)}.
+\end{equation}
+
+\begin{theorem}\label{thm:ML-spectrum}
+For every integer \(m\ge2\),
+\begin{equation}\label{eq:Phi-hypergeom}
+ \Phi_m(\lambda)
+ ={}_0F_{m-1}\left(;1+\frac1m,\ldots,2-\frac1m;-\frac{\lambda}{m^m}\right).
+\end{equation}
+The function belongs to the Laguerre--P\'olya class and has simple positive zeros
+\[
+ 0<w_{m,1}<w_{m,2}<\cdots.
+\]
+It has the genus-zero product
+\begin{equation}\label{eq:Phi-product}
+ \Phi_m(\lambda)=\prod_{j\ge1}\left(1-\frac{\lambda}{w_{m,j}}\right),
+\end{equation}
+and
+\begin{equation}\label{eq:Phi-sums}
+ e_j(w_{m,1}^{-1},w_{m,2}^{-1},\ldots)
+ =\frac{\Gamma(m)}{\Gamma((j+1)m)}.
+\end{equation}
+Every zero satisfies
+\[
+ w_{m,j}\ge\frac{(2m-1)!}{(m-1)!}.
+\]
+For \(m=2\), \(\Phi_2(\lambda)=\sinc\sqrt\lambda\) and \(w_{2,j}=\pi^2j^2\).  For \(m\ge3\), with \(\varkappa_m=\cos(\pi/m)-\cos(3\pi/m)>0\) as in \eqref{eq:ML-gap},
+\begin{equation}\label{eq:ML-zero-asymptotic}
+ w_{m,j}^{1/m}
+ =\frac{\pi}{\sin(\pi/m)}
+ \left(j+\frac12-\frac1m\right)+O_m(e^{-\varkappa_mj}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Gauss multiplication yields \eqref{eq:Phi-hypergeom}.  In the parametrization \(E_\rho(z;\mu)=\sum_{j\ge0}z^j/\Gamma(\mu+j/\rho)\) one has \(\Phi_m(\lambda)=\Gamma(m)E_\rho(-\lambda;\mu)\) with \(\rho=1/m\) and \(\mu=m\), so for \(m\ge3\) the hypotheses \(\rho\in(0,1/2)\) and \(\mu\le2/\rho-1\) both hold, the latter reading \(m\le2m-1\); hence every zero of \(E_\rho(\,\cdot\,;\mu)\) in \(\C\) lies in \((-\infty,0)\) and is simple, with no exceptional nonreal set~\cite[Thm.~3.1.1]{PopovSedletskii2013Distribution}.  Under \(\lambda=-z\) this is simplicity and positivity of the \(w_{m,j}\).  The case \(m=2\) falls outside that theorem, \(\rho=\tfrac12\) being excluded, and is the explicit \(\Phi_2(\lambda)=\sinc\sqrt\lambda\) above.  The order is \(1/m<1\), so Hadamard factorization has genus zero; this gives \eqref{eq:Phi-product}, places \(\Phi_m\) in the Laguerre--P\'olya class, and on comparison of Taylor coefficients gives \eqref{eq:Phi-sums}.  At \(j=1\) the left side of \eqref{eq:Phi-sums} is \(\sum_jw_{m,j}^{-1}\), a sum of positive terms, so no single term exceeds it.
+
+For integer \(m\), root-of-unity filtering gives
+\[
+ \Phi_m(s^m)
+ =-\frac{\Gamma(m)}{m}s^{1-m}
+ \sum_{\nu=0}^{m-1}\omega_\nu e^{s\omega_\nu},
+ \qquad
+ \omega_\nu=e^{(2\nu+1)\pi i/m}.
+\]
+Let \(m\ge3\) for the rest of the proof.  At \(m=2\) the sum is the dominant pair alone, leaving nothing to discard and \(\varkappa_2=0\), and \(\Phi_2(\lambda)=\sinc\sqrt\lambda\) settles the zeros outright.  The two exponents of maximal real part are \(\omega_0=e^{i\pi/m}\) and \(\omega_{m-1}=e^{-i\pi/m}\), with real part \(\cos(\pi/m)\); the largest real part among the remaining exponents is \(\cos(3\pi/m)\), attained by a conjugate pair for \(m\ge4\) and by the single exponent \(\omega_1=-1\) when \(m=3\).  For \(s>0\) the dominant pair contributes
+\[
+ \omega_0e^{s\omega_0}+\omega_{m-1}e^{s\omega_{m-1}}
+ =2e^{s\cos(\pi/m)}
+ \cos\left(s\sin\frac{\pi}{m}+\frac{\pi}{m}\right),
+\]
+whose positive zeros are exactly
+\begin{equation}\label{eq:ML-two-term-zeros}
+ s=\frac{\pi}{\sin(\pi/m)}\left(j+\frac12-\frac1m\right),
+ \qquad j\ge0,
+\end{equation}
+while the remaining \(m-2\) terms are smaller by a factor \(e^{-\varkappa_ms}\) with
+\begin{equation}\label{eq:ML-gap}
+ \varkappa_m=\cos\frac{\pi}{m}-\cos\frac{3\pi}{m}>0.
+\end{equation}
+The index \(j=0\) is carried by the two-term function alone: there \(e^{-\varkappa_ms}\) is of order one, the remainder is not small, and no zero transfers.  For all sufficiently large \(j\), Rouch\'e's theorem on a disc of fixed radius about the point \eqref{eq:ML-two-term-zeros} counts exactly one zero of \(\Phi_m(s^m)\), and a second application on a disc of radius \(O(e^{-\varkappa_ms})\) about that point places it there.  That the zero so produced is the \(j\)-th one, with no index shift, is part of the cited enumeration: \cite[Thm.~2.2.2(2)]{PopovSedletskii2013Distribution} matches the asymptotic formula with the index set, and at \(\rho=1/m\), \(\mu=m\) that formula~\cite[Thm.~2.1.4, Eq.~(2.1.61)]{PopovSedletskii2013Distribution} has bracket \(j-\tfrac12+\rho(\mu-1)=j+\tfrac12-\tfrac1m\), which is \eqref{eq:ML-two-term-zeros}.  Setting \(s=w_{m,j}^{1/m}\) and using \(s\ge j\) to pass from \(e^{-\varkappa_ms}\) to the weaker \(e^{-\varkappa_mj}\) gives \eqref{eq:ML-zero-asymptotic}.
+\end{proof}
+
+\begin{theorem}\label{thm:repeated-factor}
+Suppose the nearest positive numerator zero \(x_*\) has multiplicity \(m\ge2\), and put
+\begin{equation}\label{eq:Kplus}
+ K_+=\lim_{t\to x_*}\frac{f(t)}{(1-t/x_*)^m}>0.
+\end{equation}
+At rank one,
+\begin{equation}\label{eq:repeated-upper}
+ \frac{B_n(1-\lambda/n^m)}{B_n(1)}
+ \longrightarrow \Phi_m(\lambda/K_+)
+\end{equation}
+locally uniformly, and for fixed \(j\),
+\begin{equation}\label{eq:repeated-root-upper}
+ n^m(1-\rho_{n,j})\longrightarrow K_+w_{m,j}.
+\end{equation}
+If the nearest denominator pole has multiplicity \(m\), the lower-edge law is
+\begin{equation}\label{eq:repeated-root-lower}
+ n^m\rho_{n,n-j}\longrightarrow \frac{w_{m,j}}{K_-},
+\end{equation}
+with \(K_-=\lim_{t\to-y_*}f(t)(1+t/y_*)^m>0\) formed at the nearest pole \(-y_*\).  A pole reverses the scaling: \(K_-\) multiplies the argument of the profile where \(K_+\) divides it, so the zeros are divided where \eqref{eq:repeated-root-upper} multiplies.
+At exterior rank \(k\) the packet has exposed face \(P_\lambda(z)=z^m+\lambda/K_+\) with numerator face \(1\), so Theorem~\ref{thm:Newton-face} gives the rank-\(k\) local limit \(\mathcal J_k\) of that face for every \(1\le k\le m\).  Its hypotheses hold here without further checking: the scaling is monomial and each face coefficient is a single monomial, so nothing cancels, and the numerator face is a nonzero constant, so \(\nu^\sharp=0\) and the path is fixed-power admissible.  The scalar profile recurs at ranks \(1\) and \(m-1\),
+\begin{equation}\label{eq:repeated-exterior}
+ \frac{\mathcal J_1(\lambda)}{\mathcal J_1(0)}=\Phi_m(\lambda/K_+),
+ \qquad
+ \frac{\mathcal J_{m-1}(\lambda)}{\mathcal J_{m-1}(0)}
+ =\Phi_m\bigl((-1)^m\lambda/K_+\bigr),
+\end{equation}
+while \(\mathcal J_m\) is constant, the whole packet then lying interior to the selected cluster, so that rank \(m\) carries no edge law.  These two ranks coincide at \(m=2\).  For even \(m\) the two profiles agree, while for odd \(m\) the rank-\((m-1)\) profile is \(\Phi_m(-\lambda/K_+)\), whose zeros lie at \(\lambda=-K_+w_{m,j}<0\) and so carry no edge law inside \((0,1)\).  Figure~\ref{fig:exterior-profiles} draws all four ranks at \(m=4\).  For \(2\le k\le m-2\) the profile is \eqref{eq:Jk-Newton} and admits no such scalar reduction; whether it agrees with a rescaled scalar Mittag-Leffler function is not settled here.
+\end{theorem}
+
+\begin{proof}
+Set \(t=x_*(1-z/n)\) and \(1-p=\lambda/n^m\).  Then
+\[
+ f(t)=K_+n^{-m}z^m(1+O(n^{-1})),
+ \qquad
+ t^{-n-1}=x_*^{-n-1}e^z(1+O(n^{-1})).
+\]
+Cauchy coefficient extraction gives
+\[
+ \frac{B_n(1-\lambda/n^m)}{B_n(1)}
+ \longrightarrow
+ \Gamma(m)\,\frac1{2\pi i}\int\frac{e^z}{z^m+\lambda/K_+}\,dz
+ =\Gamma(m)E_{m,m}(-\lambda/K_+)=\Phi_m(\lambda/K_+),
+\]
+the factor \(\Gamma(m)=1/E_{m,m}(0)\) arising from the normalization by \(B_n(1)\).
+Local uniformity and simplicity of the profile zeros give \eqref{eq:repeated-root-upper}.  For the denominator law, set \(t=-y_*(1-z/n)\) and \(p=\lambda/n^m\).  Then \(1+t/y_*=z/n\), so
+\[
+ f(t)=K_-n^mz^{-m}\bigl(1+O(n^{-1})\bigr),
+ \qquad
+ 1-p+pf(t)\longrightarrow\frac{z^m+\lambda K_-}{z^m},
+\]
+and the exposed face is \(z^m+\lambda K_-\) rather than \(z^m+\lambda/K_+\).  The profile is \(\Phi_m(\lambda K_-)\), whose zeros lie at \(\lambda=w_{m,j}/K_-\); this is \eqref{eq:repeated-root-lower}.  The rank-\(k\) assertion is Theorem~\ref{thm:Newton-face} applied to the upper-edge face \(z^m+\lambda/K_+\); for \(k\ge2\) the remaining \(k-1\) selected branches admit no factorization out of the local integral, being themselves members of the \(m\)-fold packet.  For \eqref{eq:repeated-exterior}, write \(\zeta_1,\ldots,\zeta_m\) for the roots of \(z^m+\lambda/K_+\) and evaluate \eqref{eq:Jk-Newton} by residues.  Since \(m\ge2\) these roots sum to zero.  At \(k=1\) the sum is \(\sum_j e^{\zeta_j}/P_\lambda'(\zeta_j)\), the Mittag-Leffler series.  At \(k=m-1\) each term omits a single root \(\zeta_j\), so its exponential is \(e^{-\zeta_j}\); the substitution \(\lambda\mapsto(-1)^m\lambda\) negates every root, because \((-\zeta)^m+(-1)^m\lambda/K_+=(-1)^m(\zeta^m+\lambda/K_+)\), and carries the omitted-root amplitudes to their \(k=1\) counterparts.  At \(k=m\) there is one \(m\)-subset, its exponential is \(1\), and \(\Delta(\zeta)^2\prod_jP_\lambda'(\zeta_j)^{-1}\) is a ratio of two quantities homogeneous of the same degree in \(\lambda\), hence constant.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+% The quartic packet P_lambda(z) = z^4 + lambda with numerator face H = 1, in the
+% root-scaled coordinate s = lambda^{1/4}.  The natural window in lambda is
+% misleading: Phi_4's first zero sits near lambda = 951, so a plot over lambda of
+% order ten shows four flat curves and no structure.  Ranks 1 and 3 coincide here
+% because m is even, so they are drawn as one curve.  Coordinates are generated and
+% asserted by scripts/figure4_exterior_profiles.py.
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.80\linewidth, height=6.0cm,
+  xmin=0, xmax=6, ymin=-1, ymax=6,
+  xlabel={\(s=\lambda^{1/4}\)}, ylabel={\(\mathcal J_k(\lambda)/\mathcal J_k(0)\)},
+  xtick={0,1,2,3,4,5,6}, ytick={-1,0,1,2,3,4,5,6},
+  tick label style={font=\footnotesize},
+  label style={font=\footnotesize},
+  legend style={at={(0.02,0.98)}, anchor=north west, draw=none, fill=none,
+                font=\footnotesize, row sep=-1pt},
+]
+  \draw[cgreen] (axis cs:0,0) -- (axis cs:6,0);
+  \addplot[cblue, thick] coordinates {
+    (0.00,1.0000) (0.25,1.0000) (0.50,0.9999) (0.75,0.9996) (1.00,0.9988)
+    (1.25,0.9971) (1.50,0.9940) (1.75,0.9888) (2.00,0.9810) (2.25,0.9696)
+    (2.50,0.9537) (2.75,0.9324) (3.00,0.9046) (3.25,0.8690) (3.50,0.8247)
+    (3.75,0.7704) (4.00,0.7050) (4.25,0.6274) (4.50,0.5368) (4.75,0.4323)
+    (5.00,0.3136) (5.25,0.1804) (5.50,0.0330) (5.75,-0.1277) (6.00,-0.3002)};
+  \addlegendentry{\(k=1\) and \(k=3\), both \(\Phi_4\)}
+  \addplot[cred, thick, dashed] coordinates {
+    (0.00,1.0000) (0.25,1.0000) (0.50,1.0001) (0.75,1.0008) (1.00,1.0024)
+    (1.25,1.0058) (1.50,1.0121) (1.75,1.0224) (2.00,1.0383) (2.25,1.0615)
+    (2.50,1.0942) (2.75,1.1388) (3.00,1.1982) (3.25,1.2757) (3.50,1.3756)
+    (3.75,1.5028) (4.00,1.6633) (4.25,1.8647) (4.50,2.1163) (4.75,2.4297)
+    (5.00,2.8196) (5.25,3.3045) (5.50,3.9080) (5.75,4.6602) (6.00,5.5993)};
+  \addlegendentry{\(k=2\)}
+  \addplot[cgreen, thick, dash dot] coordinates {(0.00,1.0) (6.00,1.0)};
+  \addlegendentry{\(k=4\)}
+  \fill (axis cs:5.5531,0) circle (1.7pt);
+\end{axis}
+\end{tikzpicture}
+\caption{The rank-\(k\) profiles of the quartic face \(P_\lambda(z)=z^4+\lambda\) with numerator face \(1\), normalized at \(\lambda=0\).  Ranks \(1\) and \(m-1=3\) coincide, both equal to \(\Phi_4\) by \eqref{eq:repeated-exterior}, and rank \(m=4\) is constant, so the packet carries no edge law there.  The marked crossing is the first zero of \(\Phi_4\), at \(\lambda=w_{4,1}\), which \eqref{eq:ML-zero-asymptotic} places near \(951\).  The middle rank \(k=2\) admits no such scalar reduction.}
+\label{fig:exterior-profiles}
+\end{figure}
+
+\subsection{Multiparameter coalescence and exact two-factor crossover}\label{subsec:Newton-coalescence}
+
+The repeated-factor strata are the central members of a larger unfolding.
+
+\begin{definition}\label{def:coalescence-profile}
+For a real configuration \(\mathbf s=(s_1,\ldots,s_m)\), let
+\[
+ P_{\mathbf s}(z)=\prod_{\nu=1}^{m}(z-s_\nu)
+\]
+and define
+\begin{equation}\label{eq:Es}
+ \cE_{\mathbf s}(u)
+ =\frac1{2\pi i}\int_\Gamma\frac{e^z}{P_{\mathbf s}(z)+u}\,dz,
+ \qquad
+ \Phi_{\mathbf s}(u)=\frac{\cE_{\mathbf s}(u)}{\cE_{\mathbf s}(0)},
+\end{equation}
+where \(\Gamma\) encloses all zeros of \(P_{\mathbf s}+u\).
+\end{definition}
+
+\begin{theorem}\label{thm:coalescence}
+Let \(m\ge2\), let each \(f_N\) be a reflected symbol \eqref{eq:intro-f} of the
+class, so that its zeros are positive reals and its exponential factor is
+\(e^{-\gamma t}\) with \(\gamma\ge0\), and let \(f_N\) factor as
+\[
+ f_N(t)=R_N(t)\prod_{\nu=1}^m\left(1-\frac{t}{x_{\nu,N}}\right),
+ \qquad
+ x_{\nu,N}=x_*\left(1-\frac{s_\nu}{N}+O(N^{-2})\right),
+\]
+with the \(m\) displayed zeros nearest the origin and every other
+singularity of \(f_N\) of modulus at least \(x_*(1+\eps)\) for some fixed \(\eps>0\).  Suppose
+the remaining factor satisfies
+\begin{equation}\label{eq:coalescence-remainder}
+ R_N\bigl(x_*(1-z/N)\bigr)=K+O(N^{-1}),
+ \qquad K>0,
+\end{equation}
+locally uniformly for bounded \(z\).  With
+\[
+ p_N(\lambda)=\frac1{1+\lambda/N^m},
+\]
+one has
+\begin{equation}\label{eq:coalescence-asymptotic}
+ B_N^{(N)}\bigl(p_N(\lambda)\bigr)
+ =\frac{N^{m-1}x_*^{-N}}{K}
+ \left[\cE_{\mathbf s}(\lambda/K)+O(N^{-1})\right]
+\end{equation}
+locally uniformly, where \(B_n^{(N)}\) is the coefficient \(B_n\) of \eqref{eq:intro-pencil} formed from \(f_N\).  For real \(\mathbf s\), \(\Phi_{\mathbf s}\) is Laguerre--P\'olya and its zeros are positive.  At complete coalescence,
+\[
+ \Phi_{\mathbf0}(u)=\Phi_m(u).
+\]
+\end{theorem}
+
+\begin{proof}
+The substitution \(t=x_*(1-z/N)\) gives
+\[
+ f_N(t)=KN^{-m}\left(P_{\mathbf s}(z)+O(N^{-1})\right),
+ \qquad
+ t^{-N-1}=x_*^{-N-1}e^z(1+O(N^{-1})),
+\]
+the first by \eqref{eq:coalescence-remainder}.  The poles of \(F_{p}\) are the zeros of \(1-p+pf_N\), which for \(p=p_N(\lambda)\) lie where \(f_N\) is of size \(O(N^{-m})\) rather than where \(f_N\) is singular, so the modulus gap alone does not isolate the packet.  What does is \eqref{eq:coalescence-remainder} together with the class.  A zero of \(R_N\) at distance \(\eta\) from \(x_*\) contributes the factor \(1+z/(N\eta)\) on the scaled window, whose defect is \(O((N\eta)^{-1})\).  That alone does not force \(\eta\) bounded below, since a zero-free factor can cancel the linear term: \(e^{-\kappa(t-x_*)}\) contributes \(1+\kappa z/N\), and \(\kappa=-N/(N\eta)\) leaves a defect \(O((N\eta)^{-2})\), which is \(O(N^{-1})\) already at \(\eta=N^{-1/2}\).  Such a \(\kappa\) is negative, so the factor is \(e^{+|\kappa|t}\), and a reflected symbol of the class carries \(e^{-\gamma t}\) with \(\gamma\ge0\); the remaining zeros are positive reals lying beyond the displayed ones, so every contribution to the scaled defect has the same sign and none can cancel another.  Hence \(\eta\) is bounded below, and since the \(m\) displayed zeros are the nearest, every other lies at modulus at least \(x_*(1+c)\) for a fixed \(c>0\), its pencil zeros contributing \(O\bigl((x_*(1+c))^{-N}\bigr)\).  The coefficient contour therefore deforms onto a circle through the scaled neighborhood exactly as in Proposition~\ref{prop:app-Newton-expansion}, and the coefficient integral yields \eqref{eq:coalescence-asymptotic}.
+
+For real \(\mathbf s\), hyperbolicity follows from Corollary~\ref{cor:appNF-LP}.  Fix a two-sided non-M\"obius \(g\) whose zeros and poles all have modulus at least \(x_*(1+\eps)\), and set \(f_N=g\cdot\prod_\nu(1-t/x_{\nu,N})\), so \(R_N=g\) and \(K=g(x_*)>0\); coincident \(s_\nu\) are permitted, Schoenberg--Edrei multisets carrying multiplicity.  These approximants are strict, two-sided and non-M\"obius, which is what Theorem~\ref{thm:first-staircase} requires to make each \(B_N^{(N)}\) real-rooted in \((0,1)\).  The map \(p=p_N(\lambda)\) is M\"obius rather than affine, so \(B_N^{(N)}(p_N(\lambda))\) is rational in \(\lambda\); clear its denominator by setting
+\begin{equation}\label{eq:coalescence-polynomialized}
+ \widetilde B_N(\lambda)
+ =\left(1+\frac{\lambda}{N^m}\right)^{N}
+ B_N^{(N)}\bigl(p_N(\lambda)\bigr),
+\end{equation}
+a polynomial because \(B_N^{(N)}\) has degree at most \(N\) in \(p\), with zeros \(N^m(1/p-1)\) at the zeros \(p\) of \(B_N^{(N)}\), all real.  Since \(m\ge2\) the clearing factor tends to \(1\) locally uniformly, so \(\widetilde B_N\) and \(B_N^{(N)}(p_N(\,\cdot\,))\) have the same limit.  By \eqref{eq:coalescence-asymptotic} that limit is \(\cE_{\mathbf s}\) after normalization, and it is not identically zero because \(\cE_{\mathbf s}(0)\) is the \((m-1)\)-st divided difference of \(\exp\) at \(s_1,\ldots,s_m\), hence positive.  Corollary~\ref{cor:appNF-LP} then applies.  The zeros of \(B_N^{(N)}\) lie in \((0,1)\), so those of \(\widetilde B_N\) are the positive numbers \(N^m(1/p-1)\); by Corollary~\ref{cor:appNF-zero-transfer} every zero of the limit is a limit of them, hence nonnegative, and \(\Phi_{\mathbf s}(0)=1\) leaves it positive.  If all \(s_\nu=0\), the integral is the Mittag-Leffler profile.
+\end{proof}
+
+\begin{corollary}\label{cor:two-factor-crossover}
+For \(m=2\) and the centered configuration \((-\sigma,\sigma)\),
+\begin{equation}\label{eq:two-factor-profile}
+ \Phi_\sigma(u)
+ =\frac{\sigma}{\sinh\sigma}
+ \frac{\sinh\sqrt{\sigma^2-u}}{\sqrt{\sigma^2-u}},
+\end{equation}
+and its positive zeros are exactly
+\begin{equation}\label{eq:two-factor-roots}
+ u_j(\sigma)=\sigma^2+\pi^2j^2,
+ \qquad j\ge1 .
+\end{equation}
+The index \(j=0\) is excluded: at \(u=\sigma^2\) the quotient in \eqref{eq:two-factor-profile} has a removable singularity with value \(1\), so \(\Phi_\sigma(\sigma^2)=\sigma/\sinh\sigma\ne0\).
+\end{corollary}
+
+\begin{remark}\label{rem:two-factor-recentring}
+The recentering \(u\mapsto u-\sigma^2\) carries \eqref{eq:two-factor-roots} to \(\pi^2j^2\), \(j\ge1\), which is the quadratic sinc pattern, and does so for every separation \(\sigma\) rather than only in a large-separation limit.
+\end{remark}
+
+\subsection{Canonical strata and zero transfer}\label{subsec:Newton-strata}
+
+\begin{corollary}\label{cor:Newton-strata}
+The familiar boundary functions are the rank-one profiles of exposed Newton faces:
+\begin{align*}
+ P_\lambda(z)=z^2+\kappa\lambda
+ &\quad\Longrightarrow\quad
+ \sinc\sqrt{\kappa\lambda},\\
+ P_\lambda(z)=z^m+\kappa\lambda
+ &\quad\Longrightarrow\quad
+ E_{m,m}(-\kappa\lambda),\\
+ P_{\mathbf s,u}(z)=\prod_{\nu=1}^m(z-s_\nu)+u
+ &\quad\Longrightarrow\quad
+ \cE_{\mathbf s}(u).
+\end{align*}
+Nontransverse exposed faces and structured Puiseux splittings produce confluent divided differences.  Hence every fixed-power principal local profile within the finite-point, finite-packet, fixed-rank, coefficient-scale, regular-scaling regime of Theorem~\ref{thm:Newton-face} has the contour form \(\mathcal J_k(H,P)\), with \((H,P)\) the adapted pair \eqref{eq:appNF-adapted-P}, \eqref{eq:appNF-adapted-H} in general, and an exposed face along a monomial scaling on whose stratum no least-weight contribution cancels.  The three displayed rows are named instances, not an exhaustive list of that family.
+\end{corollary}
+
+
+
+\section{M\"obius collapse and the point-to-band opening}\label{sec:mobius-opening}
+
+Everything below runs on the inherited geometry of \S\ref{sec:prelim} rather than on a Newton polyhedron.  The M\"obius symbols are where the band has already collapsed to a point; unfolding off them opens an arcsine band whose width is fixed by the first strict Toeplitz defect.
+
+The M\"obius family
+\begin{equation}\label{eq:mobius-symbol}
+ D_0(z)=\frac{1+\alpha z}{1-\beta z}
+\end{equation}
+has the exact collapse of its rank-one polynomials \(Q_n\),
+\begin{equation}\label{eq:mobius-Q}
+ Q_n(p)=(p-p_*)^{n-1},
+ \qquad
+ p_*=\frac{\beta}{\alpha+\beta}.
+\end{equation}
+\subsection{Crossed-factor unfolding}\label{subsec:mobius-crossed}
+
+The following crossed-factor perturbation gives its transverse unfolding.
+
+\begin{equation}\label{eq:crossed-unfolding}
+ D_\eps(z)
+ =\frac{(1+\alpha z)(1+\eps\beta z)}
+        {(1-\beta z)(1-\eps\alpha z)},
+ \qquad \eps\ge0.
+\end{equation}
+Define
+\begin{equation}\label{eq:mh-eps}
+ m_\eps=\frac{\beta+\eps\alpha}{(\alpha+\beta)(1+\eps)},
+ \qquad
+ \eta_\eps=\frac{2\sqrt{\eps\alpha\beta}}{(\alpha+\beta)(1+\eps)}.
+\end{equation}
+
+\subsection{Chebyshev arrays and the arcsine band}\label{subsec:mobius-Cheb}
+
+\begin{theorem}[Exact Chebyshev unfolding]\label{thm:chebyshev-unfolding}
+For every \(\eps>0\) and every \(n\ge1\),
+\begin{equation}\label{eq:Cheb-Q}
+ Q_{n,\eps}(p)
+ =\left(\frac{\eta_\eps}{2}\right)^{n-1}
+ U_{n-1}\left(\frac{p-m_\eps}{\eta_\eps}\right).
+\end{equation}
+The band endpoints are
+\begin{equation}\label{eq:eps-band}
+ p_{\eps,\pm}=m_\eps\pm \eta_\eps
+ =\frac{(\sqrt\beta\pm\sqrt{\eps\alpha})^2}
+        {(\alpha+\beta)(1+\eps)},
+\end{equation}
+and every finite zero is
+\begin{equation}\label{eq:Cheb-roots}
+ \rho_{n,j}^{(\eps)}
+ =m_\eps+\eta_\eps\cos\frac{j\pi}{n},
+ \qquad 1\le j\le n-1.
+\end{equation}
+The limiting measure is the affine arcsine law
+\begin{equation}\label{eq:arcsine}
+ d\mu_\eps(p)
+ =\frac{\mathbf1_{[p_{\eps,-},p_{\eps,+}]}(p)}
+ {\pi\sqrt{\eta_\eps^2-(p-m_\eps)^2}}\,dp.
+\end{equation}
+As \(\eps\downarrow0\), the band and every finite array collapse to \(p_*\), \(Q_{n,\eps}\) converges to \(Q_n\) of \eqref{eq:mobius-Q}, and \(\mu_\eps\) converges weakly to the unit mass at \(p_*\).  The scale \(\eta_\eps\) vanishes at \(\eps=0\), where \eqref{eq:Cheb-Q} and \eqref{eq:arcsine} are degenerate.
+\end{theorem}
+
+\begin{proof}
+The pencil denominator is
+\[
+ H_{\eps,p}(t)
+ =1+\bigl[\beta+\eps\alpha-(\alpha+\beta)(1+\eps)p\bigr]t
+  +\eps\alpha\beta t^2.
+\]
+With \(r=\sqrt{\eps\alpha\beta}\) and \(x=(p-m_\eps)/\eta_\eps\), this is \(1-2xrt+r^2t^2\).  Use
+\[
+ \frac1{1-2xrt+r^2t^2}=\sum_{n\ge0}r^nU_n(x)t^n
+\]
+and multiply by the numerator \(C_\eps(t)\).  The identity \(U_n+U_{n-2}=2xU_{n-1}\) reduces the coefficient to \eqref{eq:Cheb-Q}.  The zeros and arcsine limit are standard consequences of the Chebyshev formula.  For the \(\eps\downarrow0\) limits, the leading coefficient \(2^{n-1}\) of \(U_{n-1}\) cancels against the prefactor, leaving \((p-m_\eps)^{n-1}\) together with terms in even positive powers of \(\eta_\eps\); since \(\eta_\eps^2\) and \(m_\eps-p_*\) are both \(O(\eps)\), the convergence to \eqref{eq:mobius-Q} is \(O(\eps)\).
+\end{proof}
+
+Figure~\ref{fig:mobius-opening} shows the bands opening from the point \(p_*\) as \(\eps\) increases.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[b]{0.45\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\linewidth, height=5.0cm,
+  xmin=0, xmax=1, ymin=0.45, ymax=4.55,
+  xlabel={\(p\)},
+  xtick={0,0.25,0.5,0.75,1},
+  ytick={1,2,3,4},
+  yticklabels={\(\eps=0\),\(\eps=0.01\),\(\eps=0.04\),\(\eps=0.16\)},
+  tick label style={font=\footnotesize},
+  label style={font=\footnotesize},
+  axis x line=bottom,
+  axis y line=left,
+  y axis line style={draw=none},
+  ytick style={draw=none},
+  x tick label style={/pgf/number format/fixed},
+]
+  % common center m_\eps = 1/2
+  \draw[cgreen, densely dotted] (axis cs:0.5,1.22) -- (axis cs:0.5,4.45);
+  % \eps=0: the point mass at p_*=1/2
+  \draw[cblue, very thick] (axis cs:0.5,0.84) -- (axis cs:0.5,1.16);
+  \fill[cblue] (axis cs:0.5,1) circle (1.9pt);
+  \node[anchor=west, font=\footnotesize, xshift=5pt] at (axis cs:0.5,1) {\(p_*\)};
+  % \eps=0.01: \eta=0.0990099
+  \draw[cblue, very thick] (axis cs:0.400990,2) -- (axis cs:0.599010,2);
+  \draw[cblue, thick] (axis cs:0.400990,1.84) -- (axis cs:0.400990,2.16);
+  \draw[cblue, thick] (axis cs:0.599010,1.84) -- (axis cs:0.599010,2.16);
+  % \eps=0.04: \eta=0.1923077
+  \draw[cred, very thick, dashed] (axis cs:0.307692,3) -- (axis cs:0.692308,3);
+  \draw[cred, thick] (axis cs:0.307692,2.84) -- (axis cs:0.307692,3.16);
+  \draw[cred, thick] (axis cs:0.692308,2.84) -- (axis cs:0.692308,3.16);
+  % \eps=0.16: \eta=0.3448276
+  \draw[cgreen, very thick, dash dot] (axis cs:0.155172,4) -- (axis cs:0.844828,4);
+  \draw[cgreen, thick] (axis cs:0.155172,3.84) -- (axis cs:0.155172,4.16);
+  \draw[cgreen, thick] (axis cs:0.844828,3.84) -- (axis cs:0.844828,4.16);
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill%
+\begin{minipage}[b]{0.49\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\linewidth, height=5.4cm,
+  xmin=0, xmax=1, ymin=0, ymax=6,
+  xlabel={\(p\)}, ylabel={\(d\mu_\eps/dp\)},
+  xtick={0,0.25,0.5,0.75,1}, ytick={0,2,4,6},
+  tick label style={font=\footnotesize},
+  label style={font=\footnotesize},
+  x tick label style={/pgf/number format/fixed},
+  samples=241,
+  legend columns=3, legend cell align=left,
+  legend style={at={(0.5,1.02)}, anchor=south, draw=none, fill=none,
+                font=\footnotesize, column sep=6pt},
+]
+  % (p,y)=(m+\eta\cos\theta, 1/(\pi\eta\sin\theta)); \theta stops where y=6
+  \addplot[cblue, thick, domain=32.41:147.59]
+    ({0.5+0.0990099*cos(\x)}, {1/(pi*0.0990099*sin(\x))});
+  \addlegendentry{\(\eps=0.01\)}
+  \addplot[cred, thick, dashed, domain=16.02:163.98]
+    ({0.5+0.1923077*cos(\x)}, {1/(pi*0.1923077*sin(\x))});
+  \addlegendentry{\(\eps=0.04\)}
+  \addplot[cgreen, thick, dash dot, domain=8.86:171.14]
+    ({0.5+0.3448276*cos(\x)}, {1/(pi*0.3448276*sin(\x))});
+  \addlegendentry{\(\eps=0.16\)}
+  \addplot[ycomb, cgreen, thick] coordinates {
+    (0.833078,0.28) (0.798629,0.28) (0.743830,0.28) (0.672414,0.28)
+    (0.589248,0.28) (0.500000,0.28) (0.410752,0.28) (0.327586,0.28)
+    (0.256170,0.28) (0.201371,0.28) (0.166922,0.28)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Point-to-band opening for the crossed-factor family \eqref{eq:crossed-unfolding} at \(\alpha=\beta=1\).  Left: the bands \([m_\eps-\eta_\eps,m_\eps+\eta_\eps]\) for \(\eps=0,\,0.01,\,0.04,\,0.16\), degenerating to the point \(p_*=1/2\) at \(\eps=0\).  Right: the affine arcsine densities \eqref{eq:arcsine} with the zeros \eqref{eq:Cheb-roots} of \(Q_{n,\eps}\) marked for \(n=12\).}
+\label{fig:mobius-opening}
+\end{figure}
+
+\subsection{Two sinc endpoint resolutions}\label{subsec:mobius-sinc}
+
+\begin{corollary}\label{cor:Cheb-sinc}
+At either endpoint, the \(n^{-2}\) rescaling of \eqref{eq:Cheb-Q}, normalized by its value at that endpoint, converges locally uniformly in \(\lambda\) to the sinc profile:
+\[
+ \frac{Q_{n,\eps}\bigl(p_{\eps,\pm}\mp \eta_\eps\lambda/(2n^2)\bigr)}
+      {Q_{n,\eps}(p_{\eps,\pm})}
+ \longrightarrow\sinc\sqrt\lambda.
+\]
+The normalization is not decorative: \eqref{eq:Cheb-Q} carries the factor \((\eta_\eps/2)^{n-1}\), so the unnormalized rescaling has no limit.  Thus the two edge lattices are the endpoint resolutions of one finite Chebyshev array, not independent local phenomena.
+\end{corollary}
+
+\begin{proof}
+The Mehler--Heine limit
+\[
+ \frac1nU_{n-1}\left(1-\frac{\lambda}{2n^2}\right)
+ \longrightarrow\sinc\sqrt\lambda
+\]
+holds locally uniformly in \(\lambda\).  At either endpoint
+\[
+ \frac{p_{\eps,\pm}\mp \eta_\eps\lambda/(2n^2)-m_\eps}{\eta_\eps}
+ =\pm\left(1-\frac{\lambda}{2n^2}\right),
+\]
+and \(U_{n-1}(-x)=(-1)^{n-1}U_{n-1}(x)\), while \eqref{eq:Cheb-Q} gives \(Q_{n,\eps}(p_{\eps,\pm})=(\pm1)^{n-1}n(\eta_\eps/2)^{n-1}\); the factors \((\pm1)^{n-1}\) and \((\eta_\eps/2)^{n-1}\) cancel in the quotient, which leaves the displayed limit.  For fixed \(j\),
+\[
+ 1-\cos\frac{j\pi}{n}=\frac{j^2\pi^2}{2n^2}+O(n^{-4}),
+\]
+so both edge constants equal \(\pi^2\eta_\eps/2\).
+\end{proof}
+
+\subsection{Toeplitz defect and band width}\label{subsec:mobius-defect}
+
+The first strict Toeplitz defect is the intrinsic order parameter for a general transverse opening.  Its numerator is the \(2\times2\) Toeplitz minor of the blocks of \eqref{eq:pencil-matrix}, so the defect measures the failure of that block to be strict.  Put
+\begin{equation}\label{eq:mobius-defect}
+ \mathfrak d(D)=\frac{d_2^2-d_1d_3}{d_1^4}.
+\end{equation}
+
+The quotient is unchanged by \(d_n\mapsto c^nd_n\), so it depends only on the projective class of the symbol's Taylor data and the normalization below is a choice of gauge.  Normalize by \(d_1=1\), so that
+\begin{equation}\label{eq:normalized-slice}
+ \gamma+\sum_i\alpha_i+\sum_j\beta_j=1,
+\end{equation}
+let \(\alpha_1\) and \(\beta_1\) be the largest numerator and denominator parameters, and put
+\begin{equation}\label{eq:residual-mass}
+ E(D)=1-\alpha_1-\beta_1
+ =\gamma+\sum_{i\ge2}\alpha_i+\sum_{j\ge2}\beta_j\ \ge0.
+\end{equation}
+For a two-sided symbol \(E(D)=0\) holds exactly on the M\"obius family \eqref{eq:mobius-symbol}, so \(E\) is a transverse coordinate for that stratum: approach to it means \(E(D)\to0\) with \(\alpha_1\) and \(\beta_1\) convergent.  A one-parameter family \(D_t\), \(t\downarrow0\), is a \emph{regular transverse} approach when
+\begin{equation}\label{eq:regular-transverse}
+ E(D_t)=ct+o(t),
+ \qquad c>0,
+ \qquad
+ \alpha_1(D_t)\to\alpha_*>0,
+ \qquad
+ \beta_1(D_t)\to\beta_*>0 .
+\end{equation}
+A family with \(E(D_t)=o(t)\) is tangent to the stratum and is not of this kind.
+
+The transverse opening is governed by a quadratic normal form on the scale \(E^{-1/2}\), uniformly in the residual configuration.
+
+\begin{lemma}\label{lem:mobius-quadratic-packet}
+Write
+\[
+ E_A=\gamma+\sum_{i\ge2}\alpha_i,
+ \qquad
+ E_C=\sum_{j\ge2}\beta_j,
+ \qquad
+ E=E_A+E_C,
+\]
+so that \(\alpha_1+\beta_1=1-E\), and put
+\begin{equation}\label{eq:mobius-p0-r}
+ p_0=\beta_1+E_C,
+ \qquad
+ r^2=(\alpha_1+E_A)\beta_1E_C+(\beta_1+E_C)\alpha_1E_A
+    =\alpha_1\beta_1E+(1-E)E_AE_C.
+\end{equation}
+Fix \(\delta>0\) and \(M\ge2\), and let \(D\) run over the symbols on the slice \eqref{eq:normalized-slice} with \(\alpha_1\ge\delta\), \(\beta_1\ge\delta\) and \(E\) positive and small enough in terms of \(\delta\) and \(M\).  Then, uniformly in such \(D\) and for \(|y|\le3/2\), \(|s|\le M\), \(0\le j\le1\) and \(0\le\ell\le2\),
+\begin{equation}\label{eq:mobius-raw-normal-form}
+ \partial_y^j\partial_s^\ell
+ \bigl\{H_{p_0+2ry}(s/r)-(1-2ys+s^2)\bigr\}
+ =O\bigl(E^{1/2}\bigr),
+\end{equation}
+with a constant depending only on \(\delta\) and \(M\).  The two critical points of radial rank one and the band endpoints they carry satisfy
+\begin{equation}\label{eq:mobius-edge-expansion}
+ \tau_\pm=\pm r^{-1}\bigl(1+O(E^{1/2})\bigr),
+ \qquad
+ p_\pm=p_0\pm2r+O(E).
+\end{equation}
+With \(m=\tfrac12(p_++p_-)\) and \(\eta=\tfrac12(p_+-p_-)\),
+\begin{equation}\label{eq:mobius-centered-normal-form}
+ H_{m+\eta x}(s/r)=1-2xs+s^2+O\bigl(E^{1/2}\bigr)
+\end{equation}
+uniformly for \(x\in[-1,1]\) and \(|s|\le M\).  The two modulus-smallest zeros of \(H_p\) form the active conjugate pair for \(p_-<p<p_+\), and if \(\zeta_D(x)\) denotes its upper half-plane member at \(p=m+\eta x\), continued to the double zeros at the endpoints, then \(\mathfrak c(x)=\cos\arg\zeta_D(x)\) satisfies \(\mathfrak c(\pm1)=\pm1\) and
+\begin{equation}\label{eq:mobius-cos}
+ \mathfrak c(x)=x+O\bigl(E^{1/2}(1-|x|)\bigr),
+ \qquad
+ \mathfrak c'(x)=1+O\bigl(E^{1/2}\bigr),
+\end{equation}
+whence
+\begin{equation}\label{eq:mobius-root-phase-estimate}
+ r\zeta_D(x)=e^{i\arccos x}+O\bigl(E^{1/2}\bigr),
+ \qquad
+ \arg\zeta_D(x)=\arccos x+O\bigl(E^{1/2}\sqrt{1-x^2}\bigr),
+\end{equation}
+uniformly for \(x\in[-1,1]\), the second estimate holding with equality at \(x=\pm1\), where \(\tau_\pm\) is real; the first does not, since \(r\tau_\pm=\pm\bigl(1+O(E^{1/2})\bigr)\).  The closure of the active rank-one switching set is exactly \([p_-,p_+]\).
+\end{lemma}
+
+\begin{proof}
+Factor off the dominant numerator zero and denominator pole,
+\[
+ A(t)=(1-\alpha_1t)\widetilde A(t),
+ \qquad
+ C(t)=(1+\beta_1t)\widetilde C(t),
+\]
+where
+\[
+ \widetilde A(t)=e^{-\gamma t}\prod_{i\ge2}(1-\alpha_it),
+ \qquad
+ \widetilde C(t)=\prod_{j\ge2}(1+\beta_jt).
+\]
+Every residual parameter is at most \(E\), and \(r^2\asymp E\) by \eqref{eq:mobius-p0-r}, so \(|\alpha_it|+|\beta_jt|=O(E^{1/2})\) for \(t=s/r\) with \(|s|\le2M\).  The logarithmic expansions converge there and give
+\[
+ \log\widetilde A(t)=-E_At+O\Bigl(\sum_{i\ge2}\alpha_i^2|t|^2\Bigr)=-E_At+O(E),
+ \qquad
+ \log\widetilde C(t)=E_Ct+O(E),
+\]
+since \(\sum_{i\ge2}\alpha_i^2\le E_A^2\) and \(\sum_{j\ge2}\beta_j^2\le E_C^2\), so that
+\[
+ \widetilde A(t)=1-E_At+O(E),
+ \qquad
+ \widetilde C(t)=1+E_Ct+O(E).
+\]
+On \(|t|=O(E^{-1/2})\) the dominant linear factors carry these errors to \(O(E^{1/2})\), while the products \(\alpha_1E_At^2\) and \(\beta_1E_Ct^2\) remain of order one.  Hence
+\begin{equation}\label{eq:mobius-H-quadratic}
+ H_p(t)
+ =1+(p_0-p)t
+  +\bigl((1-p)\beta_1E_C+p\,\alpha_1E_A\bigr)t^2
+  +O\bigl(E^{1/2}\bigr)
+\end{equation}
+for \(p\) in a fixed neighborhood of \(\beta_1\) and \(t=s/r\) with \(|s|\le2M\).  The linear coefficient is exact, because \((1-p)(\beta_1+E_C)-p(\alpha_1+E_A)=p_0-p\) on the slice \eqref{eq:normalized-slice}.  At \(p=p_0+2ry\) the quadratic coefficient of \eqref{eq:mobius-H-quadratic} differs from \(r^2\) by
+\[
+ 2ry\bigl(\alpha_1E_A-\beta_1E_C\bigr)=O\bigl(E^{3/2}\bigr),
+\]
+so the substitution \(t=s/r\) gives \eqref{eq:mobius-raw-normal-form} for \(j=\ell=0\) on \(|s|\le2M\).  Differentiation in \(y\) uses the affine dependence \(p=p_0+2ry\) together with \((\alpha_1E_A-\beta_1E_C)/r=O(E^{1/2})\), and Cauchy's inequalities on \(|s|\le2M\) then give the remaining bounds on \(|s|\le M\).
+
+For the model \(1-2ys+s^2\) the system \(H=\partial_sH=0\) has exactly the two nondegenerate solutions \((s,y)=(1,1)\) and \((s,y)=(-1,-1)\) in \(|s|\le M\), and \(|1-2ys+s^2|+2|s-y|\) is bounded below outside any fixed neighborhood of the two.  With \eqref{eq:mobius-raw-normal-form} the quantitative implicit-function theorem leaves exactly one solution of \(H_p=\partial_tH_p=0\) near each and none elsewhere in \(|s|\le M\), with
+\[
+ s_\pm=\pm1+O\bigl(E^{1/2}\bigr),
+ \qquad
+ y_\pm=\pm1+O\bigl(E^{1/2}\bigr),
+\]
+which is \eqref{eq:mobius-edge-expansion}.  These are the two critical points of radial rank one: every residual zero and pole has modulus at least \(E^{-1}\) whereas \(|\tau_\pm|\asymp E^{-1/2}\), so \(\tau_+\) lies in the first positive zero gap and \(\tau_-\) in the first negative pole gap; Lemma~\ref{lem:pick-rigidity} admits at most one critical point in each such gap, and Lemma~\ref{lem:radial-rank} assigns both radial rank one.
+
+From \eqref{eq:mobius-edge-expansion}, \(m=p_0+O(E)\) and \(\eta=2r+O(E)\), so replacing \(p_0+2ry\) by \(m+\eta x\) in \eqref{eq:mobius-raw-normal-form} moves \(y\) by \(O(E^{1/2})\) uniformly for \(x\in[-1,1]\); this is \eqref{eq:mobius-centered-normal-form}.
+
+On \(|s|=2\) the model polynomial has modulus at least one for every \(x\in[-1,1]\), so \eqref{eq:mobius-centered-normal-form} and Rouch\'e's theorem give exactly two zeros of \(H_{m+\eta x}(s/r)\) in \(|s|<2\).  At \(x=0\) they lie near \(\pm i\) and so form a conjugate pair; they can leave the conjugate regime only through a real double zero, and by the uniqueness just proved the only such parameters are \(x=\pm1\).  They remain conjugate for \(-1<x<1\), and being the only zeros in that disk they occupy modulus ranks one and two.
+
+Individual zeros are only H\"older-\(\tfrac12\) in the data at a coalescence, so the phase is controlled through the elementary symmetric functions instead.  Put \(\Phi_x(s)=H_{m+\eta x}(s/r)\) and let \(s_\pm(x)\) be its two zeros in \(|s|<2\), with \(e_1=s_++s_-\) and \(e_2=s_+s_-\), so that
+\[
+ e_1=\frac1{2\pi i}\oint_{|s|=2}s\,\frac{\partial_s\Phi_x(s)}{\Phi_x(s)}\,ds,
+ \qquad
+ e_1^2-2e_2=\frac1{2\pi i}\oint_{|s|=2}s^2\,\frac{\partial_s\Phi_x(s)}{\Phi_x(s)}\,ds .
+\]
+Take \(M=2\) in \eqref{eq:mobius-raw-normal-form}.  Then \(\Phi_x-(1-2xs+s^2)\) and its \(s\)-derivative are \(O(E^{1/2})\) on \(|s|=2\), and since \(x\mapsto y\) is affine with \(dy/dx=\eta/(2r)=1+O(E^{1/2})\), so are the \(x\)-derivatives.  As \(|1-2xs+s^2|\ge1\) on \(|s|=2\) for every \(x\in[-1,1]\), differentiating under the integral sign and comparing with the model values \(e_1=2x\), \(e_2=1\) gives
+\begin{equation}\label{eq:mobius-symmetric-bounds}
+ e_1=2x+O\bigl(E^{1/2}\bigr),
+ \quad
+ e_1'=2+O\bigl(E^{1/2}\bigr),
+ \quad
+ e_2=1+O\bigl(E^{1/2}\bigr),
+ \quad
+ e_2'=O\bigl(E^{1/2}\bigr),
+\end{equation}
+uniformly for \(x\in[-1,1]\).  These hold through \(x=\pm1\): the zeros collide there, but \(e_1\) and \(e_2\) remain differentiable.  Since \(\Phi_x\) has real coefficients and \(|s|<2\) is conjugation-invariant, \(e_1\) and \(e_2\) are real with \(e_2>0\), and \(\mathfrak c=e_1/(2\sqrt{e_2})\), because \(s_\pm=\sqrt{e_2}\,e^{\pm i\arg\zeta_D}\) on the conjugate range.  At \(x=1\) the pair is the double zero at \(r\tau_+>0\), so \(e_1=2r\tau_+\), \(e_2=r^2\tau_+^2\) and \(\mathfrak c(1)=1\); the double zero at \(r\tau_-<0\) gives \(\mathfrak c(-1)=-1\).  Both are exact, \(\tau_\pm\) being real.  Now \(\mathfrak c'-1=O(E^{1/2})\) by \eqref{eq:mobius-symmetric-bounds}, so integrating from the nearer endpoint gives \eqref{eq:mobius-cos}.  For \(u,v\in[0,\pi]\),
+\[
+ |\cos u-\cos v|
+ =2\sin\frac{u+v}2\Bigl|\sin\frac{u-v}2\Bigr|
+ \ge\frac2{\pi^2}\min(v,\pi-v)\,|u-v|,
+\]
+while \(\min(v,\pi-v)\ge\sqrt{2(1-|\cos v|)}\).  Applying this with \(u=\arg\zeta_D(x)\) and \(v=\arccos x\) and using \eqref{eq:mobius-cos},
+\[
+ \bigl|\arg\zeta_D(x)-\arccos x\bigr|
+ \le\frac{\pi^2}2\cdot\frac{|\mathfrak c(x)-x|}{\sqrt{2(1-|x|)}}
+ =O\bigl(E^{1/2}\sqrt{1-|x|}\bigr),
+\]
+and \(1-|x|\le1-x^2\) gives the second estimate in \eqref{eq:mobius-root-phase-estimate}; both sides vanish at \(x=\pm1\).  The first follows from \(|s_+|=\sqrt{e_2}=1+O(E^{1/2})\).
+
+The switching set is fixed by the rigidity lemmas rather than by the normal form.  Let \(p\in(0,1)\) and put \(c=1-1/p<0\), so that the zeros of \(H_p\) are the roots of \(f=c\); none is \(0\), since \(H_p(0)=1\), and none is a pole of \(f\), where \(H_p=pA\ne0\).  From \(H_p=C(1-p+pf)\) a zero \(\tau\) has \(H_p'(\tau)=C(\tau)pf'(\tau)\), so a multiple zero is a critical point of \(f\) with \(f(\tau)=c\), hence real, nondegenerate and of multiplicity two by Lemma~\ref{lem:pick-rigidity}.  Two distinct zeros of equal modulus take the common value \(c\ne0,\infty\) and are conjugate by Lemma~\ref{lem:circular-rigidity}.  Therefore \(|t_1(p)|=|t_2(p)|\) exactly when \(t_1\) is nonreal, in which case \(t_2=\overline{t_1}\), both are simple and every other zero has strictly larger modulus, or when \(t_1=t_2\) is a real double zero.  Such a double zero lies in the first positive zero gap or the first negative pole gap by Lemma~\ref{lem:radial-rank}, and Lemma~\ref{lem:pick-rigidity} admits at most one critical point in each, so \(\tau_\pm\) are the only ones and \(p_\pm\) the only such parameters.  The set of \(p\) with \(t_1(p)\) nonreal is consequently open, the first two zero moduli being continuous, with relative boundary in \(\{p_-,p_+\}\).  The first two zero moduli are distinct near \(p=0\) and \(p=1\), since \(\alpha_1,\beta_1\ge\delta\) while every residual zero or pole has modulus at least \(E^{-1}\), so that set is a proper open subinterval of \((0,1)\) with both endpoints in \(\{p_-,p_+\}\), namely \((p_-,p_+)\), and the switching set is \([p_-,p_+]\).  The pair is active at every interior parameter: at an interior parameter the two branches are separate and analytic on a disk, their log-modulus difference is odd under conjugation, and it vanishes nowhere off the real axis, a nonreal \(z\) with \(|t_1(z)|=|t_2(z)|\) forcing \(t_2=\overline{t_1}\) and hence \(1-1/z=f(t_2)=\overline{1-1/z}\).
+\end{proof}
+
+Normalizing the crossed family \eqref{eq:crossed-unfolding} to the slice \eqref{eq:normalized-slice} gives \(p_0=m_\eps\) and \(r=\eta_\eps/2\) exactly, together with \(\alpha_1E_A=\beta_1E_C\); that last equality is special to the one-parameter family and \eqref{eq:mobius-raw-normal-form} does not use it.
+
+\begin{theorem}\label{thm:square-root-opening}
+Let \(D\) run over two-sided symbols on the slice \eqref{eq:normalized-slice} with
+\[
+ E(D)>0,
+ \qquad
+ E(D)\longrightarrow0,
+ \qquad
+ \alpha_1\longrightarrow \alpha_*,
+ \qquad
+ \beta_1\longrightarrow \beta_*,
+\]
+where \(\alpha_*,\beta_*>0\) and \(\alpha_*+\beta_*=1\).  Then
+\begin{equation}\label{eq:defect-mass}
+ \mathfrak d(D)
+ =\alpha_1\beta_1E(D)+O\bigl(E(D)^2\bigr)
+ \sim \alpha_*\beta_*\,E(D),
+\end{equation}
+the rank-one critical points escape at the rate
+\begin{equation}\label{eq:critical-escape}
+ \tau_\pm\sim\pm\bigl(\alpha_*\beta_*\,E(D)\bigr)^{-1/2},
+\end{equation}
+the centered and rescaled measures converge weakly to the arcsine law,
+\begin{equation}\label{eq:arcsine-limit}
+ \left(p\mapsto\frac{2p-p_+-p_-}{p_+-p_-}\right)_{\!\#}\mu_f
+ \Longrightarrow
+ \frac{dx}{\pi\sqrt{1-x^2}}
+ \quad\text{on }[-1,1],
+\end{equation}
+and the band width satisfies
+\begin{equation}\label{eq:width-defect}
+ p_+-p_-
+ \sim4\sqrt{\mathfrak d(D)}
+ =\frac{4\sqrt{d_2^2-d_1d_3}}{d_1^2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write \(E=E(D)\) and let \(c_r\) be the coefficients of \(\log D\).  Then \(d_1=c_1=1\), \(d_2=c_2+\tfrac12\) and \(d_3=c_3+c_2+\tfrac16\), so
+\begin{equation}\label{eq:defect-power-sums}
+ \mathfrak d(D)=c_2^2-c_3+\tfrac1{12}.
+\end{equation}
+Put
+\[
+ A_2=\sum_{i\ge2}\alpha_i^2,
+ \quad
+ C_2=\sum_{j\ge2}\beta_j^2,
+ \quad
+ A_3=\sum_{i\ge2}\alpha_i^3,
+ \quad
+ C_3=\sum_{j\ge2}\beta_j^3 .
+\]
+Since
+\[
+ c_2=\tfrac12\bigl(\beta_1^2-\alpha_1^2+C_2-A_2\bigr),
+ \qquad
+ c_3=\tfrac13\bigl(\alpha_1^3+\beta_1^3+A_3+C_3\bigr),
+\]
+substitution in \eqref{eq:defect-power-sums} together with \(\alpha_1+\beta_1=1-E\) gives the exact identity
+\[
+\begin{aligned}
+ \mathfrak d(D)
+ &=\alpha_1\beta_1(1-E)E
+   +\frac{E^2\bigl(3(1-E)^2+2(1-E)+1\bigr)}{12}
+   +\frac{(\beta_1^2-\alpha_1^2)(C_2-A_2)}{2}\\
+ &\qquad
+   +\frac{(C_2-A_2)^2}{4}
+   -\frac{A_3+C_3}{3}.
+\end{aligned}
+\]
+The bounds \(A_2\le E_A^2\), \(C_2\le E_C^2\), \(A_3\le E_A^3\) and \(C_3\le E_C^3\) make every term after the first \(O(E^2)\), which is \eqref{eq:defect-mass}.  At \(E=0\) the right side vanishes, as Theorem~\ref{thm:mobius-rigidity} requires.  The coefficient of the transverse coordinate is \(\alpha_1\beta_1\), independent of how the residual mass is divided between \(E_A\) and \(E_C\) or among the individual residual parameters, and \(\alpha_1\beta_1\to \alpha_*\beta_*\).
+
+Lemma~\ref{lem:mobius-quadratic-packet} applies with any \(\delta<\min(\alpha_*,\beta_*)\) and gives \(r^2\sim \alpha_*\beta_*\,E\) together with \(\tau_\pm=\pm r^{-1}(1+O(E^{1/2}))\), which is \eqref{eq:critical-escape}.  Both critical points therefore escape, \(f(\tau_\pm)\to-\alpha_*/\beta_*\), and \(p_\pm\to \beta_*=p_*\): the band collapses to the M\"obius point mass.  The lemma also supplies the active interval \([p_-,p_+]\) for every symbol in the neighborhood.  Rank one survives by Theorem~\ref{thm:first-staircase}, \(D\) being two-sided and non-M\"obius.  For nonrational \(D\) the limiting measure is then given by Theorem~\ref{thm:riesz} at \(k=1\); for rational \(D\) with \(E>0\) the factor count satisfies \(R>1\), so Proposition~\ref{prop:app-L1-rational} applies at \(k=1\), and Proposition~\ref{prop:app-atomic-masses} leaves no endpoint atom at that rank.  Corollary~\ref{cor:phase-density} is available in both cases.
+
+Let \(\widetilde\mu_D\) be the pushforward of \(\mu_f\) under \(p\mapsto(p-m)/\eta\).  By \eqref{eq:mobius-root-phase-estimate} and \eqref{eq:phase-law}, uniformly for \(x\in[-1,1]\),
+\[
+ \widetilde\mu_D\bigl([x,1]\bigr)
+ =\frac{\arg\zeta_D(x)}{\pi}
+ =\frac{\arccos x}{\pi}+O\bigl(E^{1/2}\bigr),
+\]
+and the right side is the upper-tail distribution function of the arcsine law.  This gives \eqref{eq:arcsine-limit}.
+
+The width law needs no expansion of the critical values.  All the measures are carried by \([0,1]\) and the rescaled ones by \([-1,1]\), so the weak convergence \eqref{eq:arcsine-limit} carries second moments; the arcsine law on \([-1,1]\) has variance \(\tfrac12\), whence
+\[
+ \frac{\operatorname{Var}(\mu_f)}{\bigl(\tfrac12(p_+-p_-)\bigr)^2}
+ \longrightarrow\frac12 .
+\]
+Corollary~\ref{cor:variance-defect} gives \(\operatorname{Var}(\mu_f)=2\mathfrak d(D)\) exactly, so \((p_+-p_-)^2\sim16\,\mathfrak d(D)\), which is \eqref{eq:width-defect}.  The constant is thus fixed by the variance identity and is independent of the direction of approach.  On the family of Theorem~\ref{thm:chebyshev-unfolding} it is an identity, \(\mathfrak d=\eta_\eps^2/4\) and \(p_+-p_-=2\eta_\eps\).
+\end{proof}
+
+\begin{corollary}\label{cor:mobius-density}
+Under the hypotheses of Theorem~\ref{thm:square-root-opening}, \(\widetilde\mu_D\) is absolutely continuous on \((-1,1)\) and
+\begin{equation}\label{eq:mobius-density-estimate}
+ \frac{d\widetilde\mu_D}{dx}
+ =\frac{1+O\bigl(E^{1/2}\bigr)}{\pi\sqrt{1-x^2}}
+\end{equation}
+uniformly for \(-1<x<1\).  In particular the density differs from the arcsine density by \(O(E^{1/2})\) uniformly on compact subsets of \((-1,1)\).
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:phase-density} applies at rank one by the proof of Theorem~\ref{thm:square-root-opening}, so \(\widetilde\mu_D\) has density \(-\theta'/\pi\) on \((-1,1)\) with \(\theta(x)=\arg\zeta_D(x)=\arccos\mathfrak c(x)\).  Hence
+\[
+ \frac{d\widetilde\mu_D}{dx}=\frac{\mathfrak c'(x)}{\pi\sqrt{1-\mathfrak c(x)^2}} .
+\]
+Here \(\mathfrak c'=1+O(E^{1/2})\) by \eqref{eq:mobius-cos}, and
+\[
+ 1-\mathfrak c^2=(1-x^2)-(\mathfrak c-x)(\mathfrak c+x)=(1-x^2)\bigl(1+O(E^{1/2})\bigr),
+\]
+since \(|\mathfrak c+x|\le3\) and \((1-|x|)/(1-x^2)\le1\).  Dividing gives \eqref{eq:mobius-density-estimate}.
+\end{proof}
+
+\begin{remark}\label{rem:mobius-rigidity}
+Theorem~\ref{thm:mobius-rigidity} forces the first strict Toeplitz defect to be quadratic.  Hence Chebyshev/arcsine is the rigid point-to-band class for regular transverse rank-one approaches \eqref{eq:regular-transverse} to a single packet inside the ordinary two-sided Schoenberg--Edrei cone; no cubic or Pearcey-type point opening occurs there without leaving the class or imposing a singular nongeneric scaling.  Several equal-modulus packets, higher exterior ranks, and paths tangent to the stratum are outside the statement.
+\end{remark}
+
+
+\section{Boundaries of the finite-packet theorem}\label{sec:beyond-finite-packets}
+
+Theorem~\ref{thm:Newton-face} holds at one packet of finitely many poles and at one fixed
+exterior rank.  Two boundaries break one of those hypotheses without
+leaving the Schoenberg--Edrei cone, and one parameter measures the distance to each.  The two are
+not of one kind: the first is a boundary of the meromorphic class, reached by deforming the symbol,
+and its parameter is fixed by
+the symbol's growth along the scaling; the second is not a boundary of the class at all, being
+reached with the symbol held fixed, and its
+parameter is the exterior level \(k\) itself.
+
+Deleting the denominator of \eqref{eq:SE-symbol} sends the theory to the entire one
+of the preprint~\cite{Shields2026ExteriorSincHierarchies}, whose band reaches the origin.  The interpolating family carries a
+single pole off to infinity.  Let \(f_0\) be an entire type-I Laguerre--P\'olya symbol whose smallest zero is
+simple, with first positive critical minimum \(\tau_0\), so that \(f_0(\tau_0)<0\), and put
+\[
+ f_\eps(t)=\frac{f_0(t)}{1+\eps t},
+ \qquad \eps>0 .
+\]
+Unless \(f_0\) is linear, which is the one case where \(f_\eps\) is itself M\"obius, \(f_\eps\) is
+two-sided and non-M\"obius, so it has a finite lower critical edge \(p_-(\eps)>0\) and an upper
+edge \(p_+(\eps)\).  As \(\eps\downarrow0\) the upper edge tends to
+\(\bigl(1-f_0(\tau_0)\bigr)^{-1}\), the local Morse data at the upper critical point tend to those
+of \(f_0\), the limiting measures converge weakly to \(\mu_{f_0}\), and
+\(p_-(\eps)\to0\)~\cite{Shields2026HardEdgeEdrei}.  The lower edge is sinc at every fixed \(\eps>0\),
+but its collapse is not uniform, and what governs the collapse is the logarithmic growth
+\begin{equation}\label{eq:ar-growth}
+ a(r)=r\frac{d}{dr}\log f_0(-r)
+\end{equation}
+evaluated at the escaping pole.  On the negative axis the critical equation reads
+\(a(r)\bigl(1-\eps^{-1}/r\bigr)=1\), whose left side increases strictly from \(0\) at
+\(r=\eps^{-1}\), so its solution exceeds \(\eps^{-1}\) and runs to infinity with the pole.  The index
+\(a(\eps^{-1})\) counts the pole pairs of the pencil denominator competing with the escaping one
+inside the saddle window; under a double scaling \(\eps=\eps_n\) the controlling quantity is
+therefore the ratio \(a(\eps_n^{-1})/n\).
+
+That ratio is also why the escaping pole lies outside Theorem~\ref{thm:Newton-face}.  The
+hypothesis there is a packet of \(r\) poles, with \(r\) a fixed finite number, collapsing at a
+nonzero point, and the pair it selects has denominator degree \(r\).  The escaping pole instead drags a cluster of size \(a(\eps_n^{-1})\) with it, so once that
+index is comparable with \(n\) the packet is no longer finite and no fixed-degree selected pair
+describes it.
+
+\begin{remark}\label{rem:hard-edge-open}
+All three displays below are implications, at the evidentiary levels recorded after them:
+\[
+ a(\eps_n^{-1})=o(n)
+ \quad\Longrightarrow\quad\text{a resolved finite sinc edge},
+\]
+\[
+\begin{gathered}
+ \frac{a(\eps_n^{-1})}{n}\to\Lambda\in(0,1),
+ \ f_0\ \text{with a zero and unbounded index},\ \Lambda^{-1}\ \text{noninteger}\\
+ \Longrightarrow\text{an infinite tangent packet},
+\end{gathered}
+\]
+and
+\[
+ \frac{a(\eps_n^{-1})}{n}\to\Lambda>1
+ \quad\Longrightarrow\quad\text{the unperturbed entire hard edge}.
+\]
+The threshold \(\Lambda=1\) belongs to neither line.
+The middle regime is settled in the preprint~\cite{Shields2026HardEdgeEdrei} for every \(f_0\) with a zero and
+unbounded index and every noninteger \(\Lambda^{-1}>1\): the limiting packet is the zero set of
+\(u-\lambda e^u\), an infinite exponential-polynomial packet, and the limiting profile is a
+tangent integral over it depending on \(\Lambda\) alone.  The outer two profiles are settled there for the whole class as well: the \(o(n)\) regime is \(\sinc\), jointly in \(n\) and \(\eps_n\), and beyond \(\Lambda=1\) exactly two powers survive, with profile \(\nu-\nu^2\).  What stays open is the scale rather than the profile.  The window carrying the \(\Lambda>1\) profile is symbol-dependent, classified to \(O(\log n)\) as a dyadic second difference of a Legendre transform and evaluated exactly only on a subclass; the threshold \(\Lambda=1\) is settled for the neutral model alone; and the middle regime at integer \(\Lambda^{-1}\) has no class-wide form.  Every regime above is at exterior rank one, and the higher odd ranks are open.
+\end{remark}
+
+The second boundary is the exterior rank.
+
+\begin{question}
+\label{q:growing-rank-profiles}
+Theorem~\ref{thm:Newton-face} fixes the exterior rank in the range \(1\le k\le r\), so a rank \(k=k_n\to\infty\) forces the packet order to grow with it, \(r=r_n\ge k_n\).  The Andr\'eief representation \eqref{eq:appNF-Andreief} still holds at each \(n\), but the \(k\)-fold residue sum \eqref{eq:appNF-residue-sum} has \(\binom rk\) terms and the Vandermonde no longer separates a bounded number of them.  Determine which of the profiles \(\mathcal J_k\) admit a \(k\to\infty\) limit after normalization, and identify the resulting kernels.  The growing-rank regimes themselves are treated in the preprint~\cite{Shields2026GrowingRankEdrei}; what is asked here is the local profile at a single collapsing packet, not the macroscopic law.
+\end{question}
+
+\section{Concluding perspective}\label{sec:conclusion}
+
+The local finite-packet theory is Newton geometry.  Once a collapsing packet is isolated, Weierstrass preparation places its deformation coefficients in a Newton polyhedron and the scaling path selects a pair from them; the contour profile of that pair is the rank-\(k\) local limit, and on a scaling-invariant analytic stratum it vanishes identically exactly when cancellation generically leaves the packet fewer than \(k\) roots, counted with multiplicity.  A monomial path exposes a face of the polyhedron and a path canceling a coefficient is answered by the orders to which the coefficients vanish along it, which is the same thing whenever no cancellation occurs.  The sinc profile, the Mittag-Leffler profiles \(\Gamma(m)E_{m,m}\), and the coalescence
+profiles \(\cE_{\mathbf s}\) are the named faces of that polyhedron.  The indexing is exhaustive at principal order in the regime where a single finite packet, a fixed rank, a finite-dimensional analytic family and a regular scaling holding the packet on the coefficient scale are all in force, the scaling being fixed-power admissible, and Remark~\ref{rem:Newton-scope} says where that regime ends.
+
+Two of the boundaries that end it are analytic, and only one of those is worked out here.  The M\"obius stratum is where the band has no width to scale: the Toeplitz defect \(\mathfrak d\) vanishes, the packet has no fixed collision point in the sense of Hypothesis~\ref{hyp:appNF-packet}(1)--(2), its two critical points escaping at the rate \eqref{eq:critical-escape}, and the correct object is the transverse unfolding, whose exponent \(1/2\) is forced along regular transverse rank-one approaches by the rigidity of the defect.  The entire limit is where the packet is not finite: as the pole escapes, the saddle index \(a(\eps_n^{-1})\) of \eqref{eq:ar-growth} counts the competing lower poles, and once that is comparable with \(n\) no fixed-degree selected pair describes the packet; for a symbol with a zero and unbounded index the tangent integral of the preprint~\cite{Shields2026HardEdgeEdrei} takes over in the middle regime, with \(\sinc\) at the \(o(n)\) end and two surviving powers beyond \(\Lambda=1\).  In both cases the packet leaves the fixed disk of Hypothesis~\ref{hyp:appNF-packet}, and it does so differently: at the M\"obius stratum it stays of size two and escapes, while in the entire limit its size \(a(\eps_n^{-1})\) grows with the degree.  One symbol parameter, \(\mathfrak d\) or \(\Lambda\), measures each approach.
+
+The rank boundary is of a different kind, and Question~\ref{q:growing-rank-profiles} asks for the local object beyond it.  The packet need not move: the profiles \(\mathcal J_k\) of one selected pair of order \(r\) form a finite sequence, terminating at \(k=r\) at the latest and earlier where cancellation lowers the effective packet degree.
+
+\section*{Declarations}
+{\footnotesize
+
+\noindent\textbf{Funding.} This research received no external funding.
+
+\smallskip
+\noindent\textbf{Competing interests.} The author has no relevant interests to disclose.
+
+\smallskip
+\noindent\textbf{Data availability.} No datasets were generated or analyzed.
+
+\smallskip
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/math}.
+
+\smallskip
+\noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-5.6 Sol) and Anthropic's Claude (Opus 5, Opus 4.8) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
+
+\appendix
+
+\section{Finite Newton-face classification}\label{app:Newton-proof}
+
+This appendix supplies the complete proof of Theorem~\ref{thm:Newton-face}.
+The result is local in the coefficient variable, fixed in exterior rank, and
+complete for one isolated finite pole packet under regular monomial or Puiseux
+parameter scalings that hold the complete packet on the coefficient scale.
+Two of the results below are consumed outside that proof:
+Proposition~\ref{prop:app-Newton-expansion} and Corollary~\ref{cor:appNF-LP}
+carry the contour deformation and the Laguerre--P\'olya step of
+Theorem~\ref{thm:coalescence}.  Three points require care: the error is
+additive and is governed by the first weighted Newton gap; the exterior
+determinant must be lifted by an exact Andr\'eief identity, including its sign
+and normalization; and zero transfer is a one-complex-variable statement after
+restriction to an analytic parameter slice.
+
+\subsection{Isolated packets and uniform Weierstrass data}
+
+Let \(\mathbf u=(u_1,\ldots,u_d)\) and let
+\begin{equation}\label{eq:appNF-F}
+ F(t,\mathbf u)=\frac{\mathcal N(t,\mathbf u)}{\mathcal Q(t,\mathbf u)}
+ =\sum_{m\ge0}c_m(\mathbf u)t^m
+\end{equation}
+be holomorphic at \(t=0\) and meromorphic in \(t\) for \(\mathbf u\) near
+\(\mathbf 0\).  Fix \(\tau\ne0\) and an integer \(r\ge1\).  We use the following
+precise form of the isolated-packet hypothesis implicit in
+\S\ref{subsec:Newton-packets}.
+
+\begin{hypothesis}\label{hyp:appNF-packet}
+There are a parameter polydisc \(\Pi\) about \(\mathbf 0\), a disk \(V\) about
+\(\tau\), and a radius \(R>|\tau|\) such that:
+\begin{enumerate}
+\item \(\mathcal Q(\,\cdot\,,\mathbf 0)\) has a zero of exact order \(r\) at \(\tau\);
+\item for every \(\mathbf u\in\Pi\), the function
+      \(\mathcal Q(\,\cdot\,,\mathbf u)\) has exactly \(r\) zeros in \(V\), counted with
+      multiplicity;
+\item \(F(\,\cdot\,,\mathbf u)\) is holomorphic on
+      \(\{|t|\le R\}\setminus V\), and neither \(\partial V\) nor \(|t|=R\)
+      contains a pole;
+\item \(\mathcal N\) and \(\mathcal Q\) have no common factor in the local analytic ring at
+      \((\tau,\mathbf 0)\) that removes the entire packet.
+\end{enumerate}
+Special parameter values may cancel part of the packet; such cancellation is
+retained in the numerator face below.
+\end{hypothesis}
+
+Put \(t=\tau(1-x)\).  By Weierstrass preparation, after shrinking \(\Pi\) and \(V\)
+if necessary,
+\begin{equation}\label{eq:appNF-Weierstrass}
+ \mathcal Q(\tau(1-x),\mathbf u)
+ =U(x,\mathbf u)W(x,\mathbf u),
+\end{equation}
+where \(U(0,\mathbf 0)\ne0\) and
+\begin{equation}\label{eq:appNF-W}
+ W(x,\mathbf u)
+ =x^r+
+ \sum_{j=0}^{r-1}
+ \sum_{\boldsymbol\kappa\in\N^d\setminus\{\mathbf 0\}}
+ a_{j,\boldsymbol\kappa}x^j\mathbf u^{\boldsymbol\kappa}.
+\end{equation}
+Absorb the unit into the numerator:
+\begin{equation}\label{eq:appNF-B}
+ B(x,\mathbf u)
+ :=\frac{\mathcal N(\tau(1-x),\mathbf u)}{U(x,\mathbf u)}
+ =\sum_{j\ge0}\sum_{\boldsymbol\kappa\in\N^d}
+ b_{j,\boldsymbol\kappa}x^j\mathbf u^{\boldsymbol\kappa}.
+\end{equation}
+Then locally
+\begin{equation}\label{eq:appNF-local-ratio}
+ F(\tau(1-x),\mathbf u)=\frac{B(x,\mathbf u)}{W(x,\mathbf u)}.
+\end{equation}
+
+Fix a positive weight vector
+\(\boldsymbol\mu=(\mu_1,\ldots,\mu_d)\in(0,\infty)^d\) such that
+\begin{equation}\label{eq:appNF-balance}
+ j+\langle\boldsymbol\mu,\boldsymbol\kappa\rangle\ge r
+ \quad\text{whenever }a_{j,\boldsymbol\kappa}\ne0,
+\end{equation}
+with equality for at least one parameter-dependent monomial.  Define
+\begin{align}
+ \mathcal F_D(\boldsymbol\mu)
+ &:=\bigl\{(j,\boldsymbol\kappa):
+ a_{j,\boldsymbol\kappa}\ne0,\ 
+ j+\langle\boldsymbol\mu,\boldsymbol\kappa\rangle=r\bigr\},
+ \label{eq:appNF-face-D}\\
+ P_{\boldsymbol\lambda}(z)
+ &:=z^r+
+ \sum_{(j,\boldsymbol\kappa)\in\mathcal F_D(\boldsymbol\mu)}
+ a_{j,\boldsymbol\kappa}z^j
+ \boldsymbol\lambda^{\boldsymbol\kappa}.
+ \label{eq:appNF-P}
+\end{align}
+For the numerator, put
+\begin{align}
+ \nu
+ &:=\min\bigl\{j+\langle\boldsymbol\mu,\boldsymbol\kappa\rangle:
+ b_{j,\boldsymbol\kappa}\ne0\bigr\},
+ \label{eq:appNF-nu}\\
+ H_{\boldsymbol\lambda}(z)
+ &:=\sum_{j+\langle\boldsymbol\mu,\boldsymbol\kappa\rangle=\nu}
+ b_{j,\boldsymbol\kappa}z^j
+ \boldsymbol\lambda^{\boldsymbol\kappa}.
+ \label{eq:appNF-H}
+\end{align}
+The weighted sets occurring below are locally finite because every
+\(\mu_\ell\) is positive.  Hence the first positive gaps
+\begin{align}
+ \delta_D
+ &:=\min\bigl\{j+\langle\boldsymbol\mu,\boldsymbol\kappa\rangle-r>0:
+ a_{j,\boldsymbol\kappa}\ne0\bigr\},
+ \label{eq:appNF-delta-D}\\
+ \delta_N
+ &:=\min\bigl\{j+\langle\boldsymbol\mu,\boldsymbol\kappa\rangle-\nu>0:
+ b_{j,\boldsymbol\kappa}\ne0\bigr\}
+ \label{eq:appNF-delta-N}
+\end{align}
+exist whenever the indicated sets are nonempty; otherwise the corresponding
+gap is \(+\infty\).  Set
+\begin{equation}\label{eq:appNF-delta}
+ \delta:=\min\{1,\delta_D,\delta_N\}>0.
+\end{equation}
+
+\begin{lemma}\label{lem:appNF-face-expansion}
+Let \(K\subset\C^d\) be compact.  For every fixed \(M>0\), uniformly for
+\(|z|\le M\) and \(\boldsymbol\lambda\in K\),
+\begin{align}
+ n^rW\left(\frac zn,\boldsymbol\lambda n^{-\boldsymbol\mu}\right)
+ &=P_{\boldsymbol\lambda}(z)+O_{K,M}(n^{-\delta_D}),
+ \label{eq:appNF-W-expand}\\
+ n^\nu B\left(\frac zn,\boldsymbol\lambda n^{-\boldsymbol\mu}\right)
+ &=H_{\boldsymbol\lambda}(z)+O_{K,M}(n^{-\delta_N}).
+ \label{eq:appNF-B-expand}
+\end{align}
+Here
+\(\boldsymbol\lambda n^{-\boldsymbol\mu}\) denotes
+\((\lambda_1n^{-\mu_1},\ldots,\lambda_dn^{-\mu_d})\).
+\end{lemma}
+
+\begin{proof}
+A denominator monomial contributes
+\[
+ n^r\left(\frac zn\right)^j
+ (\boldsymbol\lambda n^{-\boldsymbol\mu})^{\boldsymbol\kappa}
+ =n^{r-j-\langle\boldsymbol\mu,\boldsymbol\kappa\rangle}
+ z^j\boldsymbol\lambda^{\boldsymbol\kappa}.
+\]
+The terms of weight \(r\) give \eqref{eq:appNF-P}; every remaining term has
+weight at least \(r+\delta_D\).  Absolute convergence of
+\eqref{eq:appNF-W} on a fixed smaller polydisc and positivity of the weights
+permit summation of the remaining terms uniformly on \(|z|\le M\) and
+\(\boldsymbol\lambda\in K\).  This proves
+\eqref{eq:appNF-W-expand}.  The numerator proof is identical after factoring
+out \(n^{-\nu}\).
+\end{proof}
+
+\subsection{Profile integrals and collision regularity}
+
+For \(1\le k\le r\), define
+\begin{equation}\label{eq:appNF-Jk}
+ \mathcal J_k(\boldsymbol\lambda)
+ :=\frac1{k!(2\pi i)^k}
+ \int_{\Gamma^k}
+ e^{z_1+\cdots+z_k}\Delta(z)^2
+ \prod_{a=1}^k
+ \frac{H_{\boldsymbol\lambda}(z_a)}
+      {P_{\boldsymbol\lambda}(z_a)}\,dz_a,
+\end{equation}
+where
+\(\Delta(z)=\prod_{1\le a<b\le k}(z_b-z_a)\) and \(\Gamma\) is a positively
+oriented contour surrounding all zeros of \(P_{\boldsymbol\lambda}\).
+For \(k=1\), this is the scalar profile \eqref{eq:J1-Newton}.
+
+\begin{lemma}\label{lem:appNF-collision}
+For every compact \(K\subset\C^d\), one circle \(\Gamma\) may be chosen in
+\eqref{eq:appNF-Jk} for all \(\boldsymbol\lambda\in K\).  The function
+\(\mathcal J_k\) is holomorphic on \(\C^d\) and independent of the admissible
+contour.  If \(P_{\boldsymbol\lambda}\) has distinct roots
+\(\zeta_1,\ldots,\zeta_r\), then
+\begin{equation}\label{eq:appNF-residue-sum}
+ \mathcal J_k(\boldsymbol\lambda)
+ =\sum_{\substack{I\subseteq\{1,\ldots,r\}\\|I|=k}}
+ e^{\sum_{i\in I}\zeta_i}
+ \Delta(\zeta_I)^2
+ \prod_{i\in I}
+ \frac{H_{\boldsymbol\lambda}(\zeta_i)}
+      {P'_{\boldsymbol\lambda}(\zeta_i)}.
+\end{equation}
+Every apparent singularity of \eqref{eq:appNF-residue-sum} at the
+discriminant of \(P_{\boldsymbol\lambda}\) is removable.
+\end{lemma}
+
+\begin{proof}
+The coefficients of the monic degree-\(r\) polynomial
+\(P_{\boldsymbol\lambda}\) are bounded on \(K\), so all of its roots lie in one
+fixed disk.  Choose a circle \(\Gamma\) strictly outside that disk.  Compactness
+then gives
+\[
+ \inf_{\boldsymbol\lambda\in K}\inf_{z\in\Gamma}
+ |P_{\boldsymbol\lambda}(z)|>0.
+\]
+The integrand in \eqref{eq:appNF-Jk} is therefore jointly holomorphic in
+\(\boldsymbol\lambda\) and continuous on \(K\times\Gamma^k\), so differentiation
+under the integral proves local holomorphy.  Local representations obtained
+from different contours agree by deformation and hence glue globally.
+
+If the roots are distinct, evaluate the integral successively by residues.
+Terms in which two variables choose the same root vanish because
+\(\Delta(z)^2=0\).  Each unordered \(k\)-subset occurs in \(k!\) orders, which
+cancels the prefactor \(1/k!\), giving \eqref{eq:appNF-residue-sum}.  Since the
+contour integral is holomorphic through the discriminant, the poles displayed
+by the separated-root residue formula are removable.  This is the local
+analytic form of exterior collision cancellation.
+\end{proof}
+
+\subsection{The exact Andr\'eief representation}
+
+For \(n\ge k\), set
+\begin{equation}\label{eq:appNF-Dnk}
+ \cD_{n,k}(\mathbf u)
+ :=\det[c_{n-i+j}(\mathbf u)]_{i,j=1}^k.
+\end{equation}
+
+\begin{lemma}\label{lem:appNF-Andreief}
+Let \(\Gamma_0\) be a positively oriented circle about the origin on which
+\(F(\,\cdot\,,\mathbf u)\) is holomorphic.  Then
+\begin{equation}\label{eq:appNF-Andreief}
+ \cD_{n,k}(\mathbf u)
+ =\frac{\sigma_k}{k!(2\pi i)^k}
+ \int_{\Gamma_0^k}\Delta(t)^2
+ \prod_{a=1}^k
+ F(t_a,\mathbf u)t_a^{-n-k}\,dt_a,
+ \qquad
+ \sigma_k=(-1)^{k(k-1)/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put
+\[
+ d\omega(t)=\frac1{2\pi i}F(t,\mathbf u)t^{-n-k}\,dt,
+ \qquad
+ \phi_i(t)=t^{i-1},
+ \qquad
+ \psi_j(t)=t^{k-j}.
+\]
+Then
+\[
+ \int_{\Gamma_0}\phi_i(t)\psi_j(t)\,d\omega(t)
+ =\frac1{2\pi i}\int_{\Gamma_0}
+ F(t,\mathbf u)t^{-n+i-j-1}\,dt
+ =c_{n-i+j}(\mathbf u).
+\]
+Andr\'eief's identity~\cite[Thm.~I]{Andreief1886Relation},~\cite[Eq.~(1.7)]{Forrester2019Andreief} gives
+\[
+ \cD_{n,k}
+ =\frac1{k!}\int_{\Gamma_0^k}
+ \det[t_a^{i-1}]_{i,a=1}^k
+ \det[t_a^{k-j}]_{j,a=1}^k
+ \prod_{a=1}^k d\omega(t_a).
+\]
+With \(\Delta(t)=\prod_{a<b}(t_b-t_a)\), the first determinant is
+\(\Delta(t)\) and the second is
+\((-1)^{k(k-1)/2}\Delta(t)\).  This proves
+\eqref{eq:appNF-Andreief}.
+\end{proof}
+
+\subsection{Uniform scalar and exterior asymptotics}
+
+Fix a compact \(K\subset\C^d\) and use the scaling
+\begin{equation}\label{eq:appNF-scaling}
+ u_{\ell,n}=\lambda_\ell n^{-\mu_\ell},
+ \qquad
+ 1\le\ell\le d.
+\end{equation}
+Choose a circle \(\Gamma=\{|z|=M\}\) as in
+Lemma~\ref{lem:appNF-collision}, and define
+\begin{equation}\label{eq:appNF-local-contour}
+ C_n:=\left\{\tau\left(1-\frac zn\right):z\in\Gamma\right\}.
+\end{equation}
+For large \(n\), \(C_n\subset V\).
+
+\begin{lemma}\label{lem:appNF-localization}
+Uniformly for \(\boldsymbol\lambda\in K\), the contour \(C_n\) encloses exactly
+the \(r\) zeros of \(\mathcal Q(\,\cdot\,,\mathbf u_n)\) in \(V\), counted with
+multiplicity.  On \(\Gamma\),
+\begin{equation}\label{eq:appNF-F-expand}
+ F\left(\tau\left(1-\frac zn\right),
+        \boldsymbol\lambda n^{-\boldsymbol\mu}\right)
+ =n^{r-\nu}
+ \left(
+ \frac{H_{\boldsymbol\lambda}(z)}{P_{\boldsymbol\lambda}(z)}
+ +O_K(n^{-\delta})
+ \right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On \(\Gamma\), Lemma~\ref{lem:appNF-face-expansion} gives
+\[
+ n^rW(z/n,\mathbf u_n)
+ =P_{\boldsymbol\lambda}(z)+O_K(n^{-\delta_D}).
+\]
+The face polynomial is uniformly bounded away from zero there, so Rouch\'e's
+theorem shows that \(W(\,\cdot\,,\mathbf u_n)\) has exactly \(r\) zeros
+inside the image contour.  These are all the zeros in \(V\) by
+Hypothesis~\ref{hyp:appNF-packet}.  Dividing the two expansions in
+Lemma~\ref{lem:appNF-face-expansion}, using the uniform lower bound for
+\(P_{\boldsymbol\lambda}\), proves \eqref{eq:appNF-F-expand}.  The estimate is
+additive and remains uniform when \(H_{\boldsymbol\lambda}\) or the eventual
+profile vanishes.
+\end{proof}
+
+\begin{lemma}\label{lem:appNF-outer}
+Deform each contour \(\Gamma_0\) in \eqref{eq:appNF-Andreief} to the outer circle
+\(|t|=R\) and the local contour \(C_n\).  After expansion of the resulting
+\(2^k\) terms, every term containing at least one variable on \(|t|=R\) is
+\begin{equation}\label{eq:appNF-outer-bound}
+ O_K\left(q^n|\tau|^{-kn}n^{A_k}\right)
+\end{equation}
+for some \(q\in(0,1)\) and fixed exponent \(A_k\).  Hence such terms are
+exponentially smaller than the all-local contribution under the normalization
+of Theorem~\ref{thm:Newton-face}.
+\end{lemma}
+
+\begin{proof}
+Hypothesis~\ref{hyp:appNF-packet} gives a uniform bound for
+\(F(t,\mathbf u_n)\) on \(|t|=R\).  An outer variable therefore contributes
+\(O(R^{-n})\) up to an \(n\)-independent factor.  A local variable contributes at
+most \(O_K(|\tau|^{-n}n^{r-\nu-1})\) after integration, by
+\eqref{eq:appNF-F-expand} of Lemma~\ref{lem:appNF-localization}.  Vandermonde factors
+between outer and local contours are uniformly bounded, while those involving
+only local variables contribute at worst a fixed power of \(n\).  Thus a term
+with \(s\ge1\) outer variables is bounded by a fixed power of \(n\) times
+\((|\tau|/R)^{sn}|\tau|^{-kn}\).  Choose \(q\) with
+\(|\tau|/R<q<1\) and absorb the polynomial factor into \(q^n\) for large \(n\).
+\end{proof}
+
+\begin{proposition}\label{prop:app-Newton-expansion}
+Under Hypothesis~\ref{hyp:appNF-packet} and the balance condition
+\eqref{eq:appNF-balance}, uniformly for \(\boldsymbol\lambda\) in compact sets,
+\begin{equation}\label{eq:appNF-scalar-asymptotic}
+ [t^n]F(t,\mathbf u_n)
+ =\tau^{-n}n^{r-\nu-1}
+ \left(\mathcal J_1(\boldsymbol\lambda)+O_K(n^{-\delta})\right),
+\end{equation}
+and, for fixed \(1\le k\le r\),
+\begin{equation}\label{eq:appNF-exterior-asymptotic}
+ \cD_{n,k}(\mathbf u_n)
+ =\sigma_k\tau^{-kn}n^{k(r-\nu-k)}
+ \left(\mathcal J_k(\boldsymbol\lambda)+O_K(n^{-\delta})\right),
+ \qquad
+ \sigma_k=(-1)^{k(k-1)/2}.
+\end{equation}
+Both errors are additive and remain valid at discriminant parameters and at
+zeros of the profile.
+\end{proposition}
+
+\begin{proof}
+The scalar case is the \(k=1\) argument below.  For the exterior determinant,
+start from \eqref{eq:appNF-Andreief}.  By the residue theorem, for each
+variable,
+\[
+ \int_\gamma=\int_{|t|=R}-\int_{C_n}.
+\]
+Lemma~\ref{lem:appNF-outer} removes every term except the all-local one.
+In that term the sign \(-1\) from selecting \(-C_n\) is canceled, variable by
+variable, by the sign in
+\[
+ t_a=\tau\left(1-\frac{z_a}{n}\right),
+ \qquad
+ dt_a=-\frac\tau n\,dz_a.
+\]
+The linear map \(z\mapsto\tau(1-z/n)\) preserves orientation, so no further
+contour sign occurs.  Uniformly on \(\Gamma^k\),
+\begin{align*}
+ \Delta(t)^2
+ &=\left(\frac\tau n\right)^{k(k-1)}\Delta(z)^2,\\
+ t_a^{-n-k}
+ &=\tau^{-n-k}
+   \left(1-\frac{z_a}{n}\right)^{-n-k}
+ =\tau^{-n-k}e^{z_a}\left(1+O_K(n^{-1})\right),\\
+ F(t_a,\mathbf u_n)
+ &=n^{r-\nu}
+ \left(
+ \frac{H_{\boldsymbol\lambda}(z_a)}
+      {P_{\boldsymbol\lambda}(z_a)}
+ +O_K(n^{-\delta})
+ \right).
+\end{align*}
+Because \(k\) is fixed and the denominators are uniformly separated from zero
+on \(\Gamma\), multiplication preserves an additive \(O_K(n^{-\delta})\) error.
+The powers of \(\tau\) are
+\[
+ \tau^{k(k-1)}\tau^{-k(n+k)}\tau^k=\tau^{-kn},
+\]
+and the powers of \(n\) are
+\[
+ n^{-k(k-1)}n^{-k}n^{k(r-\nu)}
+ =n^{k(r-\nu-k)}.
+\]
+The remaining integral is exactly \eqref{eq:appNF-Jk}.  The exponentially
+small nonlocal terms are absorbed into the same additive error.  This proves
+\eqref{eq:appNF-exterior-asymptotic}, and \(k=1\) gives
+\eqref{eq:appNF-scalar-asymptotic}.
+\end{proof}
+
+\begin{remark}\label{rem:appNF-additive}
+A multiplicative estimate fails at zeros of \(\mathcal J_k\), and a blanket
+\(O(n^{-1})\) estimate fails for nontransverse faces: the first omitted weighted
+monomial can have gap smaller than one.  The exponent
+\(\delta=\min(1,\delta_D,\delta_N)\) is therefore the natural general bookkeeping
+parameter, being what the stated face data alone supply; cancellation among the
+omitted terms can improve it.  Proposition~\ref{prop:app-Newton-expansion} remains uniform both
+at profile zeros and when roots of \(P_{\boldsymbol\lambda}\) collide.
+\end{remark}
+
+\subsection{Completeness of the selected-pair list}
+
+The converse of Theorem~\ref{thm:Newton-face} quantifies over the following terms.
+A regular Puiseux path means that, after a finite ramification of the original
+parameter, one can write
+\begin{equation}\label{eq:appNF-regular-path}
+ u_{\ell,n}=n^{-\mu_\ell}
+ \bigl(\lambda_\ell+\eps_{\ell,n}(\boldsymbol\lambda)\bigr),
+ \qquad
+ \eps_{\ell,n}\longrightarrow0
+\end{equation}
+locally uniformly in \(\boldsymbol\lambda\), with \(\mu_\ell>0\) and with each
+\(\eps_{\ell,n}\) admitting an asymptotic expansion in descending real powers of
+\(n\) whose coefficients are analytic in \(\boldsymbol\lambda\), the expansion
+holding uniformly on compact sets.  The expansion may be empty, and that
+alternative is available only when \(\eps_{\ell,n}\) has no finite real-power
+leading term locally uniformly on the parameter set; otherwise the leading term
+is part of the expansion and carries the analyticity with it.  Without that
+proviso the empty alternative would admit a correction with a finite real-power
+order and a non-analytic leading coefficient, which is exactly what the
+requirement is there to exclude.  Analyticity of
+those coefficients is a hypothesis and not a consequence of the rest: \(\eps_{1,n}
+=|\lambda_1|/n\) is a single descending power tending to \(0\) locally uniformly,
+and its coefficient is not analytic at the origin.  It is what makes the leading
+functions of \eqref{eq:appNF-adapted-orders} analytic, hence their zero sets
+proper analytic subsets.  That last requirement is what
+lets a cancellation at a special parameter value select a further face through a
+secondary power of \(n\); an unrestricted \(o(1)\) correction carries no such
+power.  A scaling \(p=p_\bullet+a_n\lambda\) transported through
+\eqref{eq:boundary-fugacity-map} satisfies it whenever \(a_n\) does, the
+correction there being analytic in \(a_n\).
+We say that the complete packet remains on the coefficient scale if, after an
+optional recentering \(x=(z+\alpha)/n\), the normalized Weierstrass polynomial
+has a locally uniform degree-\(r\) limit with leading coefficient one.
+
+A path selects its face through the orders to which the coefficients of
+\eqref{eq:appNF-W} and \eqref{eq:appNF-B} actually vanish along it, and those
+orders need not be the ones the weight vector \(\boldsymbol\mu\) assigns to the
+parameters.  Write the coefficients of the Weierstrass polynomial and of the
+numerator as
+\begin{equation}\label{eq:appNF-adapted-coefficients}
+ W(x,\mathbf u)=x^r+\sum_{j=0}^{r-1}c_j(\mathbf u)x^j,
+ \qquad
+ B(x,\mathbf u)=\sum_{j\ge0}b_j(\mathbf u)x^j,
+\end{equation}
+analytic in \(\mathbf u\) by \eqref{eq:appNF-Weierstrass}.  Orders are taken on a
+connected analytic parameter stratum \(\Sigma\), an \emph{order stratum}, not at
+one parameter: a
+coefficient may vanish at special values of \(\boldsymbol\lambda\) without
+vanishing on \(\Sigma\), and reading its order pointwise would make the
+normalization jump there and destroy the locally uniform statement.  On \(\Sigma\),
+\begin{equation}\label{eq:appNF-adapted-orders}
+ c_j(\mathbf u_n)=n^{-\rho_j}\bigl(\gamma_j(\boldsymbol\lambda)+o_K(1)\bigr),
+ \qquad
+ b_j(\mathbf u_n)=n^{-\sigma_j}\bigl(\beta_j(\boldsymbol\lambda)+o_K(1)\bigr),
+\end{equation}
+uniformly on compact subsets \(K\) of \(\Sigma\), where \(\gamma_j\) and
+\(\beta_j\) are analytic on \(\Sigma\) and not identically zero there, and may
+vanish at individual parameters.  The corrections are additive for that reason: a
+multiplicative \(1+o(1)\) would force the coefficient to vanish identically
+wherever its leading function does, which is false already for \(W=x-u\),
+\(B=u\) along \(u_n=n^{-1}(\lambda+n^{-1})\), where \(nb_0=\lambda+n^{-1}\) is
+nonzero at \(\lambda=0\).  Three cases occur for each coefficient, and only the
+first carries an order:
+\begin{enumerate}
+\item a finite real \(\rho_j\) or \(\sigma_j\) as in \eqref{eq:appNF-adapted-orders};
+\item \emph{path-flat}: for every \(M>0\) the coefficient is \(O_K(n^{-M})\)
+      uniformly on compact \(K\subset\Sigma\), and we set \(\rho_j=\infty\) or
+      \(\sigma_j=\infty\);
+\item \emph{power-irregular}: no finite real power and not path-flat, as for
+      \(n^{-1}/\log n\), which \eqref{eq:appNF-regular-path} admits through an
+      empty expansion.  No fixed-power profile is asserted for such a
+      coefficient; it is required only to be negligible at the normalization
+      selected below, and the classification is silent otherwise.
+\end{enumerate}
+\begin{lemma}\label{lem:appNF-order-strata}
+Let \(\varphi\) be holomorphic on the polydisc \(\Pi\), let \(\mu_\ell>0\), and put
+\(u_{\ell,n}=\lambda_\ell n^{-\mu_\ell}\).  Write
+\(\varphi(\mathbf u)=\sum_{\boldsymbol\kappa}a_{\boldsymbol\kappa}\mathbf
+u^{\boldsymbol\kappa}\) and, for \(w\ge0\),
+\begin{equation}\label{eq:appNF-weight-level}
+ \varphi_w(\boldsymbol\lambda)
+ =\sum_{\langle\boldsymbol\mu,\boldsymbol\kappa\rangle=w}
+   a_{\boldsymbol\kappa}\boldsymbol\lambda^{\boldsymbol\kappa}.
+\end{equation}
+Each of these sums is finite, so each \(\varphi_w\) is a polynomial, and only finitely many
+weights lie below any given bound.  If \(\varphi\equiv0\) the coefficient is path-flat.
+Otherwise \(\rho=\min\{w:\varphi_w\not\equiv0\}\) is attained, \(\gamma=\varphi_\rho\) does
+not vanish identically, and
+\[
+ \varphi(\mathbf u_n)=n^{-\rho}\bigl(\gamma(\boldsymbol\lambda)+o_K(1)\bigr)
+\]
+for large \(n\), uniformly on every compact \(K\subset\C^d\).
+\end{lemma}
+
+\begin{proof}
+Every \(\mu_\ell\) is positive, so
+\(\langle\boldsymbol\mu,\boldsymbol\kappa\rangle=w\) forces
+\(\kappa_\ell\le w/\mu_\ell\); hence the sum in \eqref{eq:appNF-weight-level} is finite,
+and every weight at most \(w'\) is a value of \(\langle\boldsymbol\mu,\cdot\rangle\) on the
+finite box \(\kappa_\ell\le w'/\mu_\ell\).  Distinct monomials are linearly independent, so
+\(\varphi_w\equiv0\) forces \(a_{\boldsymbol\kappa}=0\) at every \(\boldsymbol\kappa\) of
+weight \(w\); since every multi-index has exactly one weight, some
+\(\varphi_w\not\equiv0\) unless \(\varphi\equiv0\), and then the finiteness just proved
+produces the minimum \(\rho\).  Only finitely many weights lie in \((\rho,\rho+1]\), so
+there is also a \(w_1>\rho\) with every weight above \(\rho\) at least \(w_1\).
+
+Fix \(R_0\) with \(\{|u_\ell|\le R_0\}\subset\Pi\) and let \(C_K\) bound \(|\varphi|\) on
+the torus \(|u_\ell|=R_0\), so that Cauchy's estimate gives
+\(|a_{\boldsymbol\kappa}|\le C_KR_0^{-|\boldsymbol\kappa|}\).  Put
+\(\mu_*=\min_\ell\mu_\ell>0\) and choose \(n_0\ge1\) with
+\(\sup_K|\lambda_\ell|\le R_0n_0^{\mu_*}\) for every \(\ell\).  Since
+\(\mu_*|\boldsymbol\kappa|\le\langle\boldsymbol\mu,\boldsymbol\kappa\rangle\) and
+\(n_0\ge1\), on \(K\)
+\[
+ |a_{\boldsymbol\kappa}\boldsymbol\lambda^{\boldsymbol\kappa}|\,
+ n^{-\langle\boldsymbol\mu,\boldsymbol\kappa\rangle}
+ \le C_K\left(\frac{n_0}n\right)^{\langle\boldsymbol\mu,\boldsymbol\kappa\rangle}.
+\]
+So for \(n\ge2n_0\) the series converges absolutely on \(K\) and may be grouped by weight,
+the weights below \(\rho\) contributing nothing by minimality:
+\[
+ n^{\rho}\varphi(\mathbf u_n)-\gamma(\boldsymbol\lambda)
+ =\sum_{w>\rho}\varphi_w(\boldsymbol\lambda)\,n^{-(w-\rho)}.
+\]
+Splitting \((n_0/n)^w=(n_0/n)^{w_1}(n_0/n)^{w-w_1}\) and using \(n_0/n\le\tfrac12\) with
+\(w\ge w_1\), the modulus of the right-hand side is at most
+\[
+ C_K\,n^{\rho}\left(\frac{n_0}n\right)^{w_1}
+ \sum_{\boldsymbol\kappa}2^{\,w_1-\langle\boldsymbol\mu,\boldsymbol\kappa\rangle}
+ =C_K(2n_0)^{w_1}\,n^{-(w_1-\rho)}
+ \prod_\ell\bigl(1-2^{-\mu_\ell}\bigr)^{-1},
+\]
+which tends to \(0\) because \(w_1>\rho\).
+\end{proof}
+
+Applied to each \(c_j\) of \eqref{eq:appNF-W} and each \(b_j\) of \eqref{eq:appNF-B},
+Lemma~\ref{lem:appNF-order-strata} supplies the first case along a monomial scaling: the
+order is the least weight whose level does not vanish identically, and the leading
+function is that level, a polynomial.  Along
+\eqref{eq:appNF-regular-path} the same grouping applies once each
+\((\lambda_\ell+\eps_{\ell,n})^{\kappa_\ell}\) is expanded: the exponents that occur
+still have finitely many values below any bound, and the coefficients stay
+analytic because those of the \(\eps_{\ell,n}\) do.  The empty-expansion
+alternative is what leaves room for the third case.  Only finitely many
+coefficients are involved in producing the strata.  The denominator contributes
+the \(r\) coefficients of \eqref{eq:appNF-adapted-coefficients}.  For the numerator,
+\(B\) is analytic in \(x\), so \(\sigma_j\ge0\) and \(j+\sigma_j\ge j\); a
+candidate normalization \(\nu\) is therefore attained only among \(j\le\nu\), a
+finite set, and the coefficients with \(j>\nu\) cannot compete at it.  The orders are the generic ones on \(\Sigma\), and an
+individual zero of a leading function is not split off: doing so would recompute
+the order at that point and restore the jump the additive form of
+\eqref{eq:appNF-adapted-orders} exists to prevent.  A smaller stratum enters only
+when one deliberately restricts to a proper irreducible analytic subfamily on
+which some leading function vanishes \emph{identically}, and there the orders are
+recomputed for the restricted family.  A
+restriction can raise \(\nu^\sharp\) and so enlarge the set of indices that must
+be stratified, and the set is re-chosen after each one; what terminates the
+process is dimension rather than the size of that set, since every enlargement
+follows such a deliberate restriction, on whose components the complex dimension
+drops, so a chain has at most \(\dim\Sigma\le d\) strict restrictions; a
+codimension above one only shortens it.
+Intersecting the finitely many stratifications at each stage gives a locally
+finite decomposition into connected analytic order strata on which every relevant
+\(\rho_j\) and \(\sigma_j\) is constant, and everything below is stated on one
+of them.  These are not the cancellation components of
+Lemma~\ref{lem:appNF-termination}, nor the scaling-invariant strata
+Lemma~\ref{lem:appNF-effective-rank} quantifies over; where a statement needs one
+of those it says so.  Stratifying all of
+\(\{b_j\}_{j\ge0}\) at once would not be locally finite: with
+\(b_j=2^{-j}(u_1-a_ju_2)\) and distinct \(a_j\), the order of \(b_j\) rises on
+the hyperplane \(\lambda_1=a_j\lambda_2\), and infinitely many of those meet
+every neighborhood of the origin.
+
+Since the packet remains on the coefficient scale, \(j+\rho_j\ge r\) for every
+\(j\) carrying a finite order.  The \emph{adapted pair} of the path on \(\Sigma\) is
+\begin{equation}\label{eq:appNF-adapted-P}
+ P^\sharp_{\boldsymbol\lambda}(z)=z^r+\sum_{j+\rho_j=r}\gamma_j(\boldsymbol\lambda)z^j,
+\end{equation}
+together with, when some \(\sigma_j\) is finite and
+\(\nu^\sharp:=\min_j\,(j+\sigma_j)\),
+\begin{equation}\label{eq:appNF-adapted-H}
+ H^\sharp_{\boldsymbol\lambda}(z)=\sum_{j+\sigma_j=\nu^\sharp}\beta_j(\boldsymbol\lambda)z^j;
+\end{equation}
+when every \(\sigma_j\) is infinite the numerator is \emph{path-flat} and
+\(H^\sharp=0\).  Call the path \emph{fixed-power admissible} on \(\Sigma\) when
+the numerator is path-flat, or \(\nu^\sharp\) is finite and
+\(n^{\nu^\sharp-j}b_j(\mathbf u_n)\to0\) there for every power-irregular \(j\le\nu^\sharp\).
+The exponent carries the \(n^{-j}\) that \(x^j=(z/n)^j\) supplies, so the test is on the
+coefficient's contribution and not on the coefficient alone; requiring
+\(b_j=o(n^{-\nu^\sharp})\) would reject \(W=x^3\), \(B=x^2+ux\),
+\(u_n=n^{-3/2}/\log n\), whose limit \(z^2\) exists.  Indices \(j>\nu^\sharp\) need no
+condition, \(b_j\) being bounded.  Outside that
+regime no fixed-power profile is asserted: \(W=x\) with \(B=u\) and
+\(u_n=1/(n\log n)\) has no finite \(\nu^\sharp\) at all, and \(W=x\) with
+\(B=x+u\) and \(u_n=n^{-1/2}/\log n\) has \(\nu^\sharp=1\) from \(b_1=1\) while
+\(n\,B(z/n,\mathbf u_n)=\sqrt n/\log n+z\) diverges; both are admitted by
+\eqref{eq:appNF-regular-path} through an empty expansion and both keep the packet
+on the coefficient scale, so neither is excluded by any earlier hypothesis.  Both
+are families over \(\Sigma\), and a coefficient of either
+may vanish at an individual \(\boldsymbol\lambda\) without changing the order
+that defines it; \(\rho_j\), \(\sigma_j\) and \(\nu^\sharp\) are constant on
+\(\Sigma\).  No condition analogous to \(j+\rho_j\ge r\) constrains
+\eqref{eq:appNF-adapted-H}: \(\nu^\sharp\) is the minimum, and every index
+attaining it contributes.  A monomial scaling has \(\rho_j\) and \(\sigma_j\)
+equal to the weights \(\langle\boldsymbol\mu,\boldsymbol\kappa\rangle\) of the
+monomials it exposes, and \eqref{eq:appNF-adapted-P},
+\eqref{eq:appNF-adapted-H} return \eqref{eq:appNF-P}, \eqref{eq:appNF-H}
+whenever the least-weight contribution to each selected coefficient does not
+vanish identically on the stratum carrying the path.  That condition is
+sufficient and not necessary, being coefficientwise where the conclusion is about
+polynomials: for \(B=x+(u_1-u_2)\) at \(\boldsymbol\mu=(1,1)\) the exposed
+numerator \(z+\lambda_1-\lambda_2\) restricts on \(\{\lambda_1=\lambda_2\}\) to
+\(z\), which is also \(H^\sharp\) there, although the contribution to the
+constant coefficient has vanished.  Where it does, the order
+exceeds that least weight and the two differ: for \(W=x^2+(u_1-u_2)+u_1^2\) at
+\(\boldsymbol\mu=(1,1)\) the least weight in \(c_0\) is \(1\), so no monomial
+scaling is on the coefficient scale on the ambient family, while on
+\(\{\lambda_1=\lambda_2\}\) the order is \(2\) and the scaling is admissible with
+\(P^\sharp=z^2+\lambda_1^2\).  Taking the same expression as numerator, the
+weight-\(1\) face \(\lambda_1-\lambda_2\) vanishes identically on that stratum
+while \(H^\sharp=\lambda_1^2\) does not.
+
+The adapted pair identifies the limit and nothing more.  The \(c_j\) satisfy the
+relations of the image of \(\mathbf u\mapsto(c_0,\dots,c_{r-1})\), and those
+relations are homogeneous for the orders \(\rho_j\) only in special position:
+\(c_0=c_1c_2\) is, its two sides carrying \(\rho_0\) and \(\rho_1+\rho_2\),
+while \(c_0=c_1+c_1^2\) is not.  The vanishing criterion is therefore stated
+where it is proved: on a stratum of the same parameters that is in addition
+invariant under \eqref{eq:appNF-weighted-scaling}, as
+Lemma~\ref{lem:appNF-effective-rank} requires.  Carrying an order needs no such
+invariance, so \eqref{eq:appNF-adapted-orders} asks only for connectedness, and
+the criterion is not transported to the coefficient image.
+
+\begin{lemma}\label{lem:appNF-effective-rank}
+Let \(\Sigma\) be an analytic parameter stratum on which the exposed pair
+\((P_{\boldsymbol\lambda},H_{\boldsymbol\lambda})\) of
+\eqref{eq:appNF-P}, \eqref{eq:appNF-H} is defined, and which is invariant under
+the weighted scalings
+\begin{equation}\label{eq:appNF-weighted-scaling}
+ \boldsymbol\lambda
+ \longmapsto
+ \boldsymbol\lambda(\sigma)
+ :=\bigl(e^{\mu_\ell\sigma}\lambda_\ell\bigr)_{\ell=1}^{d},
+ \qquad
+ \sigma\in\C.
+\end{equation}
+Write
+\[
+ r_{\mathrm{eff}}(\boldsymbol\lambda)
+ =r-\deg\gcd\bigl(H_{\boldsymbol\lambda},P_{\boldsymbol\lambda}\bigr),
+\]
+the degree of the denominator face after removal of its common factor with the
+numerator face, counted with multiplicity.  For \(1\le k\le r\),
+\[
+ \mathcal J_k\equiv0\ \text{on }\Sigma
+ \iff
+ r_{\mathrm{eff}}(\boldsymbol\lambda)<k\ \text{generically on }\Sigma,
+\]
+with no hypothesis on the multiplicities.
+\end{lemma}
+
+At a parameter where \(P_{\boldsymbol\lambda}\) has \(r\) distinct roots,
+\(\deg\gcd\) counts the roots at which \(H_{\boldsymbol\lambda}\) vanishes, so
+\(r_{\mathrm{eff}}\) counts those at which it does not.  Off the square-free
+locus the two counts diverge and the multiplicity count is the governing one: for
+\(P_{\boldsymbol\lambda}(z)=(z-\lambda)^2\) and \(H_{\boldsymbol\lambda}=1\) the
+distinct roots number one, whereas \(r_{\mathrm{eff}}=2\) and
+\(\mathcal J_2=-e^{2\lambda}\) does not vanish.
+
+\begin{proof}[Proof of Lemma~\ref{lem:appNF-effective-rank}]
+Put \(g=\gcd(H_{\boldsymbol\lambda},P_{\boldsymbol\lambda})\),
+\(P_1=P_{\boldsymbol\lambda}/g\) and \(H_1=H_{\boldsymbol\lambda}/g\), so that
+\(\deg P_1=r_{\mathrm{eff}}\).  Andr\'eief's identity, read in the direction
+opposite to Lemma~\ref{lem:appNF-Andreief}, turns \eqref{eq:appNF-Jk} into the
+Hankel determinant
+\begin{equation}\label{eq:appNF-Jk-Hankel}
+ \mathcal J_k=\det[\varpi_{s+t-2}]_{s,t=1}^{k},
+ \qquad
+ \varpi_s=L(z^s),
+ \qquad
+ L(q)=\frac1{2\pi i}\int_\Gamma qe^z
+ \frac{H_{\boldsymbol\lambda}}{P_{\boldsymbol\lambda}}\,dz .
+\end{equation}
+Since \(qe^zH_1\) is entire, \(L(P_1q)=\frac1{2\pi i}\int_\Gamma qe^zH_1\,dz=0\)
+for every polynomial \(q\), so \(L\) annihilates the ideal \((P_1)\) and factors
+through \(\C[z]/(P_1)\).  That quotient has dimension \(r_{\mathrm{eff}}\), so
+the moment matrix in \eqref{eq:appNF-Jk-Hankel} has rank at most
+\(r_{\mathrm{eff}}\) and every minor of size \(k>r_{\mathrm{eff}}\) vanishes.
+This is the forward implication, and no property of the multiplicities enters it.
+
+For the converse assume \(r_{\mathrm{eff}}\ge k\) generically and fix
+\(\boldsymbol\lambda^0\) in the dense open subset of \(\Sigma\) on which the
+generic value is attained; \(\deg\gcd\) is upper semicontinuous, so that subset is
+the complement of an analytic set.  Write
+\[
+ P_{\boldsymbol\lambda^0}=\prod_i(z-\zeta_i)^{m_i},
+ \qquad
+ h_i=\ord_{\zeta_i}H_{\boldsymbol\lambda^0},
+ \qquad
+ e_i=\max(0,m_i-h_i),
+\]
+the \(\zeta_i\) distinct, so that
+\(G=H_{\boldsymbol\lambda^0}/P_{\boldsymbol\lambda^0}\) has a pole of order exactly
+\(e_i\) at \(\zeta_i\) and \(r_{\mathrm{eff}}=\sum_ie_i\).  For the weight
+\((1,\boldsymbol\mu)\) of \((z,\boldsymbol\lambda)\), every monomial of
+\eqref{eq:appNF-P} has weight \(r\) and every monomial of \eqref{eq:appNF-H} has
+weight \(\nu\), so \eqref{eq:appNF-weighted-scaling} gives
+\[
+ P_{\boldsymbol\lambda(\sigma)}(z)
+ =e^{r\sigma}P_{\boldsymbol\lambda^0}(e^{-\sigma}z),
+ \qquad
+ H_{\boldsymbol\lambda(\sigma)}(z)
+ =e^{\nu\sigma}H_{\boldsymbol\lambda^0}(e^{-\sigma}z),
+\]
+which scales the roots by \(c=e^\sigma\) and leaves every \(m_i\), \(h_i\) and
+hence \(r_{\mathrm{eff}}\) unchanged along the orbit.  Substituting \(z_a=cw_a\)
+in \eqref{eq:appNF-Jk},
+\[
+ \mathcal J_k(\boldsymbol\lambda(\sigma))
+ =c^{\,k(k-1)-k(r-1)+k\nu}\,\Psi_k(c),
+ \qquad
+ \Psi_k(c)=\det\bigl[L_c(w^{s+t})\bigr]_{s,t=0}^{k-1},
+\]
+where \(L_c(q)=\frac1{2\pi i}\int_\Gamma q(w)e^{cw}G(w)\,dw\).
+
+Let \(\beta_{i,l}\), \(1\le l\le e_i\), be the coefficient of
+\((w-\zeta_i)^{-l}\) in \(G\), so that \(\beta_{i,e_i}\ne0\), and put
+\[
+ \gamma_{i,j}(c)=\sum_{l>j}\frac{\beta_{i,l}\,c^{\,l-1-j}}{(l-1-j)!},
+ \qquad
+ \gamma_{i,j}=0\ \ (j\ge e_i),
+ \qquad
+ v_{i,j}(s)=\binom sj\zeta_i^{\,s-j}.
+\]
+Expanding \(\Res_{\zeta_i}(w^se^{cw}G)\) by Leibniz, and then \(w^{s+t}=w^sw^t\)
+by Leibniz again,
+\[
+ \bigl[L_c(w^{s+t})\bigr]_{s,t=0}^{k-1}=V\Theta V^{\mathsf T},
+ \qquad
+ \Theta=\diag\bigl(e^{c\zeta_i}\Theta_i\bigr),
+ \qquad
+ (\Theta_i)_{j'j''}=\gamma_{i,j'+j''}(c),
+\]
+with \(V\) the \(k\times r_{\mathrm{eff}}\) matrix whose columns are
+\(\bigl(v_{i,j}(s)\bigr)_{s=0}^{k-1}\) for \(0\le j<e_i\).  Each \(\Theta_i\)
+vanishes below its antidiagonal and is constant \(\beta_{i,e_i}\) along it, so
+\(\det\Theta_i=\pm\beta_{i,e_i}^{\,e_i}\ne0\).
+
+Two applications of the Cauchy--Binet formula expand
+\(\det V\Theta V^{\mathsf T}\) over pairs of \(k\)-subsets of the columns, and
+block diagonality of \(\Theta\) annihilates every pair whose counts in some block
+differ.  Hence
+\begin{equation}\label{eq:appNF-exponential-sum}
+ \Psi_k(c)
+ =\sum_{\substack{\sum_ik_i=k\\ 0\le k_i\le e_i}}
+ e^{\,c\sum_ik_i\zeta_i}\,C_{(k_i)}(c)
+\end{equation}
+with each \(C_{(k_i)}\) a polynomial; for \(k>r_{\mathrm{eff}}\) the index set is
+empty, which recovers the forward implication.
+
+Choose \(\psi\in\R\) making the numbers \(\Re(e^{i\psi}\zeta_i)\) pairwise
+distinct, each of the finitely many pairs excluding two values of \(\psi\) modulo
+\(2\pi\), and let \(c=Re^{i\psi}\) with \(R\to\infty\).  Maximizing
+\(\sum_ik_i\Re(e^{i\psi}\zeta_i)\) under the constraints of
+\eqref{eq:appNF-exponential-sum} has the greedy multi-index \((k_i^0)\) as its
+unique solution: at any other admissible multi-index some \(i,i'\) have
+\(k_i<e_i\), \(k_{i'}>0\) and \(\Re(e^{i\psi}\zeta_i)>\Re(e^{i\psi}\zeta_{i'})\),
+and moving one unit from \(i'\) to \(i\) increases the sum strictly.  Let \(S\)
+be the set of indices with \(k_i^0=e_i\), let \(i_*\) be the single remaining index
+with \(0<\varrho:=k^0_{i_*}<e:=e_{i_*}\) when there is one, and let \(A^0\)
+collect the first \(k^0_i\) columns of each block.  Since the \((s,t)\) entry of
+\(\Theta_{i_*}\) has degree \(e-1-s-t\) in \(c\), the initial segment
+\(\{0,\ldots,\varrho-1\}\) is the unique \(\varrho\)-subset of that block
+maximizing the total degree, so \(A^0\) paired with itself is the only pair
+contributing to the coefficient of \(c^{\,\varrho(e-\varrho)}\) in
+\(C_{(k^0_i)}\), and that coefficient is
+\[
+ \pm\bigl(\det V_{A^0}\bigr)^2
+ \prod_{i\in S}\beta_{i,e_i}^{\,e_i}\cdot\beta_{i_*,e}^{\,\varrho}
+ \cdot D_{\varrho,e-1},
+ \qquad
+ D_{\varrho,N}:=\det\Bigl[\frac1{(N-s-t)!}\Bigr]_{s,t=0}^{\varrho-1},
+\]
+with the convention \(1/(-j)!=0\) for \(j>0\).  Here \(\det V_{A^0}\ne0\) because
+\(V_{A^0}\) is the matrix, in the basis \(1,w,\ldots,w^{k-1}\), of the \(k\)
+Hermite functionals \(j!^{-1}\partial_w^j\big|_{w=\zeta_i}\) with
+\(0\le j<k^0_i\), which are linearly independent on polynomials of degree below
+\(k\) at distinct nodes; and
+\(1/(N-s-t)!=\binom{N-s}t\,t!/(N-s)!\) makes \(D_{\varrho,N}\) a Vandermonde
+determinant in the nodes \(N-s\), so that
+\[
+ D_{\varrho,N}
+ =(-1)^{\varrho(\varrho-1)/2}
+ \prod_{j<\varrho}j!\Big/\prod_{s<\varrho}(N-s)!\ \ne0
+ \qquad(\varrho\le N+1).
+\]
+So \(C_{(k^0_i)}\not\equiv0\), its term dominates the finitely many others along
+\(c=Re^{i\psi}\), and \(\Psi_k(c)\ne0\) for all large \(R\).  Since
+\(\boldsymbol\lambda(\sigma)\in\Sigma\), this gives \(\mathcal J_k\not\equiv0\) on
+\(\Sigma\).
+
+The strata produced by Lemma~\ref{lem:appNF-termination} satisfy the invariance
+hypothesis.  Each is cut out by the vanishing of the coefficients
+\eqref{eq:appNF-face-coefficient}, and \(c_j\) is weighted homogeneous of weight
+\(r-j\), so \eqref{eq:appNF-weighted-scaling} multiplies it by
+\(e^{(r-j)\sigma}\) and its zero locus is invariant; the scaling group is
+connected, so each irreducible component of that locus is invariant as well.
+The locus need not be a union of coordinate subspaces: a single \(c_j\) can
+vanish through cancellation among monomials of equal weight.
+\end{proof}
+
+\begin{lemma}\label{lem:appNF-termination}
+Attach to a stratum \(\Sigma\) carrying an exposed pair the invariant
+\[
+ \bigl(\dim\Sigma,\ r\bigr),
+ \qquad
+ r=\deg P_{\boldsymbol\lambda}\ \text{the current packet degree},
+\]
+and put
+\[
+ r_{\mathrm{eff}}:=r-\deg\gcd(H_{\boldsymbol\lambda},P_{\boldsymbol\lambda}),
+\]
+with the numerator face taken at the least weight \eqref{eq:appNF-nu} for which
+\(H_{\boldsymbol\lambda}\not\equiv0\) on \(\Sigma\).  Two reductions apply, with
+different hypotheses.
+\begin{enumerate}
+\item[\textup{(A)}] Suppose the leading parameter of \eqref{eq:appNF-regular-path}
+lies in the locus \(Z\subsetneq\Sigma\) cut out by the weighted-homogeneous
+coefficients
+\begin{equation}\label{eq:appNF-face-coefficient}
+ c_j(\boldsymbol\lambda)
+ =\sum_{j+\langle\boldsymbol\mu,\boldsymbol\kappa\rangle=r}
+ a_{j,\boldsymbol\kappa}\boldsymbol\lambda^{\boldsymbol\kappa}
+\end{equation}
+of \eqref{eq:appNF-face-D}, so that the face exposed on \(\Sigma\) is not the one
+the path selects.  Restricting to a component of \(Z\) again returns an exposed
+pair \eqref{eq:appNF-P}, \eqref{eq:appNF-H}, and the invariant strictly decreases
+in the lexicographic order, so at most \((d+1)(r+1)\) such restrictions occur.
+Two components are terminal instead.  On one, every \(c_j\) vanishes and the path
+carries no secondary power of \(n\): the restricted denominator face is the
+undeformed \(z^r\), \eqref{eq:appNF-balance} has no parameter-dependent monomial
+to meet, and the reduction terminates with the profile of that face.  On the
+other, \(B\) vanishes identically after restriction, so no numerator weight is
+finite and no exposed numerator face exists; the reduction terminates there with
+no profile.  That case is not excluded by
+Hypothesis~\ref{hyp:appNF-packet}\textup{(4)}, which constrains the ambient
+family: \(W=x^2+(u_1-u_2)\) and \(B=u_1-u_2\) are coprime at the origin, while on
+\(\{u_1=u_2\}\) the numerator is identically zero.  Clauses \textup{(1)}--\textup{(3)}
+of that hypothesis persist under restriction, being conditions on
+\(\mathcal Q\) alone; clause \textup{(4)} need not, and is imposed on each
+restricted family where the reduction continues.
+\item[\textup{(B)}] Suppose \(\mathcal J_k\equiv0\) on \(\Sigma\).  Then
+\(r_{\mathrm{eff}}<k\) generically on \(\Sigma\) and the packet supports no
+exterior rank \(k\) at principal order.  This is terminal for rank \(k\), and no
+analytic reduction accompanies it.
+\end{enumerate}
+The two are independent: \textup{(A)} is a statement about which face the path
+selects, \textup{(B)} about the rank the selected face can carry.
+\end{lemma}
+
+\begin{proof}
+In case~(A) the face is exposed on \(\Sigma\), so at least one \(c_j\) of
+\eqref{eq:appNF-face-coefficient} is not identically zero on \(\Sigma\) and \(Z\)
+is a proper analytic subvariety, whence \(\dim Z<\dim\Sigma\); its components are
+scaling-invariant, the face coefficients \eqref{eq:appNF-face-coefficient} being
+weighted-homogeneous under \eqref{eq:appNF-weighted-scaling}.  On a component of \(Z\) along which
+\eqref{eq:appNF-regular-path} carries a secondary power of \(n\), a strictly
+larger weight exposes the next face, and the numerator weight is
+finite because \(B\not\equiv0\) by Hypothesis~\ref{hyp:appNF-packet}(4).
+Restriction to a component of \(Z\) leaves the analytic family
+\eqref{eq:appNF-W}, \eqref{eq:appNF-B} untouched and only shrinks the parameter
+set, so clauses \textup{(1)}--\textup{(3)} of
+Hypothesis~\ref{hyp:appNF-packet} persist and the balance
+\eqref{eq:appNF-balance} continues to hold; clause \textup{(4)} is imposed on the
+restricted family, the component on which \(B\) vanishes identically being
+terminal; the invariant \((\dim\Sigma,r)\)
+strictly decreases in
+the well-order on \(\{0,\dots,d\}\times\{0,\dots,r\}\), whose longest chain has
+\((d+1)(r+1)\) elements.  If every \(c_j\) vanishes on the component and the
+expansion of \eqref{eq:appNF-regular-path} is empty, no larger weight is
+available, \(P_{\boldsymbol\lambda}\) restricts to \(z^r\), and the descent stops
+at that face.
+
+Case~(B) is Lemma~\ref{lem:appNF-effective-rank} read from left to right, together
+with the reading of \(r_{\mathrm{eff}}\) as the packet degree surviving
+cancellation.  It is terminal, and no analytic reduction accompanies it: a common
+factor of the face polynomials need not lift to a common factor of the analytic
+pair \((B,W)\) of \eqref{eq:appNF-W}, \eqref{eq:appNF-B}, so dividing it out is a
+statement about the faces alone and leaves no reduced analytic family to continue
+with.  What survives at lower order is the subject of
+Remark~\ref{rem:appNF-rank}.
+\end{proof}
+
+\begin{proposition}\label{prop:app-Newton-completeness}
+Suppose \eqref{eq:appNF-regular-path} is a regular monomial or Puiseux scaling
+and the complete \(r\)-pole packet remains on the scale \(x=O(n^{-1})\), and let
+\(\Sigma\) be a stratum of \eqref{eq:appNF-adapted-orders} on which the path is
+fixed-power admissible.  Then, locally
+uniformly on \(\Sigma\), the limiting denominator and numerator are the adapted
+pair \(P^\sharp_{\boldsymbol\lambda}\), \(H^\sharp_{\boldsymbol\lambda}\) of
+\eqref{eq:appNF-adapted-P}, \eqref{eq:appNF-adapted-H}:
+\begin{equation}\label{eq:appNF-adapted-limits}
+ n^rW(z/n,\mathbf u_n)\longrightarrow P^\sharp_{\boldsymbol\lambda}(z),
+ \qquad
+ n^{\nu^\sharp}B(z/n,\mathbf u_n)\longrightarrow H^\sharp_{\boldsymbol\lambda}(z),
+\end{equation}
+the second when the numerator is not path-flat.  If
+\(r-\deg\gcd(H^\sharp_{\boldsymbol\lambda},P^\sharp_{\boldsymbol\lambda})\ge k\), the rank-\(k\) determinant limit is, up
+to a nonzero constant and an exponential translation factor, the profile
+\(\mathcal J_k(H^\sharp_{\boldsymbol\lambda},P^\sharp_{\boldsymbol\lambda})\); if the numerator is path-flat, the
+principal rank-\(k\) profile vanishes.  Conversely, every exposed face of the
+analytic family \eqref{eq:appNF-W}, \eqref{eq:appNF-B} satisfying
+\eqref{eq:appNF-balance} is realized by its monomial scaling.
+
+Along a monomial scaling whose least-weight contributions do not cancel on the
+stratum carrying it, the adapted pair is the exposed pair
+\(P_{\boldsymbol\lambda}\), \(H_{\boldsymbol\lambda}\) of \eqref{eq:appNF-P},
+\eqref{eq:appNF-H}; exact monomiality alone does not prevent cancellation.  It need not be one along a path whose leading parameter
+lies on a cancellation stratum while a later term of its expansion leaves that
+stratum: there the surviving orders are those of
+\eqref{eq:appNF-adapted-orders} and not those the weight vector assigns, and no
+recentering \eqref{eq:appNF-translation} identifies the two.
+\end{proposition}
+
+\begin{proof}
+Under \(x=z/n\) and \eqref{eq:appNF-regular-path}, a denominator monomial has
+size
+\begin{equation}\label{eq:appNF-monomial-size}
+ x^j\mathbf u_n^{\boldsymbol\kappa}
+ =n^{-j-\langle\boldsymbol\mu,\boldsymbol\kappa\rangle}
+ z^j\boldsymbol\lambda^{\boldsymbol\kappa}(1+o_K(1)).
+\end{equation}
+That size is the weight of a single monomial, and it computes the limit only when
+no cancellation occurs among the monomials of one coefficient.  The argument
+therefore runs on the coefficients themselves rather than on their monomials.
+Group \eqref{eq:appNF-monomial-size} by degree: the coefficient of \(z^j\) in
+\(n^rW(z/n,\mathbf u_n)\) is \(n^{r-j}c_j(\mathbf u_n)\), and by
+\eqref{eq:appNF-adapted-orders} that is
+\(n^{r-j-\rho_j}\bigl(\gamma_j(\boldsymbol\lambda)+o_K(1)\bigr)\) on \(\Sigma\).  If
+\(j+\rho_j<r\) for some \(j\) carrying a finite order, this coefficient diverges
+and \(n^rW(z/n,\mathbf u_n)\) has no finite monic degree-\(r\) limit: the packet
+moves to a larger scale, splits into packets on different scales, or requires a
+different balance.  The coefficient-scale hypothesis therefore gives
+\(j+\rho_j\ge r\) throughout, the indices with equality contribute
+\(\gamma_j(\boldsymbol\lambda)\), those with \(j+\rho_j>r\) contribute \(0\),
+path-flat coefficients contribute \(0\), and a power-irregular \(c_j\) contributes
+\(0\) as well: the coefficient-scale hypothesis makes \(n^{r-j}c_j\) converge, and a
+nonzero limit would give \(c_j\) the order \(r-j\).  The limit is thus exactly
+\(P^\sharp_{\boldsymbol\lambda}\) of \eqref{eq:appNF-adapted-P}, locally
+uniformly on \(\Sigma\), and \(z^r\) when no index attains equality.  The same
+grouping applied to \(B\) at the normalization \(\nu^\sharp=\min_j(j+\sigma_j)\)
+gives \(H^\sharp_{\boldsymbol\lambda}\) of \eqref{eq:appNF-adapted-H}, the
+power-irregular indices \(j\le\nu^\sharp\) contributing \(0\) because the path is
+fixed-power admissible.  The tail needs a bound uniform in \(j\), which analyticity
+of \eqref{eq:appNF-B} supplies: on a fixed smaller polydisc and compact
+\(K\subset\Sigma\), Cauchy's estimate gives \(|b_j(\mathbf u_n)|\le C_KR_0^{-j}\),
+so for \(|z|\le M\) and any integer \(J>\nu^\sharp\) the terms \(j>J\) contribute
+\(n^{\nu^\sharp}\sum_{j>J}|b_j|\,|z/n|^j=O_K(n^{\nu^\sharp-J-1})\).  It gives
+\(0\) at every normalization when the numerator is path-flat.
+
+No restriction to a cancellation stratum is performed, and none is needed: a
+cancellation among the monomials of \(c_j\) is already recorded by \(\rho_j\)
+exceeding the least monomial weight, so the orders carry the secondary exposure
+that a descent would otherwise have to reach.  Along a monomial scaling on whose stratum no
+least-weight contribution cancels, every \(\rho_j\) and \(\sigma_j\) equals the
+corresponding monomial weight and the pair is the exposed face, which is the case
+\eqref{eq:appNF-monomial-size} computes directly.
+Proposition~\ref{prop:app-Newton-expansion} is stated under the balance
+condition \eqref{eq:appNF-balance}, so it does not apply verbatim to an adapted
+pair; its proof does, with \(\nu^\sharp\) and \((H^\sharp,P^\sharp)\) in place of
+\(\nu\) and the ordinary face.  On a compact subset of \(\Sigma\) fix a circle
+\(\Gamma\) enclosing every zero of the monic family
+\(P^\sharp_{\boldsymbol\lambda}\).  The denominator limit and Rouch\'e's theorem
+put exactly the \(r\) local packet zeros inside \(\Gamma\) for large \(n\), and
+dividing the two limits of \eqref{eq:appNF-adapted-limits} gives
+\[
+ F\Bigl(\tau\Bigl(1-\frac zn\Bigr),\mathbf u_n\Bigr)
+ =n^{r-\nu^\sharp}
+ \left(
+ \frac{H^\sharp_{\boldsymbol\lambda}(z)}{P^\sharp_{\boldsymbol\lambda}(z)}+o_K(1)
+ \right)
+\]
+uniformly on \(\Gamma\), where \(P^\sharp_{\boldsymbol\lambda}\) does not
+vanish.  Hypothesis~\ref{hyp:appNF-packet}\textup{(3)} suppresses every term of
+Lemma~\ref{lem:appNF-outer} carrying an outer-contour variable exactly as before,
+and substitution in \eqref{eq:appNF-Andreief} yields the rank-\(k\) determinant
+limit \(\mathcal J_k(H^\sharp_{\boldsymbol\lambda},
+P^\sharp_{\boldsymbol\lambda})\) whenever that profile is not identically zero.
+If it vanishes identically on a stratum invariant under
+\eqref{eq:appNF-weighted-scaling}, Lemma~\ref{lem:appNF-effective-rank} gives
+\(r_{\mathrm{eff}}<k\) generically there and the packet supports no exterior rank
+\(k\) at principal order; what survives at lower order is not classified here.
+Finite Puiseux paths reduce to \eqref{eq:appNF-regular-path} after
+ramification, so the same argument applies.
+
+Conversely, the exact scaling
+\(u_{\ell,n}=\lambda_\ell n^{-\mu_\ell}\) makes precisely the face monomials
+balance with \(x^r\).  Proposition~\ref{prop:app-Newton-expansion} then realizes
+the associated profile.
+
+Finally, suppose the packet is recentered by \(z\mapsto z-\alpha\).  If
+\[
+ P(z)=Q(z-\alpha),
+ \qquad
+ H(z)=G(z-\alpha),
+\]
+then the change of variables \(z_a=w_a+\alpha\) in
+\eqref{eq:appNF-Jk} yields
+\begin{equation}\label{eq:appNF-translation}
+ \mathcal J_k(H,P)=e^{k\alpha}\mathcal J_k(G,Q).
+\end{equation}
+The \(z^{r-1}\) coefficient therefore records only a common \(O(n^{-1})\) packet
+drift and cannot change the profile zero set.
+\end{proof}
+
+\begin{remark}\label{rem:appNF-rank}
+If \(\mathcal J_k\equiv0\), the complete local packet does not support exterior
+rank \(k\) at principal order.  By Lemma~\ref{lem:appNF-effective-rank} this
+happens whenever \(r_{\mathrm{eff}}<k\), the effective degree being counted with
+multiplicity; a confluent packet can carry rank \(k\) on fewer than \(k\) distinct
+roots, as \(P_{\boldsymbol\lambda}(z)=(z-\lambda)^2\) with
+\(H_{\boldsymbol\lambda}=1\) and \(k=2\) shows.  The contribution
+surviving at lower order combines several numerator faces and is not covered by
+the profile list; the face reduction of Lemma~\ref{lem:appNF-termination} does not
+reach it, because a common factor of the faces need not divide the analytic pair
+\((B,W)\).  In particular,
+\(k>r\) lies outside the one-packet theorem; in the residue formula every
+\(k\)-fold choice then repeats a root and is killed by the Vandermonde.
+\end{remark}
+
+\subsection{Zero transfer and real slices}
+
+\begin{corollary}\label{cor:appNF-zero-transfer}
+Let \(s\mapsto\boldsymbol\lambda(s)\) be a holomorphic map from a domain
+\(\Omega_0\subset\C\) to the face-parameter space, and suppose
+\(\mathcal J_k(\boldsymbol\lambda(s))\) is not identically zero.  Normalize the
+finite determinants by the explicit nonzero factor in
+\eqref{eq:appNF-exterior-asymptotic}.  Then they converge locally uniformly in
+\(s\) to \(\sigma_k\mathcal J_k(\boldsymbol\lambda(s))\).  For every Jordan domain
+\(G\Subset\Omega_0\) whose boundary contains no profile zero, the finite and
+limiting functions have the same number of zeros in \(G\), counted with
+multiplicity, for all sufficiently large \(n\).  Every simple profile zero
+attracts one unique finite-\(n\) zero; a profile zero of multiplicity \(m\) is the
+limit of exactly \(m\) finite-\(n\) zeros counted with multiplicity, whose reality
+and simplicity are not asserted.
+\end{corollary}
+
+\begin{proof}
+Local uniformity follows from Proposition~\ref{prop:app-Newton-expansion}
+after composition with the analytic slice.  Rouch\'e's theorem gives equality
+of zero counts, and Hurwitz's theorem gives the simple-zero statement.
+\end{proof}
+
+\begin{corollary}
+\label{cor:appNF-LP}
+Suppose a real one-parameter slice produces, after a rescaling carrying the finite
+zeros to the real axis, real-rooted finite odd-rank polynomials and the normalized
+functions converge locally uniformly on \(\C\) to a nonzero entire profile.  Then
+the profile belongs to the Laguerre--P\'olya class.  In particular, its simple real
+zeros are the limits of uniquely labeled finite parameter zeros.  When the slice is
+furnished by genuine Schoenberg--Edrei approximants the real-rootedness hypothesis
+is automatic: Theorem~\ref{thm:sturm} gives \(n-k\) simple zeros in \((0,1)\) for
+every strict odd-rank staircase, which the rescaling carries to the real axis.  The
+rescaling need not be affine, only real and zero-preserving: a M\"obius
+reparametrization qualifies once its denominator is cleared, as in
+\eqref{eq:coalescence-polynomialized}.
+\end{corollary}
+
+\begin{proof}
+This is the closure of the Laguerre--P\'olya class under locally uniform limits
+of real-rooted polynomials, followed by Corollary~\ref{cor:appNF-zero-transfer}.
+\end{proof}
+
+\subsection{Canonical faces and exact scope}
+
+The scalar transverse face
+\(P_\lambda(z)=z^m+\kappa\lambda\), \(H\equiv1\), gives
+\[
+ \frac1{2\pi i}\int_\Gamma
+ \frac{e^z}{z^m+\kappa\lambda}\,dz
+ =E_{m,m}(-\kappa\lambda),
+\]
+so normalization at the origin yields
+\(\Gamma(m)E_{m,m}(-\kappa\lambda)\); \(m=2\) is the sinc profile.  A coalescing
+real factor packet gives
+\[
+ P_{\mathbf s,u}(z)=\prod_{\nu=1}^m(z-s_\nu)+u,
+ \qquad
+ \mathcal J_1(u)=\frac1{2\pi i}\int_\Gamma
+ \frac{e^z}{P_{\mathbf s,u}(z)}\,dz.
+\]
+These are the rank-one rows of Corollary~\ref{cor:Newton-strata}, in the
+notation of this appendix.
+
+\begin{remark}\label{rem:appNF-scope}
+The proof is complete for one fixed finite dominant packet, fixed exterior
+rank, finite-dimensional analytic deformations, and regular monomial or
+Puiseux scalings holding the complete packet on the coefficient scale, the
+limit along such a scaling being the adapted pair \eqref{eq:appNF-adapted-P},
+\eqref{eq:appNF-adapted-H} rather than an exposed face of the polyhedron in the
+original parameters whenever a least-weight contribution cancels on the stratum,
+which a leading parameter lying on a cancellation stratum causes and exact
+monomiality does not prevent.  No fixed-power profile is claimed along a path that is not fixed-power admissible, that is, one carrying a power-irregular coefficient able to compete at the selected normalization.  It does
+not cover packets escaping to infinity, exact hook
+atoms interacting with the packet, interference between several distinct
+equal-modulus packets, or packet size and exterior rank growing with \(n\).
+The escaping-packet case is treated separately
+in the preprint~\cite{Shields2026HardEdgeEdrei}.
+\end{remark}
+
+
+\section{Notation index}\label{app:notation}
+
+The table below lists the symbols that recur across sections, with the site
+defining each; one introduced wherever it is used carries no row.
+
+\emph{Decorations.}  A hat marks a normalization: \(\what P_{n,k}\) is the monic
+normalization of \(P_{n,k}\) and \(\what\cD_{n,k}\) the residual factor of
+\(\cD_{n,k}\).  A tilde marks a factor divided out, as in the
+\(\widetilde A,\widetilde C\) of \S\ref{sec:mobius-opening}.  An overline is
+complex conjugation.
+
+\emph{Index slots.}  Throughout, \(i\) indexes the numerator parameters
+\(\alpha_i\), \(j\) the denominator parameters \(\beta_j\), \(\nu\) the level
+roots and inverse branches, \(n\) the degree of a staircase array, \(k\) its
+exterior rank, and \(\ell\) a coordinate of the deformation parameter
+\(\mathbf u\).  In \S\ref{sec:profiles} and Appendix~\ref{app:Newton-proof},
+\(\nu\) is instead the least numerator weight \eqref{eq:appNF-nu}, a number
+rather than an index, and it is what appears in the exponents of
+\eqref{eq:Newton-scalar} and \eqref{eq:Newton-exterior}.  A subscripted \(\pm\)
+selects the upper or lower end of the rank-\(k\) band on \(p_{k,\pm}\) and
+\(\tau_{k,\pm}\); it is never the sign of a quantity.
+
+\emph{Bounds and inclusions.}  \(O_S\) marks a bound whose constant depends only
+on \(S\), and \(K\Subset\Omega\) means \(K\) is compactly contained in
+\(\Omega\).
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lp{2.45in}l}
+\hline
+Symbol & Meaning & Defined\\
+\hline
+\endfirsthead
+\hline
+Symbol & Meaning & Defined\\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\multicolumn{3}{l}{\emph{Symbol and pencil}}\\
+\(D\) & normalized Schoenberg--Edrei symbol & \eqref{eq:SE-symbol}\\
+\(\gamma,\alpha_i,\beta_j\) & Edrei parameters & \eqref{eq:SE-symbol}\\
+\(a,b\) & numbers of \(\alpha_i\), \(\beta_j\), with multiplicity; never the parameters themselves.  Locally \(a,b\) also run as Andr\'eief summation indices & \S\ref{subsec:prelim-symbols}\\
+\(f,A,C\) & reflected symbol \(f(t)=D(-t)=A/C\) & \eqref{eq:fAC}\\
+\(x_i,y_j\) & \(\alpha_i^{-1}\), \(\beta_j^{-1}\): zeros and poles of \(f\) & \S\ref{subsec:prelim-symbols}\\
+\(H_p,F_p\) & pencil denominator and reciprocal kernel; the exposed numerator face \(H_{\boldsymbol\lambda}\) below is a different object & \eqref{eq:Hp}\\
+\(p\) & spectral parameter, \(0<p<1\); complexified to \(z\) & \eqref{eq:intro-pencil}\\
+\(d_n\) & coefficients of \(D\); \(d_n=0\) for \(n<0\) & \eqref{eq:SE-symbol}\\
+\(h,\chi\) & \(h=1-f\) and its local inverse & \eqref{eq:hchi}\\
+\(R\) & \(\max(a,b)\), for a rational symbol; locally also the outer contour radius of Hypothesis~\ref{hyp:appNF-packet} & \S\ref{subsec:prelim-symbols}\\[2pt]
+\multicolumn{3}{l}{\emph{Finite arrays}}\\
+\(c_m,\cD_{n,k}\) & pencil coefficients and staircase determinant; in \S\ref{sec:profiles} and Appendix~\ref{app:Newton-proof} the same names carry the Taylor coefficients of the local family \(F(\,\cdot\,,\mathbf u)\) and the \(k\times k\) determinant formed from them & \eqref{eq:candD}\\
+\(B_n\) & Taylor coefficients of \(F_p\) & \eqref{eq:intro-pencil}\\
+\(P_{n,k}\) & normalized staircase polynomial \(\cD_{n,k}/p^k\) & \eqref{eq:Pnk}\\
+\(Q_n\) & rank-one array \(B_n/(pd_1^n)\) & Thm.~\ref{thm:first-staircase}\\
+\(T_{n,k},S_n\) & Toeplitz block \([d_{k+j-i}]_{i,j=0}^{n-1}\) and nilpotent lower shift; the first index of \(T_{n,k}\) is the block size & \eqref{eq:pencil-matrix}\\
+\(\what\cD_{n,k}\) & residual factor, structural endpoints removed & \S\ref{subsec:prelim-symbols}\\
+\(\delta_0(n,k),\delta_1(n,k)\) & endpoint multiplicities at \(0\) and \(1\); always written with their arguments & \S\ref{subsec:prelim-symbols}\\
+\(\rho_{n,j}^{(k)}\) & zeros of \(P_{n,k}\), in decreasing order & \S\ref{subsec:prelim-symbols}\\[2pt]
+\multicolumn{3}{l}{\emph{Inverse geometry}}\\
+\(\Xfrak_k,\Rfrak_k\) & exterior inverse product and selected root product & \S\ref{subsec:prelim-symbols}, \S\ref{subsec:prelim-geometry}\\
+\(\Sigma_k\) & rank-\(k\) modulus-switching locus; the unsubscripted \(\Sigma\) of Appendix~\ref{app:Newton-proof} is the analytic parameter stratum, an unrelated object & \eqref{eq:Sigma-k}\\
+\(\cU_{f,k}\) & exterior inverse-root potential & \eqref{eq:Uk}\\
+\(t_\nu(z)\) & level roots of \(1-f(t)=1/z\), ordered by modulus; \(\zeta_\nu(p)\) at real parameter & \S\ref{subsec:prelim-geometry}\\
+\(\Delta(t)\) & Vandermonde \(\prod_{a<b}(t_b-t_a)\); unrelated to \(\Delta_{n,k}\) & \eqref{eq:appNF-Andreief}\\[2pt]
+\multicolumn{3}{l}{\emph{Measures}}\\
+\(\mu_f\) & rank-one limiting zero measure & \S\ref{subsec:prelim-measures}\\
+\(\mu_{f,k}\) & rank-\(k\) limiting zero measure & \eqref{eq:weak-exterior}\\[2pt]
+\multicolumn{3}{l}{\emph{Bands and local profiles}}\\
+\(p_{k,\pm}\) & band endpoints & \eqref{eq:pkpm}\\
+\(\mathcal J_k\) & exterior Newton-face profile & \eqref{eq:Jk-Newton}\\
+\(\Phi_m\) & Mittag-Leffler profile \(\Gamma(m)E_{m,m}\) & \eqref{eq:Phi-m}\\
+\(\cE_{\mathbf s}\) & coalescence profile & \eqref{eq:Es}\\
+\(\mathbf u\) & deformation parameter \((u_1,\ldots,u_d)\) of the local family & \S\ref{subsec:Newton-packets}\\
+\(\boldsymbol\lambda,\boldsymbol\mu,\boldsymbol\kappa\) & face parameters, weights, multi-exponent & \S\ref{subsec:Newton-Weierstrass}\\
+\(P_{\boldsymbol\lambda},H_{\boldsymbol\lambda}\) & exposed denominator and numerator faces; \(P\) also carries \(P_{n,k}\) and \(P_{\mathbf s}\) above & \eqref{eq:Newton-P}, \eqref{eq:Newton-H}\\
+\(r\) & order of the collapsing packet, and the degree of \(P_{\boldsymbol\lambda}\); in \(a(r)\) below it is a radius instead & \S\ref{subsec:Newton-packets}\\
+\(\delta\) & error exponent \(\min\{1,\delta_D,\delta_N\}\) of the face expansion; in \S\ref{subsec:mobius-defect} an unrelated lower bound on \(\alpha_1,\beta_1\), and distinct again from the endpoint multiplicities \(\delta_0,\delta_1\) above & \eqref{eq:appNF-delta}\\
+\(w_{m,j}\) & ordered zeros of \(\Phi_m\) & \eqref{eq:Phi-product}\\
+\(\sigma_k\) & Andr\'eief subset sign \((-1)^{k(k-1)/2}\) & \eqref{eq:appNF-Andreief}\\
+\(p_*\) & terminal collapse point & \eqref{eq:mobius-Q}\\
+\(p_\bullet\) & base point of a local law, distinct from \(p_*\) & \eqref{eq:boundary-fugacity-map}\\
+\(\mathfrak d,E\) & Toeplitz defect and residual Edrei mass & \eqref{eq:mobius-defect}, \eqref{eq:residual-mass}\\
+\(a(r)\) & logarithmic growth of \(f_0\) on the negative axis & \eqref{eq:ar-growth}\\
+\end{longtable}
+\endgroup
+
+
+\begin{thebibliography}{99}
+
+\bibitem{Aissen1952GeneratingFunctions}
+M.~Aissen, I.~J.~Schoenberg and A.~M.~Whitney,
+\emph{On the generating functions of totally positive sequences. I},
+J. Analyse Math. \textbf{2} (1952), 93--103.
+\url{https://doi.org/10.1007/BF02786970}
+
+\bibitem{Andreief1886Relation}
+C.~Andr\'eief,
+\emph{Note sur une relation entre les int\'egrales d\'efinies des produits des fonctions},
+M\'em. Soc. Sci. Phys. Nat. Bordeaux (3) \textbf{2} (1886), 1--14.
+
+\bibitem{Bottcher2005SpectralBanded}
+A.~B\"ottcher and S.~M.~Grudsky,
+\emph{Spectral Properties of Banded Toeplitz Matrices},
+SIAM, Philadelphia, 2005.
+\url{https://doi.org/10.1137/1.9780898717853}
+
+\bibitem{Branden2026TotallyNonnegative}
+P.~Br\"and\'en and L.~Saud Maia Leite,
+\emph{Totally nonnegative matrices, chain enumeration and zeros of polynomials},
+Adv. Math. \textbf{487} (2026), Article 110760.
+\url{https://doi.org/10.1016/j.aim.2025.110760}
+
+\bibitem{Claeys2015ToeplitzDeterminants}
+T.~Claeys and I.~Krasovsky,
+\emph{Toeplitz determinants with merging singularities},
+Duke Math. J. \textbf{164} (2015), 2897--2987.
+\url{https://doi.org/10.1215/00127094-3164897}
+
+\bibitem{Delvaux2010RationalToeplitz}
+S.~Delvaux and M.~Duits,
+\emph{An equilibrium problem for the limiting eigenvalue distribution of rational Toeplitz
+matrices},
+SIAM J. Matrix Anal. Appl. \textbf{31} (2010), 1894--1914.
+\url{https://doi.org/10.1137/090778468}
+
+\bibitem{Duits2008BandedToeplitz}
+M.~Duits and A.~B.~J.~Kuijlaars,
+\emph{An equilibrium problem for the limiting eigenvalue distribution of banded Toeplitz
+matrices},
+SIAM J. Matrix Anal. Appl. \textbf{30} (2008), 173--196.
+\url{https://doi.org/10.1137/070687141}
+
+\bibitem{Edrei1952GeneratingFunctions}
+A.~Edrei,
+\emph{On the generating functions of totally positive sequences. II},
+J. Analyse Math. \textbf{2} (1952), 104--109, \url{https://doi.org/10.1007/BF02786971}.
+
+\bibitem{Edrei1953ProofConjecture}
+A.~Edrei,
+\emph{Proof of a conjecture of Schoenberg on the generating function of a totally
+positive sequence},
+Canadian J. Math. \textbf{5} (1953), 86--94, \url{https://doi.org/10.4153/cjm-1953-010-3}.
+
+\bibitem{Forgacs2016RationalGenerating}
+T.~Forg\'acs and K.~Tran,
+\emph{Polynomials with rational generating functions and real zeros},
+J. Math. Anal. Appl. \textbf{443} (2016), 631--651.
+\url{https://doi.org/10.1016/j.jmaa.2016.05.041}
+
+\bibitem{Forgacs2017RationalDenominator}
+T.~Forg\'acs and K.~Tran,
+\emph{Zeros of polynomials generated by a rational function with a
+hyperbolic-type denominator},
+Constr. Approx. \textbf{46} (2017), 617--643.
+\url{https://doi.org/10.1007/s00365-017-9378-2}
+
+\bibitem{Forrester2019Andreief}
+P.~J.~Forrester,
+\emph{Meet Andr\'eief, Bordeaux 1886, and Andreev, Kharkov 1882--1883},
+Random Matrices Theory Appl. \textbf{8} (2019), 1930001.
+\url{https://doi.org/10.1142/S2010326319300018}
+
+\bibitem{Karlin1968TotalPositivity}
+S.~Karlin,
+\emph{Total Positivity, Vol.\ I},
+Stanford University Press, Stanford, CA, 1968.
+
+\bibitem{Macdonald1995SymmetricFunctions}
+I.~G.~Macdonald,
+\emph{Symmetric Functions and Hall Polynomials},
+2nd ed., Oxford University Press, New York, 1995.
+\url{https://doi.org/10.1093/oso/9780198534891.001.0001}
+
+\bibitem{Pinkus2010TotallyPositive}
+A.~Pinkus,
+\emph{Totally Positive Matrices},
+Cambridge Tracts in Math. \textbf{181}, Cambridge University Press, Cambridge, 2010.
+\url{https://doi.org/10.1017/CBO9780511691713}
+
+\bibitem{PopovSedletskii2013Distribution}
+A.~Yu.~Popov and A.~M.~Sedletskii,
+\emph{Distribution of roots of Mittag-Leffler functions},
+J. Math. Sci. \textbf{190} (2013), no.~2, 209--409.
+\url{https://doi.org/10.1007/s10958-013-1255-3}
+
+\bibitem{Schmidt1960LaurentPolynomial}
+P.~Schmidt and F.~Spitzer,
+\emph{The Toeplitz matrices of an arbitrary Laurent polynomial},
+Math. Scand. \textbf{8} (1960), 15--38.
+\url{https://doi.org/10.7146/math.scand.a-10588}
+
+\bibitem{Shields2026EdreiSpectralClassification}
+J.~Shields, \emph{Exterior spectral classification for Schoenberg--Edrei Toeplitz pencils},
+preprint, 2026, \href{https://doi.org/10.5281/zenodo.21925542}{doi:10.5281/\allowbreak zenodo.21925542}.
+
+\bibitem{Shields2026ExteriorSincHierarchies}
+J.~Shields,
+\emph{Exterior inverse laws and sinc-edge hierarchies for P\'olya-frequency Toeplitz pencils},
+preprint, 2026, \href{https://doi.org/10.5281/zenodo.21925530}{doi:10.5281/\allowbreak zenodo.21925530}.
+
+\bibitem{Shields2026GrowingRankEdrei}
+J.~Shields, \emph{Growing exterior rank for Schoenberg--Edrei Toeplitz pencils},
+preprint, 2026, \href{https://doi.org/10.5281/zenodo.21925556}{doi:10.5281/\allowbreak zenodo.21925556}.
+
+\bibitem{Shields2026HardEdgeEdrei}
+J.~Shields,
+\emph{Hard-edge degeneration from meromorphic to entire Schoenberg--Edrei pencils},
+preprint, 2026, \href{https://doi.org/10.5281/zenodo.21925558}{doi:10.5281/\allowbreak zenodo.21925558}.
+
+\bibitem{Shields2026ZeroReconstructionEdrei}
+J.~Shields, \emph{Reconstruction of Schoenberg--Edrei symbols from a limiting zero measure},
+preprint, 2026, \href{https://doi.org/10.5281/zenodo.21925552}{doi:10.5281/\allowbreak zenodo.21925552}.
+
+\bibitem{Varchenko1976NewtonPolyhedra}
+A.~N.~Varchenko,
+\emph{Newton polyhedra and estimation of oscillating integrals},
+Funct. Anal. Appl. \textbf{10} (1976), no.~3, 175--196.
+\url{https://doi.org/10.1007/BF01075524}
+
+\end{thebibliography}
+
+\end{document}

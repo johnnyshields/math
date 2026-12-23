@@ -9,8 +9,10 @@ import SkewJacobiNegative.PrivateEntries
 /-!
 # Exterior beta margins
 
-Actual geometric restrictions and extensions for `lem:exterior-gaps` and
-`thm:nonnegative-rigidity`.  The corner restriction enters the positive-row
+Actual geometric restrictions and extensions for
+`shields-2026-skew-cofactor-independence.tex#lem:exterior-gaps` and
+`shields-2026-skew-cofactor-independence.tex#thm:nonnegative-rigidity`.
+The corner restriction enters the positive-row
 class only through a proved geometric condition.  Endpoint extensions
 retain the nonnegative-index hypothesis and connectedness.
 -/

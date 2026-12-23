@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/MurnaghanNakayama.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/MurnaghanNakayama.lean
 import GluingCore.OlsonHarris.Plan.Defs
 import GluingCore.OlsonHarris.Plan.MurnaghanNakayama.PowerSumSpan
 import GluingCore.OlsonHarris.Plan.MurnaghanNakayama.Derivation
@@ -7,7 +7,7 @@ import GluingCore.OlsonHarris.Plan.MurnaghanNakayama.Ferrers
 /-!
 # The Murnaghan–Nakayama rule for one power sum
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): thesis §5.1.3 (`OlsonHarris2024HopfApplications`), Cor. 5.1.15
 with Thm. 5.1.14, in the three forms the rest of the decomposition consumes.  The adjoint of
 multiplication by `p_m` is the derivation `pDeriv m` of `Λ = ℚ[h₁, h₂, …]`.

@@ -25,7 +25,7 @@ attribute [local instance 10] Classical.propDecidable
 
 /-- A connected diagram has itself as its only component.
 
-TODO-COPIED: adapted from `skew-factor-gluing/lean/SkewGluing/CellSchur.lean`. -/
+TODO-COPIED: adapted from `skew-gluing/lean/SkewGluing/CellSchur.lean`. -/
 theorem edgeComponents_eq_singleton {D : Diagram} (hD : IsEdgeConnected D) :
     edgeComponents D = {D} := by
   ext C

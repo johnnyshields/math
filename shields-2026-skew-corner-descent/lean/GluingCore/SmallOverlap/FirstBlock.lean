@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/FirstBlock.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/FirstBlock.lean`. -/
 import GluingCore.SmallOverlap.Singleton
 
 /-!
 # The first block of a composite
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3), the
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3), the
 first window, read on the boundary words of `lem:gluing-coding`).
 
 For a legal mark `ω` and a connected outer `D`, the boundary words `wordA`, `wordB` of `D ∘_ω E`

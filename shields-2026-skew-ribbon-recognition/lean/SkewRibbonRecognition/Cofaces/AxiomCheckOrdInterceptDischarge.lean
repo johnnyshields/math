@@ -1,0 +1,5 @@
+import SkewRibbonRecognition.Cofaces.OrdinaryInterceptDischarge
+
+#print axioms SkewRibbonRecognition.ordinaryInterceptZero_of_whole
+#print axioms SkewRibbonRecognition.Comparison.wholeTwistMap_of_partial_clock
+#print axioms SkewRibbonRecognition.Comparison.partialField_clock_fineF_zero

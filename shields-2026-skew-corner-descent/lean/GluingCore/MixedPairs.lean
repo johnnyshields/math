@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedPairs.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedPairs.lean`. -/
 import GluingCore.MixedPairs.Periodic
 
 /-!
 # Pairs involving mixed charts
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Pairs involving mixed charts»
+Formalizes `shields-2026-skew-gluing.tex`, «Pairs involving mixed charts»
 (`lem:gluing-collision`, `lem:gluing-incompatible`, and the paragraph opening the subsection:
 the fixed boundary of a mixed chart becomes periodic, and mixed pairs at remainder zero are
 impossible).

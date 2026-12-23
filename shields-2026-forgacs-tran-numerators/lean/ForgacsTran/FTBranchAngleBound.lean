@@ -53,10 +53,6 @@ namespace ForgacsTran
 
 open Real Set
 
-theorem sin_two_pi_sub (x : ℝ) : Real.sin (2 * π - x) = -Real.sin x := by
-  rw [Real.sin_sub, Real.sin_two_pi, Real.cos_two_pi]
-  ring
-
 /-- At most one of the angles `2θ_k - θ` lies below `π`.  This uses only
 `θ < θ_k < π`, the angle sum, and `r ≥ 1`. -/
 theorem card_le_one_of_lt_pi {n r : ℕ} {θ : ℝ} {φ : Fin n → ℝ} (hr : 1 ≤ r)

@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.Connected
 
 /-!
 # The corner case: ribbons removable from a composite (mixed marks)
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): thesis §5.5
 (`OlsonHarris2024HopfApplications`), Lemmas 5.5.2–5.5.13, in the form that the assembly needs:
 `CornerCompat ω` for a legal mark of case (c) (`W → O ↑ W`).  Case (d) follows by rotation.

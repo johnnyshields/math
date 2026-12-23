@@ -1,0 +1,412 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage[nameinlink,capitalize]{cleveref}
+
+\hypersetup{
+  pdftitle={Ribbon Schur equivalence by operator descent},
+  pdfauthor={Johnny Shields},
+  pdfkeywords={ribbon Schur function, skew-equivalence, common inner factor,
+    Jacobi--Trudi determinant, composition of compositions, coarsening, factor reversal}
+}
+\pdfinfo{
+  /ORCID (https://orcid.org/0009-0004-3882-4571)
+  /DOI (10.5281/zenodo.25337258)
+}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+
+\title{Ribbon Schur equivalence by operator descent}
+\author{Johnny Shields}
+\date{December 20, 2026}
+\thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
+\hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
+\hspace*{\parindent}This work is archived at \href{https://doi.org/10.5281/zenodo.25337258}{doi:10.5281/zenodo.25337258}.}
+\subjclass[2020]{Primary 05E05; Secondary 05A17, 15A15}
+\keywords{ribbon Schur function, skew-equivalence, common inner factor,
+Jacobi--Trudi determinant, composition of compositions, coarsening, factor reversal}
+
+\begin{document}
+\begin{abstract}
+We give an operator proof of the common inner factor theorem for ribbon Schur functions.  Suppose two Schur-equivalent ribbons are neither translates nor half-turns of one another.  Orient the second to match the first at the earliest step \(i_0\) where the first differs from its half-turn.  Their greatest common inner weight under divisibility exceeds \(2i_0\), and the corresponding outer factors are Schur-equivalent.  Turning the second ribbon leaves exactly the palindromic common inner factors, whose weights divide \(i_0\).  For distinct Schur-equivalent ribbons in fixed readings, a graph defined by a quotient of boundary series determines the greatest common inner weight.  A cubic identity derived from the Jacobi--Trudi determinant forces partial repetition and then verifies the spacing obtained by sampling.  Descent recovers the Billera--Thomas--van Willigenburg criterion by independent factor reversals.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+Billera, Thomas and van Willigenburg characterized equality of ribbon Schur functions by independent factor reversals \cite[Thm.~4.1 and Cor.~4.2]{Billera2006DecomposableCompositions}.  We find a common inner factor by applying a cubic operator identity twice on the original ribbons, the second time at a spacing determined by sampling.  In the complete homogeneous expansion, a coefficient counts, up to sign, ways to merge consecutive rows to obtain a prescribed multiset of lengths.  The multiset does not record their order.
+
+A \emph{ribbon} is a nonempty connected skew Young diagram containing no \(2\times2\) square.  Identify ribbons up to translation and write \(s_F\) for the ordinary Schur function of \(F\), \(|F|\) for its weight (number of cells) and \(F^*\) for its half-turn.  Read the path of cells from southwest to northeast.  The \emph{cuts} \(I_F\) are the positions \(i\) at which the step after cell \(i\) goes north rather than east.  They are the proper partial sums of the row lengths read from bottom to top.  A half-turn reverses this composition and the word of cut bits.
+
+In \(A\circ K\), replace each cell of \(A\) by a copy of \(K\), joining successive copies by the corresponding step of \(A\).  Thus for \(p=|K|\),
+\begin{equation}\label{eq:cuts}
+ I_{A\circ K}=p I_A\ \cup\!\!\bigcup_{0\le j<|A|}(jp+I_K).
+\end{equation}
+We call \(A\) the outer factor, \(K\) the inner factor and \(p\) an inner weight.  The product is proper if both weights exceed one.  A common inner factor is the same ribbon in both products, with no change of reading.  A ribbon is palindromic if it equals its half-turn, nonpalindromic otherwise.
+
+\begin{theorem}[Common inner factor]\label{thm:inner}
+Let \(F,G\) be ribbons of weight \(N\) with \(s_F=s_G\) and \(G\notin\{F,F^*\}\).  The cut words of \(F\) and \(F^*\) differ.  At their first difference \(i_0\) exactly one reading \(H\in\{G,G^*\}\) agrees with \(F\).  For this \(H\) there are nonpalindromic ribbons \(A,A',K\) such that
+\[
+ F=A\circ K,\qquad H=A'\circ K,\qquad s_A=s_{A'}.
+\]
+For \(p=|K|\) we have \(p\mid N\), \(2i_0+1\le p\le N/3\) and \(|A|=|A'|=N/p\).  Every common inner weight of \(F,H\) divides \(p\).
+\end{theorem}
+
+For the other reading \(H^*\), the common inner factors are exactly the palindromic ones shared by \(F,H\), and their weights divide \(i_0\).
+
+The existence of a common proper inner factor after a possible half-turn is proved in \cite{Shields2026SkewRibbonAYB}, with the nonpalindromicity refinement in \cite{Shields2026SkewRibbonFourier}.  The choice of reading by the first asymmetric step is that of \cite{Shields2026SkewRibbonCuts}.  The greatest common inner weight in fixed readings is determined by generic derivative orders in \cite{Shields2026SkewRibbonClock}.
+
+For two unequal lengths \(i,N-i\), the sum of the cut bits at \(i\) and \(N-i\) counts the orders obtainable by merging consecutive rows.  When the sum is one, the difference of the bits tells which order occurs.  But this difference vanishes both for two cuts and for two noncuts.  In copies of weight \(q\), even these steps must repeat away from the multiples of \(q\).
+
+The polarized associative Yang--Baxter identity of \cite{Shields2026SkewRibbonAYB} gives partial repetition, extended there by counting placements in two intervals.  The mixed derivatives in \cite{Shields2026SkewRibbonClock} count permutations in step coordinates.  The Fourier and pinned-gap proofs \cite{Shields2026SkewRibbonFourier,Shields2026SkewRibbonTensor} compare columns of cut bits by the first changing matrix diagonal, while \cite{Shields2026SkewRibbonCuts} uses graphs of gap starts and insertion into a marked gap.  Here the proper Jacobi--Trudi square of \cite{Shields2026SkewRestorationTensor} gives a comparison on the original interval.  The same comparison holds over the rational function field for connected skew diagrams with equal Schur functions.  For ribbons a graph on a shorter interval determines a spacing at which the comparison can be applied again.
+
+\Cref{sec:operators} derives the cubic identity.  \Cref{sec:repetition} chooses the reading and proves repetition away from a subgroup.  \Cref{sec:quotient} introduces sampling and determines the greatest common inner weight in fixed readings from the quotient graph.  \Cref{sec:factor} tests the spacing, proves \Cref{thm:inner} and deduces the criterion by factor reversals (\Cref{cor:reversals}).
+
+\section{A cubic identity on the proper interval}\label{sec:operators}
+
+For a ribbon \(X\) of weight \(n\), write \(a_i(X)\) for the indicator of \(I_X\) at \(1\le i<n\).  Work with the independent complete homogeneous generators \(h_1,\ldots,h_n\) over \(\mathbb Q\), with \(h_0=1\) and negative indices zero.  Take all boundary series and their products modulo \(z^{n+1}\).  In this ring put \(\mathcal H=\sum_{i=0}^n h_i z^i\) and let \(M_f\) denote multiplication by \(f\).  Identify a series with its coefficient column in increasing order.
+
+In the Jacobi--Trudi determinant for \(s_X\) take rows \(I_X\cup\{n\}\) and columns \(\{0\}\cup I_X\) of \(M_{\mathcal H}\).  Indeed, reading the rows of cells from bottom to top, each successive overlap has one column, so the complete homogeneous indices are the differences of partial sums.  On deleting row \(n\) and column zero the remaining \emph{proper square} is unit lower triangular.  Let \(L_X\) be its inverse padded by zeros on the omitted indices, zero if there are no cuts.  Following the proper-square construction of \cite{Shields2026SkewRestorationTensor}, put
+\[
+ U_X=1-L_X\mathcal H,\qquad V_X=\mathcal H U_X,\qquad \chi_X=[z^n]V_X.
+\]
+Thus the \emph{boundary series} \(U_X\) is the unique series with constant term one, supported on \(\{0\}\cup I_X\), for which \([z^i]V_X=0\) at each cut.  Moving column zero past the proper columns and eliminating gives \(\chi_X=(-1)^{|I_X|}s_X\).
+
+A \emph{coarsening} retains any subset of the cuts and takes the successive gaps, including 0 and \(n\) as endpoints.  For a partition \(\lambda\) of \(n\) with \(\ell(\lambda)\) parts, let \(m_X(\lambda)\) count the distinct orders of its parts that are coarsenings.  Expanding the cut equations backward from the terminal coefficient gives
+\begin{equation}\label{eq:inventory}
+ \chi_X=\sum_{\lambda\vdash n}(-1)^{\ell(\lambda)-1} m_X(\lambda)h_\lambda,
+ \qquad h_\lambda=\prod_{i=1}^{\ell(\lambda)}h_{\lambda_i}.
+\end{equation}
+Each retained cut contributes one minus sign.  The greatest number of parts occurring is \(|I_X|+1\), attained by retaining every cut.  Thus equality of Schur functions, equality of the \(\chi\)'s and equality of all coarsening counts are equivalent, as in \cite[Thm.~2.6]{Billera2006DecomposableCompositions}.  Reversal of the orders gives \(s_{X^*}=s_X\).
+
+Set \(W_X=\mathcal H U_XU_{X^*}\).  For a variation \(\dot{\mathcal H}\) with zero constant term, differentiation gives
+\begin{equation}\label{eq:variation}
+ \dot L_X=-L_X M_{\dot{\mathcal H}} L_X,\qquad
+ \dot U_X=-L_X(\dot{\mathcal H}U_X),\qquad
+ \dot\chi_X=[z^n]U_{X^*}\dot{\mathcal H}U_X.
+\end{equation}
+Every positive index of \(U_{X^*}\) pairs with a tested zero, so \([z^n]U_{X^*}\dot V_X=\dot\chi_X\).  Also \([z^n]V_{X^*}\dot U_X=0\) by the reflected tests.  The same pairing gives \([z^n]W_X=\chi_X\).  Taking \(\dot{\mathcal H}=\mathcal H z^j\) in \eqref{eq:variation} gives \([z^{n-j}]W_X\) as a derivative of \(\chi_X\) for \(1\le j\le n\).  Consequently \(W_X=W\) is common to ribbons with equal Schur functions, as is \(U_XU_{X^*}\).
+
+On the proper interval use
+\[
+ E_n=z\mathbb K[z]/(z^n),\qquad \mathbb K=\mathbb Q(h_1,\ldots,h_n),
+ \qquad \langle f,g\rangle=[z^n]fg .
+\]
+Products acting on this space are truncated modulo \(z^n\).  For the pairing take the indicated coefficient before truncation; it is independent of representatives since both inputs have positive order.  On the full interval define
+\[
+ C_X=M_{1/U_X}L_XM_{1/U_{X^*}}.
+\]
+The operator has zero row at 0 and kills \(z^n\), so it induces an operator on \(E_n\).  Write \(C_X\) and \(M_f\) also for the induced operators on \(E_n\).  The entries of \(C_X\) are polynomials in the generators: the proper square is unit triangular and both series being inverted have constant term one.  The adjoint for this pairing is antidiagonal transposition.  Turning the cut square reverses and transposes it, and multiplication operators are self-adjoint.  Hence \(C_X^\dagger=C_{X^*}\).
+
+\begin{lemma}\label{lem:cubic}
+Let \(s_F=s_H\) for ribbons of weight \(n\), and put \(B=C_F-C_H\), \(Z=C_F-C_{H^*}\).  Both operators are skew-adjoint on \(E_n\).  For \(y_1,y_2,y_3\in E_n\),
+\begin{equation}\label{eq:cubic}
+ \sum_{\sigma\in\mathfrak S_3}[z^n]\,y_{\sigma(1)}(Zy_{\sigma(2)})(By_{\sigma(3)})=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Represent \(f\in E_n\) by \(\sum_{j=1}^{n-1}f_jz^j\) and take the common variation \(\dot{\mathcal H}=\mathcal H f/W\) modulo \(z^{n+1}\).  By \eqref{eq:variation}, \(\dot U_X/U_X=-C_Xf\) in \(E_n\).  Logarithmic differentiation of \(W\) gives \((C_X+C_{X^*})f=f/W-\dot W/W\), independent of the reading.  This proves skew-adjointness of the differences.  Differentiating the two multipliers and the inverse between them gives
+\[
+ \dot C_X=M_{C_X f}C_X+C_XM_{C_{X^*}f}-C_XM_f C_X,
+\]
+since \(\dot{\mathcal H}=f/(U_XU_{X^*})\).  Write the two pairs of operators as \(S\pm P\) for \(F,F^*\) and \(S\pm Q\) for \(H,H^*\), so \(B=P-Q\) and \(Z=P+Q\).  Averaging the derivatives in each pair cancels the terms linear in \(P\) or \(Q\).  Both averages equal \(\dot S\), so canceling the terms in \(S\) gives
+\[
+ M_{Pf}P-PM_{Pf}-PM_fP=M_{Qf}Q-QM_{Qf}-QM_fQ.
+\]
+Substituting \(P=(Z+B)/2\) and \(Q=(Z-B)/2\) and applying to \(g\in E_n\) gives
+\begin{equation}\label{eq:mixed}
+ (Zf)(Bg)+(Zg)(Bf)=Z(fBg+gBf)+B(fZg+gZf).
+\end{equation}
+Pair with a third input and move the two outer operators on the right across the pairing.  The six resulting terms give \eqref{eq:cubic}, with all placements counted even when inputs coincide.
+\end{proof}
+
+The paired-shifts calculation in \cite{Shields2026SkewRestorationTensor} uses a continued interval for two given compositions.  Here \eqref{eq:mixed} uses only the actual proper square and positive inputs.  For connected skew diagrams of span \(n\) with equal Schur functions, the proper-square gradient and variation identities in that paper give the same calculation over the rational function field, with \(\chi_X=s_X/\partial_{h_n}s_X\) and the padded inverse mapping selected rows to selected columns.  The identity persists wherever these inverses are regular.  The two index sets need not coincide, however, and the proper determinant can vanish on specialization.  In subsequent sections the specializations and the recovery of boundary steps from the resulting matrices rely on the ribbon cut square.
+
+\section{Repetition away from a subgroup}\label{sec:repetition}
+
+Assume the hypotheses of \Cref{thm:inner}.  Use either reading \(H\) of \(G\) for now.  Put \(a_i=a_i(F)\), \(c_i=a_i(H)\) and on \(\mathbb Z/N\mathbb Z\) write
+\[
+ \Delta_i=a_i-c_i,\qquad \Gamma_i=a_i-c_{N-i},\qquad \Delta_0=\Gamma_0=0
+\]
+with the first two formulas for proper positions.  The two-part counts in \eqref{eq:inventory} give \(a_i+a_{N-i}=c_i+c_{N-i}\); at a midpoint the single order gives equality directly.  Thus each reflected pair is kept or exchanged.  The two functions are odd with disjoint supports, both nonempty, neither containing a midpoint.  Call a position with \(\Delta_i\ne0\) a \emph{switch}.
+
+At \(\mathcal H=1\), each \(C_X\) is the diagonal of its cut bits, so \(B,Z\) in \Cref{lem:cubic} have diagonals \(\Delta,\Gamma\).  If \(\Gamma_x\Delta_y\ne0\), the residues \(x,y,-x-y\) are nonzero by disjointness and oddness.  Their positive representatives sum to \(N\) or \(2N\).  Use the corresponding powers of \(z\) in \eqref{eq:cubic}, negating all three residues in the second case.  Oddness gives
+\begin{equation}\label{eq:signs}
+ \Gamma_x\Delta_y=\Gamma_x\Delta_{x+y}+\Gamma_{x+y}\Delta_y .
+\end{equation}
+Exactly one term on the right is nonzero.  The sum retains either the \(\Gamma\)-value of \(x\) or the \(\Delta\)-value of \(y\).
+
+We use the bipartite tournament lemma of \cite{Shields2026SkewRibbonTensor}: if \(P,Q\) are nonempty subsets of a finite abelian group, their four signed copies are pairwise disjoint, avoid zero, and satisfy
+\[
+ \eta P+\theta Q\subseteq\eta P\cup\theta Q\qquad(\eta,\theta\in\{1,-1\}),
+\]
+then at least one of \(P,Q\) generates a proper subgroup.  Apply it to the positive levels of \(\Gamma,\Delta\) in the subgroup generated by both supports.  Oddness identifies the negative levels with the negatives of the positive ones, and \eqref{eq:signs} gives all four inclusions.  Turning \(H\) exchanges \(\Delta\) and \(\Gamma\).  Choose a reading for which the switches generate a proper subgroup of the joint subgroup and keep it fixed.  Put
+\[
+ b=\gcd(N,\operatorname{supp}\Delta),\qquad m=N/b.
+\]
+Some nonzero value of \(\Gamma\) occurs outside \(b\mathbb Z\).  There, translation by a switch preserves each nonzero level of \(\Gamma\) by \eqref{eq:signs}, since the sum cannot be a switch.  The negative switch is available too, so the zero level is preserved.  The switches generate translation by \(b\).
+
+Let \(\gamma\) be the resulting function modulo \(b\), extended by \(\gamma(0)=0\), and \(d\) its least positive period.  Thus
+\begin{equation}\label{eq:profile}
+ a_i=c_i,\qquad a_i-a_{N-i}=\Gamma_i=\gamma(i)\qquad(b\nmid i).
+\end{equation}
+There is no assertion about \(\Gamma\) at multiples of \(b\).  We have \(d\mid b\), and \(m\ge3\) since the switch subgroup contains a pair of distinct opposite elements.
+
+Let \(i_0\) be the least positive index with \(\gamma(i_0)\ne0\).  Since \(i_0<d\le b\), \eqref{eq:profile} gives \(a_j=a_{N-j}\) for \(0<j<i_0\) and \(c_{i_0}=a_{i_0}\ne a_{N-i_0}=c_{N-i_0}\).  This identifies the chosen reading with the one in \Cref{thm:inner}.  By oddness \(\gamma(d-i_0)=-\gamma(i_0)\ne0\), so minimality gives \(i_0<d-i_0\).  Hence \(d\ge2i_0+1\), as in the odd word bound for triples with exactly one switched length in \cite{Shields2026SkewRibbonCuts}.
+
+Call a residue \(v\) active if \(\gamma(v)\ne0\), neutral otherwise.  At an active residue \eqref{eq:profile} already fixes the bit.  For a neutral \(v\) with \(d\nmid v\) we shall use the choice
+\begin{equation}\label{eq:choice}
+ \gamma(u)\ne0,\qquad \gamma(u+v)\in\{0,-\gamma(u)\} .
+\end{equation}
+Indeed some \(x\) has \(\gamma(x+v)\ne\gamma(x)\).  Take \(u=x\) if \(\gamma(x)\ne0\), and \(u=-x-v\) otherwise.  Neither \(u\) nor \(u+v\) is zero modulo \(d\), since \(\gamma(-v)=0\).  This choice works modulo any multiple of \(d\) dividing \(b\).
+
+\begin{proposition}\label{prop:repetition}
+On positions not divisible by \(d\) the two cut words agree and repeat with step \(b\).
+\end{proposition}
+\begin{proof}
+We derive the partial repetition of the two-readings argument in \cite{Shields2026SkewRibbonAYB} from the linear terms of \eqref{eq:cubic}.  Specialize \(\mathcal H\) to \(1+h_ez^e\), \(1\le e<N\).  For \(j,j+e\) proper, the coefficient of \(h_e\) in \(C_X z^j\) is \(\tau_X(j)z^{j+e}\), where
+\[
+ \tau_X(j)=a_e(X)a_j(X)+a_{N-e}(X)a_{j+e}(X)-a_j(X)a_{j+e}(X).
+\]
+The first two terms come from the two unit multipliers since \([h_e]U_X=-a_e(X)z^e\); the last comes from \(\dot L_X\) in \eqref{eq:variation}.  Put \(\tau_Z=\tau_F-\tau_{H^*}\), \(\tau_B=\tau_F-\tau_H\).
+
+Let \(r\) be a switch, \(j\) neutral off \(b\mathbb Z\), and \(e\) active, all positive with \(j+e+r<N\).  Put \(w=N-j-e-r\).  Neither \(j+e\) nor \(w\) is a multiple of \(b\), since \(\gamma(j)=0\ne\gamma(-e)\).  We have \(\Gamma_{r+e}=\Gamma_e\), \(a_{r+e}=a_e\), \(\Gamma_w=-\Gamma_{j+e}\), and \(a_{w+e}=a_{j+r}\) by neutrality.  Take \([h_e]\) in \eqref{eq:cubic} on \((z^j,z^r,z^w)\).  The only nonzero constant term of \(B\) is at \(r\) among these inputs, and only \(w\) can have a nonzero constant term of \(Z\).  Hence
+\[
+ 0=\Delta_r\big(\tau_Z(j)+\tau_Z(w)\big)+\Gamma_w\big(\tau_B(j)+\tau_B(r)\big).
+\]
+Agreement at \(j,j+e,e,N-e\) gives \(\tau_B(j)=0\), and \(\tau_B(r)=\Delta_r(a_e-a_{r+e})=0\).  Thus \(\tau_Z(j)+\tau_Z(w)=0\).
+
+Write \(f_r(i)=a_{i+r}-a_i\).  If \(j+e\) is neutral, \(\tau_Z(j)=\Gamma_e(a_j-a_{j+e})\) and \(\tau_Z(w)=\Gamma_e(a_{j+e+r}-a_{j+r})\).  If it is active, the products at \((N-e,j+e)\) and \((e,w)\) cancel in the difference between readings: the bits at \(N-e,w\) are the complements of those at \(e,j+e\), respectively, and passage to \(H^*\) complements all four.  The remaining sum is \((\Gamma_e-\Gamma_{j+e})(a_j-a_{j+r})\).  We obtain
+\begin{equation}\label{eq:transport}
+ \begin{aligned}
+ \Gamma_{j+e}=0 &\quad\Longrightarrow\quad f_r(j+e)=f_r(j),\\
+ \Gamma_{j+e}\ne0 &\quad\Longrightarrow\quad (\Gamma_e-\Gamma_{j+e})f_r(j)=0.
+ \end{aligned}
+\end{equation}
+
+Fix a neutral \(1\le v<b\) with \(d\nmid v\), choose \(1\le e<b\) as in \eqref{eq:choice} for \(u\), and put \(x_i=a_{v+ib}\) for \(0\le i<m\).  For any switch \(r=kb\) compare \(x_i,x_{i+k}\), \(0\le i\le m-1-k\).
+
+If \(\gamma(v+e)=-\gamma(e)\), the second line of \eqref{eq:transport} gives equality at \(j=v+ib\) unless \(i+k=m-1\) and \(v+e>b\).  In this case replace \(j,e\) by \(j'=N-j-r=b-v\), \(e'=b-e\).  Now \(j'+e'<b\), so \(j'+e'+r<N\).  The two signs reverse together and \(f_r(j')=-f_r(j)\) by reflection, proving equality also at the last start.
+
+If \(\gamma(v+e)=0\), take \(0\le i\le m-2-k\) and \(j=v+ib\).  Apply the first line of \eqref{eq:transport} at \((j,e)\) and \((j+e,b-e)\).  Both fit since \(j+e+r<j+b+r<N\).  Thus \(x_{i+k}-x_i\) has one value \(\delta_k\) on the entire overlap, also when the overlap has just one start.  Of the complementary switches \(kb,(m-k)b\), take \(kb\) to be the smaller; there is no midpoint switch.  Then \(x_{2k}-x_0=2\delta_k\) forces \(\delta_k=0\) by binarity.  Summing the differences for \((m-k)b\) gives \(k\delta_{m-k}=0\), since the first and last \(k\) entries each form a full period.
+
+In both cases the fitting comparisons for \(k\) and \(m-k\) give invariance under cyclic shift by \(k\) on the \(m\) rows.  The switch indices divided by \(b\) have gcd one with \(m\), so the column is constant.
+\end{proof}
+
+\begin{example}\label{ex:spacing}
+The period \(d\) need not be an inner weight.  In the weight-45 example of \cite{Shields2026SkewRibbonFourier}, take an inner ribbon of weight 15 with cuts \(1,6,7,8,11\) and weight-three outers with cut sets \(\{1\}\) and \(\{2\}\).  The outers are reversals, so the products have equal Schur functions by the unsigned substitution formula of \cite{Shields2026SkewRibbonAYB}.  In these readings the switches are 15 and 30, giving \(b=15\), while \(\gamma\) repeats \((0,1,0,0,-1)\) starting at zero.  Thus \(d=5\), but the bits at 2 and 7 differ.
+\end{example}
+
+\section{Sampling and the quotient graph}\label{sec:quotient}
+
+For a ribbon \(X\) of weight \(n\) and a divisor \(q\mid n\), let \(X[q]\) be the ribbon of weight \(m=n/q\) with a cut at \(i\) exactly when \(qi\in I_X\).  This sample is defined whether or not \(q\) is an inner weight.  In \Cref{ex:spacing}, for instance, sampling every fifth step gives two ribbons of weight nine with cut sets \(\{3\}\) and \(\{6\}\), respectively.  Sampling commutes with turning and \((X[q])[e]=X[qe]\) for \(e\mid m\).
+
+In fixed readings the greatest common inner weight given by the quotient graph can be one.  On the samples at \(d\), even the unit gives a candidate spacing \(d\ge3\) in the original words.  The cubic identity tests the steps omitted by sampling.
+
+Set \(h_j=0\) for \(q\nmid j\), keeping \(\widetilde h_i=h_{qi}\) independent.  Call this specialization the \(q\)-grid and put \(t=z^q\), \(\widetilde{\mathcal H}=1+\sum_{i=1}^m\widetilde h_i t^i\).  The proper square splits by residues.  Off the zero residue the triangular systems for \(U_X\) have zero right sides.  The system on the multiples of \(q\), including the input at zero and the terminal output at \(n\), gives
+\begin{equation}\label{eq:sample}
+ U_X\big|_{q\text{-grid}}=U_{X[q]}(t),\qquad
+ \chi_X\big|_{q\text{-grid}}=\chi_{X[q]}(\widetilde h_1,\ldots,\widetilde h_m).
+\end{equation}
+For the Schur function itself there is a sign \((-1)^{|I_X|-|I_{X[q]}|}\).  By \eqref{eq:inventory}, equality of the original Schur functions implies equality of the sample Schur functions.  Equivalently, the surviving orders retain only cuts at multiples of \(q\), and dividing the gaps by \(q\) gives all coarsenings of the sample.
+
+The proper zero residue has rows \(1,\ldots,m-1\) in the variable \(t\).  Each residue \(0<v<q\) gives a full copy of \(\mathbb Q(\widetilde h_1,\ldots,\widetilde h_m)[t]/(t^m)\) after removing \(z^v\), with rows \(0,\ldots,m-1\).  Here \(M_f\) acts by multiplication modulo \(t^m\).  Let \(D_v\) be the diagonal with entries \(a_{v+iq}(X)\).  The corresponding block of \(L_X\) is
+\begin{equation}\label{eq:block}
+ L_v=(I+D_v M_{\widetilde{\mathcal H}-1})^{-1}D_v .
+\end{equation}
+Indeed the rows with bit zero set the output there to zero, and the other rows solve the selected system.  In particular the image and kernel are the coordinate spaces of the ones and the zeros, respectively, also on every initial square truncation.
+
+For a second ribbon \(Y\) of weight \(n\) put
+\[
+ R=U_Y/U_X\pmod{z^n},\qquad R[q]=U_{Y[q]}/U_{X[q]}\pmod{t^m}.
+\]
+Suppose \(s_X=s_Y\).  The common product on the samples gives \(R[q]=U_{X[q]^*}/U_{Y[q]^*}\) modulo \(t^m\).  If the original words agree off \(q\mathbb Z\), then \(L_v\) is common for \(0<v<q\).  Subtracting the expressions for \(C_X,C_Y\) on the grid gives
+\begin{equation}\label{eq:commutator}
+ (C_X-C_Y)_v=M_{1/U_{Y[q]}}[M_{R[q]},L_v]M_{1/U_{X[q]^*}},
+\end{equation}
+where the subscript denotes the block and \([P,Q]=PQ-QP\).
+
+For each quotient \(R\) let \(\Sigma(R)=\operatorname{supp}(R-1)\) be its positive support in the truncated series ring, with the generators free.  The descending gcd and the reflected end comparison come from the grid argument of \cite{Shields2026SkewRibbonFourier}.  The cutoff \eqref{eq:cutoff} is the truncated divisibility test for the greatest common inner weight in \cite{Shields2026SkewRibbonClock}.  For graphs of fitting displacements compare the gap-start and pinned-gap arguments in \cite{Shields2026SkewRibbonCuts,Shields2026SkewRibbonTensor}.
+
+\begin{proposition}[Quotient graph]\label{prop:graph}
+Let \(X,Y\) be distinct ribbons of weight \(n\) with \(s_X=s_Y\), allowing \(Y=X^*\).  Put \(g=\gcd(n,\Sigma(R))\).  On \(0,\ldots,n-1\) join two vertices whenever their distance lies in \(\Sigma(R)\cap[1,n-2]\).  The components are exactly the classes modulo \(g\).  On each nonzero class the two cut words are constant and equal.  The greatest common inner weight of \(X,Y\) under divisibility is \(g\).  Moreover \(\gcd(n/g,\Sigma(R[g]))=1\), and for every positive proper divisor \(e\) of \(n\),
+\begin{equation}\label{eq:cutoff}
+ e\mid g\quad\Longleftrightarrow\quad e\mid i\text{ for all }i\in \Sigma(R)\text{ with }i\le n-e .
+\end{equation}
+\end{proposition}
+\begin{proof}
+First let \(q\mid n\) and suppose two arbitrary cut words are constant and equal on each nonzero class modulo \(q\).  Then \(R\) is supported on multiples of \(q\).  Indeed, seek \(U_Y=Q(z^q)U_X\pmod{z^n}\) with \(Q(0)=1\).  At a position not divisible by \(q\), the prescribed zero in \(U_Y\) or \(\mathcal H U_Y\) holds term by term: each contributing index of \(U_X\) or \(\mathcal H U_X\) is positive and carries the same bit.  At each successive proper multiple of \(q\), the prescribed zero determines the next coefficient of \(Q\) with multiplier one.  Uniqueness of the solution proves the assertion.
+
+Induct on \(n\) for the proposition.  Let \(D\) be the set of positions at which the two words differ.  By the two-part counts it consists of distinct complementary pairs, so \(n\ge3\).  Also \(D\subseteq \Sigma(R)\), since \([h_i][z^i]R=a_i(X)-a_i(Y)\).  Start with \(q=\gcd(n,D)\).  Each residue modulo \(q\) is connected in the graph.  If \(1\in D\), use the unit steps; this includes the base case \(n=3\).  Otherwise every switch and its complement are at most \(n-2\), so together they realize cyclic translation by the switch, using the complementary edge backwards at a wrap.  The translations generate each residue.
+
+Keep \(g\mid q\).  While \(q>1\) and some \(k\in \Sigma(R)\) with \(k\le n-q\) is not divisible by \(q\), replace \(q\) by \(\gcd(q,k)\).  Indeed \(k\le n-2\) and all starts \(0,\ldots,q-1\) fit, so on the old residue classes the edges realize addition of \(k\) modulo \(q\).  Each new class is therefore connected.  The divisor decreases strictly.  If it reaches one, \(g=1\) and the assertions about the bits and the quotient of the \(g\)-samples are immediate.
+
+Suppose the process stops at \(q>1\).  Since \(D\subseteq q\mathbb Z\) there is agreement off \(q\mathbb Z\), and \(m=n/q\ge3\).  The coefficients of \(R\) off \(q\mathbb Z\) vanish through degree \(n-q\), but the last \(q-1\) degrees have not been tested.  Fix \(0<v<q\) and \(r=v+iq\), \(0\le i\le m-2\).  Differentiate \(U_Y=RU_X\) modulo \(z^n\) in \(h_r\) before specializing.  By \eqref{eq:variation} and \eqref{eq:sample},
+\[
+ \left.(U_X\partial_{h_r}R)\right|_{q\text{-grid}}
+ =z^v[M_{R[q]},L_v]\bigl(t^iU_{X[q]}(t)\bigr)\pmod{z^n}.
+\]
+The left side vanishes in residue \(v\) through degree \(n-q\): the corresponding coefficients of \(R\) were identically zero before specialization, and \(U_X\) is now supported on the grid.  These degrees include rows \(0,\ldots,m-2\), since \((m-2)q+v<n-q\).  The inputs \(t^i U_{X[q]}\) span this initial block by triangularity.  Thus the two operators commute on the truncation to these rows and columns.
+
+Multiplication by \(R[q]\) preserves both the image and the kernel of the truncated \(L_v\).  By \eqref{eq:block}, for \(k\in \Sigma(R[q])\cap[1,m-2]\) the bits at rows \(j,j+k\) agree for \(0\le j\le m-2-k\).  Apply the same argument to \((Y^*,X^*)\) in residue \(q-v\).  Its full quotient is again \(R\), since \(U_XU_{X^*}=U_YU_{Y^*}\).  The reversed rows correspond to \(j\mapsto m-1-j\), and the words already agree off \(q\mathbb Z\).  This gives the comparisons for \(1\le j\le m-1-k\).  Together the ranges give every start, even for \(k=m-2\), when they give 0 and 1 separately.
+
+Now \(X[q],Y[q]\) have equal Schur functions and are distinct since every switch survives.  Put \(g_1=\gcd(m,\Sigma(R[q]))\).  Induction at weight \(m<n\) gives connectivity within each class modulo \(g_1\) on the rows.  The comparisons just proved therefore make the original words constant and equal in each class modulo \(qg_1\) off \(q\mathbb Z\).  On \(q\mathbb Z\setminus qg_1\mathbb Z\) the same conclusion is the assertion about the bits of the samples, also by induction.  The first paragraph of the proof now gives \(qg_1\mid g\mid q\).  Thus \(g=q\) and \(g_1=1\).  No edge joins distinct classes modulo \(g\).
+
+By \eqref{eq:cuts}, the common bits off \(g\mathbb Z\) give a common inner factor of weight \(g\), the unit if \(g=1\).  Conversely, all positions in a nonzero class modulo any common inner weight record the same internal step in both words.  By the support implication above, every such weight divides all indices in \(\Sigma(R)\) and hence divides \(g\), since it also divides \(n\).
+
+Finally, suppose \(e\) divides every supported index through \(n-e\).  Each switch or its complement is at most \(n/2\le n-e\), so \(e\) divides the initial \(q\).  Every update from a multiple \(q\) of \(e\) uses \(k\le n-q\le n-e\), still divisible by \(e\).  Hence \(e\mid g\).  The converse in \eqref{eq:cutoff} follows from the definition of \(g\).
+\end{proof}
+
+For the reading fixed in \Cref{sec:repetition}, applying \Cref{prop:graph} to the samples at \(d\) and multiplying the resulting weight by \(d\) gives a candidate spacing.  Off the multiples of \(d\), it remains to replace the step \(b\) in \Cref{prop:repetition} by this spacing.
+
+\section{The common inner factor and factor reversals}\label{sec:factor}
+
+\begin{proof}[Proof of \Cref{thm:inner}]
+Keep the reading \(H\) of \Cref{sec:repetition}.  In the notation of \Cref{sec:quotient} take \(X=F,Y=H\).  The samples \(F[d],H[d]\) have equal Schur functions by \eqref{eq:sample} and are distinct since all switches are multiples of \(b\).  Put
+\[
+ g_0=\gcd(N/d,\Sigma(R[d])),\qquad p=dg_0,\qquad M=N/p .
+\]
+The switches divided by \(d\) belong to \(\Sigma(R[d])\), so \(g_0\mid b/d\) and \(d\mid p\mid b\).  In particular \(p\ge d\ge2i_0+1\) and \(M\ge N/b\ge3\).  By \Cref{prop:graph} applied to these samples, the two original words are constant and equal on each class modulo \(p\) lying in \(d\mathbb Z\setminus p\mathbb Z\).  Since successive sampling multiplies the spacings, the same proposition gives
+\begin{equation}\label{eq:primitive}
+ \gcd(M,\Sigma(R[p]))=1 .
+\end{equation}
+This includes \(g_0=1\), when the set of classes just considered is empty.
+
+It remains to prove constancy in each class \(v\) modulo \(p\) with \(d\nmid v\).  If \(p=b\), this follows from \Cref{prop:repetition}.  Otherwise let \(\ell=b/p\ge2\).  For \(1\le v<p\), \(d\nmid v\), the column \(x_i=a_{v+ip}=c_{v+ip}\) (\(0\le i<M\)) has cyclic period \(\ell\) by \Cref{prop:repetition}, since \(\ell\mid M\).  By \eqref{eq:profile} a nonconstant column must be neutral.  Suppose one exists and let \(D>1\) be its least cyclic period.
+
+\emph{The first nonzero subdiagonal.}  Specialize \(B,Z\) of \Cref{lem:cubic} for \(F,H\) to the \(p\)-grid with \(t=z^p\).  By \eqref{eq:primitive} some member of \(\Sigma(R[p])\) is not divisible by \(D\).  We need the shift to leave room for a full period.  Since \(D\mid\ell\) and \(\ell<M\), the cutoff \eqref{eq:cutoff} applied to the distinct equal samples \(F[p],H[p]\) gives
+\[
+ k_v=\min\{j\in \Sigma(R[p]):D\nmid j\}\le M-D .
+\]
+Every earlier supported shift commutes with the diagonal of the column bits, hence with \(L_v\) by \eqref{eq:block}.  As \(L_v\) has diagonal \((x_i)\), the commutator in \eqref{eq:commutator} vanishes at displacements smaller than \(k_v\), and its first possible subdiagonal is unchanged by the two unit lower triangular factors.  Thus, writing \(B_v\) for the block of \(B\) at residue \(v\),
+\begin{equation}\label{eq:first}
+ B_v[i+k_v,i]=([t^{k_v}]R[p])(x_i-x_{i+k_v})\qquad(0\le i<M-k_v).
+\end{equation}
+Compare the first changing diagonal in \cite{Shields2026SkewRibbonFourier} and its pinned version in \cite{Shields2026SkewRibbonTensor}.  The first \(D\) entries in \eqref{eq:first} are not all zero, since \(k_v\) is not a period, but their sum is zero.
+
+\emph{Three residues.}  For any active \(u\) modulo \(p\), the bits in \(F,H\) are the same constant and those in \(H^*\) the complementary constant.  By \eqref{eq:block} the inverse blocks are zero or multiplication by \(1/\widetilde{\mathcal H}\).  Hence
+\[
+ B_u=0,\qquad Z_u=\gamma(u)M_{1/\widetilde W},\qquad
+ \widetilde W=\widetilde{\mathcal H}U_{F[p]}U_{F[p]^*},\qquad \widetilde W(0)=1.
+\]
+At any nonzero neutral residue both differences are strictly lower triangular since the three readings have the same bit at each position.
+
+Choose \(u\) by \eqref{eq:choice} and put \(r=-u-v\bmod p\), taking all representatives between 1 and \(p-1\).  Then \(\gamma(r)=\gamma(u)\) or \(\gamma(r)=0\).  If \(u+v+r=2p\), replace all three residues by their complements in \(p\).  The signs reverse together.  By neutrality and \eqref{eq:profile}, the column at \(p-v\) is the reversal of the column at \(v\), with the same \(D\) and \(k_v\).  Thus we may take \(u+v+r=p\).
+
+Use \eqref{eq:cubic} at the three inputs
+\[
+ f=z^u t^c,\qquad y=z^v t^a,\qquad w=z^r t^j,\qquad 0\le a,j,c<M.
+\]
+The exponents \(u+pc,v+pa,r+pj\) of \(z\) lie between 1 and \(N-1\).  The operators preserve residues, and the product of the three initial powers of \(z\) is \(t\).  After removing them we read \([t^{M-1}]\); a residue sum of \(2p\) would lose the last row.
+
+If \(r\) is active, only the two terms with \(B\) at \(y\) survive.  They give
+\[
+ 2\gamma(u)[t^{M-1}]\,t^{j+c}\widetilde W^{-1}(B_vt^a)=0.
+\]
+Take \(j=0\) and vary \(c\) to obtain every coefficient of \(\widetilde W^{-1}(B_vt^a)\) modulo \(t^M\).  This forces \(B_v=0\), contrary to \eqref{eq:first}.
+
+If \(r\) is neutral, the four remaining terms give
+\[
+ [z^N]\Big((Zf)\big(y(Bw)+w(By)\big)+f\big((Zy)(Bw)+(Zw)(By)\big)\Big)=0 .
+\]
+Let \(k_r\) be the first nonzero displacement of \(B_r\), infinite if this block vanishes.  Set \(k=\min(k_v,k_r)\).  For every \(a,j\ge0\) with \(a+j\le M-1-k\) take \(c=M-1-k-a-j\).  Both terms in the second parenthesis have shift at least \(k+1\), as do contributions using a positive shift of \(Z_u\).  This leaves
+\[
+ \gamma(u)\bigl(B_v[a+k,a]+B_r[j+k,j]\bigr)=0 .
+\]
+Taking \(j=0\) and then \(a=0\) shows that the \(k\)th subdiagonals of \(B_v\) and \(B_r\) are constant and opposite over their full lengths.  At least one is nonzero by the choice of \(k\).  Thus \(k=k_v\), and the first \(D\) entries of \eqref{eq:first} are a nonzero constant, contradicting their zero sum.
+
+\emph{The copies.}  Whether \(p=b\) or \(p<b\), the two words are now constant and equal on each nonzero residue class modulo \(p\).  Take \(I_K=I_F\cap(0,p)\) and \(A=F[p], A'=H[p]\).  Formula~\eqref{eq:cuts} recovers both paths through their last cells: the step at a proper multiple of \(p\) joins copies, and all other steps are internal.  By \eqref{eq:sample}, \(s_A=s_{A'}\).
+
+This reconstruction is the horizontal empty-overlap case of the two-slot proposition in \cite{Shields2026SkewRestorationClock}.  In that notation the inner takes its terminal pair \(00\) from the end of the ribbon, not from the join at \(p\).
+
+Since \(0<i_0<d\le p\), we have \(a_{i_0}\ne a_{N-i_0}=a_{p-i_0}\), so \(K\ne K^*\).  At a switched join and its reflection the two bits differ in each word and are exchanged between words, so both outers are nonpalindromic.
+
+Finally, by \Cref{prop:graph} the greatest common inner weight \(g=\gcd(N,\Sigma(R))\) of \(F,H\) is divisible by \(p\).  Sampling at \(p\) turns each copy of the common inner of weight \(g\) into a copy of weight \(g/p\) by \eqref{eq:cuts}.  But the greatest common inner weight of the distinct samples \(F[p],H[p]\) is one by \Cref{prop:graph} and \eqref{eq:primitive}.  Hence \(g=p\).
+\end{proof}
+
+In the notation of \Cref{thm:inner}, let \(J\) be a common inner factor of \(F,H^*\) and put \(q=|J|\).  The cut words of \(F,H^*\) disagree at \(i_0\), so this step must be a join by \eqref{eq:cuts}.  Hence \(q\mid i_0\).  For \(0<j<q\) we have \(a_j=a_{N-j}=a_{q-j}\) by minimality of \(i_0\) and repetition of \(J\).  Thus \(J=J^*\).  Since \eqref{eq:cuts} gives \((A\circ K)^*=A^*\circ K^*\), the ribbons \(H\) and \(H^*\) have the same palindromic inner factors.  The common inner factors of \(F,H^*\) are therefore precisely the palindromic ones of \(F,H\).
+
+In \Cref{ex:spacing} the samples at \(d=5\) have a single cut each, at 3 and 6 respectively.  With \(t=z^5\) and \(\widetilde h_i=h_{5i}\), division of their boundary series gives
+\[
+ R[5]=\frac{1-\widetilde h_6t^6}{1-\widetilde h_3t^3}
+ \equiv 1+\widetilde h_3t^3+(\widetilde h_3^2-\widetilde h_6)t^6\pmod{t^9}.
+\]
+With \(\Sigma(R[5])=\{3,6\}\), the quotient graph of the samples consists of three triangles, one on each residue class modulo three.  Both original words have a cut at 1 and none at 44, so \(i_0=1\) and the second word already has the reading prescribed by \Cref{thm:inner}.  Thus \(p=5\gcd(9,3,6)=15=N/3\), attaining the upper bound.  Since \(5\mid15\), the original pair passes \eqref{eq:cutoff} at \(e=5\), although the bits at 2 and 7 differ.  The test detects divisors of the greatest common inner weight, not necessarily common inner weights themselves.
+
+\begin{corollary}\label{cor:reversals}
+Two ribbons have equal Schur functions if and only if they admit ordered product presentations of the same length in which corresponding factors are equal or half-turns of one another.
+\end{corollary}
+\begin{proof}
+For necessity, suppose \(s_F=s_G\).  Homogeneity gives a common weight \(N\).  Following the paired-list argument of \cite{Shields2026SkewRibbonAYB}, induct on \(N\).  Equal or reversed ribbons give one-factor presentations, including for the unit.  Otherwise apply \Cref{thm:inner} and use induction on \(A,A'\), of weight \(N/p<N\).  Append \(K\) to both lists.  Formula~\eqref{eq:cuts} gives associativity by reading the steps at three successive levels.  If \(H=G^*\), turn each factor of the second product in place.
+
+For sufficiency let \(G_X\) be the unsigned inventory polynomial obtained by omitting the signs in \eqref{eq:inventory}.  Write \(K^{\odot j}\) for \(j\) copies joined east and define the substitution \(\Psi_K(h_j)=G_{K^{\odot j}}\).  Group the coarsenings of \(A\circ K\) by the joins they retain.  Dividing the retained join positions by \(|K|\) gives a coarsening of \(A\); for each of its gaps of length \(j\) the remaining choices are precisely the coarsenings of \(K^{\odot j}\), independently in distinct gaps.  This gives the unsigned substitution rule used in \cite{Shields2026SkewRibbonAYB},
+\[
+ G_{A\circ K}=\Psi_K(G_A),\qquad \Psi_{A\circ K}=\Psi_K\Psi_A,\qquad \Psi_{K^*}=\Psi_K .
+\]
+Indeed \((A\circ K)^{\odot j}=A^{\odot j}\circ K\) gives the second identity on generators, and reversing each east-joined power gives the third.  Corresponding factors therefore induce equal substitutions, so the two products do as well.  Evaluation at \(h_1\) gives equal inventories, hence equal Schur functions by \eqref{eq:inventory}.
+\end{proof}
+
+\section*{Declarations}
+{\footnotesize
+\noindent\textbf{Funding.} This research received no external funding.
+
+\smallskip
+\noindent\textbf{Competing interests.} The author has no relevant interests to disclose.
+
+\smallskip
+\noindent\textbf{Data availability.} No datasets were generated or analyzed.
+
+\smallskip
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification are available at \url{https://github.com/johnnyshields/math}.
+
+\smallskip
+\noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6.3 Astra) and Google's Gemini 4 Neon to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
+
+\begin{thebibliography}{99}
+
+\bibitem{Billera2006DecomposableCompositions}
+L.~J. Billera, H.~Thomas and S.~van Willigenburg,
+\emph{Decomposable compositions, symmetric quasisymmetric functions and equality of ribbon Schur functions},
+Adv. Math. \textbf{204} (2006), no.~1, 204--240,
+DOI: \href{https://doi.org/10.1016/j.aim.2005.05.014}{10.1016/\allowbreak j.aim.2005.05.014}.
+
+\bibitem{Shields2026SkewRestorationClock}
+J.~Shields, \emph{Marked compositions of Schur-equivalent skew diagrams at a given pitch}, preprint, December 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.25154773}{10.5281/\allowbreak zenodo.25154773}.
+
+\bibitem{Shields2026SkewRestorationTensor}
+J.~Shields, \emph{Common divisors and restoration at a given pitch for skew Schur functions}, preprint, December 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.25297319}{10.5281/\allowbreak zenodo.25297319}.
+
+\bibitem{Shields2026SkewRibbonAYB}
+J.~Shields, \emph{A common-factor proof of ribbon Schur equivalence}, preprint, December 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.24838091}{10.5281/\allowbreak zenodo.24838091}.
+
+\bibitem{Shields2026SkewRibbonClock}
+J.~Shields, \emph{A proof of ribbon Schur equivalence by mixed derivatives}, preprint, December 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.25154711}{10.5281/\allowbreak zenodo.25154711}.
+
+\bibitem{Shields2026SkewRibbonCuts}
+J.~Shields, \emph{Gap positions in coarsenings of Schur-equivalent ribbons}, preprint, December 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.25154755}{10.5281/\allowbreak zenodo.25154755}.
+
+\bibitem{Shields2026SkewRibbonFourier}
+J.~Shields, \emph{A Fourier proof of ribbon Schur equivalence}, preprint, December 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.25154740}{10.5281/\allowbreak zenodo.\allowbreak 25154740}.
+
+\bibitem{Shields2026SkewRibbonTensor}
+J.~Shields, \emph{Testing ribbon Schur equivalence with a pinned gap}, preprint, December 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.25297475}{10.5281/\allowbreak zenodo.25297475}.
+
+\end{thebibliography}
+\end{document}

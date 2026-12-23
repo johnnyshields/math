@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedFold/Inner.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedFold/Inner.lean`. -/
 import GluingCore.MixedFold.Legal
 
 /-!
 # The period-`g` inner
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Pairs involving mixed charts»
+Formalizes `shields-2026-skew-gluing.tex`, «Pairs involving mixed charts»
 (`prop:gluing-mixed-fold`: "construct `G` from the first and last `g` diagonals").
 
 From the word data `MixFoldFold` of a parent, the inner `G = mixFoldInner A B g M v` is the

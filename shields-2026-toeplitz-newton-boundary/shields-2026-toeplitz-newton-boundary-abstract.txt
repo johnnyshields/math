@@ -1,0 +1,21 @@
+Title
+-----
+Newton faces and boundary degenerations of exterior Toeplitz spectra
+
+Keywords
+--------
+Pólya-frequency sequences
+Toeplitz determinants
+Newton polyhedron
+Mittag-Leffler functions
+arcsine law
+sinc profile
+Laguerre–Pólya class
+
+Abstract (Plain)
+----------------
+The parameter zeros of the staircase Toeplitz determinants of an exterior pencil over a normalized Schoenberg–Edrei symbol accumulate on a band with microscopic laws fixed by the reflected symbol's dominant pole packets. This paper determines those laws at the finite-packet boundaries of the meromorphic class: each limit is named by the collapsing packet's Newton polyhedron, or, at the Möbius stratum, by the first strict Toeplitz defect. At fixed exterior rank k, let one isolated packet collapse at a finite point in a finite-dimensional analytic family, along a fixed-power admissible scaling that holds the whole packet on the coefficient scale. The local limit is the contour profile 𝒥_k of the pair the scaling selects, read from the orders to which the packet's coefficients vanish along it, and every exposed face is realized by its own monomial scaling. The named strata are the sinc profile, the Mittag-Leffler profiles Γ(m)E_{m,m}, and the coalescence profiles, faces of one polyhedron rather than unrelated universality classes. The classification is complete at principal order along the paths carrying a fixed-power profile; structural hook atoms and what a vanishing profile leaves at lower order lie outside it. The Möbius symbols (1+α z)/(1−β z) are the unique two-sided stratum whose rank-one limiting zero measure is a point mass. Unfolding a crossed pair of factors off it produces Chebyshev arrays, an arcsine band of width p_+−p_− ∼ 4√𝔡 in the first strict Toeplitz defect 𝔡, and two sinc edges; the exponent 1/2 is rigid along regular transverse rank-one approaches.
+
+Abstract (Rich Text)
+--------------------
+The parameter zeros of the staircase Toeplitz determinants of an exterior pencil over a normalized Schoenberg–Edrei symbol accumulate on a band with microscopic laws fixed by the reflected symbol's dominant pole packets. This paper determines those laws at the finite-packet boundaries of the meromorphic class: each limit is named by the collapsing packet's Newton polyhedron, or, at the Möbius stratum, by the first strict Toeplitz defect. At fixed exterior rank \(k\), let one isolated packet collapse at a finite point in a finite-dimensional analytic family, along a fixed-power admissible scaling that holds the whole packet on the coefficient scale. The local limit is the contour profile \(\mathcal J_k\) of the pair the scaling selects, read from the orders to which the packet's coefficients vanish along it, and every exposed face is realized by its own monomial scaling. The named strata are the sinc profile, the Mittag-Leffler profiles \(\Gamma(m)E_{m,m}\), and the coalescence profiles, faces of one polyhedron rather than unrelated universality classes. The classification is complete at principal order along the paths carrying a fixed-power profile; structural hook atoms and what a vanishing profile leaves at lower order lie outside it. The Möbius symbols \((1+\alpha z)/(1-\beta z)\) are the unique two-sided stratum whose rank-one limiting zero measure is a point mass. Unfolding a crossed pair of factors off it produces Chebyshev arrays, an arcsine band of width \(p_+-p_-\sim4\sqrt{\mathfrak d}\) in the first strict Toeplitz defect \(\mathfrak d\), and two sinc edges; the exponent \(1/2\) is rigid along regular transverse rank-one approaches.

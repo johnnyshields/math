@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Divisible.lean`. -/
+`skew-gluing/lean/SkewGluing/Divisible.lean`. -/
 import GluingCore.Aligned
 import GluingCore.Aligned.InnerFactor
 import GluingCore.CellSchur
@@ -8,7 +8,7 @@ import GluingCore.Invariance
 /-!
 # Divisible periods
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`prop:gluing-divisible`, with `lem:gluing-aligned`, `eq:gluing-reassociation`).
 
 `prop:gluing-divisible`: if `F = D ∘_ω E = C ∘_η B` are proper legal charts of periods `q < Q`

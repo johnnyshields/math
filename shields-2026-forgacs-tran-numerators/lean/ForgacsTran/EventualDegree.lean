@@ -125,7 +125,7 @@ theorem coeff_denomConv (Q : Polynomial 𝕜) (r : ℕ) (b : ℕ → 𝕜) (F : 
 denominator coefficient is the constant `Q_i`. -/
 theorem ftDenom_mul_coeff_of_ne (Q : Polynomial 𝕜) {r i : ℕ} (hi : i ≠ r)
     (p : Polynomial 𝕜) (l : ℕ) : (ftDenom Q r i * p).coeff l = Q.coeff i * p.coeff l := by
-  rw [ftDenom, if_neg hi, add_zero, Polynomial.coeff_C_mul]
+  rw [ftDenom, ite_eq_right hi, add_zero, Polynomial.coeff_C_mul]
 
 /-- **Paper `eq:leading-z-coeff`.**  If a `z`-polynomial sequence `F` satisfies the
 `sec:reduction` denominator recurrence `∑_i d_i F_{M-i} = C(b_M)` with
@@ -221,13 +221,13 @@ theorem coeff_top (Q : Polynomial 𝕜) {r : ℕ} (hr : 1 ≤ r) (hQ0 : Q.coeff 
         have hz : (F (M - r)).coeff (k + 1) = 0 :=
           Polynomial.coeff_eq_zero_of_natDegree_lt
             (lt_of_le_of_lt (hdeg (M - r)) (by rw [hMrk]; omega))
-        rw [ftDenom, if_pos rfl, add_mul, Polynomial.coeff_add, Polynomial.coeff_C_mul, hz,
+        rw [ftDenom, ite_eq_left rfl, add_mul, Polynomial.coeff_add, Polynomial.coeff_C_mul, hz,
           mul_zero, zero_add, Polynomial.coeff_X_mul]
       rw [← Finset.sum_subset hsub hvanish, Finset.sum_insert hnot, hres, add_comm]
       refine congrArg₂ (· + ·) (Finset.sum_congr rfl fun i hi => ?_) rfl
       exact ftDenom_mul_coeff_of_ne Q (by have := Finset.mem_range.mp hi; omega) _ _
     have hCz : (C (b M)).coeff (k + 1) = 0 := by
-      rw [Polynomial.coeff_C, if_neg (Nat.succ_ne_zero k)]
+      rw [Polynomial.coeff_C, ite_eq_right (Nat.succ_ne_zero k)]
     have hmain : (∑ i ∈ Finset.range (s + 1), Q.coeff i * (F (M - i)).coeff (k + 1))
         + (F (M - r)).coeff k = 0 := by
       rw [← hsplit, coeff_denomConv Q r b F hrec M (k + 1)]
@@ -296,7 +296,7 @@ theorem coeff_one_ftNorm {Q : Polynomial 𝕜} (hQ0 : Q.coeff 0 ≠ 0) :
     rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.constantCoeff_inv,
       ← PowerSeries.coeff_zero_eq_constantCoeff_apply, Polynomial.coeff_coe]
   have h := coeff_coe_mul Q ((Q : PowerSeries 𝕜)⁻¹) 1
-  rw [hinv, PowerSeries.coeff_one, if_neg one_ne_zero, Finset.sum_range_succ,
+  rw [hinv, PowerSeries.coeff_one, ite_eq_right one_ne_zero, Finset.sum_range_succ,
     Finset.sum_range_one, h0] at h
   have h1 : PowerSeries.coeff 1 ((Q : PowerSeries 𝕜)⁻¹) = -Q.coeff 1 / (Q.coeff 0 * Q.coeff 0) := by
     field_simp at h ⊢
@@ -316,7 +316,7 @@ theorem coeff_bSeries_mul_sub_pow_of_lt {Q : Polynomial 𝕜} (hQ0 : Q.coeff 0 �
   obtain ⟨V, hV⟩ := X_dvd_ftNorm_sub_one hQ0 (Q := Q)
   rw [hV, mul_pow, show bSeries b * ((PowerSeries.X : PowerSeries 𝕜) ^ i * V ^ i)
       = (PowerSeries.X : PowerSeries 𝕜) ^ i * (bSeries b * V ^ i) from by ring,
-    PowerSeries.coeff_X_pow_mul', if_neg (by omega)]
+    PowerSeries.coeff_X_pow_mul', ite_eq_right (by omega)]
 
 /-- Paper `eq:leading-z-coeff` (supporting) — at `i = s` the surviving coefficient
 is `B(0)Λ_Q^s`. -/
@@ -331,7 +331,7 @@ theorem coeff_bSeries_mul_sub_pow_self {Q : Polynomial 𝕜} (hQ0 : Q.coeff 0 �
     simp [PowerSeries.coeff_zero_eq_constantCoeff_apply]
   rw [hV, mul_pow, show bSeries b * ((PowerSeries.X : PowerSeries 𝕜) ^ s * V ^ s)
       = (PowerSeries.X : PowerSeries 𝕜) ^ s * (bSeries b * V ^ s) from by ring,
-    PowerSeries.coeff_X_pow_mul', if_pos le_rfl, Nat.sub_self,
+    PowerSeries.coeff_X_pow_mul', ite_eq_left le_rfl, Nat.sub_self,
     PowerSeries.coeff_zero_eq_constantCoeff_apply, map_mul, map_pow, hV1, bSeries]
   simp
 

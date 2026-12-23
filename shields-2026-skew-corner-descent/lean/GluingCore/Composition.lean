@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Composition.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Composition.lean
 import GluingCore.Mark
 
 /-!
 # Composition and charts
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`, `lem:gluing-local`).
 
 The composition `D ∘_ω E` is defined by the cell form `eq:gluing-offsets`: the union of the

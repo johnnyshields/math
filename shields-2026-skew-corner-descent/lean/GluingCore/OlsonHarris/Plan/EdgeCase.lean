@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase.lean
 import GluingCore.OlsonHarris.Plan.Defs
 import GluingCore.OlsonHarris.Plan.EdgeCase.Core
 import GluingCore.OlsonHarris.Plan.EdgeCase.Rotate
@@ -7,7 +7,7 @@ import GluingCore.OlsonHarris.Plan.EdgeCase.AntiEdge
 /-!
 # The edge case: ribbons removable from a composite (ordinary marks)
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): thesis §5.3.3 and §5.4
 (`OlsonHarris2024HopfApplications`), Thm. 5.4.1 (a mark satisfies IV exactly when `E` has no loose
 end ribbons) and Lemmas 5.4.2–5.4.7, Thm. 5.4.8 and Thm. 5.4.9, in the form that the assembly

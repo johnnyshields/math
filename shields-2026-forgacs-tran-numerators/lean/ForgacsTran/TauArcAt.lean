@@ -67,7 +67,7 @@ theorem ftTauArc_eq_ftTauArcAt {n : ℕ} (a : Fin n → ℝ) (r l : ℕ) (x₁ :
 
 theorem ftTauArcAt_eq_lower {n : ℕ} (a : Fin n → ℝ) (r l : ℕ) (x₁ aEnd : ℝ) {θ : ℝ}
     (hθ : θ < Real.pi / r) : ftTauArcAt a r l x₁ aEnd θ = ftTauLower a r l x₁ θ := by
-  rw [ftTauArcAt, if_pos hθ]
+  rw [ftTauArcAt, ite_eq_left hθ]
 
 theorem ftTauArcAt_agree {n : ℕ} (a : Fin n → ℝ) (r l : ℕ) (x₁ aEnd : ℝ) {θ : ℝ}
     (hθ0 : 0 < θ) (hθ : θ < Real.pi / r) :
@@ -76,11 +76,11 @@ theorem ftTauArcAt_agree {n : ℕ} (a : Fin n → ℝ) (r l : ℕ) (x₁ aEnd : 
 
 @[simp] theorem ftTauArcAt_zero {n : ℕ} (a : Fin n → ℝ) (r : ℕ) (l : ℕ) (x₁ aEnd : ℝ)
     (hr : 0 < Real.pi / r) : ftTauArcAt a r l x₁ aEnd 0 = x₁ := by
-  rw [ftTauArcAt_eq_lower a r l x₁ aEnd hr, ftTauLower, if_neg (lt_irrefl 0)]
+  rw [ftTauArcAt_eq_lower a r l x₁ aEnd hr, ftTauLower, ite_eq_right (lt_irrefl 0)]
 
 @[simp] theorem ftTauArcAt_arc_end {n : ℕ} (a : Fin n → ℝ) (r l : ℕ) (x₁ aEnd : ℝ) :
     ftTauArcAt a r l x₁ aEnd (Real.pi / r) = aEnd := by
-  rw [ftTauArcAt, if_neg (lt_irrefl _)]
+  rw [ftTauArcAt, ite_eq_right (lt_irrefl _)]
 
 /-! ### At the cubic pencil, the corrected radius **is** the branch -/
 

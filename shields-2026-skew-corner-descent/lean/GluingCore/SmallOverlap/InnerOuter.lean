@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/InnerOuter.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/InnerOuter.lean`. -/
 import GluingCore.SmallOverlap.HoleFormulas
 import GluingCore.SmallOverlap.SingletonInner
 import GluingCore.SmallOverlap.Blocks
@@ -7,7 +7,7 @@ import GluingCore.SmallOverlap.Blocks
 /-!
 # The inner and outer bit data of a period-`g` singleton root
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`), the singleton construction.
 
 For a connected skew `F` of span `N = M g + 1`, the inner of the root is read from the first

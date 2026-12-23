@@ -12,7 +12,7 @@ import SkewRibbonCoarsenings.NestedBottom
 /-!
 # The intermediate step of the nested marked identity
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:detector` (`thm:nested`, the
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:detector` (`thm:nested`, the
 intermediate-step contraction `𝓙_{y_i}(y_{i-1}, 𝐑_i) = θ_{i-1} 𝓙_{y_{i-1}}(𝐑_i)`).
 
 `NestedData` bundles the hypotheses `eq:chain`, `eq:detector-list`, `eq:layers` on the integers.

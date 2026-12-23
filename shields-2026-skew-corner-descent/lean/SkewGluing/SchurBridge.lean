@@ -10,7 +10,7 @@ import SkewGluing.SchurFunction
 /-!
 # Profile Jacobi--Trudi and tableau correspondence
 
-TODO-COPIED from `skew-factor-gluing/lean/SkewGluing/SchurBridge.lean`.
+TODO-COPIED from `skew-gluing/lean/SkewGluing/SchurBridge.lean`.
 Supports `shields-2026-skew-corner-descent.tex`, «Corner cofactors and common cores»
 (`sec:corner`, `eq:jt`, `lem:cofactor`). Specialization to every finite alphabet
 agrees with the tableau sum. Sorry-free.

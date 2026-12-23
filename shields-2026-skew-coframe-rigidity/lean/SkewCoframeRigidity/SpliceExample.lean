@@ -8,7 +8,7 @@ import SkewCoframeRigidity.Splice
 /-!
 # The same-cell cap on the equal hook pair
 
-Formalizes `shields-2026-skew-coframe-rigidity.tex`, «Rigidity with the same literal cap»
+Formalizes `shields-2026-skew-coframe-rigidity.tex`, «Cap rigidity and coframe comparison»
 (`sec:fixed-caps`, `ex:same-cell-cap`).  The hooks `(2,1)` and `(2,2)/(1)` have full lists
 `(3,1)/(1,0)` and `(3,2)/(2,0)`, equal skew Schur functions `h₁h₂ - h₃`, and the cell splices
 have the distinct functions `h₁h₃ - h₄` and `h₂² - h₄`.  Sorry-free.

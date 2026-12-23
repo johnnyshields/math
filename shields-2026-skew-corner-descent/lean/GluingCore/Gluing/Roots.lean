@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Gluing/Roots.lean`. -/
+`skew-gluing/lean/SkewGluing/Gluing/Roots.lean`. -/
 import GluingCore.OrdinaryFold
 import GluingCore.MixedFold
 import GluingCore.SmallOverlap
@@ -8,7 +8,7 @@ import GluingCore.Lines
 /-!
 # The gcd root of two roots of nondividing periods
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Completion of the gluing proof» (`thm:gluing`):
+Formalizes `shields-2026-skew-gluing.tex`, «Completion of the gluing proof» (`thm:gluing`):
 the case split on two proper roots of nondividing periods with `g = gcd(p, Q) > 1`.
 
 `Chart.IsProperLegal.exists_gcd_root` combines the constructive leaves:

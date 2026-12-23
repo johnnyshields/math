@@ -214,7 +214,7 @@ theorem factoredOn_panelQ :
   ne_zero := fun _ _ => by norm_num
   eq := fun z => by
     simp only [Finset.prod_range_succ, Finset.prod_range_zero, one_mul,
-      if_neg (by norm_num : ¬(1 : ℕ) = 0)]
+      ite_eq_right (by norm_num : ¬(1 : ℕ) = 0)]
     exact panelQ_factor z
 
 /-- **Paper `cor:panel-B-attractor` — Rouché gives exactly two zeros of `B` in

@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.Defs
 /-!
 # Labeled counts and the label factor
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:algebra`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:algebra`
 (`eq:K`, `lem:labels`, `eq:label-factor`, `rem:modular-order`).
 
 For a labeled positive list `a` of total `n` and a cut set `S`, the labeled count `K S a` equals

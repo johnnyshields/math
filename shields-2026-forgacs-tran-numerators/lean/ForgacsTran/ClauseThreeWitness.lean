@@ -99,7 +99,7 @@ theorem witPsi_apply (k : ℕ) (θ : ℝ) : witPsi k θ = (k : ℝ) * θ + π / 
 
 theorem witPpow_map {k M : ℕ} (hkM : k ≤ M) :
     (witPpow k M).map (algebraMap ℝ ℂ) = ftCoeffPoly witQ (X ^ k) 1 M := by
-  rw [witPpow, witP_map, ftCoeffPoly_X_pow, if_neg (by omega)]
+  rw [witPpow, witP_map, ftCoeffPoly_X_pow, ite_eq_right (by omega)]
 
 theorem witPpow_natDegree (k M : ℕ) :
     ((witPpow k M).map (algebraMap ℝ ℂ)).natDegree = M - k := by
@@ -204,7 +204,7 @@ theorem ftRemainder_X_pow_of_pos {Q : Polynomial ℂ} {r k M : ℕ} {z τ : ℝ 
   have hsplit : M + 1 = k + (M - k + 1) := by omega
   have h1 : (ftCoeffPoly Q (X ^ k) r M).eval ((z θ : ℝ) : ℂ)
       = (ftCoeffPoly Q 1 r (M - k)).eval ((z θ : ℝ) : ℂ) := by
-    rw [ftCoeffPoly_X_pow, if_neg (by omega)]
+    rw [ftCoeffPoly_X_pow, ite_eq_right (by omega)]
   have h2 : ftAmp Q (X ^ k) r ((z θ : ℝ) : ℂ) (ftPrincipal τ θ)
         / (ftPrincipal τ θ) ^ (M + 1)
       = ftAmp Q 1 r ((z θ : ℝ) : ℂ) (ftPrincipal τ θ)

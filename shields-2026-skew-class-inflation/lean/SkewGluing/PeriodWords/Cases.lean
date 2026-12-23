@@ -1,10 +1,10 @@
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/PeriodWords/Cases.lean
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/PeriodWords/Cases.lean
 import SkewGluing.PeriodWords.Core
 
 /-!
 # The three small-overlap cases of the period-word lemma
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-periods`).
 
 For an equivalence relation `J` containing the edges of a period `s` (with at most one exceptional

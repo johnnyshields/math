@@ -8,8 +8,8 @@ import SkewJacobiNegative.CompleteAlgebra
 /-!
 # Strict positive matrix entries
 
-The auxiliary convention in `sec:restoration` of
-`shields-2026-skew-cofactor-independence.tex` suppresses the value at equality.
+The auxiliary convention in `shields-2026-skew-cofactor-independence.tex#sec:restoration`
+suppresses the value at equality.
 This differs from the genuine Jacobi--Trudi unit.  Sorry-free.
 -/
 

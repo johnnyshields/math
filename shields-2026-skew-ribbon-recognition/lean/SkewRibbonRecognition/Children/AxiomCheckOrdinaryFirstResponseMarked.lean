@@ -1,0 +1,5 @@
+import SkewRibbonRecognition.Children.OrdinaryFirstResponseMarked
+
+#print axioms SkewRibbonRecognition.ordinary_G_target_lt
+#print axioms SkewRibbonRecognition.ordinaryPairMarked_of_active
+#print axioms SkewRibbonRecognition.ordinaryFirstResponseMarked_of_three

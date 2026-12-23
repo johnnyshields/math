@@ -1,0 +1,21 @@
+Title
+-----
+Reconstruction of Schoenberg–Edrei symbols from a limiting zero measure
+
+Keywords
+--------
+Pólya-frequency sequences
+total positivity
+Toeplitz determinants
+limiting zero measures
+Hausdorff moment problem
+Pick functions
+Schur functions
+
+Abstract (Plain)
+----------------
+A normalized Schoenberg–Edrei symbol carries countably many zeros, countably many poles, and a Plancherel exponent, while the empirical zero measures of its reciprocal-pencil polynomials converge to a single probability measure on [0,1]. No parameter is lost: that measure determines the symbol up to dilation of the argument, and the inverse is explicit, the transform Ξ_μ(w) = w exp{−∫ log(1−wp)dμ(p)} recovering the principal inverse of 1−f in normalized coordinates and its compositional inverse the normalized germ. A probability measure on [0,1] is a Schoenberg–Edrei spectral measure exactly when −uf′(u)/f(u), for the germ f reconstructed from Ξ_μ, is a meromorphic Pick function with residues quantized by their pole locations, equivalently when every Schur determinant in the Lagrange-reconstructed coefficients is nonnegative. No fixed finite collection of moment-Schur inequalities cuts out the image. On the normalization slice d_1 = 1 the spectral map is a homeomorphism onto its image, for weak convergence of measures and uniform convergence of germs on a fixed closed disk about the origin, and the reconstruction is Lipschitz in the Kantorovich–Rubinstein distance with an absolute constant. The scalar measure also generates the exterior hierarchy. Universal Lagrange polynomials in finitely many of its moments produce a moment–Toeplitz pencil whose generalized eigenvalues are exactly the finite exterior zero arrays, wherever those arrays are defined. At odd rank k ≥ 3, on a domain covering the surviving nonrational strata and the rational strata alike, a limiting transform 𝒯_k carries the rank-one measure to the rank-k one, and is not affine in that measure, hence neither a universal pushforward nor an integration against a fixed Markov kernel.
+
+Abstract (Rich Text)
+--------------------
+A normalized Schoenberg–Edrei symbol carries countably many zeros, countably many poles, and a Plancherel exponent, while the empirical zero measures of its reciprocal-pencil polynomials converge to a single probability measure on \([0,1]\). No parameter is lost: that measure determines the symbol up to dilation of the argument, and the inverse is explicit, the transform \(\Xi_\mu(w)=w\exp\{-\int\log(1-wp)\,d\mu(p)\}\) recovering the principal inverse of \(1-f\) in normalized coordinates and its compositional inverse the normalized germ. A probability measure on \([0,1]\) is a Schoenberg–Edrei spectral measure exactly when \(-uf'(u)/f(u)\), for the germ \(f\) reconstructed from \(\Xi_\mu\), is a meromorphic Pick function with residues quantized by their pole locations, equivalently when every Schur determinant in the Lagrange-reconstructed coefficients is nonnegative. No fixed finite collection of moment-Schur inequalities cuts out the image. On the normalization slice \(d_1=1\) the spectral map is a homeomorphism onto its image, for weak convergence of measures and uniform convergence of germs on a fixed closed disk about the origin, and the reconstruction is Lipschitz in the Kantorovich–Rubinstein distance with an absolute constant. The scalar measure also generates the exterior hierarchy. Universal Lagrange polynomials in finitely many of its moments produce a moment–Toeplitz pencil whose generalized eigenvalues are exactly the finite exterior zero arrays, wherever those arrays are defined. At odd rank \(k\ge3\), on a domain covering the surviving nonrational strata and the rational strata alike, a limiting transform \(\mathcal T_k\) carries the rank-one measure to the rank-\(k\) one, and is not affine in that measure, hence neither a universal pushforward nor an integration against a fixed Markov kernel.

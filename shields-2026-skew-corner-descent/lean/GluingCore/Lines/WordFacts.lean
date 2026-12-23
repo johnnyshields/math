@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Lines/WordFacts.lean`. -/
+`skew-gluing/lean/SkewGluing/Lines/WordFacts.lean`. -/
 import GluingCore.Coding
 import GluingCore.CommonFactorGraph
 
 /-!
 # Boundary words of a connected skew diagram
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`eq:gluing-bits`).
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`eq:gluing-bits`).
 
 Facts about `wordA`, `wordB` used in the proof of `lem:gluing-lines`: translation invariance on the
 positions `1, …, N - 1`, bits in `{0, 1}`, and the telescoping of the prefix sums, which give

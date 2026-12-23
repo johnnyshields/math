@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/Kernel/RibbonAdd.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/Kernel/RibbonAdd.lean
 import GluingCore.OlsonHarris.Plan.MurnaghanNakayama
 import GluingCore.OlsonHarris.Plan.Kernel.Ferrers
 import GluingCore.OlsonHarris.Plan.Kernel.Homogeneity
@@ -6,7 +6,7 @@ import GluingCore.OlsonHarris.Plan.Kernel.Homogeneity
 /-!
 # Adding a ribbon to a Young diagram
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): thesis §5.1.3 (`OlsonHarris2024HopfApplications`), the
 Murnaghan–Nakayama rule for one power sum in the multiplication form, as a finite sum.
 

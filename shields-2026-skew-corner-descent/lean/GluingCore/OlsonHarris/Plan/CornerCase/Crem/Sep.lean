@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Crem/Sep.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Crem/Sep.lean
 import GluingCore.CellSchurTableau
 import GluingCore.Local
 
 /-!
 # Diagrams on separated diagonals
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the product formula for `s` over diagrams that lie on
 diagonals at distance at least `2` from one another (edge-disjoint pieces of thesis Lemma 5.5.8,
 `OlsonHarris2024HopfApplications`).

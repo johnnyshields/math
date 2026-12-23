@@ -10,7 +10,7 @@ import SkewRibbonCoarsenings.PartsAndCuts
 /-!
 # The ribbon Schur function, defined independently of the coarsening polynomial
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:algebra` (the ribbon Schur
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:algebra` (the ribbon Schur
 function `r_β` that `eq:ribbon-expansion` expands).
 
 The ribbon of a composition `β = (β₁, …, β_ℓ)` of weight `n` is the skew shape `λ/μ` with rows of

@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/MurnaghanNakayama/RowMoveDet.lean
 import GluingCore.OlsonHarris.Plan.MurnaghanNakayama.Raise
 import GluingCore.OlsonHarris.Plan.MurnaghanNakayama.Beta
@@ -6,7 +6,7 @@ import GluingCore.OlsonHarris.Plan.MurnaghanNakayama.Beta
 /-!
 # The Jacobi–Trudi determinant after a row move
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): thesis §5.1.3 (`OlsonHarris2024HopfApplications`).
 
 * `jtDet_eq_zero_of_lt`: a Jacobi–Trudi determinant `det (h_{a_i - e_j})` with `a`, `e`

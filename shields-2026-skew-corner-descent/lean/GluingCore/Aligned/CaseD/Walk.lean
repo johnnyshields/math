@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/Walk.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/Walk.lean`. -/
 import GluingCore.Aligned.CaseD.Empty
 
 /-!
 # Aligned marks, case (d): the walk
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, `eq:gluing-walk-signs`).
 
 The height of `U = V ∘_ω E` on every diagonal is read off the interleaved profile `f(2J) = S_J - 1`,

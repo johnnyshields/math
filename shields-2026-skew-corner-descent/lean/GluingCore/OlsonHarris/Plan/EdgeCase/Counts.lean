@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/Counts.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/Counts.lean
 import GluingCore.OlsonHarris.Plan.EdgeCase.Pieces
 
 /-!
 # Counting cells of a skew diagram without a neighbor
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): thesis §5.4 (`OlsonHarris2024HopfApplications`), proof of
 Lemma 5.4.6.  For a skew diagram `X`, `|X| - row X` is the number of cells with a cell of `X` to
 the east, `|X| - col X` the number with a cell to the south and `|X| - dia X` the number with a

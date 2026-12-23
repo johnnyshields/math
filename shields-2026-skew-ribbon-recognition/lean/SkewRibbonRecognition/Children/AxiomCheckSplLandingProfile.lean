@@ -1,0 +1,5 @@
+import SkewRibbonRecognition.Children.SplLandingProfile
+
+#print axioms SkewRibbonRecognition.Comparison.xi0_cellProfile_eq
+#print axioms SkewRibbonRecognition.Comparison.properUnit_landing
+#print axioms SkewRibbonRecognition.Comparison.properUnit_landing_rotate

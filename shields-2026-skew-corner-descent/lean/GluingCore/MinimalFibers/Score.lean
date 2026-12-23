@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MinimalFibers/Score.lean`. -/
+`skew-gluing/lean/SkewGluing/MinimalFibers/Score.lean`. -/
 import GluingCore.Gluing
 import GluingCore.Score
 import GluingCore.NecessityReduction.Statements
@@ -7,7 +7,7 @@ import GluingCore.NecessityReduction.Statements
 /-!
 # Facts about the chart score and source-minimal charts
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Minimizing a chart» (`eq:chart-score`).
+Formalizes `shields-2026-skew-gluing.tex`, «Minimizing a chart» (`eq:chart-score`).
 
 The score `Chart.score χ = (w, N_E)`, source-minimal charts `Chart.IsSourceMinimal χ F`, the
 formula `Chart.IsProperLegal.score_eq` (`eq:chart-score`) and the existence

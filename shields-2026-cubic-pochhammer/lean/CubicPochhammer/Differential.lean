@@ -146,7 +146,7 @@ theorem abs_prod_sub_le {μ M : ℝ} (hM : 1 ≤ M) (hμ : |μ| ≤ M) {s : Fins
     linarith
   have hprod_le : |∏ j ∈ s, (μ + (j : ℝ))| ≤ ∏ j ∈ s, (M + (j : ℝ)) := by
     rw [Finset.abs_prod]
-    refine Finset.prod_le_prod (fun j _ => abs_nonneg _) fun j _ => ?_
+    refine Finset.prod_le_prod₀ (fun j _ => abs_nonneg _) fun j _ => ?_
     have hj : (0:ℝ) ≤ (j : ℝ) := Nat.cast_nonneg j
     have hμ' := abs_le.mp hμ
     exact abs_le.mpr ⟨by linarith [hμ'.1], by linarith [hμ'.2]⟩
@@ -155,7 +155,7 @@ theorem abs_prod_sub_le {μ M : ℝ} (hM : 1 ≤ M) (hμ : |μ| ≤ M) {s : Fins
     have hone : (1:ℝ) ≤ ∏ j ∈ Finset.range N \ s, (M + (j : ℝ)) := by
       calc (1:ℝ) = ∏ _j ∈ Finset.range N \ s, (1:ℝ) := by simp
         _ ≤ ∏ j ∈ Finset.range N \ s, (M + (j : ℝ)) :=
-            Finset.prod_le_prod (fun _ _ => zero_le_one) fun j _ => hfac j
+            Finset.prod_le_prod₀ (fun _ _ => zero_le_one) fun j _ => hfac j
     have hnn : (0:ℝ) ≤ ∏ j ∈ s, (M + (j : ℝ)) :=
       Finset.prod_nonneg fun j _ => by linarith [hfac j]
     calc ∏ j ∈ s, (M + (j : ℝ))
@@ -224,7 +224,7 @@ theorem hasDerivAt_aser (f : ℕ → ℝ) (μ : ℝ) (n : ℕ) :
   · have hfun : (fun t : ℝ => aser f t n)
         = fun t : ℝ => f n * poch t (3 * n) / (Nat.factorial (3 * n - 1) : ℝ) :=
       funext fun t => aser_of_ne_zero f t hn
-    rw [hfun, aserD, if_neg hn]
+    rw [hfun, aserD, ite_eq_right hn]
     exact ((hasDerivAt_poch μ (3 * n)).const_mul (f n)).div_const _
 
 theorem deriv_aser_eq (f : ℕ → ℝ) (μ : ℝ) (n : ℕ) :
@@ -241,8 +241,8 @@ theorem hasDerivAt_aserD (f : ℕ → ℝ) (μ : ℝ) (n : ℕ) :
   · simpa [aserD, aserD2] using hasDerivAt_const μ (0:ℝ)
   · have hfun : (fun t : ℝ => aserD f t n)
         = fun t : ℝ => f n * pochD t (3 * n) / (Nat.factorial (3 * n - 1) : ℝ) := by
-      funext t; rw [aserD, if_neg hn]
-    rw [hfun, aserD2, if_neg hn]
+      funext t; rw [aserD, ite_eq_right hn]
+    rw [hfun, aserD2, ite_eq_right hn]
     exact ((hasDerivAt_pochD μ (3 * n)).const_mul (f n)).div_const _
 
 theorem deriv2_aser_eq (f : ℕ → ℝ) (μ : ℝ) (n : ℕ) :
@@ -288,7 +288,7 @@ theorem abs_aserD_le {f : ℕ → ℝ} (hf : ∀ n, 0 ≤ f n) {M : ℝ} (K : �
   rcases eq_or_ne n 0 with rfl | hn
   · simp [aserD]
   have hfacpos : (0:ℝ) < (Nat.factorial (3 * n - 1) : ℝ) := by positivity
-  rw [aserD, if_neg hn, abs_div, abs_of_pos hfacpos, abs_mul, abs_of_nonneg (hf n),
+  rw [aserD, ite_eq_right hn, abs_div, abs_of_pos hfacpos, abs_mul, abs_of_nonneg (hf n),
     div_le_iff₀ hfacpos]
   have hcast : ((3 * n : ℕ) : ℝ) = 3 * (n:ℝ) := by push_cast; ring
   have hd : |pochD μ (3 * n)| ≤ (3 * (n:ℝ)) * poch M (3 * n) := by
@@ -312,7 +312,7 @@ theorem abs_aserD2_le {f : ℕ → ℝ} (hf : ∀ n, 0 ≤ f n) {M : ℝ} (K : �
   rcases eq_or_ne n 0 with rfl | hn
   · simp [aserD2]
   have hfacpos : (0:ℝ) < (Nat.factorial (3 * n - 1) : ℝ) := by positivity
-  rw [aserD2, if_neg hn, abs_div, abs_of_pos hfacpos, abs_mul, abs_of_nonneg (hf n),
+  rw [aserD2, ite_eq_right hn, abs_div, abs_of_pos hfacpos, abs_mul, abs_of_nonneg (hf n),
     div_le_iff₀ hfacpos]
   have hcast : ((3 * n : ℕ) : ℝ) = 3 * (n:ℝ) := by push_cast; ring
   have hd : |pochD2 μ (3 * n)| ≤ (3 * (n:ℝ)) * (3 * (n:ℝ)) * poch M (3 * n) := by
@@ -575,7 +575,7 @@ theorem continuous_aserD (f : ℕ → ℝ) (n : ℕ) : Continuous fun t : ℝ =>
   · simpa [aserD] using continuous_const
   · have h : (fun t : ℝ => aserD f t n)
         = fun t : ℝ => f n * pochD t (3 * n) / (Nat.factorial (3 * n - 1) : ℝ) := by
-      funext t; rw [aserD, if_neg hn]
+      funext t; rw [aserD, ite_eq_right hn]
     rw [h]
     exact ((continuous_pochD (3 * n)).const_mul (f n)).div_const _
 
@@ -584,7 +584,7 @@ theorem continuous_aserD2 (f : ℕ → ℝ) (n : ℕ) : Continuous fun t : ℝ =
   · simpa [aserD2] using continuous_const
   · have h : (fun t : ℝ => aserD2 f t n)
         = fun t : ℝ => f n * pochD2 t (3 * n) / (Nat.factorial (3 * n - 1) : ℝ) := by
-      funext t; rw [aserD2, if_neg hn]
+      funext t; rw [aserD2, ite_eq_right hn]
     rw [h]
     exact ((continuous_pochD2 (3 * n)).const_mul (f n)).div_const _
 

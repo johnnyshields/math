@@ -1,11 +1,11 @@
--- [TODO-COPIED] from skew-factor-gluing/lean/SkewGluing/Mark.lean
+-- [TODO-COPIED] from skew-gluing/lean/SkewGluing/Mark.lean
 import Mathlib.Algebra.Module.Prod
 import SkewBase.Copied.Diagram
 
 /-!
 # Marked inners and legality
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`), the definitions of a marked inner, the attachment cases (a)–(d), the legality
 conditions I–IV, and the rotation `ω*` of a marked inner.
 

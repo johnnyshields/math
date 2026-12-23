@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/DDWords.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/DDWords.lean`. -/
 import GluingCore.SmallOverlap.SmallWords
 import GluingCore.SmallOverlap.DriftClass
 
 /-!
 # Two case-(d) roots: the singleton coding at period `g`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`), the drift argument for two case-(d) charts.
 
 For a case-(d) singleton root of period `p` and a case-(d) root of period `Q`, the southeast word

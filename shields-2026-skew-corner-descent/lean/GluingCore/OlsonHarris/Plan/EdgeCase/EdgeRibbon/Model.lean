@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/EdgeCase/EdgeRibbon/Model.lean
 import GluingCore.OlsonHarris.Plan.EdgeCase.Ribbons
 import GluingCore.Local.Assemble
@@ -6,7 +6,7 @@ import GluingCore.Local.Assemble
 /-!
 # The northwest border of a composite, as a periodic word with the outer's bits
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `eq:gluing-bits`): the border-word argument behind thesis
 Thm. 5.4.1 and Lemmas 5.4.2 and 5.4.5 (`OlsonHarris2024HopfApplications`).
 

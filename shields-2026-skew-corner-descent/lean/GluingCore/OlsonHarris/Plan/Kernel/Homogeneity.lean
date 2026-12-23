@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/Kernel/Homogeneity.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/Kernel/Homogeneity.lean
 import GluingCore.OlsonHarris.Plan.Defs
 
 /-!
 # Homogeneity of the power sums
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the grading of `Λ = ℚ[h₁, h₂, …]` by `deg h_k = k` is
 respected by the power sums `p_m` and their products `p_ν`; these facts feed the degreewise
 linear independence of the Ferrers Schur functions.

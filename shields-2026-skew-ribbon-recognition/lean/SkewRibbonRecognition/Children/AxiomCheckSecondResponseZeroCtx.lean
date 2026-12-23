@@ -1,0 +1,5 @@
+import SkewRibbonRecognition.Children.SecondResponseZeroCtx
+import SkewRibbonRecognition.Children.SplQ1Neutral
+import SkewRibbonRecognition.Children.SplLinePrivateCtx
+
+#print axioms SkewRibbonRecognition.mixedSecondResponseZero_of_ctx

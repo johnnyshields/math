@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.CompositionProduct
 /-!
 # Literal inner factors
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:algebra` (`lem:literal-factor`).
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:algebra` (`lem:literal-factor`).
 
 A composition of weight `n` with cut set `S` has a literal inner factor of weight `p ∣ n` when
 `S = compCuts (n / p) A p E` for cut sets `A` of weight `n / p` and `E` of weight `p`

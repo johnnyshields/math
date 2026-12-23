@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Children.SplQ1Neutral
+
+#print axioms SkewRibbonRecognition.Comparison.nu_repPoly
+#print axioms SkewRibbonRecognition.Comparison.q1Raw_neutral

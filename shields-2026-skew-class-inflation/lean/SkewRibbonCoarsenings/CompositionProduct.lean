@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.PartsAndCuts
 /-!
 # The composition product and its cut set
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:algebra`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:algebra`
 (`eq:composition-cuts` and the consequences listed after it).
 
 The cut set of `α ∘ ε` is `compCuts` (`composition_cuts`); the product is associative

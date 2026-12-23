@@ -9,7 +9,7 @@ import Mathlib
 /-!
 # Chain sums on the Boolean lattice and the antichain cancellation
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:detector` (`lem:antichain`).
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:detector` (`lem:antichain`).
 
 For a finite label set `ι` and weights `F : Finset ι → R` in a commutative ring, `chainSum F I J`
 is the sum, over maximal chains `I = I₀ ⊂ I₁ ⊂ ⋯ ⊂ I_m = J` of the Boolean lattice, of the product

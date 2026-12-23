@@ -10,7 +10,7 @@ import SkewRibbonCoarsenings.Setting
 /-!
 # The triangle identity
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:balance`, subsection "The triangle
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:balance`, subsection "The triangle
 identity" (`eq:uv`, the midpoint remark, `eq:three-difference`).
 
 For two compositions of weight `n` with cut sets `S, S'` and equal two-block inventories

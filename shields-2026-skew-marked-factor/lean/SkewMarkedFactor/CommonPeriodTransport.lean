@@ -76,23 +76,22 @@ theorem ordinary_of_equal_parent_at_period {χ θ : Chart} (hχ : χ.IsProperOrd
   exact ordinary_parent_first_derivative_ne_zero hχ hz
 
 set_option backward.isDefEq.respectTransparency false in
-/-- Recovery and rigidity identify actual fiber classes, allowing different parent cell diagrams. -/
-theorem common_period_fiber_eq {χ θ : Chart} (hχ : χ.IsProperOrdinary)
-    (hrigid : ConnectedInnerRigid χ.ω.E) (hθ : θ.IsProperReadoutLegal)
-    (hP : cellSchur θ.parent = cellSchur χ.parent) (hp : θ.period = χ.period) :
+/-- A translate or rotation of the same inner gives the same fiber for Schur-equal ordinary
+parents at the supplied period. -/
+theorem common_period_fiber_eq_of_inner {χ θ : Chart} (hχ : χ.IsProperOrdinary)
+    (hθ : θ.IsProperReadoutLegal) (hP : cellSchur θ.parent = cellSchur χ.parent)
+    (hp : θ.period = χ.period)
+    (hinner : (∃ t, θ.ω.E = translate t χ.ω.E) ∨ ∃ t, θ.ω.E = translate t (rotate χ.ω.E)) :
     fiberClass cellSchur θ.ω (cellSchur θ.D) =
       fiberClass cellSchur χ.ω (cellSchur χ.D) := by
   classical
   have hoθ := ordinary_of_equal_parent_at_period hχ hθ hP hp
-  have hi : cellSchur θ.ω.E = cellSchur χ.ω.E := by
-    rw [← factor_recovery_inner hoθ, ← factor_recovery_inner hχ, hP, hp]
   have houter : adjustedOuter θ = adjustedOuter χ := by
     rw [← factor_recovery_outer_primitive hoθ,
       ← factor_recovery_outer_primitive hχ, hP, hp]
   have hη := hχ.1.2.2.2
   have hθlegal := hθ.2.2.2
-  have hθconn := MarkAtlas.inner_connected hθlegal
-  rcases hrigid θ.ω.E hθconn hi with ⟨t, ht⟩ | ⟨t, ht⟩
+  rcases hinner with ⟨t, ht⟩ | ⟨t, ht⟩
   · have hf : fiberClass cellSchur θ.ω (cellSchur θ.D) =
         fiberClass cellSchur (χ.ω.translate t) (cellSchur χ.D) := by
       apply fixed_inner_fiber_eq (hη.translate t) hθlegal hχ.2 hoθ.2
@@ -110,6 +109,18 @@ theorem common_period_fiber_eq {χ θ : Chart} (hχ : χ.IsProperOrdinary)
       · exact hp
       · simpa only [adjustedOuter, MarkedInner.translate_case, hcase] using houter
     rw [hf, fiberClass_cellSchur_translate_inner, fiberClass_rotate]
+
+/-- Recovery and rigidity identify actual fiber classes, allowing different parent cell diagrams. -/
+theorem common_period_fiber_eq {χ θ : Chart} (hχ : χ.IsProperOrdinary)
+    (hrigid : ConnectedInnerRigid χ.ω.E) (hθ : θ.IsProperReadoutLegal)
+    (hP : cellSchur θ.parent = cellSchur χ.parent) (hp : θ.period = χ.period) :
+    fiberClass cellSchur θ.ω (cellSchur θ.D) =
+      fiberClass cellSchur χ.ω (cellSchur χ.D) := by
+  have hoθ := ordinary_of_equal_parent_at_period hχ hθ hP hp
+  have hi : cellSchur θ.ω.E = cellSchur χ.ω.E := by
+    rw [← factor_recovery_inner hoθ, ← factor_recovery_inner hχ, hP, hp]
+  exact common_period_fiber_eq_of_inner hχ hθ hP hp
+    (hrigid θ.ω.E (MarkAtlas.inner_connected hθ.2.2.2) hi)
 
 /-- A supplied proper chart places its actual parent translation in its actual marked fiber. -/
 theorem proper_chart_mem_fiber {χ : Chart} (hχ : χ.IsProperReadoutLegal)

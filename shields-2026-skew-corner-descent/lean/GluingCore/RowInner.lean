@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/RowInner.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/RowInner.lean
 import Mathlib.Data.Int.Notation
 import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.Common
@@ -12,7 +12,7 @@ import GluingCore.RowTransport
 /-!
 # Row inners on cells
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
+Formalizes `shields-2026-skew-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
 `lem:gluing-row-action` and `lem:gluing-row-transport`, on cell diagrams.
 
 * `rowMark s`: the case-(a) mark `ω_{q,w}` on the row `(q + w)`, `s : RowShift`;

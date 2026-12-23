@@ -559,7 +559,7 @@ theorem interior_data_of_pieces {Q B : Polynomial ℂ} {r : ℕ} {z τ : ℝ →
       exact le_trans hb (le_max_left _ _)
     have hrest : ∏ θj ∈ T \ S i, |θ - θj| ^ ν θj ≤ L ^ N := by
       have hstep : ∏ θj ∈ T \ S i, |θ - θj| ^ ν θj ≤ ∏ θj ∈ T \ S i, L ^ ν θj :=
-        Finset.prod_le_prod (fun θj _ => by positivity)
+        Finset.prod_le_prod₀ (fun θj _ => by positivity)
           (fun θj hθj => pow_le_pow_left₀ (abs_nonneg _)
             (hle θj (Finset.mem_sdiff.1 hθj).1) (ν θj))
       refine le_trans hstep ?_

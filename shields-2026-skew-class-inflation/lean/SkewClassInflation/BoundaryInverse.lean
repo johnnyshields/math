@@ -44,7 +44,7 @@ theorem boundary_realization_connected {n : ℕ} (D : BetaDiagram n) (hD : D.Con
 theorem boundary_realization_tail_schur {n : ℕ} (D : BetaDiagram (n + 1))
     (hn : 0 < n + 1) :
     integerLift (D.toDiagram hn).deleteFirstRow.schurFunction = (firstRowTail D).schur := by
-  rw [SkewSchurReconstruction.Diagram.schurFunction_eq_jacobiTrudiDet, integerLift_det]
+  rw [SkewBoundaryReconstruction.Diagram.schurFunction_eq_jacobiTrudiDet, integerLift_det]
   apply congrArg Matrix.det
   apply Matrix.ext
   intro i j
@@ -71,7 +71,7 @@ theorem boundary_reconstruction {n : ℕ} (D E : BetaDiagram (n + 1))
       (E.toDiagram hE.1).deleteFirstRow.schurFunction := by
     apply integerLift_injective
     simpa only [boundary_realization_tail_schur] using ht
-  obtain ⟨_, t, hbound⟩ := SkewSchurReconstruction.Diagram.boundary_reconstruction_deletion
+  obtain ⟨_, t, hbound⟩ := SkewBoundaryReconstruction.Diagram.boundary_reconstruction_deletion
     (D.toDiagram hD.1) (E.toDiagram hE.1)
     (boundary_realization_connected D hD) (boundary_realization_connected E hE) hs hchild
   refine ⟨t + D.bottomCol hD.1 - E.bottomCol hE.1, ?_, ?_⟩

@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.TriangleIdentity
 /-!
 # Low-order balance
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:balance` (`lem:low-order`,
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:balance` (`lem:low-order`,
 `eq:FE`).
 
 "Through three blocks" means: over all partitions `λ` of `n` into at most three positive parts

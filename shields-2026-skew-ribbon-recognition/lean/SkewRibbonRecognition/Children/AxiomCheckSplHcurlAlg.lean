@@ -1,0 +1,5 @@
+import SkewRibbonRecognition.Children.SplHcurlAlg
+
+#print axioms SkewRibbonRecognition.outer_regroup
+#print axioms SkewRibbonRecognition.hcurl_of_keyed
+#print axioms SkewRibbonRecognition.hcurl_of_adjDiff

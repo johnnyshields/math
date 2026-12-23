@@ -1,0 +1,21 @@
+Title
+-----
+Ribbon Schur equivalence by operator descent
+
+Keywords
+--------
+ribbon Schur function
+skew-equivalence
+common inner factor
+Jacobi–Trudi determinant
+composition of compositions
+coarsening
+factor reversal
+
+Abstract (Plain)
+----------------
+We give an operator proof of the common inner factor theorem for ribbon Schur functions. Suppose two Schur-equivalent ribbons are neither translates nor half-turns of one another. Orient the second to match the first at the earliest step i₀ where the first differs from its half-turn. Their greatest common inner weight under divisibility exceeds 2i₀, and the corresponding outer factors are Schur-equivalent. Turning the second ribbon leaves exactly the palindromic common inner factors, whose weights divide i₀. For distinct Schur-equivalent ribbons in fixed readings, a graph defined by a quotient of boundary series determines the greatest common inner weight. A cubic identity derived from the Jacobi–Trudi determinant forces partial repetition and then verifies the spacing obtained by sampling. Descent recovers the Billera–Thomas–van Willigenburg criterion by independent factor reversals.
+
+Abstract (Rich Text)
+--------------------
+We give an operator proof of the common inner factor theorem for ribbon Schur functions. Suppose two Schur-equivalent ribbons are neither translates nor half-turns of one another. Orient the second to match the first at the earliest step \(i_0\) where the first differs from its half-turn. Their greatest common inner weight under divisibility exceeds \(2i_0\), and the corresponding outer factors are Schur-equivalent. Turning the second ribbon leaves exactly the palindromic common inner factors, whose weights divide \(i_0\). For distinct Schur-equivalent ribbons in fixed readings, a graph defined by a quotient of boundary series determines the greatest common inner weight. A cubic identity derived from the Jacobi–Trudi determinant forces partial repetition and then verifies the spacing obtained by sampling. Descent recovers the Billera–Thomas–van Willigenburg criterion by independent factor reversals.

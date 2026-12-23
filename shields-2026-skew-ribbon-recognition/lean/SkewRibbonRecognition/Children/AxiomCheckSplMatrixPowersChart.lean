@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.SplMatrixPowersChart
+
+#print axioms SkewRibbonRecognition.matrixPowers_of_chart

@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.SplOutcomeZero
+
+#print axioms SkewRibbonRecognition.outcome_of_p_zero

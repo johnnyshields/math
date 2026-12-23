@@ -9,17 +9,19 @@ import SkewJacobiNegative.Gluing.RowInvariants
 /-!
 # Row overlap partitions are invariants of the skew Schur function
 
-Formalizes `shields-2026-skew-base-computational.tex`, `lem:invariants`: for every `k ≥ 1` the
-multiset of the numbers of columns shared by `k` consecutive rows, the row overlap partition
-`ρ^{(k)}` of Reiner–Shaw–van Willigenburg, Def. 8.2, is determined by the skew Schur function
-(their Cor. 8.11, by induction on the number of rows through Lemma 8.5 and Thm. 8.10).
+Formalizes the row-overlap assertion of `shields-2026-skew-necessity-census.tex#lem:invariants`:
+for every `k ≥ 1`, the multiset of positive counts of columns shared by `k` consecutive rows
+is the row overlap partition
+`ρ^{(k)}` (Reiner–Shaw–van Willigenburg, Def. 8.2).  It is determined by the skew Schur function
+(Reiner–Shaw–van Willigenburg, Cor. 8.11), by induction on the number of rows.
 
 A skew diagram with `ℓ` rows, some possibly empty, is a pair of strictly decreasing lists
 `ξ_i = λ_i - i`, `ζ_i = μ_i - i` with `ζ_i ≤ ξ_i` (`BetaRows`); its skew Schur function is
 `det (h_{ξ_i - ζ_j})`.  Row `i` is the column interval `[ζ_i + i, ξ_i + i)`, and the rows
 `i, …, i + k - 1` share `max (0, ξ_{i+k-1} - ζ_i + k - 1)` columns (`BetaRows.overlap`).
 
-The diagram `D̂` of Lemma 8.5, with the top cell of every column removed, has the beta lists
+The diagram `D̂` with the top cell of every column removed (Reiner–Shaw–van Willigenburg,
+Lemma 8.5) has the beta lists
 `ξ̂_i = ξ_{i+1}`, `ζ̂_i = min (ξ_{i+1}, ζ_i - 1)` (`BetaRows.hat`), and its row overlaps are
 `ρ^{(k)}(D̂) = ρ^{(k+1)}(D)` (`BetaRows.rowOverlaps_hat`).  The ring homomorphism
 `Λ → Λ[X]`, `h_a ↦ ∑_{m ≤ a} X^m h_{a-m}` (`shiftHom`) takes `s_D` to a polynomial in `X` of degree
@@ -93,8 +95,8 @@ theorem zetaFin_le (B : BetaRows ℓ) (i : Fin ℓ) : B.zetaFin i ≤ B.xiFin i 
 /-- The skew Schur function `det (h_{ξ_i - ζ_j})`. -/
 noncomputable def schur (B : BetaRows ℓ) : Lambda := betaDet B.xiFin B.zetaFin
 
-/-- The diagram `D̂` of Lemma 8.5, with the top cell of every column removed: `ξ̂_i = ξ_{i+1}`,
-`ζ̂_i = min (ξ_{i+1}, ζ_i - 1)`. -/
+/-- The diagram `D̂` with the top cell of every column removed (Reiner–Shaw–van Willigenburg,
+Lemma 8.5): `ξ̂_i = ξ_{i+1}`, `ζ̂_i = min (ξ_{i+1}, ζ_i - 1)`. -/
 def hat {n : ℕ} (B : BetaRows (n + 1)) : BetaRows n where
   xi i := B.xi (i + 1)
   zeta i := min (B.xi (i + 1)) (B.zeta i - 1)
@@ -134,8 +136,8 @@ theorem schur_hat_ne_zero {n : ℕ} (B : BetaRows (n + 1)) : B.hat.schur ≠ 0 :
   rw [h0] at this
   simp at this
 
-/-- **Thm. 8.10** (Reiner–Shaw–van Willigenburg).  The image of `s_D` under `shiftHom` has degree
-`shiftDegree` and leading coefficient `s_{D̂}`. -/
+/-- An alternative to the coefficient formula in Reiner–Shaw–van Willigenburg, Thm. 8.10:
+the image of `s_D` under `shiftHom` has degree `shiftDegree` and leading coefficient `s_{D̂}`. -/
 theorem shiftHom_schur_natDegree {n : ℕ} (B : BetaRows (n + 1)) :
     (shiftHom B.schur).natDegree = shiftDegree B.xiFin B.zetaFin ∧
       (shiftHom B.schur).coeff (shiftDegree B.xiFin B.zetaFin) = B.hat.schur := by
@@ -149,7 +151,7 @@ theorem shiftHom_schur_natDegree {n : ℕ} (B : BetaRows (n + 1)) :
   · exact Polynomial.natDegree_le_iff_coeff_eq_zero.mpr hc.1
   · rw [h2]; exact schur_hat_ne_zero B
 
-/-- **Thm. 8.10**: `s_D` determines `s_{D̂}`. -/
+/-- The function `s_D` determines `s_{D̂}` (Reiner–Shaw–van Willigenburg, Thm. 8.10). -/
 theorem schur_hat_eq_of_schur_eq {n n' : ℕ} {B : BetaRows (n + 1)} {B' : BetaRows (n' + 1)}
     (h : B.schur = B'.schur) : B.hat.schur = B'.hat.schur := by
   obtain ⟨d1, c1⟩ := shiftHom_schur_natDegree B
@@ -202,7 +204,8 @@ theorem rowOverlaps_one_eq_zero_of_rows (B : BetaRows ℓ) (k : ℕ)
   have h2 := hrow i (by omega)
   omega
 
-/-- **Lemma 8.5**: the `k`-row overlaps of `D̂` are the `(k+1)`-row overlaps of `D`. -/
+/-- The `k`-row overlaps of `D̂` are the `(k+1)`-row overlaps of `D`
+(Reiner–Shaw–van Willigenburg, Lemma 8.5). -/
 theorem overlaps_hat {n : ℕ} (B : BetaRows (n + 1)) (m : ℕ) :
     B.hat.overlaps (m + 1) = B.overlaps (m + 2) := by
   have e0 : m + 2 - 1 = m + 1 := rfl
@@ -237,8 +240,8 @@ theorem count_map_range (g : ℕ → ℕ) (ℓ a : ℕ) :
       ∑ i : Fin ℓ, if a = g i then 1 else 0 := h2
   rw [e1, e2, h3]
 
-/-- **Prop. 6.2(ii)** (Reiner–Shaw–van Willigenburg): `ρ^{(1)}`, the multiset of nonzero row
-lengths, is determined by the skew Schur function. -/
+/-- The skew Schur function determines `ρ^{(1)}`, the multiset of nonzero row lengths,
+as a consequence of Reiner–Shaw–van Willigenburg, Prop. 6.2(ii). -/
 theorem rowOverlaps_one_eq_of_schur_eq {ℓ' : ℕ} {B : BetaRows ℓ} {B' : BetaRows ℓ'}
     (h : B.schur = B'.schur) : B.rowOverlaps 1 = B'.rowOverlaps 1 := by
   have hmon := betaMon_eq_of_betaDet_eq B.xiFin_strictAnti B.zetaFin_strictAnti B.zetaFin_le
@@ -260,9 +263,9 @@ theorem rowOverlaps_one_eq_of_schur_eq {ℓ' : ℕ} {B : BetaRows ℓ} {B' : Bet
     subst h0
     simp [rowOverlaps]
 
-/-- **Cor. 8.11** (Reiner–Shaw–van Willigenburg): the skew Schur function determines every row
-overlap partition `ρ^{(k)}`, `k ≥ 1`.  The diagrams may have different numbers of rows, some of
-them empty. -/
+/-- The skew Schur function determines every row overlap partition `ρ^{(k)}`, `k ≥ 1`
+(Reiner–Shaw–van Willigenburg, Cor. 8.11).  The diagrams may have different numbers of rows,
+some of them empty. -/
 theorem rowOverlaps_eq_of_schur_eq : ∀ (ℓ ℓ' : ℕ) (B : BetaRows ℓ) (B' : BetaRows ℓ'),
     B.schur = B'.schur → ∀ k, B.rowOverlaps k = B'.rowOverlaps k := by
   intro ℓ
@@ -418,8 +421,8 @@ theorem rowOverlapPartition_two (P : Profile n) :
   push_cast
   omega
 
-/-- **Cor. 8.11 for connected diagrams** (Reiner–Shaw–van Willigenburg): Schur-equal connected
-diagrams have the same row overlap partitions `ρ^{(k)}` for every `k ≥ 1`. -/
+/-- For connected diagrams, Schur equality preserves the row overlap partitions `ρ^{(k)}` for
+every `k ≥ 1` (Reiner–Shaw–van Willigenburg, Cor. 8.11). -/
 theorem rowOverlapPartition_eq_of_schur_eq {m : ℕ} {P : Profile n} {Q : Profile m}
     (h : P.schur = Q.schur) (k : ℕ) : P.rowOverlapPartition k = Q.rowOverlapPartition k := by
   obtain ⟨hmn, -⟩ := rows_eq_of_schur_eq h

@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.Q1Neutral
+
+#print axioms SkewRibbonRecognition.nuMap_repPoly

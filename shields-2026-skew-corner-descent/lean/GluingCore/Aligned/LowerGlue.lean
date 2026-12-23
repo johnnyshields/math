@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/LowerGlue.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/LowerGlue.lean`. -/
 import GluingCore.Aligned.LowerBridge
 
 /-!
 # The hypotheses `GlueData` from a legal mark on `V ∘_ω E`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, ordinary case, `b > 0`: the lower mark `Z = V ∩ (V - z)`).
 
 The tail structure of the middle of `η` (thinness, intervals, noncrossing), read at the sampled

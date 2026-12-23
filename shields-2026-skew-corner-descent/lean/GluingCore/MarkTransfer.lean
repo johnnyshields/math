@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MarkTransfer.lean`. -/
+`skew-gluing/lean/SkewGluing/MarkTransfer.lean`. -/
 import GluingCore.Coding
 import GluingCore.MarkLocality
 import GluingCore.CellSchur
@@ -7,7 +7,7 @@ import GluingCore.CellSchur
 /-!
 # Transfer of legal marks between composites with a fixed mixed inner
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`cor:gluing-mark-transfer`,
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`cor:gluing-mark-transfer`,
 with `lem:gluing-mark-locality`, `lem:gluing-local` (3) and `lem:gluing-coding`).
 
 For a legal mixed mark `ω` of period `q` and connected outers `V`, `V'` of equal span, the

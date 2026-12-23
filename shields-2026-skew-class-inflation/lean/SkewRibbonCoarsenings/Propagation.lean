@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.Packing
 /-!
 # Realization at the original weight: propagation
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:realization`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:realization`
 (`prop:propagation`).
 
 For a chain of least periods (`eq:chain`), if all applicable positive detectors vanish

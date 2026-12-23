@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedFold.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedFold.lean`. -/
 import GluingCore.MixedPairs
 import GluingCore.MixedFold.Root
 
 /-!
 # The mixed fold
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Pairs involving mixed charts»
+Formalizes `shields-2026-skew-gluing.tex`, «Pairs involving mixed charts»
 (`prop:gluing-mixed-fold`).
 
 `gluing_mixed_fold` is the statement of `prop:gluing-mixed-fold`: two same-case mixed proper roots

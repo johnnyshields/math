@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/Asm3.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/Asm3.lean`. -/
 import GluingCore.Aligned.CaseD.Asm2
 
 /-!
 # Aligned marks, case (d): the reassociation identity from the nested count
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`eq:gluing-reassociation`, `eq:gluing-nested-count`).
 
 `alD_identity_of_NCI` proves `C ∘_η U = (C ∘_μ V) ∘_ω E` from the nested count `alD_NCI`: both

@@ -329,24 +329,24 @@ theorem exists_varPhase_of_nondegenerate_blocks {k : ℕ} {ψ₀ : ℝ → ℝ} 
       eVariationOn f (J i) = eVariationOn f (Icc (Lb i) (Rb i)) := by
     intro f i
     by_cases h : Lb i < Rb i
-    · simp only [hJdef, if_pos h]
-    · simp only [hJdef, if_neg h]
+    · simp only [hJdef, ite_eq_left h]
+    · simp only [hJdef, ite_eq_right h]
       rw [eVariationOn.subsingleton f Set.subsingleton_empty,
         eVariationOn.subsingleton f (Set.subsingleton_Icc_of_ge (not_lt.1 h))]
   have hJsub : ∀ i, J i ⊆ s := by
     intro i
     by_cases h : Lb i < Rb i
-    · simp only [hJdef, if_pos h]; exact hJ i h
-    · simp only [hJdef, if_neg h]; exact Set.empty_subset s
+    · simp only [hJdef, ite_eq_left h]; exact hJ i h
+    · simp only [hJdef, ite_eq_right h]; exact Set.empty_subset s
   have hordJ : ∀ i j : Fin k, i < j → ∀ x ∈ J i, ∀ y ∈ J j, x ≤ y := by
     intro i j hij x hx y hy
     by_cases hi : Lb i < Rb i
     · by_cases hj : Lb j < Rb j
-      · simp only [hJdef, if_pos hi] at hx
-        simp only [hJdef, if_pos hj] at hy
+      · simp only [hJdef, ite_eq_left hi] at hx
+        simp only [hJdef, ite_eq_left hj] at hy
         exact le_trans hx.2 (le_trans (hord i j hij) hy.1)
-      · simp only [hJdef, if_neg hj] at hy; exact absurd hy (Set.notMem_empty y)
-    · simp only [hJdef, if_neg hi] at hx; exact absurd hx (Set.notMem_empty x)
+      · simp only [hJdef, ite_eq_right hj] at hy; exact absurd hy (Set.notMem_empty y)
+    · simp only [hJdef, ite_eq_right hi] at hx; exact absurd hx (Set.notMem_empty x)
   have hroots' : ∀ β ∈ B.roots,
       ∑ i, eVariationOn (ψ β i) (J i) ≤ ENNReal.ofReal (Kγ + π) := by
     intro β hβ
@@ -465,11 +465,11 @@ theorem exists_branchData_of_rootStates {γ dγ d2γ : ℝ → ℂ} {U : Set ℝ
   have hc : ContinuousOn dγ U := fun x hx => (hd2 x hx).continuousAt.continuousWithinAt
   refine ⟨fun β => if h : β ∈ B.roots then Classical.choose (hstates β h) else 0, ?_, ?_⟩
   · intro β hβ
-    simp only [dif_pos hβ]
+    simp only [dite_eq_left hβ]
     exact hasDerivAt_of_rootBranchState hab hU hsub hd hc hJ
       (Classical.choose_spec (hstates β hβ))
   · intro β hβ
-    simp only [dif_pos hβ]
+    simp only [dite_eq_left hβ]
     exact sum_eVariationOn_branch_le hab hU hsub hd hd2 hc2 hreg hKγ hKvar hJ hord
       (Classical.choose_spec (hstates β hβ))
 
@@ -545,11 +545,11 @@ theorem exists_phase_family_of_regions_of_interior {W dW : ℝ → ℂ} {U : Set
         (∀ i, Lb i < Rb i → ∀ θ ∈ Icc (Lb i) (Rb i), |dψ i θ| < (M : ℝ) + 1) := by
   classical
   set W' : ℝ → ℂ := fun s => if s ∈ Ioo (0 : ℝ) L then W s else 0 with hW'def
-  have hW'eq : ∀ s ∈ Ioo (0 : ℝ) L, W' s = W s := fun s hs => if_pos hs
+  have hW'eq : ∀ s ∈ Ioo (0 : ℝ) L, W' s = W s := fun s hs => ite_eq_left hs
   have hW'ne : ∀ s, W' s ≠ 0 → s ∈ Ioo (0 : ℝ) L := by
     intro s hs
     by_contra h
-    exact hs (if_neg h)
+    exact hs (ite_eq_right h)
   have hd' : ∀ s ∈ Ioo (0 : ℝ) L, HasDerivAt W' (dW s) s := fun s hs =>
     (hd s (hsub hs)).congr_of_eventuallyEq
       (Filter.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds hs) (fun y hy => hW'eq y hy))
@@ -566,8 +566,8 @@ theorem exists_phase_family_of_regions_of_interior {W dW : ℝ → ℂ} {U : Set
       · exact le_trans (h₂ s ⟨h.le, h2⟩ hWne) (le_trans (le_max_left _ _) (le_max_right _ _))
       · exact le_trans (h₃ s ⟨h2.le, hmem.2⟩ hWne)
           (le_trans (le_max_right _ _) (le_max_right _ _))
-  have hzero : W' 0 = 0 := if_neg (by simp)
-  have hLzero : W' L = 0 := if_neg (by simp)
+  have hzero : W' 0 = 0 := ite_eq_right (by simp)
+  have hLzero : W' L = 0 := ite_eq_right (by simp)
   obtain ⟨M₀, hM₀⟩ := exists_phase_family_of_bound_of_open (W := W') (dW := dW)
     (U := Ioo (0 : ℝ) L) isOpen_Ioo Subset.rfl hd' (hc.mono hsub) hzero hLzero hbd'
   refine ⟨M₀, fun M hM k Lb Rb hL hR hint hne => ?_⟩
@@ -763,12 +763,12 @@ theorem exists_ftBranchSupply_of_rootStates
         have hnd : ∀ i, Lb i < Rb i → Lb' i = Lb i ∧ Rb' i = Rb i := by
           intro i hi
           constructor
-          · simp only [hLb']; rw [if_pos hi]
-          · simp only [hRb']; rw [if_pos hi]
+          · simp only [hLb']; rw [ite_eq_left hi]
+          · simp only [hRb']; rw [ite_eq_left hi]
         have hdegL : ∀ i, ¬ Lb i < Rb i → Lb' i = b' := by
-          intro i hi; simp only [hLb']; rw [if_neg hi]
+          intro i hi; simp only [hLb']; rw [ite_eq_right hi]
         have hdegR : ∀ i, ¬ Lb i < Rb i → Rb' i = a' := by
-          intro i hi; simp only [hRb']; rw [if_neg hi]
+          intro i hi; simp only [hRb']; rw [ite_eq_right hi]
         have hdeg : ∀ i, ¬ Lb i < Rb i → Icc (Lb' i) (Rb' i) = (∅ : Set ℝ) := by
           intro i hi
           rw [hdegL i hi, hdegR i hi]
@@ -914,7 +914,7 @@ theorem im_logDeriv_ftCofactorAlong_eq (hr : 1 ≤ r) {θ dτ : ℝ} {dγ dS : �
   have hstep : dS / ftCofactorAlong Q r z τ θ = logDeriv (ftCofactorAlong Q r z τ) θ := by
     rw [logDeriv_apply, hSd.deriv]
   rw [hstep, logDeriv_congr_of_eventuallyEq hfeq,
-    logDeriv_div (f := ftCriticalAlong Q r τ) (g := ftPrincipal τ) θ hE hγ0
+    logDeriv_fun_div (f := ftCriticalAlong Q r τ) (g := ftPrincipal τ) θ hE hγ0
       (hasDerivAt_ftCriticalAlong hγ).differentiableAt hγ.differentiableAt,
     Complex.sub_im]
   congr 1

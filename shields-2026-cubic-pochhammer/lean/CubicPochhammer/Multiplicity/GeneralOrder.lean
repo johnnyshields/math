@@ -152,7 +152,7 @@ theorem twoTerm_nonneg (k : ℕ) : 0 ≤ twoTerm k := by
 
 theorem twoTerm_eq_zero {k : ℕ} (hk : 3 ≤ k) : twoTerm k = 0 := by
   unfold twoTerm
-  rw [if_neg]
+  rw [ite_eq_right]
   omega
 
 /-- The degree-three product coefficient of the two-term sequence. -/
@@ -232,7 +232,7 @@ theorem poch_turan (N : ℕ) {μ α β : ℝ} (hμ : 0 ≤ μ) (hα : 0 ≤ α) 
     poch μ N * poch (μ + α + β) N ≤ poch (μ + α) N * poch (μ + β) N := by
   unfold poch
   rw [← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
-  refine Finset.prod_le_prod (fun i _ => ?_) (fun i _ => ?_)
+  refine Finset.prod_le_prod₀ (fun i _ => ?_) (fun i _ => ?_)
   · have hi : (0 : ℝ) ≤ (i : ℝ) := Nat.cast_nonneg i
     exact mul_nonneg (by linarith) (by linarith)
   · have hi : (0 : ℝ) ≤ (i : ℝ) := Nat.cast_nonneg i
@@ -317,13 +317,12 @@ theorem cmwr_symm (r : ℕ) (w : ℕ → ℝ) {m : ℕ} (hm : 2 ≤ m)
     simp only [Finset.mem_Icc]; omega
   · intro a ha
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp ha
-    dsimp only; omega
+    omega
   · intro a ha
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp ha
-    dsimp only; omega
+    omega
   · intro a ha
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp ha
-    dsimp only
     have hback : m - (m - a) = a := by omega
     rw [hback, hsym a h1 h2]
     ring

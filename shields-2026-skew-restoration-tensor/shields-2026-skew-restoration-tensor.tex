@@ -1,0 +1,1109 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage[nameinlink,capitalize]{cleveref}
+
+\hypersetup{
+  pdftitle={Common divisors and restoration at a given pitch for skew Schur functions},
+  pdfauthor={Johnny Shields},
+  pdfkeywords={skew Schur function, marked composition, Schur equivalence, skew diagram,
+    Jacobi--Trudi determinant, shift tensor, cyclic group}
+}
+\pdfinfo{
+  /ORCID (https://orcid.org/0009-0004-3882-4571)
+}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title[Common divisors and restoration at a given pitch for skew Schur functions]
+{Common divisors and restoration at a given pitch\\for skew Schur functions}
+\author{Johnny Shields}
+\date{December 17, 2026}
+\thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
+\hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
+\hspace*{\parindent}This work is archived at \href{https://doi.org/10.5281/zenodo.25297319}{doi:10.5281/zenodo.25297319}.}
+\subjclass[2020]{Primary 05E05; Secondary 15A15}
+\keywords{skew Schur function, marked composition, Schur equivalence, skew diagram,
+Jacobi--Trudi determinant, shift tensor, cyclic group}
+
+\begin{document}
+
+\begin{abstract}
+Under Hypotheses I--IV of McNamara and van Willigenburg, we prove that if two proper marked compositions of equal pitch have equal skew Schur functions, so do their inners.  Unless the inners agree up to translation and half-turn, both composites and both inners admit proper compositions at a divisor strictly between one and the pitch, sharing an inner up to half-turn.  Every connected skew diagram Schur-equivalent to a proper marked composition admits one of the same pitch and overlap span.  If the inner admits no smaller divisor pitch above one, varying the outer within its Schur class and allowing a half-turn of the marked inner gives the entire connected class.  Its size equals that of the outer class if a half-turn fixes the inner, and twice that otherwise.  This covers prime pitches, source-minimal presentations and minimal dividing pitches.  Comparison uses Jacobi--Trudi shift tensors and Fourier-free cyclic-group separation; restoration uses closed-path traces.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In McNamara and van Willigenburg's framework \cite{McNamara2009Classification}, every connected \emph{Schur mate} (diagram with the same skew Schur function) of a proper marked composition admits one at the same pitch \cite{Shields2026SkewRestorationClock}.  The class description in that work holds at prime pitch and for source-minimal presentations.  At composite pitch the proof uses source minimality to exclude smaller divisor pitches.
+
+We compare two Schur-equal proper compositions of equal pitch without assuming minimality.  Their inners are Schur-equivalent.  Unless the inners agree up to a half-turn, both composites and both inners share an inner up to a half-turn at a smaller divisor pitch (\Cref{thm:divisor}).  This alternative and a closed-path trace proof of restoration (\Cref{thm:restoration}) give the connected class and its size whenever the inner admits no such pitch (\Cref{cor:fiber}).
+
+Diagrams are taken up to translation; connected means nonempty and edge-connected.  Write \(s_B,N_B,|B|,B^*\) for the ordinary skew Schur function, number of occupied content diagonals (span), number of cells and half-turn of \(B\).  A \emph{chart} \(F=D\circ_\omega E\) specifies an outer \(D\) and an inner \(E\) equipped with a \emph{mark} \(\omega\) recording its two translated overlap copies and both attachments.  We require maximal copies, a private diagonal between them, connected skew deletions and separation of the barred middle and mark, with the horizontal convention for empty overlap (Hypotheses I--IV in \Cref{sec:ends}).  A chart is \emph{proper} if both factors are connected and have at least two cells each.  For a proper chart put
+\[
+ w=\text{overlap span},\quad p=N_E-w,\quad M=N_D,\quad n=|F|,\quad N=N_F=Mp+w.
+\]
+Here \(p\) is the pitch, \(p,M\ge2\), \(0\le w<p\).
+
+\begin{theorem}[Common divisor alternative]\label{thm:divisor}
+Let \(F=D\circ_\omega E\) and \(H=C\circ_\eta K\) be any two proper charts of pitch \(p\) with \(s_F=s_H\).  Then \(s_K=s_E\), and either \(K\in\{E,E^*\}\) or there exist a divisor \(g\) of \(p\), \(1<g<p\), and a connected diagram \(E_0\), admitting no proper chart of pitch \(h\mid g\) with \(1<h<g\), such that each of \(F,H,E,K\) has a proper chart of pitch \(g\) with inner \(E_0\) or \(E_0^*\).
+\end{theorem}
+
+The closed boundary words record the decreases of the north and south row endpoints on successive diagonals, with initial pair \((1,0)\) and final pair \((0,1)\).  A labeled residue is a word and a residue of positions; it varies if its bits are not constant, counting both ends.
+
+\begin{theorem}[Restoration]\label{thm:restoration}
+Let \(F=D\circ_\omega E\) be a proper chart of pitch \(p\).  For each connected \(H\) with \(s_H=s_F\), exactly two labeled residues vary modulo \(p\) on \(H\).  It has a proper chart \(H=C\circ_\eta K\) of pitch \(p\) and overlap span \(w\), with \(N_C=M,\ N_K=p+w\) and \(2\le |C|,|K|<n\).
+\end{theorem}
+
+The proper pitches form a class invariant by \Cref{thm:restoration}.  The score \((w,p+w)\) depends only on \(N,p\) since \(w=N\bmod p\).  A source-minimal chart minimizes this score lexicographically among proper charts of its diagram \cite[Def.~5.5]{McNamara2009Classification}.  Write \(\omega^*\) for the transported mark on \(E^*\), interchanging the two copies.
+
+\begin{corollary}[Prescribed marked fiber]\label{cor:fiber}
+Suppose \(F=D\circ_\omega E\) is a proper chart of pitch \(p\) and no divisor \(g\mid p\), \(1<g<p\), is a proper pitch of \(E\), or equivalently of \(F\).  In every proper pitch-\(p\) chart of every connected Schur mate the inner is \(E\) or \(E^*\).  The entire connected class is
+\[
+ \{B\circ_\omega E,\ B\circ_{\omega^*}E^*: B\text{ connected},\ s_B=s_D\}.
+\]
+Its cardinality equals the size of the connected Schur class of \(D\) when \(E=E^*\), and twice that size when \(E\ne E^*\).  The factors \(B\) and \(E\) both have areas in \([2,n-1]\).  These conclusions hold in particular at prime pitch and for every source-minimal chart; moreover, for any proper pitch-\(p\) chart \(F=D\circ_\omega E\), passing to a minimal proper pitch \(g\mid p\) of \(F\) places the connected class of \(F\) (and, when \(g<p\), that of \(E\)) in prescribed marked fibers over a common pitch-\(g\) inner.
+\end{corollary}
+
+It remains open whether every connected Schur class containing two diagrams not related by a half-turn admits a proper chart (compare \cite[Conj.~5.7]{McNamara2009Classification}).
+
+For the compositions of McNamara and van Willigenburg \cite[Def.~3.11]{McNamara2009Classification}, the forward implications are due to Olson-Harris \cite[Thms.~5.3.9 and~5.3.10]{OlsonHarris2024HopfApplications}.  Our shift-tensor argument proves \Cref{thm:divisor} directly on the four diagrams; in proving \Cref{thm:restoration} we retain the cut and window comparisons of \cite{Shields2026SkewRestorationClock} while unifying its free-stop and last-column eliminations across the ribbon, cell and free-head cases by a single closed-path trace identity.
+
+The terminal equation of a Jacobi--Trudi determinant gives a sum of two operators, one in each direction.  In comparing two charts one obtains sums of two orders of a shift tensor: a Fourier-free cyclic-group separation first extracts a nontrivial leading period, and at the last available degree, where not every pair of inputs fits, eliminating a translation difference before completing the symmetric sum permits the use of just the pairs that fit.  In proving \Cref{thm:restoration}, an edge between consecutive overlap intervals may instead be known only after one output row is deleted, yet a trace can still be taken around a closed path.
+
+\Cref{sec:ends} sets up marked compositions, the proper square and the two end-window tests.  \Cref{sec:probes} identifies the inner Schur functions and reduces two charts to two-cell outers, \Cref{sec:domino} derives their paired equations, \Cref{sec:leading} determines the leading shifts, \Cref{sec:propagation} separates and propagates shifts across lower reaches, and \Cref{sec:starts} recovers individual periods from the possible starts of a copy and proves \Cref{thm:divisor}.  Independently of \Cref{sec:probes,sec:domino,sec:leading,sec:propagation,sec:starts}, \Cref{sec:paths} develops the closed-path trace mechanism and settles ribbon outers, and \Cref{sec:transfer} completes the inductive proof of \Cref{thm:restoration}.  \Cref{sec:fiber} combines \Cref{thm:divisor,thm:restoration} to prove \Cref{cor:fiber}.
+
+\section{Marked compositions and the two end windows}\label{sec:ends}
+
+We work in English coordinates, with rows increasing southward and contents \(j-i\) normalized to start at zero.  For a connected diagram \(B\), write \([a_k,b_k]\) for the rows on diagonal \(k\).  Put \(Y(k)=a_{k-1}-a_k\) and \(X(k)=b_{k-1}-b_k\) at the internal steps, and adjoin the two endpoint pairs specified in \Cref{sec:intro} at zero and at the span to form the closed words.  Passing to the support labels \((Y,1-X)\) makes the caps \(11,00\), while a half-turn reverses order and both exchanges and complements the labels.  The height
+\[
+ H_B(k)=\sum_{i=0}^k(Y(i)-X(i))
+\]
+is the number of cells on diagonal \(k\), with final value zero.  Conversely these binary words determine a connected diagram if the heights are positive before the final zero: recover the intervals by subtraction starting from \(a_0=b_0=0\).  The height alone does not distinguish the two steps \(10,01\) in the support labels.
+
+\subsection{Copies and boundary words}\label{subsec:copies}
+For \(w>0\) write \(W_-,W_+=W_-+v\) for the connected skew end copies containing the southwest and northeast cells of \(E\), respectively, and \(O=E\setminus(W_-\cup W_+)\).  Write \(W\) for their common shape up to translation.  The lower attachment is horizontal or vertical according as the western or southern neighbor of \(\operatorname{sw}O\) belongs to \(W_-\); the upper uses the eastern or northern neighbor of \(\operatorname{ne}O\) in \(W_+\).  We denote the four cases by HH, VV, HV and VH in lower, upper order, calling the first two ordinary and the last two mixed (\Cref{fig:marked-inner}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[line width=0.55pt]
+ % Panel (a): HH inner with w=2, p=4, v=(-1,3)
+ \begin{scope}[x=0.56cm,y=0.56cm]
+  \filldraw[fill=gray!28] (0,0) rectangle (1,1);
+  \filldraw[fill=gray!28] (1,0) rectangle (2,1);
+  \draw (2,0) rectangle (3,1);
+  \draw (2,1) rectangle (3,2);
+  \filldraw[fill=gray!28] (3,1) rectangle (4,2);
+  \filldraw[fill=gray!28] (4,1) rectangle (5,2);
+  \draw[->,>=stealth] (0.5,1.25) to[out=55,in=175] (3.45,2.25);
+  \node[font=\footnotesize] at (1.7,2.6) {\(v\)};
+  \node[font=\footnotesize] at (1.0,-0.55) {\(W_-\)};
+  \node[font=\footnotesize] at (3.55,0.45) {\(O\)};
+  \node[font=\footnotesize] at (4.45,2.55) {\(W_+\)};
+  \node[font=\footnotesize] at (2.5,-1.35) {(a)};
+ \end{scope}
+ % Panel (b): four attachment types (w=1, p=3)
+ \begin{scope}[xshift=4.0cm,x=0.52cm,y=0.52cm]
+  % HH
+  \begin{scope}
+   \filldraw[fill=gray!28] (0,0) rectangle (1,1);
+   \draw (1,0) rectangle (2,1);
+   \draw (1,1) rectangle (2,2);
+   \filldraw[fill=gray!28] (2,1) rectangle (3,2);
+   \node[font=\footnotesize] at (1.5,-0.58) {HH};
+  \end{scope}
+  % VV
+  \begin{scope}[xshift=2.3cm]
+   \filldraw[fill=gray!28] (0,0) rectangle (1,1);
+   \draw (0,1) rectangle (1,2);
+   \draw (1,1) rectangle (2,2);
+   \filldraw[fill=gray!28] (1,2) rectangle (2,3);
+   \node[font=\footnotesize] at (1.0,-0.58) {VV};
+  \end{scope}
+  % HV
+  \begin{scope}[xshift=4.1cm]
+   \filldraw[fill=gray!28] (0,0) rectangle (1,1);
+   \draw (1,0) rectangle (2,1);
+   \draw (2,0) rectangle (3,1);
+   \filldraw[fill=gray!28] (2,1) rectangle (3,2);
+   \node[font=\footnotesize] at (1.5,-0.58) {HV};
+  \end{scope}
+  % VH
+  \begin{scope}[xshift=6.4cm]
+   \filldraw[fill=gray!28] (0,0) rectangle (1,1);
+   \draw (0,1) rectangle (1,2);
+   \draw (1,1) rectangle (2,2);
+   \filldraw[fill=gray!28] (2,1) rectangle (3,2);
+   \node[font=\footnotesize] at (1.5,-0.58) {VH};
+  \end{scope}
+  \node[font=\footnotesize] at (4.0cm,-1.45) {(b)};
+ \end{scope}
+\end{tikzpicture}
+\caption{Marked inners satisfying Hypotheses I--IV (shaded end copies \(W_-,W_+=W_-+v\) and plain middle \(O=E\setminus(W_-\cup W_+)\)).  (a)~An ordinary HH inner with \(w=2\), \(p=4\) and \(v=(-1,3)\).  (b)~The four attachment types HH, VV, HV and VH for \(w=1\) and \(p=3\).}\label{fig:marked-inner}
+\end{figure}
+
+The copies are maximal among common translated ends on these diagonals (I); a diagonal of \(E\) between them meets neither (II); deleting either leaves a connected skew diagram (III).  Put \(e=(1,1)\) and \(\boldsymbol E=\bigcup_{j\in\mathbb Z}(E+jv)\).  For all middle and mark copies \(O_1,W_1\), the two sets
+\[
+ \overline O_1=\{x:x,x+e\in O_1\},\qquad
+ \overline W_1=\{x\in\boldsymbol E:x+e\in W_1\}\cup\{x\in W_1:x+e\in\boldsymbol E\}
+\]
+are not edge-adjacent (IV); see \cite[Hyps.~3.8 and~3.22]{McNamara2009Classification} and \cite[Rem.~5.3.6]{OlsonHarris2024HopfApplications}.  We do not impose Hypothesis V \cite[Hyp.~3.27]{McNamara2009Classification}.  A mark satisfying I--IV is \emph{legal}.  We take these separation sets up to translation.  For \(w=0\) put \(W_-=W_+=\varnothing\), \(O=E\), and use the west and east edges of the extreme cells and \(v=\operatorname{ne}E-\operatorname{sw}E+(0,1)\).
+
+We use the placement and boundary formulas of \cite{Shields2026SkewGluing}.  Let the content interval of \(O\) be \([s,p+t-1]\), where \(1\le s\le w\), \(0\le t<w\), and \(t<s\) for mixed marks.  Set \(s=t=0\) at empty overlap.  For an outer cell \((i,i+j)\) with diagonal rows \([\ell_j,d_j]\), the copy origin is \(jv\) plus the offset in the table.  Its last two columns name the slots carrying the respective outer support bits at step \(j\); here \(U_r\) means the first label and \(V_r\) the second at \(jp+r\).
+\begin{equation}\label{eq:ports}
+\begin{array}{c|c|cc}
+ &\text{offset}&Y_D(j)&1-X_D(j)\\\hline
+ \mathrm{HH}&ie&U_t&V_s\\
+ \mathrm{VV}&-ie&V_t&U_s\\
+ \mathrm{HV}&(i-\ell_j)e&V_t&V_s\\
+ \mathrm{VH}&-(d_j-i)e&U_t&U_s\\
+ \text{empty}&ie&U_0&V_0
+\end{array}
+\end{equation}
+In HV a vertical pair with equal northwest boundary rank \(i-\ell_j+1\) contributes an additional \(W_+\) translated by the lower cell's origin plus \(e\), while VH uses southeast rank \(d_j-i+1\) and subtracts \(e\).  With these supplements the slot formulas hold through both caps: all other entries repeat the native inner bits, both variable slots begin occupied and end vacant, and the first \(p\) sites in either direction agree with those of the inner, also for a one-cell outer.
+
+We use the two-slot proposition of \cite{Shields2026SkewRestorationClock} in the following form.  If a connected diagram \(B\) of span \(N=Mp+w\), \(M,p\ge2,\ 0\le w<p\), has at most two varying labeled residues, precisely two vary and give a proper chart.  Indeed the difference of the label counts on \([0,w]\) and \([Mp,N]\) is \(H_B(w)+H_B(Mp-1)\ge2\).  Both slots must lie in these phases and drop from one to zero.  Both heights are one; comparison of the first and last \(p\) sites likewise gives \(H_B(p-1)=H_B(N-p)=1\).  The inner word joins \([0,p-1]\) to \([Mp,N]\).  With opposite labels use HH if the first label drops at the earlier or equal phase, VV otherwise.  Two second labels give HV, two first labels VH; order the phases as \(t\le s\).  For \(w>0\) both drops at zero or both at \(w\) would contradict positivity or the first unit height.  For \(w=0\) use the empty reading.
+
+More explicitly, on inner diagonals \(r,p+r\), \(0\le r<w\), trim one endpoint of the lower interval if \(r\ge s\) and one of the upper interval if \(r<t\).  The lower endpoint removed is \(b_r\) for a horizontal lower attachment and \(a_r\) otherwise; the upper one is \(a_{p+r}\) for a horizontal upper attachment and \(b_{p+r}\) otherwise.  The cited proposition proves that the trims give one displacement and satisfy I--IV, including the case of a single private diagonal \(w=p-1\).  Recovery from the fixed slots \cite{Shields2026SkewGluing} gives the connected outer \(C\) in this reading, with
+\begin{equation}\label{eq:height}
+ H_C(j)=H_B(jp+w)=H_B((j+1)p-1)\qquad(0\le j<M).
+\end{equation}
+Thus \(|C|\) is a proper subsum of positive heights of \(B\); the inner is retained and meets \(p+w<N\) diagonals.  Both areas are at least two by their spans.
+
+\subsection{The proper square}\label{subsec:proper}
+Work over \(\mathbb K=\mathbb Q(h_1,h_2,\ldots)\) with independent positive complete generators, \(h_0=1\), and negative indices zero, writing \(\mathcal H=\sum_{i\ge0}h_i z^i\), \(\mathbf e_i=z^i\), and \(M_f\) for multiplication by \(f\) truncated to the active degrees.  For a connected diagram \(B\) of span \(m\), identifying each binary word with its set of ones, selecting rows \(X\) and columns \(Y\) of \(M_{\mathcal H}\) through degree \(m\) gives the Jacobi--Trudi square, and deleting row \(m\) and column zero gives its proper square.  The determinant of the latter is \(s_{B^-}\) for \(B^-=\{x\in B:x+e\in B\}\), of area \(|B|-m\).  The coefficient of \(h_m\) in \(s_B\) is \((-1)^{|X|-1}s_{B^-}\), so equal functions have the same span and monic
+\[
+ \chi_B=s_B/\partial_{h_m}s_B\in h_m+\mathbb Q(h_1,\ldots,h_{m-1}).
+\]
+See \cite[Thm.~1 and Eq.~(1)]{Barekat2009CoincidencesCorrigendum} for connected irreducibility and the top letter.  Feasible sorted minors are nonzero: the sorted matching uniquely minimizes the sum of squared gaps by strict rearrangement.  Its monomial has coefficient one, fixing the scalar of any connected prime.
+
+The proper lists have nonnegative running column count minus row count, ending at zero.  We call such a square weak.  A cut before \(i\) means balance below \(i\); for \(1\le i\le m\) this is equivalent to \(H_B(i-1)=1\).  Successive cuts delimit positive components, isolated common flags and vacancies.  A positive component with first column \(a\) and last row \(b\) is the full square of a connected diagram of span \(b-a\).  Cuts give lower block triangular matrices, not block diagonal inverses.  The weak submatrix between two cuts is a \emph{cut square}, and its determinant is its \emph{weak determinant}.
+
+Let \(L^\circ\) be the inverse of the proper square padded by zeros, with outputs on its selected columns.  On degrees zero through \(m\) put
+\[
+ U=1-L^\circ(\mathcal H),\qquad V=\mathcal H U,\qquad
+ P^\circ=M_{1/U}L^\circ M_V.
+\]
+The two heads are one; \(U_m=0\) and \(V_m=\chi_B\) by elimination.  On the graph \(\chi_B=0\) the signals \(U,V\) are supported precisely on the two support labels \((Y,1-X)\) of \(B\), whose occupied positions we call the \emph{input seats} and \emph{output seats}, respectively.  In fact the allowed internal coordinates of both signals are independent: there are \(m-1\) of them and division recovers the \(m-1\) lower letters, as in the coframe coordinate lemma of \cite{Shields2026SkewCoframeRigidity}.
+
+Denote the actual turn by a prime and put \(W^\circ=\mathcal H U U'\).  For \(f\) of positive order, define derivations by \(\partial_f\mathcal H=\mathcal H f\) and \(\delta_j=\partial_{\mathbf e_j}\) for \(j>0\), so that \(\delta_j h_i=h_{i-j}\) and each shift acts on every occurrence of the same letter.  The projection identities of \cite{Shields2026SkewRestorationClock} are
+\begin{equation}\label{eq:motion}
+ (P^\circ)^2=P^\circ,\qquad \partial_f\log U=-P^\circ f,\qquad
+ \partial_fP^\circ=[M_{P^\circ f},P^\circ]+P^\circ M_f(1-P^\circ).
+\end{equation}
+Indeed \(L^\circ M_{\mathcal H}L^\circ=L^\circ\) and \(\partial_f L^\circ=-L^\circ M_{\mathcal H f}L^\circ\).  Differentiating the two unit factors yields the commutator.  Also \(P^\circ 1=P^\circ \mathbf e_m=0\).
+
+Complementary supports give \([z^m]W^\circ=\chi_B\) before evaluation on the graph: every positive input of \(U'\) encounters a test zero of \(V\).  Variations of either input pair to zero against the opposite output.  Hence
+\begin{equation}\label{eq:gradient}
+ W^\circ=\chi_B \mathbf e_m+\sum_{j=1}^m \mathbf e_{m-j}\delta_j\chi_B,\qquad
+ (P^\circ+P^{\circ\prime})\mathbf e_j=\mathbf e_j-\delta_j\log W^\circ\quad(j>0).
+\end{equation}
+Thus the product \(W^\circ\), the \emph{paired sum} \(P^\circ+P^{\circ\prime}\) and their positive variations are common to Schur mates.  Reversal of the two selected lists makes the compensated matrix \(P^\circ M_{1/W^\circ}=M_{1/U}L^\circ M_{1/U'}\) and its turn antidiagonal transposes.
+
+We use the paired cut lemma of \cite{Shields2026SkewRestorationClock}.  A cut in both readings transfers to both mate readings.  More generally, if the paired sum vanishes on upper entries crossing a boundary at every reach (column minus row) below \(d\), and components of span at least \(d\) contribute zero there, no shorter component crosses the boundary.  Indeed a longest such crossing has extreme entry \(1/\chi_C\) for the corresponding component \(C\), by bordered inversion, unchanged by lower unit multipliers.  Opposite contributions at this reach cannot cancel by monicity.  On a common cut square the trace against \(M_{z^i}\) for \(i>0\) gives the log derivative of its weak determinant, and the unit trace gives the selected size.  Thus the paired product of weak determinants and the sum of selected sizes are determined, not necessarily their individual values.
+
+\subsection{Reading the ends}\label{subsec:reading}
+In the two window tests the chart factors are connected, but may be single cells.  When the cut before \(p\) is present, write \(Q\) for the initial \(p\)-by-\(p\) block of \(P^\circ\) and \(T_p(B)\) for its triangle on \(1\le i\le j<p\).
+
+\begin{lemma}\label{lem:windows-test}
+For a chart \(B=A\circ_\omega E\) of pitch \(p\),
+\[
+ T_p(B)=T_p(E),\qquad T_p(B^*)=T_p(E^*).
+\]
+For two Schur-equal charts at this pitch, equality of the triangles in one orientation is equivalent to equality of the literal inners (up to translation, without half-turn) in that orientation.
+\end{lemma}
+\begin{proof}
+The cut is real by \eqref{eq:height}, also in the one-copy word of \(E\).  The first \(p\) sites, and hence both \emph{low gauges} (\(1/U\) and \(1/V\) through degree \(p-1\)), agree with those of the inner.  The image of \(Q\) is the input coordinate space with the origin suppressed, in the gauge \(1/U\); its kernel is the allowed output space in the gauge \(1/V\).  This follows by applying the selected inverse, since \(V=\mathcal H U\).
+
+For \(Q\) and \(1-Q\), adjoining row \(i>0\) to preceding rows on columns \(\ge i\) increases their span exactly at an occupied seat of the respective space (the \emph{flag test}).  At a missing seat undoing its lower gauge expresses the row in the preceding ones.  At a present seat the gauged coordinate vector beginning at \(i\) is fixed and witnesses independence.  Row zero contributes nothing on positive columns to either test.  Restoring \(11\) gives both true first masks.  Equality of the opposite triangles follows by \eqref{eq:gradient}.  The two first windows, reversing, exchanging and complementing the second, determine the inner of span \(p+w<2p\).
+\end{proof}
+
+The next lemma extends the smaller-pitch criterion of \cite{Shields2026SkewRestorationClock} to an equivalence and a rank test.
+
+\begin{lemma}\label{lem:divisor-test}
+Let \(1<g<p,\ g\mid p\).  A chart \(B=A\circ_\omega E\) of pitch \(p\) admits a proper pitch-\(g\) chart on \(B\) if and only if \(E\) does.  Equivalently, in each direction the first \(g\) sites have \(g+1\) occupied labels, and their repetition bounds both labels above throughout the first \(p\) sites.  In that case any proper pitch-\(g\) charts of \(B\) and \(E\) have the same literal inner.
+
+It suffices that in each triangle the positive rows of the first \(g\)-block vanish on columns \(\ge g\), and that in each subsequent block their upper entries repeat within the block and vanish beyond it.
+\end{lemma}
+\begin{proof}
+For the sufficiency test, let \(\pi_b\) project onto the first \(b\) coordinates, \(1\le b\le p\).  The projected image and kernel of \(Q\) span the prefix.  Their intersection is \(\pi_b Q(\ker\pi_b)\): subtract two lifts of a common prefix, or use \(\pi_b Qx=-\pi_b(1-Q)x\) for \(\pi_b x=0\).  Their dimensions count their respective seats by the proof of \Cref{lem:windows-test} and triangularity.  Restoring the missing input at zero gives
+\begin{equation}\label{eq:prefix}
+ H_B(b-1)=1+\operatorname{rank}Q_{[0,b)\times[b,p)}.
+\end{equation}
+At \(b=g\) this gives the required count.  A dependence at \(0<i<g\) on earlier positive rows persists at \(kg+i\) using just the earlier positive rows of that block.  The entry condition ensures this for both \(Q\) and \(1-Q\), and additional predecessors cannot undo dependence.  At phase zero the bound is \(11\).
+
+For any chart, every subsequent period is bounded label by label by the first: the two variable bits start at one.  A \(g\)-chart on either object therefore implies the stated test on the common first windows, by \eqref{eq:height}.  Conversely the \(p\)-word bound, also for the one-copy word, extends the first \(g\)-block bound through the true end since \(g\mid p\).  Turn the reverse bound back.  The two spans are congruent to \(w\) modulo \(g\), and the lower bound now has \(2g-(g+1)=g-1\) labels.  All phases occur, so the bounds are ordered.  At most two labeled residues can vary.  Even the one-copy span is at least \(2g\), and the two-slot proposition applies on both objects.
+
+When such pitch-\(g\) charts exist, their inners \(E_1\) and \(E_2\) both have span \(g+(w\bmod g)<2g\le p\).  In each direction the first \(g\) sites of \(E_1\) agree with those of \(B\), hence with those of \(E\) (since \(g<p\)) and therefore with those of \(E_2\).  As in the proof of \Cref{lem:windows-test}, the two \(g\)-site end windows determine an inner of span below \(2g\), so \(E_1=E_2\) literally.
+\end{proof}
+
+For a pitch-\(p\) chart of span \(N=Mp+w\), partition the closed-word sites \([0,N]\) into the bands
+\[
+ J_i=ip+[0,w]\quad(0\le i\le M),\qquad I_i=ip+[w+1,p-1]\quad(0\le i<M),
+\]
+called heads and private intervals; empty intervals are omitted.  Given a mark, a neutral head uses one of the two internal outer choices \(Y_D(i)=X_D(i)\ (0<i<M)\).
+
+\section{Two supplied charts and two-cell outers}\label{sec:probes}
+
+Now suppose \(F=D\circ_\omega E\) and \(H=C\circ_\eta K\) are given at the same pitch and \(s_F=s_H\).  The common span fixes \(M,w\).  A domino is a row or column of two cells.  By induction on the common area we prove \(s_K=s_E\) and, when \(K\notin\{E,E^*\}\), reduce the existence of a common divisor pitch \(1<g<p\) on \(F,H,E,K\) to the case of two domino outers.  The smallest such pitch then supplies the common inner \(E_0\) of \Cref{thm:divisor}.
+
+If a component of \(D^-\) has span \(l\ge2\), corner transport \cite{Shields2026SkewCornerDescent} on both sides gives matched charts through the respective marked inners, of span \(lp+w\) and common area at most \(n-N\).  The induction hypothesis gives \(s_K=s_E\) and, unless the inners agree up to a half-turn, a smaller divisor pitch common to the matched charts.  By \Cref{lem:divisor-test} this pitch passes from the matched charts to \(E,K\) and from them to \(F,H\).
+
+Otherwise both interiors are discrete, possibly empty.  The number \(b\) of their cells is the common multiplicity of all corner factors of span \(p+w\).  Thus \(|D|=|C|=a=M+b\ge2\).
+
+In the discrete case use the weighted derivations
+\[
+ \mathcal V_k=\sum_{j\ge1}j h_j\partial_{h_{j+k}},\qquad \mathcal B_k=p\mathcal V_k+\lambda\delta_k,
+\]
+where \(\lambda\) is a scalar offset.  Write \(\iota\) for the involution taking complete to elementary symmetric functions.  The following calculation extends the weighted activity argument of \cite{Shields2026SkewMarkedFactor} to include the empty interior.
+
+\begin{lemma}\label{lem:activity}
+For a connected outer of area \(a\ge2\) with discrete interior and Schur function \(Q\), if \(0<\lambda<p\), then
+\[
+ \mathcal B_1^a Q\ne0,\qquad [h_2]\mathcal B_1^{a-2}Q\ne0.
+\]
+\end{lemma}
+\begin{proof}
+Put \(x=\lambda/p\), \(b_y=\mathcal V_1+y\delta_1\) and \(\mathcal E=\sum j(j-1)h_j\partial_{h_j}\).  Since \(b_y h_j=(j-1+y)h_{j-1}\), on a homogeneous polynomial \(S\) of weight \(a\),
+\[
+ b_y^aS=a!S(1^y),\qquad [h_2]b_y^{a-2}S=\frac{(a-2)!}{y(y+1)}(\mathcal E S)(1^y)
+\]
+for \(y\ne0,-1\), where \(h_j(1^y)=(y)_j/j!\) and \((y)_j\) is the rising factorial.  In the second formula one factor stops at \(h_2\), losing its last two weights and gaining the multinomial factor \(j(j-1)\).  By \(b_x\iota=-\iota b_{-x}\) and the sign of the \(h_2\)-coefficient under \(\iota\) in weight two, it suffices to show that \(S=\iota Q\) and \(\mathcal ES\) are nonzero at \(1^{-x}\).
+
+The transpose also has discrete interior.  Let its row lengths be \(r_i\) and its successive overlaps minus one be \(g_i\).  By the discrete profile lemma of \cite{Shields2026SkewMarkedFactor}, \(g_i\in\{0,1\}\) and the Jacobi--Trudi matrix is upper Hessenberg.  Contracting a subset \(A\) of adjacent boundaries in the first-column expansion gives the term
+\[
+ (-1)^{|A|}\prod_{i\in A}h_{g_i}\prod_I h_{r_I-g_I},
+\]
+where \(I\) runs through the resulting blocks, with lengths and internal gaps summed.  All block indices are positive.  At \(1^{-x}\) one has \(h_j=-x m_{j-1}\) for \(j>0\), where \(m_s=(1-x)_s/(s+1)!\) is the moment of order \(s\) of the probability density proportional to \(t^{-x}(1-t)^x\) on \((0,1)\).
+
+Fix the contracted zero gaps \(A_0\), merging their rows; split at the other zero gaps.  Within each run the remaining gaps are one.  Assign a merged row of length \(u\) the weight \(u-1\), positive if it meets a gap one.  A block of total weight \(s\) contributes \(m_s\) after extracting the powers and signs.  With \(r\) rows before merging and \(t_1\) gaps one, the common factor is \((-1)^{r+t_1}x^{r-|A_0|}\); the remaining sign is \((-1)^{\#\text{ cuts within runs}}\).  For \(\mathcal ES\) the extra multiplier is the sum of \(s(s+1)\) over blocks; the gap factors have weight zero for this operator.
+
+In the orthonormal polynomial basis with positive leading coefficients, multiplication by \(t\) is tridiagonal by degree and symmetry.  The off-diagonals are positive by leading coefficients and the diagonal by integration.  Thus \(m_s\) sums weights of walks of length \(s\) from level zero back to zero on the nonnegative levels.  A product of moments imposes returns at the cuts.  Alternation retains walks avoiding all candidate internal returns.  For the weighted sum count twice the pairs of step positions \(i\le j\) in a common block.  For a fixed pair, cuts in \([i,j)\) are forbidden, so alternation retains walks avoiding returns at all other candidate times.  Both sums are nonnegative.  A positive-length run admits a walk with no internal return: a level step for length one, or a rise, level steps and a descent.  A zero-length singleton contributes one unweighted and zero weighted.  Contracting all zero gaps leaves total weight \(a-t_1-1=M-1>0\), with \(M\) the outer span.  There is therefore a strict contribution to both sums with the common sign, even when \(t_1=0\).
+\end{proof}
+
+For a mark on \(E\) put \(A_0=s_W,\ B_0=s_{\overline W},\ C_0=s_{\overline O}\), taking empty factors to be one.  With \(r(D),c(D)\) the row and column counts, the modified algebra map of Olson-Harris \cite[Thm.~5.6.1 and Prop.~5.6.3]{OlsonHarris2024HopfApplications}, in the signed normalization of \cite{Shields2026SkewMarkedFactor}, satisfies
+\begin{align*}
+ \Psi_\omega(h_j)&=A_0^{j-1}s_{\operatorname{Row}_j\circ_\omega E},\qquad j\ge1,\\
+ \Psi_\omega(s_D)&=\mathcal N_\omega(D) s_F,\qquad
+ \mathcal N_\omega(D)=\epsilon_\omega(D) A_0^{|D|-r(D)}B_0^{|D|-c(D)}C_0^{|D|-N_D}.
+\end{align*}
+Here \(\operatorname{Row}_j\) is a row of length \(j\).  The ordinary sign is positive; the mixed sign is \((-1)^{n(D)}\), with \(n(D)\) the sum of the heights of the successive northwest boundary ribbons.  These three local factors involve only letters of indices below \(p\), by the normalization bounds of \cite{Shields2026SkewCornerDescent}.  Call their ambient field \(\mathbb K_{<p}=\mathbb Q(h_1,\ldots,h_{p-1})\).
+
+\begin{lemma}\label{lem:selectors}
+In the discrete case (\(a\ge2\)), we have \(s_K=s_E\), the two marks are either both ordinary or both mixed, and in the mixed case their phase differences \(s-t\) agree.  If \(a>2\), there are Schur-equal proper compositions with domino outers through the two given marked inners, up to whole turns, of common area at most \(n-p\).
+\end{lemma}
+\begin{proof}
+Write \(P=s_F=s_H\).  In HH or the horizontal empty reading take \((\Phi,Q)=(\Psi_\omega,s_D)\); in VV take \((\Psi_\omega\circ\iota,\iota s_D)\).  Turn a mixed chart as a whole to VH and take \((\Psi_\omega,s_D)\) in that reading; a half-turn preserves both the inner function and the phase difference \(s-t\), sending \((s,t)\mapsto(w-t,w-s)\).  Thus \(\Phi(Q)=\mathcal N_\omega(D) P\), \(\Phi(h_1)=s_E\), and \(Q\) is still a connected skew function with discrete interior.  Use the corresponding conventions on the mate.
+
+Choose \(c=1-\mathcal V_p s_E/\delta_p s_E\) for an ordinary source, \(c=0\) for a mixed source.  This is a constant: the ordinary quotient is integral by the composition covariance lemma of \cite{Shields2026SkewMarkedFactor}.  Use the \emph{same} \(\mathcal D_j=\mathcal V_{jp}+c\delta_{jp}\) on both sides for \(j=1,2\).  By the ordinary and mixed covariance formulas there, in each chart's own notation,
+\begin{equation}\label{eq:covariance}
+ \mathcal D_j\Phi=\zeta^j\Phi\mathcal B_j,\qquad
+ (\zeta,\lambda)=\begin{cases}
+ (\delta_p \Phi(h_1),\mathcal V_p \Phi(h_1)/\delta_p \Phi(h_1)+c)&\text{ordinary},\\
+ (\mathcal V_p \Phi(h_1)/(s-t),s-t)&\text{VH}.
+ \end{cases}
+\end{equation}
+The mixed Hall derivative \(\delta_{jp}\Phi\) vanishes.  Each \(\zeta\) is nonzero in \(\mathbb K_{<p}\), and the high operators kill all low factors.  The source has \(0<\lambda<p\): its ordinary offset is one, also at empty overlap, and its mixed offset is the actual phase difference.
+
+Put \(Z=\mathcal D_1^{a-2}P\) (with \(Z=P\) when \(a=2\)).  By \Cref{lem:activity} on the source, \(\mathcal B_1^a Q\ne0\), so the weight-one element \(\mathcal B_1^{a-1}Q\) is a nonzero scalar multiple of \(h_1\), and \(\mathcal D_1 Z\) is a nonzero low multiple of \(s_E\).  By \eqref{eq:covariance} the identical polynomial on the mate is a low multiple of its inner function.  Clear denominators.  Connected irreducibility and generator span \(p+w\ge p\) identify \(s_K=s_E\), with scalar one by the sorted monomial.  No nonvanishing assumption on the initial mate offset was used.
+
+Now \(\delta_p s_E\ne0\) characterizes an ordinary chart (while \(\delta_p s_E=0\) in the mixed case since \(\delta_p\Phi=0\) on \(h_1\)), so both marks have the same ordinary or mixed type.  In the mixed case the positive integer content of \(\mathcal V_p s_E\) is \(s-t\), since \(\zeta\) is a signed product of the three primitive local factors by mixed covariance and Gauss's lemma.  Thus the two mixed phase differences \(s-t\) and the two pairs \((\zeta,\lambda)\) agree with their signs; this extends the discrete-outer inner and mark-type comparison of \cite{Shields2026SkewMarkedFactor} to empty interiors and \(a=2\).  When \(a>2\), write \(Y=\Phi(h_2)\).  The second assertion of \Cref{lem:activity} gives \(Z=uY+v s_E^2\) with \(u,v\in\mathbb K_{<p}\), \(u\ne0\).  Since \(\mathcal B_2 h_2=\lambda\), \(\mathcal B_1 h_2=(p+\lambda)h_1\) and \(\mathcal B_1 h_1=\lambda\),
+\[
+ \begin{pmatrix}\mathcal D_2 Z\\ \mathcal D_1^2 Z\end{pmatrix}
+ =\zeta^2\begin{pmatrix}\lambda&0\\(p+\lambda)\lambda&2\lambda^2\end{pmatrix}
+ \begin{pmatrix}u\\v\end{pmatrix}.
+\]
+This determines \(u,v\) and hence both selectors \(Y=(Z-vs_E^2)/u\) and \(s_E^2-Y\).
+
+In HH these are row and column domino composites with factors \(A_0,B_0\); in VV their assignments interchange.  In VH the factors are \(A_0,-B_0\).  Each selector has just one connected high prime, of span \(2p+w\), so the corresponding actual composites agree in Schur function.  Choose the selector of an adjacent domino of the source outer.  The area formula of \cite{Shields2026SkewMarkedFactor} is
+\[
+ |D\circ_\omega E|=p|D|+|W|r(D)+|\overline W|c(D)+|\overline O|N_D.
+\]
+None of the last three dimensions increases, and \(a>2\).  Thus this source probe saves at least \(p\) cells and the matched probe has the same area by homogeneity.
+\end{proof}
+
+Thus \Cref{lem:selectors} gives \(s_K=s_E\) in the discrete case, including \(a=2\).  For \(a>2\) the induction hypothesis applies to the smaller probes.  They retain both marked inners up to turns, so \Cref{lem:divisor-test} again transfers any smaller divisor pitch to the original parents.  It remains to find such a pitch when both outers are dominoes and \(K\notin\{E,E^*\}\).
+
+\section{Paired derivatives of a two-copy diagram}\label{sec:domino}
+
+For two domino outers we have \(N=2p+w\), and we enlarge the proper square to a neutral strip so that paired derivatives act by cyclic shifts.  Repeating the internal neutral head and private interval yields weak blocks (by the samples of height one), and by \eqref{eq:ports} the actual word restores one allowed seat at the initial end and deletes one at the last head.  Keeping the initial restoration while omitting the last deletion defines the signals \(u,v=\mathcal H u\), normalized at zero.  The padded inverse \(L\), in contrast, uses the neutral lists without the restoration: columns are the first allowed seats and rows the complement of the second allowed seats.  There are two complete periods, cut before \(0,p,2p\), and the last head \(2p+[0,w]\).  Define the neutral projection, product and compensated operator by
+\[
+ P=M_{1/u}L M_v,\qquad W=\mathcal H uu',\qquad
+ C=P M_{1/W}=M_{1/u}L M_{1/u'}.
+\]
+The neutral-strip convention is that of the domino comparison in \cite{Shields2026SkewRestorationClock}.
+
+\begin{lemma}\label{lem:continuation}
+For the parent monic \(\chi\) we have
+\begin{equation}\label{eq:continuation}
+ W=W^\circ-\chi\mathbf e_N+\chi z^p\delta_{p+w}W^\circ\pmod {z^{N+1}}.
+\end{equation}
+The sums \(P+P'\) and \(C+C'\) are common through the \emph{horizon} \(N=2p+w\).  The positive rows of the initial \(p\)-block of \(P\) are those of the actual proper block.
+\end{lemma}
+\begin{proof}
+The true signals have \(U_N=0,V_N=\chi\).  They meet the enlarged mask conditions except possibly at this last output.  In particular both terminal values vanish on the monic graph.  In the free field the exact correction is
+\[
+ u=U-\chi L \mathbf e_N,\qquad v=V-\chi\mathcal H L \mathbf e_N.
+\]
+Indeed the column is supported on the last head's input seats and corrects just the last tested output, or is zero if \(N\) is not tested.  Uniqueness on the weak head proves the formulas even if the deleted seat was not at \(N\).
+
+Now \(L \mathbf e_N=M_uP\mathbf e_N=M_UP\mathbf e_N\), since the product of two corrections starting at \(2p\) vanishes.  Moreover \(P\mathbf e_N=z^p P^\circ \mathbf e_{p+w}\pmod {z^{N+1}}\).  The proper column on the right has no output before \(p\).  Its internal head has the same inverse and low gauges as the last enlarged head; the cut after the internal head excludes later inputs.  The shift discards every subsequent output.  Consequently \eqref{eq:gradient} gives
+\begin{align*}
+ W&=W^\circ\bigl(1-\chi z^p(P^\circ+P^{\circ\prime})\mathbf e_{p+w}\bigr)\\
+  &=W^\circ-\chi \mathbf e_N+\chi z^p\delta_{p+w}W^\circ,
+\end{align*}
+which is \eqref{eq:continuation}.
+
+For a positive log input \(f\), subtract from the variations of \(u,v\) the two signals times the log derivative of the restored amplitude.  The remaining variations satisfy the neutral masks.  Solving gives
+\begin{equation}\label{eq:neutral-motion}
+ \partial_f\log u=-Pf+\text{constant in }z,\qquad
+ \partial_f P=[M_{Pf},P]+PM_f(1-P).
+\end{equation}
+The restored amplitude is nonzero by the initial coframe, including when it is the unit.  On the constant column, \(P1=0\) for an input restoration and \(P1=1\) for an output restoration, by \(Lv=0\) or \(Lv=u\).  Thus the right side of the projection motion vanishes also at \(f=1\).
+
+Differentiating \(W\) gives the common paired sum on positive rows and columns.  Simultaneous translation of both indices by \(p\) preserves neutral entries: the inverse uses only the cut blocks from input to output, and the two triangular Toeplitz multipliers preserve this property.  In particular row zero through column \(w\) is read at row \(p\), and later entries are zero by the head cut.  The sum on the unit column is scalar and read at \((p,p)\).  This proves the two sum assertions.  Reversal of the neutral lists gives \(C'\) by antidiagonal transposition at \(N\).
+
+In the first period the two full actual spaces in gauges \(1/U,1/V\) both contain \(1\), span the period and have dimensions adding to \(p+1\).  The neutral image and kernel are contained in these respective spaces, since the actual initial restoration only adds a seat and the signals agree there.  The decompositions under \(P\) and \(P^\circ\) therefore differ by a scalar.  This proves the positive-row assertion for either label at any phase.
+\end{proof}
+
+For a matrix \(A\) among these compensated matrices or a linear combination let
+\[
+ A_t(i)=A(i-t,i),\qquad 0\le i<p.
+\]
+Here \(t\) is the reach, and the input phase is extended cyclically while keeping \(t\) integral.  Since negative rows against nonnegative columns vanish, \(A_t(i)=0\) for \(0\le i<t\), while every representative with \(t\ge-(p+w+1)\) fits because \(p-1-t\le N\).  Reflection of the list takes \(i\) to \(w+t-i\bmod p\).  One may extend the individual neutral strip by its own repeated blocks in both directions to index entries; equality of paired products beyond \(N\) is not assumed.
+
+Marking mate quantities with tildes, set
+\[
+ Z=C-\widetilde C,\qquad B=C-\widetilde C',\qquad S=(C+C')/2.
+\]
+For \(t\ge-(p+w+1)\) the lists \(Z_t,B_t\) have negative reflection sign, \(S_t\) positive.  At these reaches the four lists are the four choices \(S_t+(\pm Z_t\pm B_t)/2\).  If either difference has no nonzero list of nonnegative reach, the corresponding positive initial triangles agree after right multiplication by \(M_W\): on an upper row this uses only higher reaches and no column beyond the cut.  By \Cref{lem:continuation,lem:windows-test} the inners agree, turning the mate if needed.  Henceforth let \(h,b\) be the greatest nonnegative reaches of \(Z,B\), and \(U_*\) the greatest such reach of any individual matrix.  They are all below \(p\).  Write
+\[
+ F_a=Z_{h-a},\qquad G_c=B_{b-c}\quad(a,c\ge0),\qquad
+ \Theta=F_0,\quad \beta=G_0.
+\]
+Here \(a\) and \(c\) measure the \emph{cost} below the leading reaches \(h\) and \(b\).
+
+\begin{lemma}\label{lem:paired-shifts}
+For inputs \(f,g\) through the physical horizon,
+\begin{equation}\label{eq:mixed}
+ (Zf)(Bg)+(Zg)(Bf)=Z(fBg+gBf)+B(fZg+gZf).
+\end{equation}
+For a pulse index \(i\ge0\) set \(\phi_i=\mathbf e_i/W-\kappa_i\), \(\kappa_i=[z^0](\mathbf e_i/W)\), and \(\lambda_i=[z^0](C\mathbf e_i+C'\mathbf e_i)-\kappa_i\).  Then
+\begin{equation}\label{eq:midpoint}
+\begin{split}
+ (\partial_{\phi_i}+\lambda_i)Z={}&M_{Z\mathbf e_i}S+M_{S\mathbf e_i}Z+ZM_{S\mathbf e_i}\\
+ &-SM_{Z\mathbf e_i}-ZM_{\mathbf e_i}S-SM_{\mathbf e_i}Z.
+\end{split}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The scalar in \eqref{eq:neutral-motion} gives \(\partial_{\phi_i}\log u=-C\mathbf e_i+[z^0](C\mathbf e_i)\) since \(P1\) is scalar.  Between the exterior factors of \(C\), differentiating \(L\) gives \(-CM_{\mathbf e_i}C+\kappa_i C\) by \(LM_{\mathcal H}L=L\).  Hence
+\[
+ (\partial_{\phi_i}+\lambda_i)C=M_{C\mathbf e_i}C+CM_{C'\mathbf e_i}-CM_{\mathbf e_i}C.
+\]
+Both the direction and scalar are common; in particular the pulse at zero uses \(1/W-1\).  Subtract the paired sums of this equation on the two diagrams, apply to a column \(g\), and extend linearly from \(\mathbf e_i\) to \(f\).  The cross terms in the two differences give \eqref{eq:mixed}.  Averaging the differences for \(C-\widetilde C=\widetilde C'-C'\) gives \eqref{eq:midpoint}.
+\end{proof}
+
+In \Cref{lem:paired-shifts} take \(i+j+k\equiv w+h+b-A\pmod p\).  For total cost \(A\ge0\), \eqref{eq:mixed} on inputs \(\mathbf e_i,\mathbf e_j\) at output \(i+j-h-b+A\) gives
+\begin{equation}\label{eq:cyclic}
+ \sum_{a+c=A}\sum_{\mathrm{cyc}} F_a(i)\bigl(G_c(j)+G_c(k)\bigr)=0.
+\end{equation}
+The cyclic sum runs over \(i,j,k\).  For \(Y_t=S_t\) or \(B_t\) let \(\varepsilon=1\) or \(-1\), respectively.  For \(T\in\mathbb Z\), at output \(i+j-h-T\) put \(k\equiv w+h+T-i-j\pmod p\).  The contraction from \eqref{eq:midpoint} for \(S\), or \eqref{eq:mixed} for \(B\), is
+\begin{equation}\label{eq:ordered}
+\begin{split}
+ \sum_{a=0}^{U_*-T}\bigl\{& (F_a(j)-\varepsilon F_a(k))Y_{T+a}(i)
+             +(F_a(i)+F_a(k))Y_{T+a}(j)\\
+ &-\varepsilon(F_a(i)+F_a(j))Y_{T+a}(k)\bigr\}.
+\end{split}
+\end{equation}
+This equals the corresponding entry of the left side of \eqref{eq:midpoint} for \(S\), zero for \(B\).  Indeed reflection sends \(Y_{T+a}(k)\) to \(\varepsilon Y_{T+a}(i+j-h+a)\), the column after the inner multiplication.  Reflecting the other feedback term gives the displayed \(F_a(k)\) coefficients.  Both formulas use actual nonnegative input representatives with the output at most \(N\) and the listed reaches within the horizon.  A negative output gives cut zeros, as does an intermediate column beyond the last cut acting back into the interval.  The pulse index \(i\) and the column \(j\) do not have interchangeable fitting conditions.
+
+\section{The leading shifts}\label{sec:leading}
+
+To extract a divisor \(q\mid p\) with \(1<q<p\) and set the cost horizon for lower-reach propagation, we first separate the leading shifts \(\Theta,\beta\) on \(\mathbb Z/p\mathbb Z\).  They are nonzero lists with
+\begin{equation}\label{eq:leading-zeros}
+ \Theta_i=-\Theta_{w+h-i},\quad \beta_i=-\beta_{w+b-i},\qquad
+ \Theta_{[0,h)}=0,\quad \beta_{[0,b)}=0.
+\end{equation}
+At cost zero, \eqref{eq:cyclic} reads
+\begin{equation}\label{eq:leading}
+ \Theta_i\beta_j+\Theta_j\beta_i
+ =\Theta_{i+j-b}(\beta_i+\beta_j)+\beta_{i+j-h}(\Theta_i+\Theta_j).
+\end{equation}
+All pairs of representatives fit; we avoid a Fourier decomposition and work directly by translations.
+
+\begin{lemma}[Cyclic-group separation]\label{lem:translation}
+Some nontrivial subgroup of translations preserves exactly one of \(\Theta,\beta\).
+\end{lemma}
+\begin{proof}
+\emph{Reduction to disjoint supports.}  Turning the mate interchanges the lists.  First take \(h\ge b\) and put \(r(x)=\Theta_{h+x},\ s(x)=\beta_{b+x}\), negatively reflected about the respective sums \(w-h,w-b\).  For \(h=b\), substitution of \(i=h\) in \eqref{eq:leading} gives \(2\Theta_j\beta_j=0\).
+
+Suppose \(\delta=h-b>0\).  Write \(s_\delta(y)=s(y+\delta)\), \(t=s_\delta(0)\).  Using \(\Theta_b=0\) from \eqref{eq:leading-zeros}, the rows \(b,h\) of \eqref{eq:leading} give
+\[
+ r(y)\ne0\ \Longrightarrow\ s_\delta(y-\delta)=-s_\delta(y),
+ \qquad r(y)(t-s_\delta(y))=r(y+\delta)(t+s_\delta(y)).
+\]
+If \(r(y)\ne0\) and \(s_\delta(y)\ne t\), then \(t+s_\delta(y)\ne0\), \(r(y+\delta)\ne0\) and \(s_\delta(y+\delta)=-s_\delta(y)\ne t\).  Iteration contradicts the zero interval \([-h,-1]\) of \(r\), which meets every \(\delta\)-cycle.  Hence
+\begin{equation}\label{eq:overlap}
+ r(y)\ne0\quad\Longrightarrow\quad s(y)=-t,\quad s(y+\delta)=t.
+\end{equation}
+If \(t\ne0\), fix \(x\) with \(r(x)\ne0\).  For \(s(z)\ne t\) we have \(r(z-\delta)=0\), and the inputs \(h+x,b+z\) give \(r(x)(s(z)-s(x+z))=(t+s(z))r(x+z)\).  Translation by \(x\) therefore preserves the level set \(s=-t\) by finiteness, and by reflection also \(s=t\).  Elsewhere \(r(x+z)=0\) by \eqref{eq:overlap}, giving invariance everywhere.  The subgroup generated by the support of \(r\) is nontrivial since negative reflection gives at least two active points.  It preserves \(s\) but not \(r\), which takes opposite nonzero values in that subgroup.
+
+In the remaining cases the supports \(R,D\) of \(r,s\) are disjoint.  For \(x\in R,y\in D\) we have \(\beta_{h+x}=\Theta_{b+y}=0\), by \eqref{eq:overlap} if the reaches differ.  Equation \eqref{eq:leading} becomes the exclusive rule
+\begin{equation}\label{eq:add}
+ x+y\in R,\quad r(x+y)=r(x)\qquad\text{or}\qquad
+ x+y\in D,\quad s(x+y)=s(y).
+\end{equation}
+
+\emph{Sign classes and symmetric sets.}  We prove that two such supports cannot both generate the ambient cyclic group.  Call the supports red and blue, and distinguish the two signs of every nonzero pair of values \(a,-a\) arbitrarily.  Each reflection exchanges the two sign classes of its color.
+
+Assume both supports generate.  Each of the four sign classes then generates.  Indeed if \(J=\langle R_-\rangle\) is proper, reflection puts \(R_+\) in one coset \(a+J\), \(a\in R_+\), generating the quotient.  For \(y\in D\setminus J\) and \(x\in R_-\subset J\), the red alternative in \eqref{eq:add} would give \(x+y\in R_-\subset J\) by sign preservation, impossible; repeated addition of negative red steps therefore puts \(y+J\) in \(D\).  Likewise, for any blue coset \(y+J\ne J\), adding \(a\in R_+\) cannot land in \(R_+\subset a+J\) and so puts \(a+y+J\) in \(D\).  Iterating along the cycle of cosets generated by \(a+J\) reaches \(J\), giving \(J\subset D\), impossible.  Interchange signs and colors for the other classes.
+
+No opposite mixed steps are possible.  If \(x\in R,-x\in D\), zero has, say, the red sign of \(x\), interchanging the colors if needed.  For any red \(z\) of opposite sign, \(z-x\) is colored by \eqref{eq:add}; if blue, addition of \(x\) could not give \(z\).  Thus \(-x\) preserves this red class, and by reflection the other, contradicting \(0-x\in D\).  For any red and blue sign classes \(P,Q\), send \((x,y)\in P\times Q\) to \((x+y,y)\) or \((x,x+y)\) by \eqref{eq:add}.  The possible predecessors \((x-y,y),(x,y-x)\) cannot both qualify.  This finite injection is onto, so
+\begin{equation}\label{eq:subtract}
+ x-y\in P\quad\text{or}\quad y-x\in Q.
+\end{equation}
+
+Let \(U_\sigma=(R_\sigma\cup -R_\sigma)\setminus\{0\}\) and define \(V_\tau\) similarly for blue; put \(U=U_+\cup U_-\), \(V=V_+\cup V_-\).  These two symmetric sets are disjoint.  By \eqref{eq:add} and \eqref{eq:subtract}, \(U_\sigma+V_\tau\subset U_\sigma\cup V_\tau\).  Moreover, if \(u,u+v\in U\) and \(v\in V\), the memberships of \(u,-u\) in each original red sign class are the same as those of \(u+v,-u-v\), respectively.  For a blue step use \eqref{eq:add}, for its negative use \eqref{eq:subtract}, and apply the reverse step for the converse.  The same holds for blue.
+
+We use a graph observation.  If symmetric disjoint subsets \(X,Y\) of the nonzero elements both generate and \(X+Y\subset X\cup Y\), their complement is contained in a proper subgroup \(J\), and each coset outside \(J\) is entirely in one of \(X,Y\).  Color the complete graph on group elements by differences in \(X,Y\) or neither.  No triangle has three colors.  In any such graph on at least two vertices one color graph is disconnected.  Induct from two vertices: if all were connected, delete a vertex \(v\).  Some color, say gray, now has several components.  Between two gray components all edges have one nongray color, by following gray paths at either end.  The vertex \(v\) has a gray neighbor in each component.  A red neighbor forces red between its component and every other one, by testing against those gray neighbors.  A blue neighbor similarly forces blue, an impossibility even when the two neighbors lie in the same component.  In the difference coloring only the third color can be disconnected.  Its components are cosets of the subgroup generated by its steps, proving the observation.
+
+Both \(U_o=U_+\cap U_-\) and \(V_o=V_+\cap V_-\) still generate.  For the first assertion apply the observation to \((U_+,V)\) and \((U_-,V)\), obtaining \(J_+,J_-\).  Their sum \(J\) is proper.  Otherwise they are incomparable, and for any \(a\in J_+\setminus J_-\) and \(b\in J_-\setminus J_+\) the sum \(a+b\) lies in both \(a+J_-\) and \(b+J_+\), so membership in \(V\) agrees across \(a\), \(a+b\), and \(b\).  Since \(J_++J_-\) is the whole group, every element outside \(J_+\cup J_-\) has such a decomposition, making membership in \(V\) constant outside \(J_+\cap J_-\).  This contradicts generation by both colors.  Outside \(J\), membership in \(V\) is constant on \(J\)-cosets by successive shifts, and its complement there belongs to both red sets.  These red cosets generate the quotient since \(U_+\) generates, and differences in one whole coset give \(J\).  This proves the assertion for \(U_o\); interchange colors for \(V_o\).
+
+\emph{Quotient contradiction.}  On \(U_o\) the actual red signs at \(u,-u\) are opposite.  They are preserved between red ends separated by a blue step.  The membership property also gives \(U_o+V_o\subset U_o\cup V_o\).  Apply the observation to this pair and pass to its cyclic quotient of order \(n_0>1\).  Every nonzero residue has a color on all its lifts and both colors generate.  We have not assumed that signs descend.
+
+Take a generator as residue 1, red after interchanging colors.  Let \(m\ge2\) be the first positive blue residue, so \(m\le n_0/2\).  For \(1\le j<m\) arbitrary lifts of \(j,j-m\) have blue difference and hence the same red sign.  Those cosets thus have well-defined signs \(\rho_j\) with \(\rho_{m-j}=-\rho_j\), excluding even \(m\).  Let \(k>m\) be the first blue residue not divisible by \(m\).  One exists by symmetry using \(n_0-m\) if \(m\nmid n_0\), and by blue generation otherwise.  All positive nonmultiples of \(m\) below \(k\) have the sign of their nonzero residue modulo \(m\), by steps of \(m\) between red ends.  Put \(i=k\bmod m\).  Comparing \(j,j-k\) for \(1\le j<m,\ j\ne i\) gives
+\[
+ \rho_j=-\rho_{(k-j)\bmod m}=\rho_{(j-i)\bmod m}.
+\]
+Thus the nonzero elements on the cycle generated by \(i\) modulo \(m\) all have the same sign, including \(i,-i\).  This contradiction excludes generation by both supports.
+
+\emph{Subgroup induction.}  Finally the two generated subgroups are comparable: if \(x\in R\setminus\langle D\rangle\), then \(x+D\subset R\) by \eqref{eq:add}, so \(D\subset\langle R\rangle\).  They cannot coincide, by the preceding argument in the common subgroup, which contains both reflection sums.  Say \(J=\langle R\rangle\subsetneq\langle D\rangle\).  Off \(J\), \(r\) vanishes and \(s\) is constant on each coset by \eqref{eq:add}.  If \(s|_J=0\), then \(J\) preserves just \(s\).  Otherwise the reflection sum of \(s\) belongs to \(J\), since reflection from an outside coset would make \(s|_J\) constant despite its zeros on \(R\).  Restrict to \(J\) and induct on group order.  The subgroup preserving just one restriction acts the same way globally by constancy off \(J\).
+\end{proof}
+
+\begin{lemma}\label{lem:leading}
+After turning the mate if necessary, \(\beta\) has least period \(q\mid p\), \(1<q<p\), and \(\Theta\) is not \(q\)-periodic.  We have \(w\equiv h\pmod q\) and
+\begin{equation}\label{eq:exceptional}
+ \Theta_{h+n}=\alpha(n\bmod q)+\theta_n,
+ \qquad \operatorname{supp}\theta\subset q\mathbb Z/p\mathbb Z,
+ \quad \sum_{n\bmod p}\theta_n=0,\quad \alpha*_q\beta=0,
+\end{equation}
+where \(*_m\) denotes convolution modulo \(m\), \(\alpha\) is odd and \(\theta\ne0\).
+\end{lemma}
+\begin{proof}
+Choose the orientation by \Cref{lem:translation}.  Since \(\beta\) is nonzero and negatively reflected it is nonconstant.  In \eqref{eq:cyclic} at cost zero shift \((i,j,k)\) to \((i+q,j,k-q)\) and subtract.  This gives
+\[
+ (\Theta_{i+q}-\Theta_i)(\beta_j+\beta_k)
+ +(\Theta_{k-q}-\Theta_k)(\beta_i+\beta_j)=0.
+\]
+Sum over the lifts of \(k\) modulo \(q\) at fixed \(i\), adjusting \(j\).  If the first difference is nonzero, \(\beta_j+\beta_k=\beta_j-\beta_{j+i-h}=0\) for every \(j\).  Thus variation is confined to \(i\equiv h\pmod q\), and reflection sends this class to \(w\), proving the congruence.  Take \(\alpha\) to be the means of \(\Theta_{h+n}\) on the \(q\)-classes.  It is odd, so the exceptional mean is zero.  Summing the cyclic equation at fixed \(i+j\) gives \(2(\Theta*_p\beta)(i+j)=0\); the other terms have zero-sum factors.  Taking means proves \eqref{eq:exceptional}.
+\end{proof}
+
+Using representatives \(0,\ldots,p-1\) with reduction denoted by \([\ ]_p\), let \(x\) be the least positive index with \(\theta_x\ne0\) (which exists since \(\theta\) has sum zero), and put
+\begin{equation}\label{eq:bounds}
+\begin{gathered}
+ d=\gcd(p,\{n>0:\theta_n\ne0\}),\quad d_0=\gcd(p,x),\quad \ell=h+x,\\
+ I_*=\max(2q-1,\ell),\qquad L=p+w+1+h+b-I_*.
+\end{gathered}
+\end{equation}
+Then \(q\mid d\mid d_0\mid p\), \(d<p\), \(d_0\le x\), and \(d\mid w-h\) by reflection of an active point.  The end zeros imply \(\ell<p\) and \(b\le q-2\), since a zero-sum nonzero period of \(\beta\) has at least two nonzero terms.  The actual cut between head and private interval excludes \(x\le w<h+x\).  Thus either \(\ell\le w\), or \(x>w\) and the reflected positive index \(x'=p+w-h-x\) is active and at least \(x+d\) by minimality and negative reflection.
+
+If \(I_*=\ell\), then \(L=p+w+1+b-x\ge\ell+d+1\), using \(p-x\ge d\) in the head case and \(x'-x\ge d\) otherwise.  If \(I_*>\ell\), then \(x=d=q,\ h<q-1\), and \(L=p+w+2+h+b-2q\ge\ell\) for \(p\ge3q\).  For \(p=2q\) the private alternative is impossible and \(w=q+h\), giving the same bound.  In all cases \(L>w\).  Since \(I_*\ge h,b\), all reaches \(h-A,b-A\) through cost \(A=L\) fit the horizon.  Moreover \eqref{eq:cyclic} is available for \(0\le i\le I_*\) and every second representative, since \(I_*+p-1-h-b+L=N\).
+
+\section{Separation and propagation of shifts}\label{sec:propagation}
+
+A paired identity can distinguish the individual shifts in a sum even when it does not give either order separately.  Write \(\Delta_s V(y)=V(y)-V(y+s)\) on a finite cyclic group \(G\).
+
+\begin{lemma}[Last-partner elimination]\label{lem:last-partner}
+Consider the ordered tensor
+\[
+ E(x,y)=\sum_{\nu\le t}r_\nu(x)\Delta_{\sigma_\nu(x)}V_\nu(y)
+\]
+with finitely many ordered indices.  Whenever \(r_\nu(x)\ne0\), suppose its shift preserves every \(V_\eta\) with \(\eta<\nu\).  If a fixed row is constant, each of its summands vanishes (\emph{fixed-row elimination}).
+
+For the symmetric test suppose \(\sigma_\nu(x)=x-a_\nu\).  Let \(H\le G\) contain the active last shifts and preserve every earlier list.  Suppose \(E(x,y)+E(y,x)\) is constant in \(y\in G\) for each \(x\in I\), where \(a_t\in I\), \(I+H=G\).  Put
+\[
+ K=\langle x-a_t:x\in I,\ r_t(x)\ne0\rangle.
+\]
+Suppose also that either all rows with \(r_t(x)\ne0\) lie in \(I\) or \(I+K=G\).
+Then every summand vanishes on \(G^2\).
+\end{lemma}
+\begin{proof}
+Every ordered row has sum zero.  In a constant row the last nonzero coefficient multiplies a difference invariant under its own shift, because the earlier terms are invariant.  Its sum around each cycle vanishes, so the difference is zero; repeating eliminates every summand.
+
+For the symmetric assertion the row constants coincide at intersections.  Translate both indices by the last anchor, translating the lists too.  We have
+\[
+ E(x,y)=r_t(x)\Delta_x V_t(y)+F(x,y),\qquad \operatorname{supp}r_t\subset H,
+\]
+where the rows of \(F\) are \(H\)-invariant of sum zero.  For \(m\in H\cap I,\ y\notin H\), subtract the row at zero.  The reverse leading coefficient vanishes and the reverse remainder has equal entries at \(0,m\), so
+\begin{equation}\label{eq:outside}
+ r_t(m)\Delta_m V_t(y)=F(0,y)-F(m,y).
+\end{equation}
+The right side is constant on the \(m\)-cycle and the left sums to zero.  This gives \(K\)-invariance of \(V_t\) off \(H\).  For \(m\in H\setminus I\), \eqref{eq:outside} holds at \(y\in I\setminus H\) by the opposite order.  If \(r_t(m)=0\), the \(H\)-representatives suffice to extend it.  Otherwise the \(K\)-representatives do, and the same cycle sum applies.  Hence the last product vanishes off \(H\), and for \(m\in H\) the rows \(F(m,\cdot),F(0,\cdot)\) agree there.  Since both rows sum to zero over \(G\), their sums over \(H\) agree as well; \(H\)-invariance makes each row constant on \(H\), so they agree on \(H\) too.
+
+On \(H^2\) the symmetric remainder is now its constant at the origin.  Row zero gives \(V_t(y)=V_t(0)\) at every active point.  Any different level set in \(H\) consists of inactive points, so testing each measured active row there shows that its translation preserves the set.  Thus the set is a union of \(K\)-cosets.  For an unmeasured active row \(m\in H\setminus I\), test the reverse order at a measured representative \(y\in I\) of each such coset; this gives \(y+m\) in the set, and hence the entire coset \((y+K)+m=(y+m)+K\), so translation by \(m\) preserves the set.  Every active shift consequently preserves all levels in \(H\), including the complement of the exceptional levels.  The last product vanishes everywhere.
+
+Only now complete \(S_F=F+F^{\mathsf t}\).  Take \(x',y'\in I\) in the respective \(H\)-cosets of \(x,y\).  Invariance gives
+\[
+ S_F(x,y)=S_F(x',y)+S_F(x,y')-S_F(x',y').
+\]
+Each term on the right is known, so the full symmetric sum is constant, hence zero by summation.  Repeat on the shorter family with \(I=G\), taking the subgroup generated by its active last shifts.  This is allowed by the preservation hypothesis.
+\end{proof}
+
+To trigger the end-window test of \Cref{lem:divisor-test}, all four individual matrices must have period \(g\) off \(g\mathbb Z\) at nonnegative reaches for some divisor \(q\mid g\mid d\).  When \(g=d\), period \(d\) on rows off \(g\mathbb Z\) at nonnegative reaches already suffices; when \(g<d\), the missed rows in \(g\mathbb Z\setminus d\mathbb Z\) require descending to reach \(1-d\) so that \Cref{sec:starts} can promote \(g\) inside \(d\) or close at \(g\).  Fix \(q\mid g\mid d\) and put
+\[
+ G=g\mathbb Z/p\mathbb Z,\qquad H=d\mathbb Z/p\mathbb Z,
+ \qquad H_0=\langle x\rangle=d_0\mathbb Z/p\mathbb Z.
+\]
+An input is on the grid if it is congruent to \(h\) (equivalently \(w\)) modulo \(g\), and an output if it is congruent to zero.  A list at reach \(t\) has two private ends at \(j\) if \(j\not\equiv h,t\pmod g\), and simultaneous grid ends if \(j\equiv h\equiv t\pmod g\).  Call a list regular at \(g\) if it has period \(g\) except at simultaneous grid ends.  Decompose \(F_u=\bar F_u+R_u\), where the bar denotes the mean on each \(g\)-class and \(R_u\) denotes the residual list throughout this section.  For regular \(F_u\), \(R_u\) is supported on grid inputs and vanishes unless \(g\mid u\), so \(R_0(h+n)=\theta_n\) since \(\theta\) has sum zero on that grid; write \(a(n)=\alpha(n\bmod q)\) on the \(g\)-cycle.
+
+In each of the following two families descend in the reach \(T\).  Let \(D_1\) be the top partner reach and \(Y_t\) the partner lists of sign \(\varepsilon\).  Put \(k=[w+h+T-i-j]_p\).
+\begin{enumerate}
+\item In \eqref{eq:cyclic} take \(g=q\), \(A=1,\ldots,L\), \(T=b-A\), \(D_1=b-1\), \(Y_t=B_t\), \(\varepsilon=-1\).  Separate the fresh term \(X=F_A\) paired with \(\beta\).  Use pulses \(0\le i\le I_*\).
+\item In \eqref{eq:ordered} assume regularity of \(F_u\) at \(g\) through \(L\).  Take \(D_1=U_*\), \(Y_t=S_t\) or \(B_t\), and \(X=0\).  Use
+\begin{equation}\label{eq:fit}
+ 1-d\le T\le U_*,\quad L+T\ge\max(U_*,\ell),\qquad
+ i\in\bigl(h+[0,d_0-1]\bigr)\cup\{h+x\}.
+\end{equation}
+\end{enumerate}
+Every second input \(0\le j<p\) is available.  In the second family the output \(i+j-h-T\) is at most \(p-1+L-h\le N\) and \(u\le U_*-T\le L\); the first family fits by \eqref{eq:bounds}.  In either case the expression is
+\begin{equation}\label{eq:common}
+\begin{split}
+ &\sum_{\mathrm{cyc}}X(i)(\beta_j+\beta_k)\\
+ &\quad+\sum_{u=0}^{D_1-T}\bigl\{(F_u(j)-\varepsilon F_u(k))Y_{T+u}(i)
+ +(F_u(i)+F_u(k))Y_{T+u}(j)\\
+ &\hspace{48mm}-\varepsilon(F_u(i)+F_u(j))Y_{T+u}(k)\bigr\}.
+\end{split}
+\end{equation}
+For fixed pulse \(i\) this is constant as \(j\) varies over its lifts modulo \(g\), provided \(j,k\) are not both on the grid.  In fact it is zero except for \(S\), when the differentiated entry has cost \(i-T\), negative and absent or at most \(L\).  Its simultaneous grid ends are exactly the excluded case, and differentiation preserves the other rational identities.  For the first family we also use the absolute zero in \eqref{eq:cyclic}.
+
+We prove successively that \(Y_T\) has period \(d\) outside simultaneous grid ends and that each nonzero \(R_u(h+m)\) preserves \(Y_{T+u}\) there by the shift \(m+u\).  In the first family we also prove regularity of \(F_A\) and \(\bar F_A*_q\beta=0\) at each step.  Thus the regularity assumed for the second family is obtained first at \(q\).  At the start use \Cref{lem:leading}; at each step assume only the preceding assertions for higher reaches in that family.  This two-family descent follows the structure of the regularity and joint-transfer arguments in \cite{Shields2026SkewRestorationClock}, replacing their Fourier separation and range bounds by \Cref{lem:last-partner}, the \(H_0\)-orbit closure in \Cref{lem:private}, and real dot-product definiteness in \Cref{lem:propagation}.
+
+\begin{lemma}\label{lem:private}
+For a private first argument \(j\) the combination
+\begin{equation}\label{eq:means}
+ K(j;i,k)=X(j)(\beta_i+\beta_k)+
+ \sum_{u=0}^{D_1-T}Y_{T+u}(j)(\bar F_u(i)+\bar F_u(k))
+\end{equation}
+is independent of its lift at fixed residues, with the other two residues subject to the prescribed sum.
+\end{lemma}
+\begin{proof}
+It is symmetric in the last two residues and sums to zero over one of them, the other being determined.  The coefficient of \(Y_{T+u}(j)\) vanishes if \(j\equiv T+u\pmod g\), by negative reflection of \(\bar F_u\) about the sum \(w+h-u\).
+
+On three private inputs the nonpulse terms of \eqref{eq:common} are \(K(j;i,k)\) and \(-\varepsilon K(k;i,j)\); the pulse term is fixed at fixed pulse and partner residues.  Change between two available pulses \(i,i'\) in the same residue, replacing \(j\) by \([j+i-i']_p\) and keeping \(k\) fixed.  The last term cancels.  The increment of \(K\) under this shift is constant in the lift of \(j\), so is zero by summation.  For the first family two representatives in each residue occur among the first \(2q\) inputs.  Their difference generates \(G\).
+
+For the second family we first need invariance under \(x\).  Put \(z=j-h\bmod g\) and \(\tau=T-h\bmod g\).  Recall that \(\theta_x\ne0\).  Take pulse index \(i=h+n\) with \(0\le n<g\) or \(n=x\).  For \(z\ne0\), \(n+z-\tau\ne0\bmod g\), the partners \(j,k\) are private.  Compare \(j,j+x\), changing \(k\) by \(-x\).  The higher partner differences vanish by their period \(d\mid x\) at private inputs.  The pulse coefficient is unchanged; reflection of the last partner gives
+\begin{equation}\label{eq:step}
+ \bigl(F_0(h+n)-a(n+z-\tau)\bigr)\Delta_x Y_T(j)
+ =\bigl(F_0(h+n)+a(z)\bigr)\Delta_x Y_T(j+n).
+\end{equation}
+
+Suppose \(\Delta_x Y_T(j)\ne0\) on a class with two private ends.  Put \(v=z-\tau\ne0\).  At \(n=0\) we get \(a(v)=-a(z)\); at \(n=x\) both coefficients are \(\theta_x-a(v)\).  Unless this vanishes, the differences are constant on the cycle and hence zero.  Thus \(a(v)=\theta_x,\ a(z)=-\theta_x\).  If \(a(\tau)=\theta_x\), take \(n=[\tau]_g\).  The right coefficient is zero even when the shifted input is gridded, and the left is \(2\theta_x\), impossible.
+
+For each \(s\) with \(a(s)=-\theta_x\) take \(n=[s-v]_g\ne0\).  The shifted output \(s\) and input \(s+\tau\) are private, the latter since \(a(-\tau)\ne-\theta_x\).  The shifted difference must vanish by the necessary condition just obtained on its output.  Thus \eqref{eq:step} gives \(a(n)=-\theta_x\).  This level set is closed under subtraction of \(v\) and contains \(-v\); it would contain zero, contrary to oddness.
+
+This proves \(H_0\)-invariance for the leading term of \eqref{eq:means} at private inputs, since its coefficient vanishes at a grid output.  Higher terms already have it.  The available private pulses in \(h+[0,d_0-1]\) represent all \(H_0\)-cosets of their residue; their differences together with \(H_0\) generate \(G\).  The first comparison now proves lift independence on three private residues.  Finally a lift difference of \(K\) sums to zero over a partner residue.  The omitted residues \(i\equiv h\) or \(k\equiv h\) give equal differences by symmetry, or coincide.  Thus the omissions also vanish, including when they exhaust the residues.
+\end{proof}
+
+\begin{lemma}\label{lem:fitted}
+At the current reach, \(K\) is lift-independent also for a gridded first argument.  Each fitted residual times its partner difference vanishes separately outside simultaneous grid ends.  In particular \(Y_T\) has period \(d\) there.
+\end{lemma}
+\begin{proof}
+First take \(i=[h+m]_p\) on the grid, \(j,k\) private.  The part of \eqref{eq:common} beyond the mean terms is
+\begin{equation}\label{eq:two-private}
+ E(m,j)=\sum_{u=0}^{D_1-T}R_u(h+m)\Delta_{m+u}Y_{T+u}(j).
+\end{equation}
+Indeed \(w+T+u-k\equiv i+j-h+u\).  The same expression occurs if \(j\) is the pulse and \(i\) the column, since the nonpulse grid argument then has the sum coefficient of \eqref{eq:means}.  Only \(g\mid u\) contributes, and \(j\) has two private ends at each such reach.
+
+Both tests in this proof eliminate in the following order.  Let \(D'\le D_1\) be greatest in the residue of \(T\) modulo \(g\).  Use partner degree \(\nu=D'-(T+u)\) and total \(u+\nu=D'-T\).  On the fiber represented by \(j_0\) the partner is \(V_\nu(y)=Y_{D'-\nu}(j_0+y)\), \(y\in G\).  At this total the shift is \(m+u\).  If the coefficient \(R_u(h+m)\ne0\), this same coefficient preserved every earlier partner of degree \(\eta<\nu\), since the corresponding reach \(D'-(u+\eta)>T\) was already treated on this class.  Thus \Cref{lem:last-partner} applies without requiring every shift to preserve every earlier list independently of its coefficient.
+
+For an available grid pulse the other terms are lift-independent by \Cref{lem:private}.  Equation \eqref{eq:two-private} is constant in the lift of \(j\) and has zero sum there.  Fixed-row elimination separates its terms.  In particular \(m=x\) gives period \(d_0\) on the current two-private class.
+
+For arbitrary \(i\) use instead a private pulse \(j=h+z'\), \(0\le z'<d_0\), in that class.  Replace the column \(i\) by \(h\), changing \(k\) to \(k_0\).  The pulse mean is unchanged and the other private combination has just been settled, so
+\[
+ K(i;j,k)-K(h;j,k_0)+E(m,j)-E(0,j)=0.
+\]
+The last term is zero.  The first difference is constant on the representatives, while \(E(m,j)\) has period \(d_0\) and sums to zero over them.  Thus both vanish.  Fixed-row elimination on the full fiber now gives separate vanishing for every grid input, and the leading support generates \(H\), giving period \(d\).  The same equal-omission argument as before proves lift independence of \(K\) at a gridded first argument for all partner residues.
+
+If \(T\equiv h\pmod g\), only simultaneous ends remain.  Otherwise take \(i=h+m\), \(j=[h+n]_p\) for \(n\in G\) and \(m\in I=([0,d_0-1]\cap g\mathbb Z)\cup\{x\}\).  The third input is private.  The remaining term is \(E_G(m,n)+E_G(n,m)\), where
+\begin{equation}\label{eq:one-ended}
+ E_G(m,n)=\sum_{u=0}^{D_1-T} R_u(h+m)\Delta_{m+u}Y_{T+u}(h+n).
+\end{equation}
+Both signs give \eqref{eq:one-ended} and its transpose by reflection in \eqref{eq:common}.  Their sum is constant in \(n\) at each measured row by the lift independence just proved.  The last partner in the degree order has \(u=0\), anchor zero and coefficient \(\theta_m\).  Earlier partners are \(H\)-invariant on this one-ended class by descent.  The measured active shifts generate a subgroup containing \(H_0\) and \(I\) meets all its cosets.  The symmetric assertion of \Cref{lem:last-partner} therefore separates all products.  Reflection gives the other one-ended class, reversing each shift.  When \(x=d_0=g\) only the two grid pulses \(h,h+g\) were used.  In particular for a grid of order three the pair \(([h+2g]_p,[h+2g]_p)\) is not assumed measured.
+\end{proof}
+
+\begin{lemma}\label{lem:propagation}
+The direct lists \(F_u\) are regular at \(q\) through cost \(L\).  At any \(q\mid g\mid d\) where they are regular through this cost, all four individual matrices have period \(d\) (under simultaneous translation of row and column) on rows not divisible by \(g\), for reaches at least zero if \(d=q\), and at least \(1-d\) if \(d>q\).
+\end{lemma}
+\begin{proof}
+First finish the signed induction.  Assume \(\bar F_u*_q\beta=0\) for \(u<A\), as at cost zero by \eqref{eq:exceptional}.  At fixed \(j\) a lift difference in \eqref{eq:means}, as a function of \(i\bmod q\), has fresh term a scalar times \(\beta_i+\beta_k=\beta_i-\beta_{i+j-h+A}\).  This belongs to the span of translates of \(\beta\).  The other brackets are differences of translates of \(\bar F_u\) and lie in the kernel of convolution by \(\beta\).  The two spaces intersect trivially: the transpose convolution is a signed translate of the original by negative reflection, and the ordinary dot product is definite over the formally real field.  Lift independence forces \(F_A\) constant on the lifts of \(j\) unless \(j\equiv h-A\pmod q\), by least period.  Reflection takes that class to \(w\), so variation requires simultaneous ends.  This proves regularity.
+
+For triples with at most one grid input, the three signed combinations are lift-independent and the extra term \eqref{eq:two-private} is zero.  Thus \eqref{eq:cyclic} holds on all their lifts by one available pulse per residue.  Average over two lifts with the third determined: every pair is uniform.  This gives the residue equation for the means.  The remaining triples with at least two grid entries are permutations of just one triple.  The total over the residue plane is zero by the zero sums, since each pair parametrizes it.  Symmetry gives zero on that last permutation class too.  Summing at fixed pair sum gives
+\[
+ \sum_{u+v=A}\bar F_u*_q\bar G_v=0.
+\]
+The fresh convolution lies in the translate span and all preceding ones in the kernel.  Thus \(\bar F_A*_q\beta=0\), closing the induction.  The omitted last partner \(\beta\) is already preserved by the new effective shifts since they are multiples of \(q\).
+
+For the second family \eqref{eq:fit} holds at \(T=U_*\), \(g=q\) even before estimating \(U_*\).  If \(U_*>\max(w,\ell)\), any nonsimultaneous greatest entry would repeat by \(d\le x<U_*\) into a missing-end zero.  All four lists agree here since \(U_*>h,b\).  A nonzero extreme is therefore simultaneous and comes from a whole private component \([c,c+U_*]\), \(w<c,\ c+U_*<p\): a larger containing component would give a longer nonzero extreme.  The reflected opening is \(c'=p+w-c-U_*\).
+
+If \(x>w\) and \(c<x\), use the additional physical pulse \(i=h+x-c\) and column \(j=c+U_*\) in \eqref{eq:ordered} for \(S\) at \(T=U_*\).  The output is \(x\), the reflected index \(k=[w-x]_p\).  The differentiated cost \(i-U_*\) is negative, and only \(u=0\) occurs.  Since \(c\equiv0\pmod q\),
+\[
+ F_0(i)=\theta_{x-c}=0,\quad S_{U_*}(i)=0,\quad
+ F_0(k)=-\theta_x\ne0,\quad S_{U_*}(k)=0.
+\]
+For the last zero, reflecting to row \(x\) shows that a nonzero entry would either cross the cut or create a second greatest component in the same reading overlapping the first (since \(0<x-c<U_*\)), so \eqref{eq:ordered} contradicts \(S_{U_*}(j)\ne0\).  The same argument at \(c'\) gives \(c'\ge x\) as well, while for \(x\le w\) both openings already exceed \(x\); hence \(U_*\le p+w-2x\) in the large-extreme case.
+
+Together with the case \(U_*\le\max(w,\ell)\), the bounds after \eqref{eq:bounds} give \(L\ge U_*\) and, for \(d>q\), \(L\ge U_*+d-1\) and \(L\ge\ell+d+1\).  Indeed then \(x\ge d\ge2q\) and \(L=p+w+1+b-x\).  Consequently \eqref{eq:fit} covers the claimed range.  Descend in the second family for both \(S\) and \(B\) using \Cref{lem:private,lem:fitted}.  This works also at a larger grid satisfying the stated regularity hypothesis.  The direct list at each required reach \(T\le h\) is regular since \(h-T\le U_*-T\le L\).  Combining \(S+(\pm Z\pm B)/2\) gives the conclusion on private output rows.
+\end{proof}
+
+\section{The possible starts of a copy and the common divisor}\label{sec:starts}
+
+To upgrade the finite-range periodicity of \Cref{lem:propagation} to all reaches and promote the grid divisor \(g\) inside \(d\), we track periods on rows off \(g\mathbb Z\) through solutions on a repeated union of masks.  Write \(v\) for signed depth, the negative of reach.  A matrix period again means invariance under simultaneous translation of row and column on the indicated rows.  Right multiplication by \(M_W\) or its inverse preserves the period assertions of \Cref{lem:propagation}: every summand on a given row uses the same or a higher reach, with a coefficient depending only on the column difference.  Indeed, at reach \(t\) the multiplier is needed only through \(p-1-t\), at most \(N\) for \(t\ge-(p+w+1)\).  Thus the same right multiplier serves all readings at the measured depths.  For a period proved at every signed depth one may instead use the individual strip's own multiplier: translate both indices by a multiple of \(p\) into the positive strip and use the triangular convolution there.  No common extension past the last head is needed.
+
+Suppose \(g<d\) and fix one reading with neutral projection \(P\).  We have
+\begin{equation}\label{eq:private-period}
+ p_v(y)=P(y,y-v)\quad(y,v\in\mathbb Z),\qquad p_v(y+d)=p_v(y)\quad(g\nmid y,\ v\le d-1).
+\end{equation}
+For these lists a private row means \(g\nmid y\).  Let \(c\) be the least divisor of \(d\) divisible by \(g\) giving period \(c\) on private rows through depth \(c-1\).  For \(v\le c-1\) let \(s_v\) be the least positive multiple of \(g\) preserving all private lists through \(v\).  Stabilizers are subgroups, so \(g\mid s_v\mid c\), the periods increase by divisibility and \(s_{c-1}=c\) by minimality.  A private upper list of period \(a\), \(g\mid a\), vanishes at reach at least \(a-1\): translate the row to \([1-a,-1]\) and use the cut at zero.  In particular if \(m=s_V\), the lists through \(V\) vanish at depths below \(2-m\).
+
+Form a periodic word of period \(c\) by reducing the two neutral masks and the actual restored slot modulo \(c\), taking the union separately on each label, and repeating.  Because its first period contains the first \(c\) sites of the actual word, the excess of labels over sites is positive on every nonempty prefix through one period; let \(R\) be this excess per period.  In the bilateral walk with increments the number of labels minus one, the step following the last visit to any given level is a rise \(11\).  Call these rises permanent.  Translation by \(c\) adds \(R\) to the walk, so there are \(R\) permanent rises per period, one at zero.  Between consecutive such rises the intervening interval is weak: the walk stays at or above the new level and returns to it just before the next permanent rise.
+
+If \(R=1\), zero is the sole permanent rise per period.  The repeated weak blocks then give period \(c\) off \(c\mathbb Z\) at every signed depth, as shown at the start of the proof of \Cref{lem:rise}.  To rule out \(R>1\), \Cref{lem:starts,lem:first-motion} compare \(P\) with the rotated projection starting at any permanent rise \(r\in[0,c)\).  The resulting vanishing identities exclude every nonzero \(r\).
+
+Following the union-of-supports construction from the one-sided period comparison in \cite{Shields2026SkewRestorationClock}, we derive equations at actual placed starting positions by continuing \(u,v_{\mathrm{out}}=\mathcal H u\) on their own neutral strip with its initial restoration and solving each finite prefix out to a cut beyond all coefficients used.
+
+\begin{lemma}\label{lem:starts}
+For a permanent rise \(0\le r<c\), let \(X=z^r f_r\) solve the repeated union with input one there and zero at every other permanent rise.  Let \(Q_r\) be the projection on the word rotated to start at \(r\), suppressing the first label at each permanent rise for the inverse and restoring the initial input for the unit solution \(f_r\).  Put \(G=f_r/u\) and \(\Lambda=P-Q_r\).  Then \(g\mid r\), \(G\) has only powers divisible by \(g\) through degree \(c-1\), and
+\begin{align}
+ \Lambda(k,j)&=0\quad(0\le k<c,\ g\nmid k,\ j\ge0),\label{eq:private-zero}\\
+ [z^k]\delta_j\log G&=\Lambda(k,j)\quad(k,j>0).\label{eq:placed-log}
+\end{align}
+For \(0\le y<c,\ g\nmid y,\ y\ge v\), one has
+\begin{equation}\label{eq:rise-increment}
+ \sum_{n\ge0}G_n\{p_{v-n}(y-n)-p_{v-n}(y+r)\}=0,\qquad G_n=[z^n]G.
+\end{equation}
+For all \(j,l\ge0\) and \(0\le i<c,\ g\nmid i\),
+\begin{equation}\label{eq:placed}
+ \bigl([M_{\Lambda \mathbf e_j},P]\mathbf e_l+[M_{\Lambda \mathbf e_l},P]\mathbf e_j\bigr)_i=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The intervening weak solves give existence and uniqueness from the prescribed rise values.  For any occupied input or output seat \(k\ge0\) of the repeated union, respectively, the responses \((1-P)(\mathbf e_k/u)\) and \(P(\mathbf e_k/v_{\mathrm{out}})\) vanish on private rows \(0\le i\le k+c-1\).  Indeed translate \(k\) by a multiple of \(c\) to an actual supplying seat.  Every column used is at least \(k\), so the translation needs only lists through \(c-1\).  A negative translated row gives a cut zero.  For a neutral seat use the image or kernel of \(P\).  For the restored seat the response is scalar, since subtracting its amplitude leaves the neutral constraint.  The translate of row zero is on the grid.
+
+For any union solution \(X,\mathcal HX\) beginning at \(r\), put \(b_X=X/u\).  Applying the two responses term by term gives zero for both \((1-P)b_X\) and \(P b_X\) on private rows through \(r+c-1\).  Hence \(b_X\) itself vanishes there.  For \(X=z^r f_r\) this proves the assertions about \(r,G\).  Log differentiation of \(G\) by \eqref{eq:neutral-motion} gives \eqref{eq:placed-log} and hence \eqref{eq:private-zero}; the unit column uses both scalar actions.
+
+On the same private rows \([M_{b_X},P]\mathbf e_j\) vanishes.  For \(j>0\), if \(a\) is the original restored amplitude, this commutator is
+\[
+ \delta_j b_X+(\delta_j\log a)b_X
+ -(1-P)(\delta_j X/u)-P\bigl(\delta_j(\mathcal H X)/v_{\mathrm{out}}\bigr).
+\]
+Indeed, differentiating \(b_X=X/u\) with \(\delta_j\log u=-P\mathbf e_j+\delta_j\log a\) from \eqref{eq:neutral-motion} gives \(b_X P\mathbf e_j=\delta_j b_X+(\delta_j\log a)b_X-\delta_j X/u\), while \((\mathcal H \mathbf e_j)X=\delta_j(\mathcal H X)-\mathcal H(\delta_j X)\) gives \(P(b_X \mathbf e_j)=P(\delta_j(\mathcal H X)/v_{\mathrm{out}})-P(\delta_j X/u)\).  Both differentiated signals retain their masks and starting bound, so the response identities apply.  At \(j=0\) use \(P1\) scalar.  Take row \(r+y\), column \(y-v\ge0\) in this commutator with \(b_X=z^rG\) to obtain \eqref{eq:rise-increment}.
+
+Finally differentiate the equal private rows of \(P,Q_r\) in \eqref{eq:neutral-motion}.  Exterior factors \(\Lambda\) vanish on these rows.  The remaining quadratic product \((\Lambda \mathbf e_j)(\Lambda \mathbf e_l)\) has no private coefficient below \(c\) by \eqref{eq:private-zero}.  Subtraction gives \eqref{eq:placed}.  For one input zero, \(\Lambda1\) is scalar and \(P\Lambda=P-PQ_r\) vanishes on the tested rows by row equality and \(Q_r^2=Q_r\).  Thus \eqref{eq:placed} gives a single symmetric sum, including the diagonal.
+\end{proof}
+
+Fix \(m=s_V<c\), \(0\le V<m\).  Use either \(c\ge3m\), or \(c=2m\) with \(V=0\) or \(V>0\) the first depth attaining \(m\).  In the latter positive case \(f=s_{V-1}<m\) satisfies \(V<f\), since otherwise \(f\) would have qualified through its own depth \(f-1\).
+
+For \(v\le V\) define on \(\mathbb Z/m\mathbb Z\)
+\[
+ L_v(l)=\begin{cases}p_v(l+v)&g\nmid l+v,\\0&g\mid l+v.\end{cases}
+\]
+Only these partner lists are reduced modulo \(m\).  For \(0<k<c,\ g\mid k\), let \(\mu(k)\) be the first signed depth \(v\le V\) with \(\Delta_k L_v\ne0\), or infinity if none.  This is finite exactly when \(m\nmid k\); at a finite first motion \(s_{v-1}\mid k\) but \(s_v\nmid k\).
+
+\begin{lemma}\label{lem:first-motion}
+In either of the stated ranges,
+\begin{align}
+ &\Lambda(k,j)=0\qquad(0<k\le j<m),\label{eq:placed-upper}\\
+ &\Lambda(k,j)=0\qquad(j>0,\ 0<k<c,\ g\mid k,\ k+\mu(k)\le V+1).\label{eq:all-columns}
+\end{align}
+\end{lemma}
+\begin{proof}
+Use the paired equation of \Cref{lem:starts}.  At output \(i=j+l+\xi\) the first commutator in \eqref{eq:placed} is
+\begin{equation}\label{eq:bracket}
+ \sum_{k\ge0}\Lambda(k,j)\{P(i-k,l)-P(i,l+k)\},\qquad v=\xi+j-k.
+\end{equation}
+The second commutator interchanges \(j,l\) in \eqref{eq:bracket}.  Use the low pairs \(0\le j,l<m\), \(\xi\le V\), and supplementary pairs \(m\le j<p,\ 0\le l<m,\ \xi+j\le V+1\), always at actual private outputs \(0\le i<c\).  We show that every positive grid coordinate \(k<c\) with finite first cost \(k-j+\mu(k)\) vanishes when that cost is at most \(V\) for \(1\le j<m\), or at most \(V+1-j\) for \(m\le j<p\).
+
+The term \(k=0\) has zero bracket.  Below \(c\), nongrid rows are zero by \eqref{eq:private-zero}, and positive rows on column zero by the scalar actions.  Columns \(j\ge p\) give zero there by the cuts of \(P,Q_r\) at \(p,c\), respectively.  For \(k\ge c\) the first bracket entry crosses zero.  On the low square the second has reach at least \(c-m+1-V\), at least \(m-1\) in the long range or at \(V=0\).  In the doubled positive case the reach is at least \(m+1-V>f-1\) and the list belongs to the earlier family of period \(f\).  On a supplementary pair both reaches of the second entries are at least \(c-V-1\ge m\).  The private upper bound thus removes the tail without a support assumption on \(\Lambda\) there.
+
+For a retained positive grid \(k\) and \(v\le V\) the bracket on a private row is \(\Delta_k L_v(l)\).  At a grid row the fitted difference is zero by definition, not by an observation there.  At \(i<0\) both entries are cut zeros.  If \(v>V\) on a low pair, then \(k<j<m\); its first cost is strictly below \(\xi\) since \(m\nmid k\).  This entry is already determined, not a cut zero.  On a supplementary pair \(\xi+j\le V+1,\ \xi+l\le V\), so no positive \(k\) exceeds the depth.
+
+Induct upward on \(\xi\), starting finitely since \(\mu(k)\ge2-m\) and \(j<p\).  Terms moving a later list than their first have vanished by induction.  The surviving sum at this grade is \(A_\xi(j,l)+A_\xi(l,j)\), where
+\[
+ A_\xi(j,l)=\sum_{\substack{0<k<c,\ g\mid k\\k-j+\mu(k)=\xi}}
+       \Lambda(k,j)\Delta_k L_{\mu(k)}(l).
+\]
+On the low square this is the symmetric test of \Cref{lem:last-partner} on \(\mathbb Z/m\mathbb Z\): at degree \(v\) the shift is \(k=j+\xi-v\), with anchor \(v-\xi\).  By first motion it preserves all preceding lists.
+
+If \(m=g\) there are no moving shifts.  Otherwise let \(t\) be the first signed depth with \(s_t=m\), \(f=s_{t-1}\).  The last possible first motion is at \(t\), its shifts multiples of \(f\); earlier lists have period \(f\).  Use the cross meeting
+\[
+ I_\xi=[0,f-1]\cup\{0\le j<m:j\equiv t-\xi\pmod f\}.
+\]
+It contains the last anchor modulo \(m\), every possible active last row, and representatives modulo \(f\).  In the long range or at nonpositive cost all low outputs fit at the upper end.  In the doubled positive range \(0<\xi\le V=t<f\) the largest aligned index is \(m-f+V-\xi\), giving output at most \(2m-f-1+V<2m\); for \(j<f\) the bound is \(f-1+m-1+V<2m\).  Negative and masked outputs give zero fitted terms as above.  The lemma kills all products on the low square.  At a given \(v,j,\xi\) there is just one \(k\), and its difference is nonzero as a list.  This kills the low coordinates individually.
+
+For a supplementary pair the reverse order is now a zero low product evaluated at the partner \(j\bmod m\).  At fixed \(K_0=\xi+j\le V+1\) the output \(l+K_0\) is at most \(m+V<c\).  The remaining equation is
+\[
+ \sum_{k+\mu(k)=K_0}\Lambda(k,j)\Delta_k L_{\mu(k)}(l)=0
+                \qquad(0\le l<m),
+\]
+with the same cut and mask conventions.  Fixed-row elimination separates these terms, again one \(k\) per degree.  This completes the induction.  For \(0<k\le j<m\) a gridded row has first cost at most \(\mu(k)\le V\), proving \eqref{eq:placed-upper}.  If \(k+\mu(k)\le V+1\), subtracting any \(j\ge1\) fits the appropriate bound, proving \eqref{eq:all-columns}.
+\end{proof}
+
+\begin{lemma}\label{lem:rise}
+The repeated union has just one permanent rise per period \(c\).  The original projection has period \(c\) on rows not divisible by \(c\) at every signed depth.
+\end{lemma}
+\begin{proof}
+First suppose the union repeats at some \(a\mid c\), \(g\mid a\), with excess one in that period.  Its first site is \(11\) and the remainder weak.  Prescribing the input at every block start determines the solution successively.  The unit solution \(f_0\) with all later starts zero and its translates by multiples of \(a\) match arbitrary start data, since their restrictions to the starts are coordinate vectors.  The original signals obey this union, so \(u/f_0\) is a unit in \(z^a\).  Logarithmic differentiation equates the original projection and the projection suppressing the first label at all starts on positive rows off \(a\mathbb Z\) and all positive columns.  Column zero is scalar.  The suppressed projection has simultaneous period \(a\) by its repeated weak blocks and triangular Toeplitz factors.  Translation by \(p\) brings arbitrary signed entries to positive representatives.  Thus the original projection has period \(a\) off \(a\mathbb Z\) at every depth.  For \(a<c\) this would contradict minimality, since every \(g\)-private row is off \(a\mathbb Z\).
+
+Let \(r\) be any permanent rise in \([0,c)\).  If it first moves a private list at \(v\le0\), all representatives \(0\le y<c\) are available in \eqref{eq:rise-increment}.  For \(n\ge c\) the first term crosses zero and the second vanishes by the private upper bound.  For \(0<n<c\) only gridded \(n\) occur and the earlier lists are invariant under \(r\).  Their contribution is constant around each \(r\)-cycle.  The term at \(n=0\) is the increment of \(p_v\) with zero cyclic sum.  Hence it vanishes, a contradiction.  Thus \(s_0\mid r\); if \(s_0=c\) we are done.
+
+Otherwise let \(v_*\) be the first positive depth with \(s_{v_*}=c\) and \(m=s_{v_*-1}\).  Then \(m<c,\ m\mid c\) and \(v_*<m\), since otherwise \(m\) qualifies through \(m-1\).  Repeat the first-moved-list argument through \(v_*-1\) on \(m\) consecutive representatives beginning at \(\max(0,v)\).  These fit since \(2m\le c\); all lists used have period \(m\), and for \(n\ge c\) the second reach is at least \(c-v\ge m-1\).  Thus \(m\mid r\).
+
+We apply \Cref{lem:first-motion} at different depths in the two cases.  If \(c=2m\), two rises would have to be \(0,m\).  Use \(V=0\) if \(s_0=m\), otherwise the first depth attaining \(m\).  The projections \(Q_0,Q_m\) are genuinely cut at \(m\), because there is another permanent rise there in either rotation.  Their positive upper triangles agree via \eqref{eq:placed-upper}; row zero vanishes since the suppressed first site has no input.  The two flag tests of \Cref{lem:windows-test} identify both ordered masks, without requiring common gauges.  Restoring \(11\) in each sector gives the same word twice with excess one per sector.  The excess-one argument at the start of the proof excludes this smaller period.
+
+Suppose \(c\ge3m\) and take \(V=v_*-1\).  For positive gridded \(n<c\) with \(n+\mu(n)\le v_*\), all positive log derivatives of \([z^n]\log G\) vanish by \eqref{eq:all-columns} and \eqref{eq:placed-log}.  These directions are triangular in the ordinary derivatives on any finite letter prefix.  Toeplitz scaling makes the coefficient rational homogeneous of weight \(n>0\), so it vanishes by the Euler identity.  This uses every positive column, not an assumption that the coefficient involves letters only through \(n\).
+
+The same indices are absent from \(G\).  Indeed, in a contributing exponential product of logarithm coefficients at positive indices summing to \(n\), each index is gridded.  If \(n\) moves \(L_{\mu(n)}\), some summand \(a\) does too since stabilizers are subgroups.  Then \(a+\mu(a)\le n+\mu(n)\le v_*\), impossible.  Thus at \(v=v_*\) every positive term with \(n<c\) in \eqref{eq:rise-increment} vanishes: when \(G_n\ne0\), both \(n,r\) preserve the earlier list of depth \(v_*-n\).  The larger indices again give cut or private upper zeros.  We obtain
+\[
+ p_{v_*}(y)=p_{v_*}(y+r)\qquad(v_*\le y<c,\ g\nmid y).
+\]
+The omitted indices have distinct residues modulo \(m\).  Since \(m\mid r\), at most one increment per private \(r\)-cycle modulo \(c\) is missing.  Its cyclic sum supplies it.  Now \(c=s_{v_*}\mid r\), so zero is the only permanent rise.  The excess is one, and the first argument of the proof applies at \(a=c\).
+\end{proof}
+
+\begin{lemma}\label{lem:promotion}
+There is a divisor \(g\), \(q\mid g\mid d\), such that all four compensated matrices have period \(g\) on rows off \(g\mathbb Z\) at all nonnegative reaches.
+\end{lemma}
+\begin{proof}
+Start with \(g=q\).  At \(g=d\) use \Cref{lem:propagation} directly.  Otherwise it supplies \eqref{eq:private-period} in each reading.  The two members of each pair \((C,\widetilde C)\), \((\widetilde C',C')\) have the same least admissible \(c\).  Indeed their difference is \(Z\), already \(g\)-periodic on private rows through depth \(d-1\) since \(L\ge h+d-1\).  This remains true after multiplying by the common right unit.  Thus the tests at every candidate multiple of \(g\) agree within the pair.
+
+If either pair gives \(c>g\), \Cref{lem:rise} gives both members period \(c\) off the \(c\)-grid at all signed depths.  This holds also after compensation, so \(Z\) has the period on these output rows through cost \(L\).  Negative reflection gives it also whenever the input is not \(w\bmod c\).  This is regularity at \(c\).  The leading residual is still \(\theta\), supported on the smaller subgroup and of sum zero there, since \(q\mid c\mid d\).  Replace \(g\) by \(c\) and apply \Cref{lem:propagation} again with unchanged \(L\).  Each replacement strictly increases a divisor of \(d\).  If neither pair increases it, \Cref{lem:rise} gives the assertion for both members of both pairs.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:divisor}]
+It remains in the area induction of \Cref{sec:probes} to compare two charts with domino outers.  By \Cref{lem:selectors} we have \(s_K=s_E\).  If either difference \(Z,B\) vanishes at every nonnegative reach, then \(K\in\{E,E^*\}\) by \Cref{lem:continuation,lem:windows-test}.  Otherwise take \(g\) from \Cref{lem:promotion}.  Since \(1<q\mid g\mid d\mid p\) and \(d<p\), this is a nontrivial proper divisor.
+
+In each reading a row \(0<i<g\) vanishes on columns \(j\ge g\): shifting both indices by \(p-g\) moves that entry across the cut before \(p\).  Its upper entries therefore repeat within the successive \(g\)-blocks and vanish beyond each block.  Multiplication on the right by \(M_W\) preserves the assertion since every summand on such a row has at least the original reach.  These positive rows are the true proper ones by \Cref{lem:continuation}, including for a restoration away from zero.  Thus \eqref{eq:prefix} gives the unit cut in both readings, and \Cref{lem:divisor-test} gives proper pitch \(g\) on both composites and both inners.
+
+This completes the area induction for every pitch: \(s_K=s_E\), and if \(K\notin\{E,E^*\}\), some divisor of \(p\) strictly between \(1\) and \(p\) is a proper pitch of both \(F\) and \(H\).
+
+In the latter case choose the smallest such divisor \(g\), and take proper pitch-\(g\) charts of \(F,H\) with inners \(E_0,K_0\), respectively.  If \(K_0\notin\{E_0,E_0^*\}\), the result just proved at pitch \(g\) gives a common proper pitch \(h\mid g\) of \(F,H\) with \(1<h<g\).  Since \(h\mid p\), this contradicts the choice of \(g\).  Hence \(K_0\in\{E_0,E_0^*\}\).
+
+If \(E_0\) admitted a proper pitch \(h\mid g\) with \(1<h<g\), so would \(K_0\) by half-turn invariance, and hence both \(F,H\) by \Cref{lem:divisor-test}, again a contradiction.  Finally, applying the same lemma to the original pitch-\(p\) charts gives proper pitch-\(g\) charts of \(E,K\) with the same literal inners \(E_0,K_0\), respectively.
+\end{proof}
+
+\section{Closed-path traces and ribbon outers}\label{sec:paths}
+
+We now turn to \Cref{thm:restoration}, returning directly from \Cref{sec:ends} to a single supplied proper pitch-\(p\) chart \(F=D\circ_\omega E\) and a connected mate \(H\) with \(s_H=s_F\).  To invoke the two-slot proposition of \Cref{subsec:copies} on \(H\), it suffices to repeat the private intervals and transfer head inclusions across internal heads; we do so by tracing paired edge errors around closed paths of blocks (\Cref{lem:path}), which serves the ribbon, cell and free-head arguments alike.
+
+Throughout this section and \Cref{sec:transfer}, write \(+,-\) for the two directed readings (forward and half-turn), \(B_i^\sigma\) for their principal projection blocks on the heads \(J_i=ip+[0,w]\), \(A_\sigma=B_0^\sigma\), \(T_\sigma=B_M^\sigma\).  The end heads are cut by \eqref{eq:height} and cut transfer.  For \(w>0\) work in
+\[
+ R=\mathbb K[z]/(z^{w+1}),\quad \rho(x)=[z^w](W^\circ x),\quad R_0=\ker\rho,
+ \quad \pi:R\longrightarrow R/\mathbb K1,\quad \Pi_0=\mathbf e_0\rho.
+\]
+Denote operator adjunction in \((x,y)=\rho(xy)\) by \(*\) and put \(x^\flat=(x,\cdot)\).  The form is nondegenerate, multiplication is self-adjoint and \(R_0^\perp=\mathbb K1\).  On a head cut at both ends, compensation restricts to multiplication on the right by the low \(1/W^\circ\); antidiagonal transposition then gives \(B_{M-i}^-=(B_i^+)^*\).
+
+In the local form of the flag test of \Cref{lem:windows-test} (cf.\ the head inclusions and admission test in \cite{Shields2026SkewRestorationClock}), full upper equality identifies both masks of a cut square, using the same row-span test now including row zero.  With common gauges it identifies the projections.  For an internal cut head compared with the initial head, positive upper equality already gives inclusion in both full initial masks, by persistence of dependence.  Conversely, with the same low gauges, inclusion makes the two projections agree modulo scalar outputs.  Indeed the two full initial spaces in their gauges contain \(1\), span the head by the proper projection and have dimensions adding to \(w+2\); hence they intersect in \(\mathbb K1\).  Decompositions in them are unique modulo this line.
+
+For the other end take \(r\in[0,w]\).  At an occupied terminal input seat \(\mathbf e_r/U\) is fixed by the terminal projection and belongs to \(R_0\) by the opposite output hole.  At an occupied terminal output seat \(\mathbf e_r/V\) is killed and belongs to \(R_0\) by the opposite input hole.  Thus
+\begin{equation}\label{eq:admission}
+ \pi(A_+-T_+)|_{R_0}=0
+\end{equation}
+implies both terminal masks are contained in the full initial ones.  Neither label occurs at the terminal site \(w\).
+
+With a mark given, both choices for a neutral head agree with the initial head modulo scalar outputs and with the terminal one on \(R_0\) by reflection.  Their difference lies on \(\mathbb K\Pi_0\) and is nonzero.  Indeed on undoing the gauges, the diagonals of \(LM_{\mathcal H}\) and \(M_{\mathcal H}L\) for a weak padded inverse \(L\) are the selected column and test-row indicators.  A differing binary indicator forces any cut projection on this affine line to be one of the two choices.  We call such a head native to the mark.
+
+Consider a pair of reference head matrices \(C^+,C^-\), with contrast \(G=C^+-C^-\).  At two consecutive positions let the blocks be \(C^\pm\pm X\) and \(C^\pm\pm Y\), respectively.  If the first response to a shift with local input \(u\) is \(b=C^\pm u\pm Ju\), the edge in that reading, with sender \(B\) and receiver \(\widetilde B\), is
+\begin{equation}\label{eq:edge}
+ \widetilde B M_u(1-B)+M_b B-\widetilde B M_b.
+\end{equation}
+This is the corresponding block of \eqref{eq:motion} when the before-cut at the sender and the input bound at the receiver localize the products.  In particular \(\widetilde B\) occurs only on the outside.  If just its positive rows have this bound, the identity holds after applying \(\pi\).
+
+Put \(D_0=G+2J\) and define
+\begin{align}
+ S_u(X)&=X M_uG+G M_uX+2X M_uX+[X,M_{Gu}],\label{eq:self}\\
+ R_u(X,Y)&=Y M_uG+G M_uX+2Y M_uX+Y M_{D_0u}-M_{D_0u}X+[G,M_{Ju}].\label{eq:edge-error}
+\end{align}
+Subtract the paired reference edge (\(X=Y=J=0\)) from the actual sum in \eqref{eq:edge}.  The two product terms give \(-Y M_uG-G M_uX-2Y M_uX\); the moving multipliers give the negative of the remaining terms of \eqref{eq:edge-error}.  For a low self derivative the initial response can differ from the reference by a scalar, which drops out of the commutator.  Taking equal sender and receiver and zero first-response discrepancy then gives \(-S_u(X)\).  At the constant input this uses idempotence rather than a variation of \(h_0\).
+
+The trace telescoping below and the commutator completion after it abstract the spanning-head calculation of \cite{Shields2026SkewRestorationClock}; together with the full-driver exit between them, they replace its free-stop and last-column arguments in \Cref{sec:transfer}.
+
+\begin{lemma}[Closed path]\label{lem:path}
+Let \(X_0=0,X_1,\ldots,X_b,X_{b+1}=0\) have zero \((0,w)\)-entries.  Suppose \(S_x(X_i)\in\mathbb K\Pi_0\) for all \(x\in R\) and
+\begin{equation}\label{eq:edge-trace}
+ \operatorname{tr}\bigl(M_uR_u(X_i,X_{i+1})\bigr)=0
+            \qquad(0\le i\le b,\ u\in R_0).
+\end{equation}
+Then all the \(X_i\) vanish on and above the diagonal.
+\end{lemma}
+\begin{proof}
+Write \(B_u(X,Y)=\operatorname{tr}(M_uX M_uY)\), \(L_u(X)=\operatorname{tr}(M_uM_{D_0u}X)\).  The self trace against \(M_u\) gives \(B_u(X_i,G)=-B_u(X_i,X_i)\), since \(\operatorname{tr}(M_u\Pi_0)=\rho(u)=0\).  The last commutator in \eqref{eq:edge-error} has zero trace against \(M_u\).  Consequently \eqref{eq:edge-trace} becomes
+\begin{equation}\label{eq:energy}
+ B_u(X_{i+1}-X_i,X_{i+1}-X_i)=L_u(X_{i+1}-X_i).
+\end{equation}
+The right sides sum to zero.  If a change has a nonzero upper entry, take the greatest displacement \(d=\text{column}-\text{row}\ge0\) of any such entry.  Since \(d<w\), the choice \(u=\mathbf e_d-\rho(\mathbf e_d)\mathbf e_w\) makes every \(M_u(X_{i+1}-X_i)\) lower triangular with the disputed diagonal, padded by zeros.  The trace of its square is the sum of squares of these entries, which forces all of them to vanish since \(\mathbb K\) is formally real, a contradiction; because \(X_0=0\), every \(X_i\) vanishes on and above the diagonal.
+\end{proof}
+
+Three ways of obtaining the traces will be needed.  First, \(R_u(0,J)x=S_x(J)u\) by expansion.  This gives the entrance if \(X_1=J\).  If also \(X_b=-J^*\), the last scalar identity \eqref{eq:energy} follows from the first, since adjunction preserves \(B_u(J,J)\) and \(L_u(J)\).
+
+Next, suppose \(D_0=-G^*\), so \(J=-(G+G^*)/2=J^*\).  For a fixed sender column \(x\), view \(R_u(Y,0)x\) as a map of the driver \(u\).  Its matrix is
+\[
+ A_x=G M_{Yx}-M_{Yx}D_0+G M_x J-M_{Gx}J,
+ \qquad A_x-A_x^*=S_x(J).
+\]
+The first two terms together are self-adjoint, and expanding the skew part of the other two gives the identity.  If \(S_x(J)\in\mathbb K\Pi_0\), then \(A_x\) is self-adjoint since \(\Pi_0\) is.  Thus a projected exit \(\pi R_u(Y,0)=0\) for \emph{all} \(u\in R\) gives \(A_xR_0=0\) and supplies \eqref{eq:edge-trace}.
+
+When \(J=0\) and \(G^*=-G\), the same exit need be observed only for \(u\in R_0\).  Indeed \(A_x=[G,M_{Yx}]\) is self-adjoint and its bilinear form vanishes on \(R_0^2\).  Since \(R_0\) has codimension one, \(A_x=\mathbf e_0a^\flat+a\rho\) for some \(a\).  For every \(v\in R\), \(2\rho(av)=\operatorname{tr}(M_v A_x)=0\) by cyclicity and commutation of multiplications.  Thus the exit vanishes identically.  This is an algebraic test of a commutator, not a new observation at the omitted input.  Also in this case
+\begin{equation}\label{eq:reflection}
+ R_u(X,Y)^*=R_u(-Y^*,-X^*).
+\end{equation}
+An edge and its reflection, both known modulo scalar outputs, therefore have errors on \(\mathbb K\Pi_0\), which suffices for \eqref{eq:edge-trace}.  A zero exit reflects to a zero entrance.
+
+The projected entrance alone would not suffice.  In \(\mathbb Q[z]/(z^2)\) take \(\rho=[z]\), \(G=\operatorname{diag}(1,-1)\), \(J=0\), \(X=\operatorname{diag}(-1,0)\).  Substitution gives \(S_u(X)=0\) for \(u=1,z\), and both projected edges of \(0,X,0\) vanish on \(R_0=\mathbb Q1\).  Yet \(R_1(0,X)=\operatorname{diag}(-2,0)\) and \(R_1(X,0)=0\).  The first trace is \(-2\).
+
+For stationarity along equal-length cut intervals spaced by \(dp\) with a cut before \(dp\), take the input \(z^{dp}u\) and put \(b=z^{-dp}P^\circ(z^{dp}u)\) truncated to the interval length.  The cut before \(dp\) gives \eqref{eq:edge} with \(M_b\) constant along the chain in each reading.  Twice the trace of the edge against \(M_u\) minus the two self traces gives, for \(\Delta B=\widetilde B-B\),
+\[
+ \operatorname{tr}(M_u^2\Delta B)+\operatorname{tr}((M_u\Delta B)^2)
+       -2\operatorname{tr}(M_uM_b\Delta B).
+\]
+The paired linear term is known.  For a stationary source the other two terms therefore sum to zero over the mate readings.  If the first and last weak determinants and selected sizes agree in each reading, the last terms telescope to zero along adjacent edges by the trace formulas on a cut square.  With \(u=\mathbf e_v\) now indexed by a greatest disputed displacement, the same sum of squares gives stationary upper triangles and hence stationary flags.  For subintervals this calculation still uses the whole shifted input.
+
+With the closed-path lemma and stationary-chain calculation in hand, we first settle the base case of \Cref{thm:restoration} in which all bands are cut.
+
+\begin{lemma}\label{lem:ribbon}
+If the outer \(D\) is a ribbon, \Cref{thm:restoration} holds.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:height} and cut transfer all bands are cut on both sides in all four readings.  We use the private-count, spanning-head and nonspanning-head comparisons in the ribbon-outer sections of \cite{Shields2026SkewRestorationClock}.  We give the trace arguments to specify which boundary data are used.
+
+At \(w=0\) the source private intervals are stationary.  At greatest disputed displacement \(v\) let \(x_i\) be the vector on that diagonal of the forward private block.  The opposite changes are negatives.  For separations \(d=1,M-1\) the constant term of the moving multiplier at \(u=\mathbf e_v\) is \([v=0]\epsilon_d^\sigma\), where \(\epsilon_d^\sigma\) is the unit or vacancy at head \(d\).  Only the constant term contributes at this displacement.  Thus
+\[
+ \|x_{i+d}-x_i\|^2=[v=0](\epsilon_d^+-\epsilon_d^-)\sum_j(x_{i+d}-x_i)_j.
+\]
+Adding the long edge to the adjacent sum cancels the signed coefficient by reflection (and the coefficient already vanishes when \(M=2\)), excluding any disputed displacement so that only the two labels at phase zero can vary.
+
+Let \(w>0\).  The pole threshold and private-count lemmas of \cite{Shields2026SkewRestorationClock} apply to the two cut end intervals.  For the increasing starts of a given whole factor in the two readings, with \(x_0=x'_0=0\), the first degree at which \(UU'\) has pole order at least \(k\) is \(\min_{i+j=k}(x_i+x'_j)\) when in range, with coherent homogenization for units.  The suffix comparison there gives the separate private end counts required by the stationary test.  Thus the private words repeat.  It remains to prove inclusion of each internal head in the full initial support of its reading.
+
+A head spans if a positive component runs from local zero to \(w\).  Its corner is the reciprocal monic, otherwise zero.  At each internal index partial fractions give the unordered pair of corners.  By the spanning-head residue lemma of \cite{Shields2026SkewRestorationClock}, a spanning member gives inclusion for both readings.  Suppose there is such a member but some pair has none.  Then just one source neutral choice spans, with monic \(f\).  By reflection some mate block \(B_j^+\) spans.  Take \(A=B_j^+-f^{-1}\Pi_0\) and \(B=A^*\).  These references need not be projections.  The two-axis comparison in that lemma gives
+\[
+ B_i^+=A+\lambda_i^+\Pi_0+X_i,\qquad B_i^-=B+\lambda_i^-\Pi_0-X_i,
+ \qquad X_{M-i}=-X_i^*\quad(1\le i<M).
+\]
+Here \(\lambda_i^\sigma\) is the actual corner, \(X_i(0,w)=0\), and \(X_i=0\) at any spanning pair.  The references agree with their initial heads on positive rows.
+
+Use the transverse identities and neighbor lemma of the same paper with \(G=A-B\) and \(J=X_1\).  The self error is in \(\mathbb K\Pi_0\).  On tracing the distance-one identity against \(M_u\), \(u\in R_0\), the extra terms in \eqref{eq:energy} are
+\[
+ (\lambda_{i+1}^+-\lambda_{i+1}^-)(b_i+b_1)+(\lambda_i^+-\lambda_i^-)(b_{i+1}-b_1),\qquad b_i=\rho(uX_i u).
+\]
+They vanish since \(\lambda_s^+\ne\lambda_s^-\) implies \(b_{s+1}=b_1\), \(b_{s-1}=-b_1\), with \(X_0=X_M=0\) for the deviations only.  The neighbor comparison when both deviations are nonzero uses the pivot input \(z^{sp+w}\) on the edge from 1 to \(s+1\); it is available here because of the cuts.  The first and last scalar identities follow from \(X_1=J,\ X_{M-1}=-J^*\).  Apply \Cref{lem:path} with zero endpoints.  Positive upper equality gives inclusion, without identifying either reference as a cut projection.
+
+When no head spans, use the entering identities and the nonspanning comparison of \cite{Shields2026SkewRestorationClock}.  Here the source uses just one nonspanning choice in each direction.  More explicitly, compare the initial components at local zero by the paired first row.  The largest span \(d\) and its factors with multiplicity agree, assigning zero to a unit and \(-1\) to absence.  The polarized entering identity kills displacements above \(d\) of the error with first row deleted, and suffices for absence or two units.  If one largest factor occurs once, the unique-end lemma kills displacement \(d\).  For \(d=0\) this suffices; otherwise the first-row difference ends at \(d\), and reflection gives last-column order \(w-d\), the hypotheses of the lower-entry lemma there.  It gives strict lower triangularity.  For coincident positive signatures the tied-end lemma uses the disjoint leading and trailing components (\(w-d>d\)) and stationarity on the intervening interval if nonempty.  It gives the same inclusion.  In each case reflection gives the terminal lower bound.  The two head counts are \(w+2,w\), so at most two labeled residues vary.  The two-slot proposition proves \Cref{thm:restoration} for a ribbon outer.
+\end{proof}
+
+\section{Restoration on the specified diagram}\label{sec:transfer}
+
+We prove \Cref{thm:restoration} by induction on the area \(n\) at fixed pitch \(p\), with one proper chart given.  There is nothing to prove at an area admitting none.  A whole turn transports the chart and a line has singleton class.  For a row inner the row-action and transport lemmas of \cite{Shields2026SkewGluing} send row lengths and overlaps minus one by \(r\mapsto pr+w\) and give the same row inner on the specified mate.  Transpose for a column; a vertical empty edge converts to the horizontal reading by antitransposing the outer.
+
+Call a positive component of the proper square large when its span is at least \(p\).  By corner transport \cite{Shields2026SkewCornerDescent}, the large factors of the source proper determinant are exactly the functions of \(D_i\circ_\omega E\), with multiplicity, for the connected components \(D_i\) of \(D^-\).  Each has span \(lp+w\), \(l=N_{D_i}\), \(1\le l\le M-2\).  The case without any is precisely the ribbon case (\Cref{lem:ribbon}).  Otherwise match each occurrence with a component of \(H\) by irreducibility.  For \(l\ge2\) apply the induction hypothesis to these two components: the source component has a proper chart and area at most \(n-N<n\).  For \(l=1\) we get only an equal function \(s_E\), with the proper cuts after \(w\) and before \(p\) by cut transfer.  Call such a component a cell component.
+
+We recall the window argument of \cite{Shields2026SkewRestorationClock} with these inputs.  For a large prime of monic \(f\), span \(s\) and multiplicity \(r\), list its openings \(a_i\) and closes \(b_i=a_i+s\) in order, adjoining \(a_0=0,b_{r+1}=N\).  Retaining just the incident opening columns and closing rows including the parent extremes gives the border identity
+\[
+ [f^r\chi_H]_{f=0}=(-1)^r\prod_{i=1}^{r+1}[\chi_{Z_i}]_{f=0},
+ \qquad N_{Z_i}=k_i=b_i-a_{i-1}>s.
+\]
+Here \(Z_i\) has those two extremes and all intervening blocks with the incident proper parts.  The eliminated determinants are regular and nonzero on the zero locus \(f=0\) (the \emph{normal} of \(f\)), since distinct connected primes are nonassociate.  The factors on the right are monic linear in their greatest letters \(h_{k_i}\).  Comparing at the greatest top and canceling successively recovers the multiset of gaps \(k_i-s\).  On the source these are multiples of \(p\), so they are also on the mate.  All openings are on the grid and closes have phase \(w\).
+
+Differentiate a matched reduced factor in \(h_{k_i-j}\), \(0\le j<p\).  These letters are above \(s\) since \(j<k_i-s\).  This gives the product of the two directed incident inputs through \(p-1\); the cuts put the product in the lower letters, so it lifts off the normal.  On the source it is \(U_E U_{E^*}\) to that order, also the intrinsic product of each matched component and of the parent by \eqref{eq:gradient}.  On the mate divide the first border product by \(U_H\) to get the opposite input of the first component, then its intrinsic product by this opposite input to get its forward input.  Continue along the chain.  Multiplication by \(\mathcal H\) gives the second signals too.  Thus the first and last windows of each occurrence are the two directed parent windows.  They determine one literal \(K\) of span \(p+w\), since the extreme diagonal windows overlap at a singleton fixing translation.  Any noncell chart supplies a legal mark on \(K\).  Different readings on it can be reconciled by the fixed-inner mark lemmas of \cite{Shields2026SkewMarkedFactor}.  For \(w=0\) take the horizontal empty reading.
+
+Call an internal head \(J_i\), \(1\le i<M\), covered in a reading if it lies in a large interval, free otherwise.  The first head of a large interval is its start.  The principal block at a start is not assumed to be a projection.
+
+\subsection{The cell case}\label{subsec:cell}
+When every large component is a cell component and \(w>0\), no smaller chart supplies a mark on \(K\), so we construct one directly from the free-head comparison.
+
+\begin{lemma}\label{lem:cell}
+Suppose the source outer \(D\) is not a ribbon.  If all large components of the mate are cell components and \(w>0\), the common window \(K\) admits a legal mark of pitch \(p\).
+\end{lemma}
+\begin{proof}
+Use the cell-block and two-start lemmas of \cite{Shields2026SkewRestorationClock} with \(s_K=s_E\) and the common windows just proved.  The start and closing blocks are \(A_\sigma+\mathbf e_0r_\sigma\) and \(T_\sigma+b_\sigma\rho\) for a row and column respectively.  Positive start rows see no later input.  Free heads have both cuts.  The paired number of starts at each index is common, and a free first head satisfies
+\begin{equation}\label{eq:free-first}
+ B_1^\sigma|_{R_0}=T_\sigma|_{R_0}.
+\end{equation}
+This assertion uses the incident opposite terminal on the cell normal: \(\partial_{z^p u}\chi_K=\rho(u)=0\) for \(u\in R_0\).  It is not an assertion on the pivot.  Put \(\Delta_\sigma=A_\sigma-T_\sigma\).  The paired end identity gives \(\pi(\Delta_++\Delta_-)|_{R_0}=0\) from the neutral source choices, and \(\Delta_+^*=-\Delta_-\).
+
+With one first start the other first member has the initial positive rows by subtraction.  Then \eqref{eq:free-first} and the paired identity give \eqref{eq:admission}.  With two starts the cited two-start lemma gives it: the second derivative of the projected edge with the full borders retained gives \((\pi\Delta_+u)\rho(u\Delta_+u)=0\) on \(R_0\), and the form there is symmetric by the paired identity.  Polarization suffices.
+
+Suppose both first heads are free.  Stop at the first \(k\ge1\) where both readings have the initial positive rows.  This happens by the earliest cell start in either direction, since the companion rows follow by paired subtraction.  At the stop these rows see no later inputs.  A spanning member before the first start also gives a stop by the spanning-head residue comparison.  If \(k=1\), use \eqref{eq:free-first}.  Otherwise at \(1,\ldots,k-1\) both mate heads are free and nonspanning.  Their paired corners give the same property on the source, so in each source reading just one neutral choice occurs there.  The reflected last pair is likewise free and nonspanning.
+
+Take \(C^\sigma=B_{M-1}^\sigma\).  Reflection of \eqref{eq:free-first} shows that \(C^\sigma-A_\sigma\) has scalar output.  The paired sums at all preceding sites agree with that at the reference pair, by stationarity on the source.  Write
+\[
+ B_i^\pm=C^\pm\pm X_i\quad(1\le i<k),\qquad G=C^+-C^-,\quad J=X_1.
+\]
+All deviations have zero corner and \(G+2J=B_1^+-B_1^-=-G^*\).  Differentiate the paired self identities at these cut heads in the low letters.  The initial responses differ from those of the references by scalars only.  The constant test is idempotence, since \(C^\sigma 1\) is scalar.  Subtraction gives \(S_u(X_i)=0\) for every \(u\).
+
+For an edge from \(i\) to \(i+1\) use \(z^p u\).  The first response is \(B_1^\sigma u\), with no earlier output.  Both cuts give \eqref{eq:edge} on interior edges; at \(k\) the positive rows suffice.  On the source the measured rows are the low self derivative of its constant choice: even at the stop the positive receiver rows agree with this choice.  These paired reference derivatives agree with the mate reference derivatives by equality of the paired sums at \(M-1\).  Consequently the interior errors \eqref{eq:edge-error} vanish, and \(\pi R_u(X_{k-1},0)=0\) for all \(u\in R\).  Here every sender column and every driver fit since \(p+w<N\).  The entrance and the full-driver exit of \Cref{sec:paths} close \(0,J,\ldots,X_{k-1},0\).  By \Cref{lem:path} the upper entries agree with the reference.  They are cut blocks in the same low gauges, so the flag test gives equality, in particular \(B_1^\sigma=C^\sigma\).  Now \eqref{eq:free-first} gives \eqref{eq:admission}.
+
+In all cases the terminal labels are contained in the initial ones.  Their counts are \(w,w+2\).  Between these two heads put a head dropping one of the two extra labels and repeat the private interval twice.  The intermediate head starts one unit above the initial one until the drop and follows its height thereafter.  The singleton joins give a connected word of span \(2p+w\).  The two-slot construction on it gives a mark on its literal inner \(K\), as in the admission test of \cite{Shields2026SkewRestorationClock}.
+\end{proof}
+
+\subsection{The marked comparison and restoration}\label{subsec:marked}
+The mate's large intervals now have their actual common marked inner.  Write \(S=l_*p+w\) for their greatest span, so \(1\le l_*\le M-2\).  Make a trial \(T_K\) on this layout using the actual coarse children, arbitrary neutral choices at free sites and both outer caps.  The coarse intervals are weak and the added initial flag keeps the height positive.  No equality of the trial function with the parent function is needed.  Put \(R_+=U_H/U_{T_K}\) and \(R_-=U_{H^*}/U_{T_K^*}\).  Both ratios are one below \(p\).  Say a series is gridded through a degree if only powers divisible by \(p\) occur through it.
+
+We specify the strip and calibration results used from \cite{Shields2026SkewRestorationClock}.  For a mark on \(L\), let \(\gamma_L\) be the stable initial input of a long row strip through it and \(\Gamma_L=\gamma_L\gamma_{L^*}\) with the transported reading.  On that strip sample \([z^{jp+r}]\gamma_L\) at each slot \(U_r\) of \eqref{eq:ports} and \([z^{jp+r}](\mathcal H\gamma_L)\) at each slot \(V_r\).  The stream in the first port column vanishes after the initial sample.  Normalize the stream in the second port column by its nonzero first sample to get the coarse letters \(c_j\), \(c_0=1\), independent in positive degrees by the coframe coordinates.  For an outer \(A\) of span \(m\) the strip lemma gives
+\[
+ U_{A\circ L}=\gamma_L U_A(c)(z^p)\pmod {z^{mp}},\qquad
+ \chi_{A\circ L}=\alpha_L\chi_A(c),
+\]
+with \(\alpha_L\) nonzero and low.  The correction on the last head is \(z^{mp}\chi_A(c)\) times a low vector.  Nongrid rows below \(mp\) agree with the strip and see no later band.  The compensated columns of phase other than \(w\) satisfy the reflected bound when their reflected row is below \(mp\).
+
+Comparing intrinsic products of a matched maximum gives \(\Gamma_K/\Gamma_E\) gridded strictly below \(l_*p\), and the same for \(R_+R_-\) by the parent comparison.  The extension, calibration and private-interval lemmas of the same paper now apply:
+\begin{itemize}
+\item Each ratio is gridded through \(l_*p\).  Grid support strictly before a whole large interval extends through it, and similarly across a free head once proved native.  The extension on a coarse child uses its full Jacobi--Trudi square with earlier forcing and both outside cuts, even for a cell.
+\item Each free head has both cuts and all private intervals have the bits of \(K\).  In a whole interval the projection is conjugated from the trial by the ratio, with left multiplier \(1/R_\sigma\) and right multiplier \(R_\sigma\); the compensated right multiplier is \(1/R_{-\sigma}\).  Even before extension through \(S\), positive local rows at a start are native and see no later input.
+\end{itemize}
+Here the private comparison through a covered interval uses columns of \(M_{1/W^\circ}\) on that interval before restricting the output.  The stationary calculation of \Cref{sec:paths} then applies along the entire private chain, whose end words agree separately.  If \(w=p-1\) there are no private sites to test.  For \(w=0\) these results already leave only the two phase-zero labels.
+
+\begin{lemma}\label{lem:free-heads}
+For \(w>0\) every free head is native to the mark on \(K\).
+\end{lemma}
+\begin{proof}
+Call a pair \emph{doubly free} if both members are free, and \emph{exceptional} if it is doubly free but not both members are native.  By the nonspanning reference lemma of \cite{Shields2026SkewRestorationClock}, any doubly free pair with a spanning member is native, and if exceptional pairs occur there are nonspanning native choices \(A,B=A^*\) such that for each exceptional index \(i\)
+\[
+ B_i^+=A+X_i,\quad B_i^-=B-X_i,\quad X_i(0,w)=0,\quad X_{M-i}=-X_i^*.
+\]
+Indeed the paired sum agrees with the native sum modulo \(\mathbb K\Pi_0\) by the two axes, and the zero corners remove that ambiguity.  The cited lemma uses the spanning residues and the traces of the weak determinants to ensure a nonspanning choice exists.  Reflection preserves the exceptional set.
+
+For \(u\in R_0\) set \(b_u=[W^\circ u]_{\le w}\), with zero coefficient at \(w\).  The two inputs in the free-head action lemma of \cite{Shields2026SkewRestorationClock} are
+\[
+ z^{ap}b_u/(\mathcal H\Gamma_E),\qquad
+ z^{ap}b_u/W^\circ.
+\]
+On a maximum normal use the first, \(a\in\{1,l_*\}\), on the low basis \(\mathbf e_j-\rho(\mathbf e_j)\mathbf e_w\), \(j<w\).  To fix the incident coarse letters one needs \(\Gamma_K/\Gamma_E\) only through \((l_*-1)p+w<l_*p\), since the coefficient tested is \([z^{(l-a)p+w}]\bigl((\Gamma_K/\Gamma_E)b_u\bigr)\), \(l\le l_*\).  It is zero.  Thus the incident correction differentiates to zero on the normal.  The cited lemma identifies the action of a free \(J_1\) or \(J_{l_*}\) on \(R_0\) with its native action; if \(J_{l_*}\) is covered in either reading, both ratios extend through \(S\), using this same test on a free companion.
+
+Off the normal use the second input with \(a=1\), keeping the whole denominator.  There is no earlier output and the first responses are \(Au,Bu\).  Indeed a covered first head is a start, either in a shorter component of span below \(l_*p\) or in a maximum which covers \(J_{l_*}\).  In either case the two ratios are available through that whole block, and the nonpivot column bound gives the first response.  This does not assume extension at a doubly free \(J_{l_*}\).
+
+Take \(G=A-B,\ J=0\) in \eqref{eq:self}--\eqref{eq:edge-error}.  The self and outgoing identities in the compensated-input comparison of \cite{Shields2026SkewRestorationClock} give
+\[
+ S_x(X_i)=0\quad(x\in R),\qquad
+ \pi R_u(X_i,X_{i+1})=0\quad(u\in R_0,\ i<M-1)
+\]
+for an exceptional sender, setting the target deviation to zero on the tested rows at a stop.  To see the row restriction, a covered successor of a free sender must be a start.  A free opposite member then has native positive rows by subtraction.  Those rows and the sender's before-cut give \eqref{eq:edge} on every sender column, including \(\mathbf e_w\).  On the source the strip gives the uniform neutral edge on positive rows, also after differentiation.  The two native reference sums differ only by a multiple of \(\Pi_0\), by the common initial and terminal sums, so their low derivatives agree off row zero.  The self equation uses the full low input, with idempotence at the constant.  Only the outgoing driver is restricted.
+
+Close the right end of every maximal exceptional interval \([a,b]\).  If \(b<M-1\), the commutator argument of \Cref{sec:paths} gives \(R_u(X_b,0)=0\) for all \(u\).  If \(b=M-1\), index 1 is exceptional.  The free-first action gives \(X_1=y\rho\), hence \(X_{M-1}=-\mathbf e_0y^\flat\).  Since \(G M_u-M_{Gu}\) kills scalars, the same exit is zero without differentiating at the deleted final head.
+
+The reflected interval has also had its exit closed.  By \eqref{eq:reflection} this supplies the entrance at \(a\).  Each interior edge and its reflection give \eqref{eq:edge-trace}.  Thus \Cref{lem:path} kills the upper deviations, also on an interval equal to its reflection.  The common-gauge flag test identifies every block with its reference, contradicting exceptionality.
+
+A doubly free \(J_{l_*}\) is now native, so the extension across that head gives both ratios through \(S\).  The covered case was already settled.  For a free member opposite a covered one, subtract the covered positive rows and compensated nonpivot columns from the paired sums.  The whole-interval comparison gives precisely the two native axes, so the affine-line test identifies this member too.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:restoration}]
+The line case was settled above and the ribbon case is \Cref{lem:ribbon}.  In the remaining induction step the matched noncell charts or \Cref{lem:cell} give the common mark when \(w>0\).  The covered heads have their prescribed nonvariable bits, including both ends of a child; \Cref{lem:free-heads} gives the neutral alternatives on the free ones.  The end counts \(w+2,w\) leave only two varying slots.  For \(w=0\) the private comparison alone suffices.  Apply the two-slot proposition on \(H\) and the area bounds following \eqref{eq:height}.
+\end{proof}
+
+\section{The prescribed marked fiber}\label{sec:fiber}
+
+Combining \Cref{thm:divisor,thm:restoration} with mark uniqueness and fixed-mark faithfulness determines the full connected Schur class and its cardinality whenever the inner admits no divisor pitch \(1<g<p\).
+
+\begin{proof}[Proof of \Cref{cor:fiber}]
+The equivalence of the divisor conditions is \Cref{lem:divisor-test}.  At prime pitch there is no such divisor.  At a source minimum a divisor pitch would give the original source the smaller score \((w\bmod g,\ g+(w\bmod g))<(w,p+w)\).  By \Cref{thm:restoration} every connected mate admits a proper pitch-\(p\) chart, and applying \Cref{thm:divisor} to any proper pitch-\(p\) chart of the mate shows that its inner agrees with the source inner after turning the whole mate presentation (including both marked copies and every supplement) if necessary.
+
+We recall the fixed-mark argument of \cite{Shields2026SkewRestorationClock}.  By the ordinary and mixed mark lemmas of \cite{Shields2026SkewMarkedFactor}, the mark on a fixed inner at this pitch is unique or there are the two ordinary choices.  Their displacements differ by \((1,1)\); the offsets in \eqref{eq:ports} give
+\[
+ C\circ_{\omega_{\mathrm{HH}}}E=\operatorname{AT}(C)\circ_{\omega_{\mathrm{VV}}}E,
+ \qquad \operatorname{AT}(i,j)=(-j,-i).
+\]
+The two empty edge displacements have the same difference.  This change of reading carries \(s_C\) to \(\iota s_C\) since antitransposition is transposition followed by rotation.  Thus one can use the source mark on the literal inner, with the corresponding change of outer.
+
+Fixed-mark faithfulness \cite{Shields2026SkewRibbonPeriod} applies to these connected outers.  Indeed adjoin the field of nonpivot letters, omitting the pivots \(h_{jp+w}\), \(1\le j\le M\).  Both full normalizers belong to this field.  Each row image \(\Psi_\omega(h_j)\) is affine in its fresh pivot with nonzero leading coefficient and all remaining data in the earlier field by the row corner.  Successive solution makes the images algebraically independent over the nonpivot field.  The two outer polynomials in the independent images \(\Psi_\omega(h_j)\) are proportional over that field; comparing a nonzero coefficient makes the scalar rational, and the sorted coefficient-one monomial makes it one.
+
+Undo any whole turn, which preserves the outer function.  The mate is therefore \(B\circ_\omega E\) or \(B\circ_{\omega^*}E^*\) with \(s_B=s_D\).  Homogeneity gives \(|B|=|D|\); both prescribed factors satisfy the strict area bounds following \eqref{eq:height}.  Conversely every such composition belongs to the class by forward composition and reversal \cite[Thms.~5.3.9 and~5.3.10]{OlsonHarris2024HopfApplications}.
+
+For the cardinality, let \(\mathcal C(D)\) be the connected Schur class of \(D\) up to translation.  Each \(B\in\mathcal C(D)\) has span \(M\).  The two variable slots in \eqref{eq:ports} have opposite labels for ordinary and empty marks and distinct phases \(t<s\) for mixed marks.  They thus recover \((Y_B,1-X_B)\) from the closed words of \(B\circ_\omega E\) (cf.\ \cite{Shields2026SkewGluing}).  Both maps \(B\mapsto B\circ_\omega E\) and \(B\mapsto B\circ_{\omega^*}E^*\) are therefore injective.
+
+If their images intersect, the two charts of a common composite give \(T_p(E)=T_p(E^*)\) by \Cref{lem:windows-test}, whence \(E=E^*\).  Thus for \(E\ne E^*\) the class has size \(2|\mathcal C(D)|\).  For \(E=E^*\), a half-turn exchanges HV and VH, so a mixed mark would contradict mixed mark uniqueness in \cite{Shields2026SkewMarkedFactor}.  A half-turn preserves each ordinary type and the horizontal empty convention.  By uniqueness within each ordinary type and the explicit empty displacement, \(\omega^*=\omega\).  The images then coincide and the class has size \(|\mathcal C(D)|\).
+
+Finally, for any proper pitch-\(p\) chart \(F=D\circ_\omega E\), choose a minimal divisor \(g\mid p\), \(g>1\), that is a proper pitch of \(F\).  By minimality and \Cref{lem:divisor-test}, a proper pitch-\(g\) chart \(F=D_0\circ_{\omega_0}E_0\) has no divisor \(1<h<g\) of \(g\) as a proper pitch of \(E_0\), so the preceding conclusions apply to \(F\) at pitch \(g\).  When \(g<p\), \Cref{lem:divisor-test} also gives a proper pitch-\(g\) chart of \(E\) with the same literal inner \(E_0\) (and, after applying the ordinary antitransposition gauge above if needed, the same mark \(\omega_0\)), so the connected class of \(E\) is likewise a prescribed marked fiber over \((E_0,\omega_0)\).
+\end{proof}
+
+\section*{Declarations}
+{\footnotesize
+\noindent\textbf{Funding.} This research received no external funding.
+
+\smallskip
+\noindent\textbf{Competing interests.} The author has no relevant interests to disclose.
+
+\smallskip
+\noindent\textbf{Data availability.} No datasets were generated or analyzed.
+
+\smallskip
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification are available at \url{https://github.com/johnnyshields/math}.
+
+\smallskip
+\noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6 Astra) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
+
+\begin{thebibliography}{99}
+
+\bibitem{Barekat2009CoincidencesCorrigendum}
+F.~Barekat, V.~Reiner and S.~van Willigenburg,
+\emph{Corrigendum to \textquotedblleft Coincidences among skew Schur functions\textquotedblright\ [Adv. Math. 216 (1) (2007) 118--152]},
+Adv. Math. \textbf{220} (2009), no.~5, 1655--1656,
+DOI: \href{https://doi.org/10.1016/j.aim.2008.10.010}{10.1016/\allowbreak j.aim.2008.10.010}.
+
+\bibitem{McNamara2009Classification}
+P.~R.~W. McNamara and S.~van Willigenburg,
+\emph{Towards a combinatorial classification of skew Schur functions},
+Trans. Amer. Math. Soc. \textbf{361} (2009), no.~8, 4437--4470,
+DOI: \href{https://doi.org/10.1090/S0002-9947-09-04683-2}{10.1090/\allowbreak S0002-9947-09-04683-2}.
+
+\bibitem{OlsonHarris2024HopfApplications}
+N.~Olson-Harris,
+\emph{Some applications of combinatorial Hopf algebras to integro-differential equations and symmetric function identities},
+Ph.D. thesis, University of Waterloo, 2024.
+\url{https://hdl.handle.net/10012/20710}.
+
+\bibitem{Shields2026SkewCoframeRigidity}
+J.~Shields,
+\emph{Coframe rigidity and finite stationary separation for skew Schur functions},
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.24630693}{10.5281/\allowbreak zenodo.24630693}.
+
+\bibitem{Shields2026SkewCornerDescent}
+J.~Shields,
+\emph{Corner descent and repeated inners in skew Schur compositions},
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.23133721}{10.5281/\allowbreak zenodo.23133721}.
+
+\bibitem{Shields2026SkewMarkedFactor}
+J.~Shields,
+\emph{Factor Schur functions of marked compositions from differential operators},
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.23665183}{10.5281/\allowbreak zenodo.23665183}.
+
+\bibitem{Shields2026SkewGluing}
+J.~Shields,
+\emph{Local common-factor gluing and reduction of composition necessity for skew Schur functions},
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.23133702}{10.5281/\allowbreak zenodo.23133702}.
+
+\bibitem{Shields2026SkewRestorationClock}
+J.~Shields,
+\emph{Marked compositions of Schur-equivalent skew diagrams at a given pitch},
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.25154773}{10.5281/\allowbreak zenodo.25154773}.
+
+\bibitem{Shields2026SkewRibbonPeriod}
+J.~Shields,
+\emph{Minimal-period rigidity for ribbon-outer skew Schur compositions},
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.23482349}{10.5281/\allowbreak zenodo.23482349}.
+
+\end{thebibliography}
+
+\end{document}

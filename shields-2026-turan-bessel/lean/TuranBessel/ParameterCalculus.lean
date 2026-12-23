@@ -134,7 +134,7 @@ theorem differentiableAt_complex_digamma {s : ℂ} (hs : 0 < s.re) :
   have hderiv : AnalyticAt ℂ (deriv Complex.Gamma) s := hana.deriv
   have hdiv : DifferentiableAt ℂ (fun z => deriv Complex.Gamma z / Complex.Gamma z) s :=
     hderiv.differentiableAt.div hana.differentiableAt (Complex.Gamma_ne_zero_of_re_pos hs)
-  simpa [Complex.digamma_def, logDeriv] using hdiv
+  simpa [Complex.digamma_def, logDeriv, Pi.div_def] using hdiv
 
 /-- `ψ` is differentiable on `(0,∞)`; its derivative is the real part of the complex
 derivative of `Complex.digamma`. -/
@@ -228,7 +228,8 @@ theorem hasDerivAt_zterm (ha : 0 < a) (lam : ℝ) (k : ℕ) :
   have hGk : Real.Gamma (a + (k : ℝ)) ≠ 0 := (Real.Gamma_pos_of_pos hak).ne'
   have hshift : HasDerivAt (fun x : ℝ => (Real.Gamma (x + (k : ℝ)))⁻¹)
       (-realDigamma (a + (k : ℝ)) / Real.Gamma (a + (k : ℝ))) a := by
-    simpa using (hasDerivAt_inv_Gamma hak).comp a ((hasDerivAt_id a).add_const (k : ℝ))
+    simpa [Function.comp_def]
+        using (hasDerivAt_inv_Gamma hak).comp a ((hasDerivAt_id a).add_const (k : ℝ))
   have hmul := hshift.const_mul (lam ^ k / (Nat.factorial k : ℝ))
   have hfun : (fun x : ℝ => lam ^ k / (Nat.factorial k : ℝ) * (Real.Gamma (x + (k : ℝ)))⁻¹)
       = fun x : ℝ => zterm x lam k := by
@@ -445,7 +446,8 @@ theorem hasDerivAt_digammaSeries (hy : 0 < y) :
     (g' := fun n x => (x + (n : ℝ))⁻¹ ^ 2) (t := Ioo b₀ b₁) (y₀ := 1) (y := y)
     (trigamma_summable h₀) isOpen_Ioo (convex_Ioo _ _).isPreconnected hterm hbound hmem1
     hzero hmemy
-  simpa [digammaSeries, trigamma] using key
+  unfold digammaSeries
+  simpa [trigamma] using key
 
 /-- `digammaSeries` satisfies the digamma recurrence. -/
 theorem digammaSeries_add_one (hy : 0 < y) :
@@ -495,7 +497,8 @@ theorem deriv_realDigamma_add_one (hy : 0 < y) :
     deriv realDigamma y = deriv realDigamma (y + 1) + (y⁻¹) ^ 2 := by
   have hy1 : (0 : ℝ) < y + 1 := by linarith
   have hL : HasDerivAt (fun x : ℝ => realDigamma (x + 1)) (deriv realDigamma (y + 1)) y := by
-    simpa using (hasDerivAt_realDigamma' hy1).comp y ((hasDerivAt_id y).add_const 1)
+    simpa [Function.comp_def]
+        using (hasDerivAt_realDigamma' hy1).comp y ((hasDerivAt_id y).add_const 1)
   have hR : HasDerivAt (fun x : ℝ => realDigamma x + x⁻¹)
       (deriv realDigamma y + -(y ^ 2)⁻¹) y :=
     (hasDerivAt_realDigamma' hy).add (hasDerivAt_inv hy.ne')
@@ -652,7 +655,8 @@ theorem hasDerivAt_dzterm (ha : 0 < a) (lam : ℝ) (k : ℕ) :
   have hak : 0 < a + (k : ℝ) := by linarith
   have hpsi : HasDerivAt (fun x : ℝ => realDigamma (x + (k : ℝ))) (trigamma (a + (k : ℝ))) a := by
     rw [← deriv_realDigamma_eq_trigamma hak]
-    simpa using (hasDerivAt_realDigamma' hak).comp a ((hasDerivAt_id a).add_const (k : ℝ))
+    simpa [Function.comp_def]
+        using (hasDerivAt_realDigamma' hak).comp a ((hasDerivAt_id a).add_const (k : ℝ))
   refine (hpsi.neg.mul (hasDerivAt_zterm ha lam k)).congr_deriv ?_
   simp only [Pi.neg_apply]
   ring
@@ -775,7 +779,7 @@ theorem hasDerivAt_gammaPairInv {y d : ℝ} (h₁ : 0 < y + d) (h₂ : 0 < y - d
   have hG2 : Real.Gamma (y - d) ≠ 0 := (Real.Gamma_pos_of_pos h₂).ne'
   have hu : HasDerivAt (fun e : ℝ => (Real.Gamma (y + e))⁻¹)
       (-realDigamma (y + d) / Real.Gamma (y + d)) d := by
-    simpa using (hasDerivAt_inv_Gamma h₁).comp d ((hasDerivAt_id d).const_add y)
+    simpa [Function.comp_def] using (hasDerivAt_inv_Gamma h₁).comp d ((hasDerivAt_id d).const_add y)
   have hv : HasDerivAt (fun e : ℝ => (Real.Gamma (y - e))⁻¹)
       (realDigamma (y - d) / Real.Gamma (y - d)) d := by
     have hcomp := (hasDerivAt_inv_Gamma h₂).comp d ((hasDerivAt_id d).const_sub y)
@@ -803,13 +807,13 @@ theorem hasDerivAt_deriv_gammaPairInv (hy : 0 < y) :
     rw [← deriv_realDigamma_eq_trigamma hy]
     exact hasDerivAt_realDigamma' hy
   have hs1 : HasDerivAt (fun d : ℝ => realDigamma (y + d)) (trigamma y) 0 := by
-    simpa using hbase1.comp (0 : ℝ) ((hasDerivAt_id (0 : ℝ)).const_add y)
+    simpa [Function.comp_def] using hbase1.comp (0 : ℝ) ((hasDerivAt_id (0 : ℝ)).const_add y)
   have hbase2 : HasDerivAt realDigamma (trigamma y) (y - id (0 : ℝ)) := by
     simp only [id_eq, sub_zero]
     rw [← deriv_realDigamma_eq_trigamma hy]
     exact hasDerivAt_realDigamma' hy
   have hs2 : HasDerivAt (fun d : ℝ => realDigamma (y - d)) (-trigamma y) 0 := by
-    simpa using hbase2.comp (0 : ℝ) ((hasDerivAt_id (0 : ℝ)).const_sub y)
+    simpa [Function.comp_def] using hbase2.comp (0 : ℝ) ((hasDerivAt_id (0 : ℝ)).const_sub y)
   have hscore : HasDerivAt (fun d : ℝ => -realDigamma (y + d) + realDigamma (y - d))
       (-2 * trigamma y) 0 := by
     have h := hs1.neg.add hs2

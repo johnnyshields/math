@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/RibbonEnds.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/RibbonEnds.lean
 import GluingCore.OlsonHarris.Plan.Defs
 
 /-!
 # The ends of a ribbon removable on the right
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the border-strip description of the ribbons removable on the
 right used in the proofs of thesis Lemmas 5.5.2 and 5.5.7 (iii) (`OlsonHarris2024HopfApplications`).
 

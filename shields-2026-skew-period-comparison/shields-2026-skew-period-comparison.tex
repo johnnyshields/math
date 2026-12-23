@@ -4,7 +4,7 @@
 \usepackage[expansion=false]{microtype}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
 \usepackage[nameinlink,capitalize]{cleveref}
-\hypersetup{pdftitle={Primitive period comparison and smaller skew Schur probes},pdfauthor={John Shields},pdfkeywords={skew Schur function, composition period, marked composition, ribbon Schur function, skew-equivalence, Jacobi--Trudi determinant, polynomial factorization}}
+\hypersetup{pdftitle={Primitive period comparison and smaller skew Schur probes},pdfauthor={Johnny Shields},pdfkeywords={skew Schur function, composition period, marked composition, ribbon Schur function, skew-equivalence, Jacobi--Trudi determinant, polynomial factorization}}
 \pdfinfo{/ORCID (https://orcid.org/0009-0004-3882-4571)}
 \numberwithin{equation}{section}
 \theoremstyle{plain}
@@ -17,8 +17,8 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{question}[theorem]{Question}
 \title[Primitive period comparison and smaller skew Schur probes]{Primitive period comparison\\ and smaller skew Schur probes}
-\author{John Shields}
-\date{October 9, 2026}
+\author{Johnny Shields}
+\date{November 23, 2026}
 \thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
 \hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
 \hspace*{\parindent}This work is archived at \href{https://doi.org/10.5281/zenodo.23665232}{doi:10.5281/zenodo.23665232}.}
@@ -26,12 +26,12 @@
 \keywords{skew Schur function, composition period, marked composition, ribbon Schur function, skew-equivalence, Jacobi--Trudi determinant, polynomial factorization}
 \begin{document}
 \begin{abstract}
-We exclude primitive least-common-multiple comparisons of source-minimal nonline inners in empty-mark skew Schur compositions with ribbon outers.  The proof treats both orientations and recovers literal motifs in the parallel case, without lower-area induction.  Under strict discrete-interior entry hypotheses, we also construct equal proper ribbon-outer probes of strictly smaller area from positive ordinary comparison charts with a nonribbon source inner and uniform ribbon candidate inventory.  Complete signed high identities give primitive polynomial rays, and a two-window calculation recognizes actual ribbons after the required endpoint words have been identified.  Lower rooted transport converts these constructions into a conditional period obstruction.  Residue grading, Hall tails, and an imported original-determinant theorem give further scoped comparison consequences.  Chart restoration and equal-period marked-key recognition remain separate obligations.
+We exclude primitive least-common-multiple comparisons of source-minimal nonline inners in empty-mark skew Schur compositions with ribbon outers.  The proof treats both orientations and recovers literal motifs in the parallel case, without lower-area induction.  Under strict discrete-interior entry hypotheses, we construct equal proper ribbon-outer probes of strictly smaller area in two settings: positive ordinary charts with a nonribbon source inner and uniform ribbon candidate inventory, and mixed charts on both sides with uniform ribbon candidate inventory and a zero row gap on the candidate.  In the mixed case, the parent equality determines the literal endpoint words needed for ribbon recognition.  Lower rooted-key invariance excludes the resulting period comparisons.  For empty candidates, a narrow square-cap criterion forces a literal row or column root on a nonribbon inner once the ribbon composition lands.  Chart restoration and equal-period marked-key recognition remain separate obligations.
 \end{abstract}
 \maketitle
 \section{Introduction}\label{sec:introduction}
 
-A composition chart assigns a period to a skew diagram \cite{Shields2026CornerDescent}.  Comparing two supplied charts on Schur-equal diagrams requires more than comparing their spans: a common-divisor construction on one literal parent does not apply directly across two parents.  We prove a direct exclusion for primitive least-common-multiple comparisons and construct smaller equal compositions in discrete-interior comparison cells.
+A composition chart assigns a period to a skew diagram \cite{Shields2026SkewCornerDescent}.  Comparing two supplied charts on Schur-equal diagrams requires more than comparing their spans: a common-divisor construction on one literal parent does not apply directly across two parents.  We prove a direct exclusion for primitive least-common-multiple comparisons and construct smaller equal compositions in discrete-interior comparison cells.
 
 A chart is proper when both factors are connected and have at least two cells.  It is source-minimal when its overlap width and inner span are lexicographically minimal at its parent.  A line is a single row or column.  The first theorem concerns actual empty-mark compositions with ribbon outers, not arbitrary diagrams with a periodic span word.
 
@@ -60,9 +60,11 @@ No lower rooted theorem is used to construct these proper connected probes.  The
 
 The construction uses a common high derivative of the original parent polynomial.  After cancellation of the complete signed normalizers, its two pullbacks give integral short polynomials with a primitive leading coefficient.  A two-window ribbon calculation identifies the whole polynomial, including the optional seam and the exceptional half-phase case.  The candidate's endpoint words require separate proofs: two minimal ends use a relative congruence, whereas a unique minimal end uses a comparison with the full high ray.  A positive ordinary gauge is chosen only after the signed residue reduction reaches a uniform ribbon inventory.
 
-The composition operation is due to McNamara and van Willigenburg \cite{McNamara2009Classification}, extending the ribbon constructions of Billera, Thomas, and van Willigenburg \cite{Billera2006DecomposableCompositions} and the skew amalgamations of Reiner, Shaw, and van Willigenburg \cite{Reiner2007Coincidences}.  Olson-Harris's forward identities hold under Hypotheses I--IV, without Hypothesis V \cite[Thms.~5.3.9 and~5.3.10]{OlsonHarris2024HopfApplications}.  Common-factor gluing supplies the same-parent divisor and source-minimality results \cite{Shields2026Gluing}.  Corner descent reduces a least-span unequal-period failure to a discrete larger-period outer interior \cite{Shields2026CornerDescent}.  These results explain the comparison domain considered here.
+For two mixed marks and a uniform ribbon candidate with a zero row gap, \Cref{prop:mixed-zero-join-probes} gives the same probe sizes and strict area bound.  The long shift identifies the candidate's global end words.  At the short shift, polynomiality determines the complementary pencil for a unique minimal end; for two minimal ends the parent residue also identifies the two diagonal responses modulo the component function.  No smaller-area assertion enters either construction.
 
-The applications begin with supplied charts.  Whether an arbitrary Schur-equal realization has a corresponding chart is a separate recognition question.  When a proof uses such a realization, landing is stated explicitly and requires lower restoration as well as rooted keys.  For empty candidates, the original-determinant theorem of \cite{Shields2026CornerDescent} is used only after its literal full-window and residue hypotheses have been established, with the required finite hook support.  Its determinant machinery is not needed for the primitive comparison or the ordinary probe construction.
+The composition operation is due to McNamara and van Willigenburg \cite{McNamara2009Classification}, extending the ribbon constructions of Billera, Thomas, and van Willigenburg \cite{Billera2006DecomposableCompositions} and the skew amalgamations of Reiner, Shaw, and van Willigenburg \cite{Reiner2007Coincidences}.  Olson-Harris's forward identities hold under Hypotheses I--IV, without Hypothesis V \cite[Thms.~5.3.9 and~5.3.10]{OlsonHarris2024HopfApplications}.  Common-factor gluing supplies the same-parent divisor and source-minimality results \cite{Shields2026SkewGluing}.  Corner descent reduces a least-span unequal-period failure to a discrete larger-period outer interior \cite{Shields2026SkewCornerDescent}.  These results explain the comparison domain considered here.
+
+The applications begin with supplied charts.  We use lower restoration and rooted keys to land a chart on an arbitrary Schur-equal realization.  In the narrow square-cap case with a nonribbon empty-candidate inner, once the ribbon composition lands on the source inner, the source row power determines the residue function and its precision.  The determinant theorem of \cite{Shields2026SkewCornerDescent} then forces a literal empty row or column root on the candidate inner (\Cref{prop:square-cap-root}).  Its determinant machinery is not needed for the primitive comparison or the ordinary probe construction.
 
 \Cref{sec:scope} fixes the charts and imported corner data.  \Cref{sec:lcm} proves \Cref{thm:primitive-lcm}.  \Cref{sec:recovered-entry,sec:recovered-recognition,sec:older-cells,sec:positive-oo} derive the high identities, ribbon recognition, and actual probes.  \Cref{sec:parent} treats empty candidates and the determinant import; \Cref{sec:assembly} records the precise lower-area consequences.  The Hall-tail proofs are in \Cref{sec:cross}.
 
@@ -78,7 +80,7 @@ The row count is determined by the greatest ordinary degree of \(s_X\), so this 
 
 A marked inner \(\omega\) consists of \(E\), congruent southwest and northeast marks \(W_-,W_+=W_-+v\), and their two attachment directions.  Its width and period are \(w=N_W\), \(p=v_2-v_1=N_E-w\).  Legality means Hypotheses I--IV: maximality of the common end mark on its diagonals; \(0\le w<p\); connected-skew complements after either deletion; and nonadjacency of the hatted mark and middle in the infinite amalgamation.  Ordinary attachments are \(H,H\) or \(V,V\); the other two are mixed.  Hypothesis V is not imposed.  Empty marks have horizontal and vertical readings related by antitransposition of the outer.
 
-The composition \(D\circ_\omega E\) is the I--IV operation, including its supplemental marked copies in the mixed cases, as defined in \cite{McNamara2009Classification,Shields2026Gluing}.  A proper chart has \(|D|,|E|\ge2\).  It satisfies
+The composition \(D\circ_\omega E\) is the I--IV operation, including its supplemental marked copies in the mixed cases, as defined in \cite{McNamara2009Classification,Shields2026SkewGluing}.  A proper chart has \(|D|,|E|\ge2\).  It satisfies
 \[
  N_{D\circ_\omega E}=pN_D+w,\qquad
  \operatorname{score}(D,E,\omega)=(w,p+w).
@@ -113,7 +115,7 @@ For connected \(X\), the largest generator in \(s_X\) is \(h_{N_X}\), occurs lin
 Every skew Schur polynomial is primitive.  Every nonempty connected skew Schur polynomial is irreducible over every field.
 \end{lemma}
 \begin{proof}
-The characteristic-independent corner lemma in \cite{Shields2026CornerDescent} gives these assertions.  Its proof uses the unique highest Jacobi--Trudi generator, primitivity, and the corrected connected-skew irreducibility argument over an arbitrary field.
+The characteristic-independent corner lemma in \cite{Shields2026SkewCornerDescent} gives these assertions.  Its proof uses the unique highest Jacobi--Trudi generator, primitivity, and the corrected connected-skew irreducibility argument over an arbitrary field.
 \end{proof}
 
 \begin{lemma}\label{lem:finite-caps}
@@ -131,7 +133,7 @@ where the three pieces of \(E^-\) are nonadjacent.  Moreover
 Each connected cap component is contained, after alignment, in one hatted-mark component.
 \end{lemma}
 \begin{proof}
-These are the finite-cap and row-amalgamation formulas of \cite{Shields2026CornerDescent}.  The containment follows directly from the displayed union.  It does not assert divisibility between the functions of two contained diagrams.
+These are the finite-cap and row-amalgamation formulas of \cite{Shields2026SkewCornerDescent}.  The containment follows directly from the displayed union.  It does not assert divisibility between the functions of two contained diagrams.
 \end{proof}
 
 \begin{proposition}\label{thm:corner-transport}
@@ -144,14 +146,14 @@ Let \(D_i\) be the nonempty components of \(D^-\), and put \(M=N_D\), \(\rho=\su
 The exponents are nonnegative and \(M-L\ge2\).  Every irreducible factor of span at least \(p\) is a displayed child, of span \(pN_{D_i}+w\), with its exact multiplicity.  Every proper child has smaller area than the parent.
 \end{proposition}
 \begin{proof}
-This is the corner transport theorem of \cite{Shields2026CornerDescent}, obtained by extracting the unique highest generator in \eqref{eq:modified-map}.
+This is the corner transport theorem of \cite{Shields2026SkewCornerDescent}, obtained by extracting the unique highest generator in \eqref{eq:modified-map}.
 \end{proof}
 
 \begin{lemma}\label{lem:outer-minimal}
 A source-minimal chart with nonline inner and period \(p\) remains source-minimal under every proper connected outer, and \(p\) divides every proper period of each resulting parent.
 \end{lemma}
 \begin{proof}
-The outer-independent minimum lemma of \cite{Shields2026CornerDescent} applies.  It uses the common-divisor and divisible-period constructions of \cite{Shields2026Gluing} on one literal parent at a time.
+The outer-independent minimum lemma of \cite{Shields2026SkewCornerDescent} applies.  It uses the common-divisor and divisible-period constructions of \cite{Shields2026SkewGluing} on one literal parent at a time.
 \end{proof}
 
 \begin{definition}\label{def:lower-package}
@@ -166,7 +168,7 @@ Let \(F=D\circ_\omega E\), \(H=C\circ_\eta U\) be proper source-minimal nonline 
 At \(m=1\), \(s_E=s_U\) and \(q<p<2q\).  At \(m\ge2\), the lower package lands \(E\) in the source-minimal period-\(q\) fiber of the smaller child.  Under that package, \(q\mid p\) contradicts source-minimality.
 \end{proposition}
 \begin{proof}
-The nonempty discrete-residual extraction in \cite{Shields2026CornerDescent} supplies the actual component and its function equality, with \(p+w=mq+u\).  If \(m=1\), \(p+w=q+u<2q\).  Otherwise \(V\circ_\eta U\) is proper and has area \(|E|<|F|\); \Cref{lem:outer-minimal} preserves its source minimum.  Lower restoration gives \(E\) an actual chart, and lower key invariance places it in the prescribed smaller fiber.  For \(q\mid p\), the one-cell case is impossible and aligned reassociation through this landed chart lowers the source score.  The initial factor extraction requires none of these lower assertions.
+The nonempty discrete-residual extraction in \cite{Shields2026SkewCornerDescent} supplies the actual component and its function equality, with \(p+w=mq+u\).  If \(m=1\), \(p+w=q+u<2q\).  Otherwise \(V\circ_\eta U\) is proper and has area \(|E|<|F|\); \Cref{lem:outer-minimal} preserves its source minimum.  Lower restoration gives \(E\) an actual chart, and lower key invariance places it in the prescribed smaller fiber.  For \(q\mid p\), the one-cell case is impossible and aligned reassociation through this landed chart lowers the source score.  The initial factor extraction requires none of these lower assertions.
 \end{proof}
 
 \section{Primitive least-common-multiple comparison}\label{sec:lcm}
@@ -273,9 +275,9 @@ For \(0\le d<g\),
 Within a common top-polynomial class, two distinct literal blocks have opposite first endpoint differences at an order strictly below \(g/2\).
 \end{lemma}
 \begin{proof}
-The cofactor identity
-\(C_{ir}C_{1j}=\chi C_{ij}-P\partial_{M_{ij}}\chi\)
-follows by differentiating \(\chi=P(M^{-1})_{r1}\), then extends polynomially.  Summing over \(a_i-b_j=g-d>0\) proves the display; no frozen \(h_0\) derivative is taken.  Thus the product is common modulo \(z^g\).
+For a generic matrix \(M\) over the integers, differentiate \(M\operatorname{adj}(M)=PI\) in \(M_{ij}\) and multiply on the left by \(\operatorname{adj}(M)\).  The \((q,p)\) entry gives
+\(C_{iq}C_{pj}=C_{pq}C_{ij}-P\partial_{M_{ij}}C_{pq}\)
+for all \(p,q,i,j\).  Specialize to the JT matrix, take \((p,q)=(1,r)\), and sum over \(a_i-b_j=g-d>0\).  This proves the display without differentiating a frozen entry.  Thus the product is common modulo \(z^g\).
 
 Every endpoint cofactor has a unique least-square monomial, up to its sign:
 \[
@@ -306,7 +308,9 @@ The exponent sum is zero separately in every span group.  Order the original rat
 Once those class motifs are known, the full parent polynomial determines the aggregate normalized endpoint correlation for each class separately at every motif lag \(1\le k<ab\), through all degrees below that class's span.
 \end{lemma}
 \begin{proof}
-For any actual zero-join word of total row count \(R\), inspect ordinary degree \(R-j\) at a generator above the maximum \(j\)-atom span.  Its consecutive-cluster expansion can contain that generator only in one cluster of exactly \(j+1\) atoms.  In its JT cofactor the chosen row is in the first atom and chosen column in the last; otherwise its index is at most a \(j\)-atom span.  Deleting them leaves their endpoint cofactors and the top-corner cofactors of all intervening atoms.  Summing entries therefore gives exactly the coefficient of \(L_XR_Y\) at offset equal to cluster span minus the chosen generator, times the intervening corners and external top polynomials.  All smaller or disjoint clusters are excluded by the degree budget.  This proves the full correlation identity directly from the original determinant.
+For any actual zero-join word of total row count \(R\), inspect ordinary degree \(R-j\) at a generator above the maximum \(j\)-atom span.  Its consecutive-cluster expansion can contain that generator only in one cluster of exactly \(j+1\) atoms.  In its JT cofactor the chosen row is in the first atom \(X\) and the chosen column in the last atom \(Y\); otherwise its index is at most a \(j\)-atom span.  Deleting them leaves their endpoint cofactors and the top-corner cofactors of all intervening atoms.
+If the chosen generator is \(h_v\) and the cluster span is \(S\), its contribution to the parent coefficient is \((-1)^j(-1)^{r_X+r_Y-2}[z^{S-v}]L_XR_Y\) times the intervening corners and external top polynomials.  The first sign is the cluster sign; the second removes the signs built into the two endpoint series.
+The degree budget excludes smaller or disjoint clusters.  At \(j=kt\) the endpoints have the same class, hence the same row count by the ordinary degree of their top polynomial.  The endpoint sign is then \(+1\), and the common cluster sign cancels in the comparison.
 
 Take \(j=kt\).  A cluster whose endpoints are class \(\gamma\) has span \(kg+s_\gamma\), interior inventory \(k\mathbf m-\mathbf1_\gamma\), and exterior inventory \((ab-k)\mathbf m-\mathbf1_\gamma\).  Its contribution is a common product divided by \(P_\gamma k_\gamma\), times the corresponding endpoint series.  To separate classes, choose one of maximal remaining span and reduce modulo its irreducible \(P_\gamma\).  Every other contribution has one additional factor \(P_\gamma\); no corner cofactor contains its highest variable.  Its own endpoint coefficients below span also omit that variable, so a nonzero coefficient cannot be divisible by the affine prime \(P_\gamma\).  Its aggregate difference must vanish.  Remove that established class identity and descend.  Ties in span cause no exception because distinct classes are distinct primes.  Divide by the common endpoint product of Lemma~\ref{lem:positive-endpoints}, whose constant term is nonzero.  The resulting correlations are sums of ratios of normalized left profiles, with all repeated motif occurrences retained.
 \end{proof}
@@ -360,7 +364,7 @@ In a strict discrete-source beta comparison, these indices and the source sectio
 where \(p=ad,q=bd\), \(\gcd(a,b)=1\), \(b\ge2\), \(k_i\ge1\).  Every maximal candidate component lies strictly outside the two endpoint collars of width \(m\).
 \end{lemma}
 \begin{proof}
-The component-elimination lemma of \cite{Shields2026CornerDescent} applies to the original matrix, without equal-window hypotheses.  It retains the complete components, proper selected minors, and literal unit pivots.  At residue the selected subdiagonal entries vanish, leaving the product of diagonal responses.  Every response is monic in its own highest free variable and thus prime; the top indices are obtained by subtracting the retained row and column endpoints.
+The component-elimination lemma of \cite{Shields2026SkewCornerDescent} applies to the original matrix, without equal-window hypotheses.  It retains the complete components, proper selected minors, and literal unit pivots.  At residue the selected subdiagonal entries vanish, leaving the product of diagonal responses.  Every response is monic in its own highest free variable and thus prime; the top indices are obtained by subtracting the retained row and column endpoints.
 
 On the discrete source, the selected prime is \(h_1\); the diagonal responses are the actual zero-gap ribbon sections, monic at their areas \(a_i\ge2\).  On the candidate, \(s_E\) is the image of \(g\) times a low unit.  Localize the common parent residue field in every original generator of index below \(L=N_E\).  Source \(h_1\) and candidate \(g\) both eliminate the same parent variable \(h_L\).  Every higher substituted generator remains triangular, with a nonzero coefficient in that common lower field.  Thus all source and candidate diagonal responses remain prime in the same ambient polynomial extension.  Parent equality identifies their multisets, after the lower normalizers are canceled.  Matching their top indices gives
 \(p(a_i-1)=q(j_i-m)\).
@@ -373,11 +377,85 @@ The prime \(g\) is uniquely maximal because a larger candidate component would p
 In the one-cell case \(s_E=s_U=f\), the smaller-period outer has all row gaps one, with exactly \(t=|D^-|\) gaps.  This conclusion needs only equality of span and corner, not landing or source-minimality.
 \end{lemma}
 \begin{proof}
-This is the one-cell candidate lemma of \cite{Shields2026CornerDescent}.  Its nonnegative valuation comparison also gives \(\operatorname{sp}\kappa(f)<u\) and \(\operatorname{sp}B_\eta<u\), which are the normalizer bounds used in regrouping.
+This is the one-cell candidate lemma of \cite{Shields2026SkewCornerDescent}.  Its nonnegative valuation comparison also gives \(\operatorname{sp}\kappa(f)<u\) and \(\operatorname{sp}B_\eta<u\), which are the normalizer bounds used in regrouping.
+\end{proof}
+
+\begin{lemma}\label{lem:alpha-section-grid}
+In the one-cell case of \Cref{prop:beta-reduction}, suppose \(q\nmid p\).
+Cut \(D\) at its row gaps of one, and let \(a_0,\ldots,a_t\) be the areas
+of the resulting ribbon sections, in order.  The lengths of the actual rows
+of \(C\) can be indexed as \(c_0,\ldots,c_t\) so that
+\[
+  p a_i+w=q c_i+u,\qquad
+  a_i=1+bk_i,\qquad c_i=1+ak_i,\qquad k_i\ge1
+  \quad(0\le i\le t),
+\]
+where \(p=ad\), \(q=bd\), and \(d=\gcd(p,q)\).  The matching is of
+multisets; the indexing need not preserve row order.
+\end{lemma}
+\begin{proof}
+Here \(f=s_E=s_U\) has span \(L=p+w=q+u\), and all \(t\) row gaps of \(C\)
+are one by \Cref{lem:alpha-row-candidate}.  Its interior is discrete:
+a nonsingleton component would give a corner factor of span at least
+\(2q+u>L\), whereas the source corner has none by \Cref{thm:corner-transport}.
+
+For either outer \(X\), a row gap is the overlap of consecutive rows minus
+one.  It counts the interior cells at that seam, so a discrete interior
+allows only gaps zero and one.  In the Jacobi--Trudi matrix the first
+subdiagonal entries are accordingly \(h_0=1\) or \(h_1\); entries farther
+below are zero.  Indeed, for \(X=\lambda/\mu\) a nonnegative index at
+\((i+2,i)\) would require \(\lambda_{i+2}\ge\mu_i+2\), putting two common
+columns in three consecutive rows and hence two adjacent cells in
+\(X^-\).  The indices decrease farther down each column.  Setting the outer
+generator \(h_1\) to zero therefore leaves a block upper triangular matrix
+whose diagonal blocks are the Jacobi--Trudi matrices of the sections, with
+the same specialization.  Each section \(S\) is a ribbon: consecutive rows
+within it meet in just one column.  Each meets a cut seam in a row of
+length at least two, since there is at least one cut and the overlap there
+is two.  Thus \(s=|S|\ge2\), and \Cref{lem:cofactor} gives
+\[
+  s_S\big|_{h_1=0}=(-1)^{r_S-1}h_s+
+       Q_S(h_2,\ldots,h_{s-1}),
+\]
+since \(S^-\) is empty and \(N_S=s\).  For \(X=C\) these sections are
+precisely the individual rows; for \(X=D\) no zero-gap join has been cut.
+
+Work over \(\mathbb K=\mathbb Q(h_1,\ldots,h_{L-1})\) and reduce \(P\) modulo \(f\).
+By \Cref{lem:cofactor}, \(f=\alpha h_L+\beta\) with
+\(\alpha,\beta\in\mathbb K\) and \(\alpha\ne0\).
+Substitute \(h_L=-\beta/\alpha\), leaving \emph{every} generator above
+\(L\) free.  Work in the resulting ring \(\mathbb K[h_{L+1},h_{L+2},\ldots]\).
+In either supplied mark \(\xi\), write \((r,v)=(p,w)\) or \((q,u)\) for
+its period and width.  In \eqref{eq:modified-map} the entire signed
+normalizer is a unit of \(\mathbb K\): its factors \(A,B,Z\) have span
+below \(r\le L\) by \Cref{lem:finite-caps}.  The first generator image
+is \(\Phi_\xi(h_1)=f\).  For \(j\ge2\), \Cref{lem:cofactor,lem:finite-caps}
+and the row-power span \(jr+v\) give
+\[
+  \Phi_\xi(h_j)=\gamma_j h_{jr+v}+D_j,\qquad
+  \gamma_j=\pm A^{j-1}\Theta Z^j B^{j-1}\in\mathbb K^\times,
+  \qquad D_j\in\mathbb Q[h_1,\ldots,h_{jr+v-1}].
+\]
+Here the factors are those of \(\xi\); no change of the outer or of the
+attachment reading has been made.  The remainder may involve \(h_L\), but
+substituting its value in \(\mathbb K\) introduces no generator of index
+\(jr+v\) or greater.  Thus the reduced image of a section of area \(s\)
+is linear in \(h_{sr+v}\) with coefficient \((-1)^{r_S-1}\gamma_s\);
+all other terms use only lower indices.  After division by this coefficient
+it is monic and prime: quotienting by it simply eliminates \(h_{sr+v}\).
+
+On each side the block determinant consequently expresses the same residue
+of \(P\), up to a unit of \(\mathbb K\), as the product of these section
+primes.  Unique factorization matches their highest indices with
+multiplicities, including repeated sections.  These indices are
+\(p a_i+w\) for the source sections and \(q c+u\) for the candidate rows
+of length \(c\).  Index the rows by this matching.  Subtracting
+\(L=p+w=q+u\) yields \(a(a_i-1)=b(c_i-1)\).  Coprimality gives the two
+asserted sizes with a common integer \(k_i\), positive because \(a_i\ge2\).
 \end{proof}
 
 \begin{lemma}\label{lem:high-quotients}
-In the preceding mixed/mixed setting, write \(K=\sum k_i\).  Then
+Consider the strict beta comparison with two mixed marks.  Rotate each chart, if necessary, to the \(V,H\) reading of \Cref{lem:mixed-covariance}, and put \(K=\sum k_i\) for the grid of \Cref{lem:corner-spacing}.  Then
 \[
  R=h_1^{-t}(pV_{b(K-1)}+\rho_\omega\delta_{b(K-1)})s_D,
 \quad
@@ -422,9 +500,130 @@ No interior section has area below three, so there is no further surviving omiss
 Under the candidate identity of Lemma~\ref{lem:long-high-identity}, the function \(\kappa(g)\) divides the product of whole interior-component functions meeting an endpoint collar of width \(m\).  Thus a uniform candidate interior has ribbon component function.  The mixed/mixed candidate partition is: uniform positive-gap; uniform ribbon with zero joins; heterogeneous with nonribbon maximum; or heterogeneous with ribbon maximum.
 \end{lemma}
 \begin{proof}
-For a high JT entry \(h_{X_i-Y_j}\) with \(X_i-Y_j\ge N_C-m\), compare its cofactor with the corner cofactor.  Their row intervals agree on \((Y_j,X_i]\), containing the middle band.  A whole component lying in that band with an empty neighboring diagonal on each side survives as a whole component of every such cofactor.  If the cofactor fails dominance it is zero and the same divisibility holds.  The product \(K_{\rm mid}\) divides every high derivative.  Cancel it in the candidate identity.  Since \(g\) is prime and coprime to its smaller corner, \(\kappa(g)\mid K_{\rm end}\).
+Write \(K_T=\kappa(s_T)\).  We first record a residue calculation.
+Let \(\psi\) be a connected skew Schur function of span \(s<N_T\), and
+put \(v=\operatorname{ord}_{\psi}K_T\).  By \Cref{lem:cofactor},
+reduction modulo \(\psi\) eliminates \(h_s\) over
+\(\mathbb Q(h_1,\ldots,h_{s-1})\).  Order monomials in the remaining
+\(h_j\), \(j>s\), lexicographically, comparing the largest index first;
+for a rational function take the quotient of the leading monomials.
+The leading monomial of
+\[
+ \left.\psi^v\,\frac{s_T}{K_T}\right|_{\psi=0}
+\]
+has total exponent \(v+1\) in these variables.
 
-By Lemma~\ref{lem:corner-spacing} all occurrences of the unique maximal function are in the middle.  If those are all the components, \(K_{\rm end}=1\), hence \(\kappa(g)=1\) and \(V\) is a ribbon.  Splitting according to zero joins and the remaining component types gives exactly the asserted partition; there is no separate unresolved small-slack subcase.
+Use decreasing JT beta lists \(x_0,\ldots,x_n\) and \(y_0,\ldots,y_n\).
+A component block \(B\) of the corner has rows \(i+1,\ldots,j+1\)
+and columns \(i,\ldots,j\), with content band \([y_j,x_{i+1})\).
+In the corner matrix successive rows across the seam at column \(u\)
+meet precisely when \(x_{u+2}\ge y_u\).  At the breaks of \(B\),
+\(x_{i+1}<y_{i-1}\) and \(x_{j+2}<y_j\) whenever the indicated indices
+exist.  By monotonicity, entries to the left of \(B\) in its rows,
+and entries below \(B\) in its columns or earlier columns, are zero.
+An empty corner row gives a separate \(h_0\) pivot.
+
+Choose \(B\) with determinant \(\psi\).  Its minor omitting its first
+row and last column has determinant \(\pm\kappa(\psi)\), nonzero at
+\(\psi=0\); for a one-row occurrence this is the empty determinant.
+Eliminate that minor.  The remaining entry of \(B\) is
+\(\pm\psi/\kappa(\psi)\).  At residue it is zero, so the zero blocks
+split the reduced matrix into two square diagonal blocks.  Restoring
+the eliminated minor in each gives
+\[
+ s_T\equiv \pm s_{T_1}s_{T_2}/\kappa(\psi)\pmod{\psi}.
+\]
+Here \(T_1\) uses rows \(0,\ldots,j+1\) except \(i+1\) and columns
+\(0,\ldots,j\); \(T_2\) uses rows \(i+1,\ldots,n\) and columns
+\(i,\ldots,n\) except \(j\).  Both pieces are connected: the seams
+before \(i\) in \(T_1\) and from \(j\) onward in \(T_2\) are original
+seams, and the remaining seam inequalities are \(x_{u+2}\ge y_u\)
+for \(i\le u<j\), exactly the internal seams of \(B\).
+A one-row piece has positive span.  The corner of each piece contains
+the old corner blocks on its side of \(B\), together with the corner
+of \(B\).  Thus the cut removes one occurrence of \(\psi\) and
+introduces none, since \(\kappa(\psi)\) has span below \(s\).
+
+Cut at all \(v\) occurrences.  The normalized residue is, up to sign,
+\(\kappa(\psi)^v\) times the product of the \(v+1\) residue ratios
+\(s_{T_a}/K_{T_a}\).  If the selected bands in decreasing order are
+\([l_1,r_1),\ldots,[l_v,r_v)\), the piece spans are
+\(x_0-l_1,\ r_1-l_2,\ldots,r_{v-1}-l_v,\ r_v-y_n\).
+Each exceeds \(s\), since each band has length \(s\) and the exterior
+endpoints and successive bands are strictly separated.  For \(v=0\)
+there is just the original piece.  In a piece of span \(J\), the
+corner denominator survives at residue, and \Cref{lem:cofactor}
+gives \(\pm h_J\) as the leading monomial of the ratio, with its sign.
+This proves the claim without assuming that \(\psi\) has maximal span.
+
+Now use beta lists \(X_0=N>\cdots>X_n\) and \(Y_0>\cdots>Y_n=0\) for
+\(C\), and write \(C_{ij}\) for signed JT cofactors.  Put \(k=N-m\)
+and \(\theta=\vartheta_\eta\).  Since \(C_{0n}=(-1)^nK_C\), the long
+identity reads
+\[
+ \frac{(qV_k+\theta\delta_k)s_C}{C_{0n}}
+     =c\,\frac{g}{\kappa(g)},\qquad c\in\mathbb Q^\times .
+\]
+Fix a prime \(\psi\mid\kappa(g)\), of span \(s<m\), and let \(e\)
+count its occurrences among the whole components of \(C^-\) meeting
+either collar.  For \(X_i-Y_j\ge k\), the cofactor and corner row
+intervals agree on \([Y_j,X_i)\), which contains \([m,N-m)\).
+If \(Y_j<m\) and \(X_i>N-m\), this agreement covers the neighboring
+diagonals of every wholly middle component.  Such components survive
+whole, so the normalized summand has pole order at most \(e\) at
+\(\psi\); a minor failing dominance contributes zero.  The only
+exceptions are \(X_i=N,\ Y_j=m\) and \(X_i=N-m,\ Y_j=0\), each of
+index exactly \(k\), with multiplier \(\theta\) because the weighted
+shift contributes zero there.  Only the component touching the
+affected edge of the middle band can be lost in addition to collar
+components.
+
+For the left exception to exceed order \(e\), that component must
+have function \(\psi\).  Use the block indices above for this
+occurrence, so \(Y_j=m\) and \(X_{i+1}=m+s\).  Deleting column \(j\)
+instead of column \(n\) leaves the upper corner blocks unchanged and
+replaces the remaining blocks by the connected piece \(S=T_2\).
+Its span is \(m+s\), and \(K_S\) is \(\kappa(\psi)\) times the product
+of the old corner blocks to the left in content.  Thus
+\[
+ \frac{C_{0j}}{C_{0n}}
+   =(-1)^{j-n}\frac{\kappa(\psi)}{\psi}\frac{s_S}{K_S}.
+\]
+For the right exception, the reflected lists \(X'_u=N-Y_{n-u}\),
+\(Y'_v=N-X_{n-v}\) give the reversed transpose.  Its signed
+cofactors satisfy \(C'_{0,n-i}=C_{in}\), since \(n-i\equiv n+i\pmod2\),
+and \(C'_{0n}=C_{0n}\).  The same formula applies at that end.
+Each exception has pole order at most \(e+1\), and can attain it
+only if all \(e\) collar occurrences lie at its own end.
+
+Suppose \(v=\operatorname{ord}_{\psi}\kappa(g)>e\).  Since
+\(\psi\nmid g\), the long identity forces \(v=e+1\).
+Multiply it by \(\psi^{e+1}\) and take residue.  If only one
+exception survives, its piece \(S\) has exactly \(e\) occurrences
+in \(K_S\).  The residue calculation gives total leading exponent
+\(e+1\) on that side, since \(\kappa(\psi)\) uses only indices below
+\(s\).  Applied to \(g=s_V\), it gives \(v+1=e+2\) on the other
+side, a contradiction.
+
+If both exceptions survive, then \(e=0\), since the two ends are
+disjoint.  In the left residue the coefficient of \(h_{m+s}\) is
+\[
+ \theta(-1)^{j-n+r_S-1}\kappa(\psi)
+       =\theta(-1)^{r_\psi}\kappa(\psi),
+ \qquad r_S=n-i,\quad r_\psi=j-i+1 .
+\]
+The reflected formula gives the same coefficient at the right:
+the occurrence has the same row count, determined by its function,
+and reflection preserves the signed cofactor ratio.  Their sum is
+nonzero in characteristic zero; if \(\theta=0\), neither exception
+survives.  But the residue of \(c\psi g/\kappa(g)\) uses no index
+above \(m\).  This contradiction proves \(v\le e\) for every
+\(\psi\mid\kappa(g)\), giving the divisibility with multiplicities.
+
+Under uniformity, \Cref{lem:corner-spacing} puts every component
+outside both collars.  Hence \(\kappa(g)=1\) and \(V\) is a ribbon.
+Splitting according to zero joins and the remaining component types
+gives the stated partition.
 \end{proof}
 
 \begin{lemma}\label{lem:mixed-covariance}
@@ -442,30 +641,106 @@ In a row power, the mixed periodic boundary makes every row-beta shift by \(-kp\
 including \(j=k\) with \(b_0=A\).  Multiply by \(A^{j-1}\).  This proves the displayed identity on every generator; both sides are \(\Phi_\omega\)-derivations, and the low normalizers are killed by index support.  Thus it holds on the whole algebra.  Rotation transports the opposite mixed case.
 \end{proof}
 
+\begin{lemma}\label{lem:mixed-raw-high}
+In the strict mixed/mixed beta comparison of \Cref{prop:beta-reduction}
+with \(q\nmid p\), set \(s=b(K-1)\), \(r=a(K-1)\), and take the two
+actual \(V,H\) readings by whole-chart rotation as in
+\Cref{lem:high-quotients}.  Write \(\mathcal N_{\xi,X}\) for the signed
+normalizer in \eqref{eq:modified-map} of outer \(X\) through \(\xi\).
+With no uniformity assumption, the quotients \(R,T\) there satisfy
+\begin{equation}\label{eq:mixed-raw-high}
+ \Phi_\eta(T)=v\,\Phi_\omega(R),\qquad
+ v=\frac{\mathcal N_{\eta,C}\chi_\omega^{s}}
+          {\mathcal N_{\omega,D}\mathcal N_{\eta,V}^{\,t}\chi_\eta^{r}} .
+\end{equation}
+In particular
+\[
+ \operatorname{cont}(T)=\operatorname{cont}(R),\qquad
+ \operatorname{cont}([h_{a+m}]T)=|[h_{b+1}]R|,
+\]
+where content is positive integer content, not polynomial leading
+coefficient.
+\end{lemma}
+\begin{proof}
+The inherited component is an actual component of \(C^-\); only
+\(f=s_E=s_{V\circ_\eta U}\) is required.  Put \(L=N_E\).  The source
+corner has exactly \(t\) occurrences of the prime \(f\) and no other
+factor of span at least \(L\), since its remaining factors have span
+less than \(p\).  The candidate normalizers have span less than \(q\).
+Thus its maximal child has function \(f\), with multiplicity \(t\).
+Equal such children have equal outer functions: after localization in
+\(K_0=\mathbb Q(h_1,\ldots,h_{q-1})\), the two images differ by a unit
+of \(K_0\), and the candidate generator images are independent over
+\(K_0\) by their fresh pivots.  Comparing coefficients leaves a rational
+scalar, necessarily one by primitivity and positivity.  Thus \(g=s_V\)
+is the unique maximal outer component function.  Applying
+\Cref{lem:corner-spacing} to these actual occurrences gives paired
+response tops \(1+bk_i,\ m+ak_i\) in the two outer rings, with
+\(k_i\ge1\).  In particular \(N_D=1+bK,\ N_C=m+aK,\ K\ge t+1\);
+there is no assumption on the smaller components.  The source section
+areas are at least three, so also the long identity and its endpoint
+consequence apply to these charts.
+
+The high derivation \(V_{ps}=V_{qr}\) fixes both complete normalizers:
+their factors have span below their respective periods, while
+\(K\ge t+1\ge2\).  Before any cancellation the two derivatives of
+the parent are
+\[
+ \frac{\chi_\omega^s}{\mathcal N_{\omega,D}}\,
+     \Phi_\omega\big((pV_s+\rho_\omega\delta_s)s_D\big)
+ =
+ \frac{\chi_\eta^r}{\mathcal N_{\eta,C}}\,
+     \Phi_\eta\big((qV_r+\rho_\eta\delta_r)s_C\big)
+\]
+by \Cref{lem:mixed-covariance}.  The actual inputs to
+\Cref{lem:high-quotients} are exactly the mixed phases, discrete source
+and section grid just obtained.  Its source division is by \(h_1^t\)
+with remainder quotient nonzero modulo \(h_1\), since
+\([h_{b+1}]R\ne0\).  Its candidate division is by \(g^t\) exactly:
+\(\Phi_\omega(h_1)=f\), \(\Phi_\eta(g)=\mathcal N_{\eta,V}f\), and
+orders at each of these outer primes equal orders at \(f\) after
+substitution by triangular elimination.  Indeed one can eliminate the
+outer top of the prime and the target \(h_L\), retaining all higher
+fresh pivots.  No normalizing factor contains \(f\).  Cancelling \(f^t\)
+now gives \eqref{eq:mixed-raw-high}.  In particular the multiplier has
+only the indicated signs and factors:
+\[
+ \mathcal N_{\xi,X}=\epsilon_{\xi,X} A_\xi^{|X|-r_X}
+ B_\xi^{|X|-c_X} Z_\xi^{|X|-N_X},\qquad
+ \chi_\xi=(-1)^{-v_{\xi,1}}A_\xi B_\xi Z_\xi ,
+\]
+where \(v_{\xi,1}\) is the first coordinate of the mark displacement.
+Here \(B_\xi=s_{\widehat W_\xi}\) uses the full periodic union of
+\Cref{lem:finite-caps}.  All displayed factors are primitive products
+of actual skew functions, including the empty product.
+
+After clearing the displayed denominators, the two maps preserve integer
+content: modulo each integer prime the coefficient of the fresh pivot
+in \(\Phi_\xi(h_j)\) remains nonzero, being, up to sign,
+\(\kappa(s_{I_\xi})(A_\xi B_\xi Z_\xi)^{j-1}\) for inner \(I_\xi\).
+Highest-variable comparison proves injectivity modulo that prime.
+Gauss's lemma now gives the first content assertion.  Extract the
+coefficient of \(h_{L+bp}\) from the cleared identity.  The multipliers
+have span below \(L\); the new factors multiplying the images of the
+two top coefficients are exactly those primitive pivot coefficients
+at \(j=b+1,m+a\), respectively.  Gauss's lemma gives the other
+assertion.  In particular it does not identify \([h_{m+a}]T\), a
+possibly nonconstant polynomial in indices below \(m\), with a scalar.
+\end{proof}
+
 \begin{proposition}\label{prop:exact-high-identity}
-Suppose the uniform-ribbon beta configuration has supplied section congruences, high quotients \(R,T\), and \(t\) ribbon components of function \(s_V\).  Retain the setup of Lemma~\ref{lem:modular-saturation}.  Then its exact marked identity follows from corner transport and mixed covariance, with no extra rational scalar:
+In the strict mixed/mixed beta comparison, suppose the section sizes and response spans are as in \Cref{lem:corner-spacing}, the high quotients \(R,T\) are as in \Cref{lem:high-quotients}, and the candidate interior consists of \(t\) ribbons of function \(s_V\).  With the complete signed normalizers of \eqref{eq:modified-map}, the exact identity is
 \[
  \chi_\omega^b\Phi_\eta(T)
  =\epsilon\mathcal N_V\chi_\eta^a\Phi_\omega(R),\quad\epsilon\in\{1,-1\}.
 \]
-The common contents and absolute top coefficients follow from this identity and primitive triangularity.  In the narrow nonribbon heterogeneous case the high source prefactor has exactly the power \(b(K-1)-t\) of the image of \(\kappa(s_V)\).
+The integer contents of \(R,T\) coincide, as do the absolute values of their top coefficients.  Neither conclusion requires either width ordering.
 \end{proposition}
 \begin{proof}
-Use the complete signed normalizers from \eqref{eq:modified-map}:
-\[
- \Phi_\omega(s_D)=\mathcal N_D P,\qquad
- \Phi_\eta(s_C)=\mathcal N_C P.
-\]
-Apply \(V_{\ell(K-1)}\), where \(\ell=bp=aq\), and cancel \(f^t\).  Covariance gives
-\[
- \Phi_\eta(T)=\frac{\mathcal N_C\chi_\omega^{b(K-1)}}
- {\mathcal N_D\chi_\eta^{a(K-1)}\mathcal N_V^t}\Phi_\omega(R).
-\]
+Apply \Cref{lem:mixed-raw-high} in the uniform ribbon case.
 Multiply each parent corner by its corresponding normalizer and divide by \(f^t\).  The source expression is \(\kappa(f)\chi_\omega^{bK}\); the candidate is \(\kappa(f)\chi_\eta^{aK}\mathcal N_V^{t+1}\), up to their fixed signs.  To check the exponents, use \(|D|=1+bK+t\), \(|C|=m+aK+tm\), and \(r_V+c_V-1=m\).  Substituting their ratio yields the stated identity.
 
-Every nonzero modified generator has primitive leading coefficient \(\pm\kappa(f)\chi^{j-1}\).  Triangularity modulo each prime shows that the map preserves integer content.  Products with primitive normalizers do too; hence \(\operatorname{cont}R=\operatorname{cont}T\).  Compare the fresh generator \(h_{\ell+L}\) in the identity.  The coefficient relation \(\kappa(s_U)\chi_\eta^{m-1}=\pm\mathcal N_V\kappa(f)\), obtained by taking the top coefficient of \(\Phi_\eta(s_V)=\mathcal N_V f\), cancels every nonconstant factor and leaves equal absolute top coefficients.
-
-In the narrow heterogeneous case, candidate normalizers are low, and so are the source mark and hat.  The exponent of \(Z_\omega\) in \(\chi_\omega^{b(K-1)}/\mathcal N_D\) is \(b(K-1)-t\), because \(|D|-N_D=t\).  Its high part is exactly the actual candidate-child product corresponding to \(\kappa(s_V)\), by the inner corner identity.  This proves the asserted exponent without source ribbon recognition.  Section congruences, integral polynomiality of the two quotients, and the full candidate partition remain separate hypotheses; this calculation does not manufacture them.
+Compare the fresh generator \(h_{\ell+L}\) in the identity.  The coefficient relation \(\kappa(s_U)\chi_\eta^{m-1}=\pm\mathcal N_V\kappa(f)\), obtained by taking the top coefficient of \(\Phi_\eta(s_V)=\mathcal N_V f\), cancels every nonconstant factor and leaves equal absolute top coefficients.
 \end{proof}
 
 \section{Complete two-window ribbon recognition}\label{sec:recovered-recognition}
@@ -828,79 +1103,233 @@ Apply the external composition identity to \(s_{(i,j;1)}=h_ih_j-h_1h_{i+j-1}\); 
 \end{proof}
 
 \begin{theorem}\label{thm:heterogeneous-reduction}
-Consider a mixed/mixed discrete-source comparison with
-\[
- p=ad>q=bd,\quad\gcd(a,b)=1,\quad b\ge2,\quad
- N_E=p+w=mq+u,
-\]
-\(g=s_V\), \(\Gamma=\kappa(g)\ne1\), \(N_D=1+bK\), \(N_C=m+aK\), and \(K\ge t+1\), where \(t=|D^-|>0\).  Under the exact corner/section/high-identity inputs stated below, the comparison is impossible in both width orders.  No landing or smaller rooted-key call occurs in this implication.
+Let the charts of \Cref{prop:beta-reduction} be mixed, with \(q\nmid p\)
+and \(m\ge2\).  A heterogeneous candidate inventory whose maximal
+component \(V\) is nonribbon is impossible.  This holds in both width
+orders, without landing or a lower-area key comparison.
 \end{theorem}
 \begin{proof}
-For \(w<q\), set \(e=b(K-1)-t\), \(r_0=1+bK-t\).  The required exact inputs are
+Use the notation of \Cref{lem:mixed-raw-high}; in particular
+\(\Gamma=\kappa(g)=s_{V^-}\ne1\), \(\ell=bp=aq\), and put
+\(d_0=1+bK-t\), \(e=s-t\).  To specify the units, write
 \[
- \kappa(s_C)=g^t\Gamma^{r_0},\quad
- \Phi_\eta(T_C)=L\Phi_\eta(\Gamma)^e\Phi_\omega(R_D),
+ \mathcal N_\eta(X_1,\ldots,X_j)=\prod_i\mathcal N_{\eta,X_i}.
 \]
-where \(L\in K_0^*\), \(R_D\) has weight \(b+1\) and nonzero top coefficient, and
-\(\operatorname{wt}T_C=a+m+r_0\deg\Gamma\).
-They are equalities of actual functions obtained from the high weighted derivative, not definitions of a new hypothesis-free class.
+For a product \(H\) of actual connected child primes
+\(s_{X_i\circ_\eta U}\), write \(H^\circ=\prod_i s_{X_i}\).
+Then \(\Phi_\eta(H^\circ)=\mathcal N_\eta(X_1,\ldots,X_j)H\).
+This assignment is multiplicative with multiplicity: candidate
+normalizers are \(q\)-low (in \(K_0^\times\)), every actual child has
+span \(qN_{X_i}+u\ge q\), and equal child functions have equal outer
+functions as in \Cref{lem:mixed-raw-high}.  Call a prime high if its span
+is at least \(q\).  We take high and low parts of actual skew-function
+products with their positive component factors, not just their radical.
 
-Choose a component prime \(\pi\mid\Gamma\) and its actual candidate child \(\xi\).  The source caps, mark and hat are \(q\)-low, so \(\xi\mid Z\), and the strict span inequalities of Lemma~\ref{lem:arithmetic-transcendence} hold.  Put \(Q=T_C/\Gamma^e\), a rational outer expression; polynomiality is unnecessary.  The high identity and Lemma~\ref{lem:row-collapse} show that its image has nonzero residue.  Divide by the image of \(g^{b+1}\).  Lemma~\ref{lem:triangular-residue} gives
+The two corner comparisons we use, before throwing away any factors,
+are the following applications of \Cref{thm:corner-transport}.  For
+candidate outer \(X\), let \(\mathcal C(X)\) list the connected
+components of \(X^-\), and set
 \[
- \bar Q/\bar g^{b+1}=L'Q_{R_D}(v),\qquad
- \operatorname{wt}(Q/g^{b+1})=a-bm.
+ L_\eta(X)=\Theta_\eta
+ A_\eta^{r_X-1-\sum_{Y\in\mathcal C(X)}r_Y}
+ B_\eta^{c_X-1-\sum_{Y\in\mathcal C(X)}c_Y}
+ Z_\eta^{N_X-\sum_{Y\in\mathcal C(X)}N_Y}\in K_0^\times .
 \]
-The right polynomial has degree \(b\), while the nonzero weight is not divisible by \(b\).  Lemma~\ref{lem:graded-degree} is a contradiction.
+Then
+\begin{align*}
+ \Theta_\omega Z_\omega=\kappa(f)
+    &=L_\eta(V)\prod_{Y\in\mathcal C(V)}s_{Y\circ_\eta U},\\
+ \Theta_\omega A_\omega^{r_D-1-t} B_\omega^{c_D-1-t}
+          Z_\omega^{d_0} f^t
+    &= L_\eta(C)\prod_{X\in\mathcal C(C)}s_{X\circ_\eta U}.
+\end{align*}
+The first comparison uses equality of the two inner functions, not
+literal nesting.  All source cap, hat and middle primes have span
+less than \(L=p+w\).  Thus any of their high primes visible on the
+right is a child of outer span strictly less than \(m\); none is
+confused with \(f\).  These equations include the source finite-cap
+factor \(\Theta_\omega\) even when it contains high primes.
 
-For \(w\ge q\), the connected mark prime of span \(w\) can be neither a candidate low normalizer nor a child: \(w-u=mq-p\) is not divisible by \(q\).  Its source exponent must be zero.  On a discrete source this means all row gaps are one.  Section congruences make the row lengths \(1+bk_i\).  The high row quotient is a nonzero scalar times \(h_{b+1}\); the scalar, after its overall sign, is
+Suppose first \(w<q\).  Then \(A_\omega,B_\omega,\Theta_\omega\)
+are \(q\)-low by \Cref{lem:finite-caps}.  The high part of \(Z_\omega\)
+in the first comparison is exactly the child product of \(\Gamma\).
+The second comparison therefore reads, on pulling back the high primes,
 \[
- (b+1)p+\rho-j_0(p+\rho),\qquad j_0\in\{0,1,2\},\quad0<\rho<p,
+ \kappa(s_C)=g^t\Gamma^{d_0}.
 \]
-as seen by the whole-block term and the two possible minimal endpoint omissions.
+Explicitly
+\(Z_\omega/\Phi_\eta(\Gamma)
+ = L_\eta(V)/(\Theta_\omega\prod_{Y\in\mathcal C(V)}
+                       \mathcal N_{\eta,Y})\in K_0^\times\).
+In \eqref{eq:mixed-raw-high} the exponent of \(Z_\omega\) in the source
+ratio is \(s-(|D|-N_D)=s-t=e\).  Hence
+\[
+ \Phi_\eta(T)=L_n\Phi_\eta(\Gamma)^e\Phi_\omega(R),\qquad
+ L_n=\frac{v}{\Phi_\eta(\Gamma)^e}\in K_0^\times .
+\]
+Indeed the remaining source factors are \(A_\omega,B_\omega\), their
+signs, and the \(e\)-th power of the preceding low quotient; all
+candidate factors in \(v\) are low.  Weight in the outer complete
+generators gives
+\[
+ \operatorname{wt}T=|C|-r-t|V|=m+a+d_0\operatorname{wt}\Gamma,
+ \qquad \operatorname{wt}\frac{T}{\Gamma^e g^{b+1}}=a-bm .
+\]
+Here \(|C|=N_C+\operatorname{wt}\kappa(s_C)\),
+\(|V|=m+\operatorname{wt}\Gamma\) and \(d_0-e=b+1\).
 
-Let \(\theta,\Delta,\zeta\) record the candidate ancestors of the high source cap, hat and middle factors.  The exact corner equations give
+Choose a component factor \(\pi\) of \(\Gamma\) and its actual child
+\(\xi\mid Z_\omega\).  Then
+\(\max(\operatorname{sp} A_\omega,\operatorname{sp} B_\omega)
+ <\operatorname{sp}\xi<L\).
+In the target residue field at \(\xi\), with bars denoting reduction,
+\Cref{lem:row-collapse} gives
+\[
+ \overline{\Phi_\omega(R)}/\bar f^{\,b+1}=Q_R(v_0),\qquad
+ v_0=\overline{\Phi_\omega(h_2)}/\bar f^2,\qquad
+ Q_R(X)=\sum_{\lambda\vdash b+1}[h_\lambda]R\,
+                       X^{b+1-\ell(\lambda)} .
+\]
+The unique term of degree \(b\) has coefficient \([h_{b+1}]R\ne0\).
+By \Cref{lem:arithmetic-transcendence}, \(v_0\) is transcendental over
+\(\mathbb Q\), so the right side does not vanish.  With
+\(H=T/(\Gamma^e g^{b+1})\), we have the exact equality
+\(\Phi_\eta(H)=L_n\Phi_\omega(R)/
+(\mathcal N_{\eta,V}f)^{b+1}\).
+The right side is a unit at \(\xi\), even though the displayed outer
+denominator contains \(\pi\).  By \Cref{lem:triangular-residue}, \(H\)
+has order zero at \(\pi\), and its residue equals the nonzero
+\(L_n\mathcal N_{\eta,V}^{-(b+1)} Q_R(v_0)\) in the target residue
+field.  This also proves that the \(\pi\)-order of \(T\) is precisely
+\(e\,\operatorname{ord}_\pi\Gamma\).  The outer grading fixes \(K_0\)
+and extends by fixing the nonpivot coordinates in this field.  Thus
+\Cref{lem:graded-degree} gives \(b\mid a-bm\), impossible since \(b\ge2\)
+and \((a,b)=1\).  Neither unit-leading ribbon recognition nor realization
+of the candidate quotient is needed.
+
+Suppose now \(w\ge q\).  The connected source mark prime \(A_\omega\)
+has span \(w\), not a candidate normalizer span and not a child span
+since \(w-u=mq-p\not\equiv0\pmod q\).  Its displayed exponent
+\(r_D-1-t\) in the second corner comparison must vanish: the other
+source factors have nonnegative exponents.  Thus \(r_D=t+1\).
+Each of the \(t\) discrete cells is at a distinct positive seam, leaving
+no zero seam; the rows themselves are the \(t+1\) sections of lengths
+\(1+bk_i\).  In particular \(c_D=N_D-r_D+1=1+bK-t\).
+
+For these rows the signed source ray is
+\[
+ R=c\,h_{b+1},\qquad
+ c=(-1)^t\{(b+1)p+\rho_\omega-j_0(p+\rho_\omega)\},
+\]
+where \(j_0\) counts minimal end rows (\(k_i=1\) at an end).
+Indeed the only nonzero lower JT entries are the first subdiagonal
+\(h_1\)'s.  The consecutive-block expansion has a factor
+\(h_{1+b\sum_{i\in I}k_i}\) for each row block \(I\), and one
+\(-h_1\) for each internal merge.  At shift \(s=b(K-1)\) the whole
+block gives the first coefficient, and only a block omitting one
+minimal end can also contribute.  It differentiates to
+\((p+\rho_\omega)h_1\), leaving the omitted \(h_{b+1}\) and one
+fewer merge.  When there are two rows and both are minimal this
+counts the two differentiations of the same product.  Thus the formula
+holds also at \(K=2\); \(0<\rho_\omega<p\) and \(b\ge2\) make \(c\ne0\).
+
+The source corner and source signed normalizer now have the forms
+\[
+ \Theta_\omega B_\omega^{bK-2t} Z_\omega^{d_0} f^t,\qquad
+ \mathcal N_{\omega,D}=\epsilon_{\omega,D}
+               A_\omega^{bK}B_\omega^{2t} Z_\omega^t.
+\]
+Let \(\theta,\zeta\) be the outer products for the high portions of
+\(\Theta_\omega,Z_\omega\) in the first corner comparison.  Let
+\(\Delta\) be the outer product for the high portion of \(B_\omega\):
+the positive exponent \(bK-2t\ge b>0\) in the second comparison
+ensures that every one of its high primes is an actual child.  Unique
+factorization, including repeated or shared primes, now gives
 \[
  \theta\zeta=\Gamma,\qquad
- \kappa(s_C)=g^t\theta\Delta^{bK-2t}\zeta^{1+bK-t}.
+ \kappa(s_C)=g^t\theta\Delta^{bK-2t}\zeta^{d_0},\qquad
+ B_\omega/\Phi_\eta(\Delta),\
+ Z_\omega/\Phi_\eta(\zeta)\ \in K_0^\times .
 \]
-Cancel \(A^{-b}\) against \(\Phi_\omega(h_{b+1})=A^bs_G\) before taking residues.  Put
+For example the first low quotient is the product of the low components
+of \(B_\omega\) divided by the product of the signed normalizers of the
+ancestors of its high components; the second quotient is obtained in
+exactly the same manner from \(Z_\omega\).  No factor of \(A_\omega\)
+has been treated as low.
+
+Put \(e_B=s-2t,\ e_Z=s-t\), both nonnegative since \(K-1\ge t\)
+and \(b\ge2\).  The source ratio \(\chi_\omega^s/\mathcal N_{\omega,D}\)
+is, up to its specified sign, \(A_\omega^{-b}B_\omega^{e_B}Z_\omega^{e_Z}\).
+Put \(G=(b+1)\circ_\omega E\), the actual row power.  Cancel
+\(A_\omega^{-b}\) against
+\(\Phi_\omega(R)=cA_\omega^b s_G\) in the unreduced identity.  Thus
 \[
- Q=T_C/(\Delta^{b(K-1)-2t}\zeta^{b(K-1)-t}).
+ Q=\frac{T}{\Delta^{e_B}\zeta^{e_Z}},\qquad
+ \Phi_\eta(Q)=L_w s_G,\qquad
+ L_w=\frac{cv A_\omega^b}
+            {\Phi_\eta(\Delta)^{e_B}\Phi_\eta(\zeta)^{e_Z}}
+        \in K_0^\times .
 \]
-The required full high identity yields
-\[
- \Phi_\eta(Q)=L_0s_G,\qquad
- \operatorname{wt}(Q/g)=a+b\deg(\Delta\zeta).
-\]
-There is a high child \(\xi\mid BZ\): if \(\zeta\ne1\), choose it in \(Z\); otherwise \(\theta=\Gamma\ne1\), and Lemma~\ref{lem:finite-caps} puts a high cap inside a high hat component.  Its exponent \(bK-2t>0\) ensures actual candidate ancestry.  Both \(f,s_G\) survive.  Row collapse gives \(\bar s_G/\bar f=\tau^b\), so \(\bar Q/\bar g=L_1\tau^b\).  Its weight is \(a\bmod b\), impossible.  This is also the cap-only ancestry case; \(w\ge q\) never violates the mark's own inequality \(w<p\).
+These powers are exact as a product even when \(\Delta,\zeta\) have common
+factors: each ancestor has child of span less than \(L\), whereas the
+sole remaining high prime \(s_G\) has span \(L+\ell\).  Thus \(Q\) has
+order zero at each such ancestor by \Cref{lem:triangular-residue}.
+The weight calculation does not appeal to a uniform inventory:
+\begin{align*}
+ \operatorname{wt}T&=m+a+\operatorname{wt}\theta+
+             (bK-2t)\operatorname{wt}\Delta+d_0\operatorname{wt}\zeta,\\
+ \operatorname{wt}(Q/g)&=a+b\operatorname{wt}(\Delta\zeta).
+\end{align*}
+The second line uses \(\theta\zeta=\Gamma\) and
+\(\operatorname{wt}g=m+\operatorname{wt}\Gamma\).
+
+There is an actual high child \(\xi\mid B_\omega Z_\omega\).  If
+\(\zeta\ne1\), take one in \(Z_\omega\).  Otherwise
+\(\theta=\Gamma\ne1\); take a high connected cap component.  The literal
+union of the two aligned caps in \Cref{lem:finite-caps} contains this
+whole component in a connected hatted-mark component of at least its
+span.  The latter's prime in \(B_\omega\) is visible in the parent corner
+since \(bK-2t>0\).  This is containment of cells followed by matching
+the hat prime; it is not divisibility of one skew function by another
+on account of containment.  Both \(f\) and \(s_G\) survive at \(\xi\)
+by connected irreducibility and their larger spans.  Reduce the actual
+row moments of \Cref{lem:row-collapse}, with the powers of \(A_\omega\)
+cancelled before reduction: \(\bar s_G/\bar f=\tau^b\), where
+\(\tau=\bar b_2/\bar f\).  Hence \(Q/g\) has nonzero residue and that
+residue equals \((L_w/\mathcal N_{\eta,V})\tau^b\).
+The rational outer grading at its ancestor prime therefore gives
+\(b\mid a+b\operatorname{wt}(\Delta\zeta)\), again impossible.  Both
+contradictions are on the original equality.  The positive exponents,
+shift bounds, and nonzero weights used here follow from the section
+grid, not from an absolute area cutoff.
 \end{proof}
 
 \begin{lemma}\label{lem:modular-saturation}
-Let \(V\) be a ribbon of span \(m\), \(v_V=s_V\).  Suppose integral high quotients \(R,T\) of weights \(b+1,a+m\) have common content \(g_0\), equal absolute top coefficient \(A_0\), and the exact identity
+In the nondividing grid \(p=ad>q=bd\), \(\gcd(a,b)=1\), \(b\ge2\), let \(V\) be a ribbon of span \(m\), \(v_V=s_V\), and \(L=p+w=mq+u\).  Suppose integral high quotients \(R,T\) of weights \(b+1,a+m\) have common content \(g_0\), equal nonzero absolute top coefficient \(A_0\) at \(h_{b+1},h_{a+m}\), respectively, and the exact identity
 \[
  \chi_\omega^b\Phi_\eta(T)
  =\epsilon\mathcal N_V\chi_\eta^a\Phi_\omega(R).
 \]
-Assume both modified maps have primitive nonzero triangular leading coefficients in every characteristic and \(\Phi_\eta(v_V)=\mathcal N_Vf\).  Assume also that, after reduction at every prime \(\ell\), the nonzero ratio
+Assume both modified maps are triangular at their respective pivots \(h_{jp+w},h_{jq+u}\) with primitive leading coefficients, \(\Phi_\omega(h_1)=f\), \(\Phi_\eta(v_V)=\mathcal N_V f\), and the primitive normalizers \(\chi_\omega,\chi_\eta,\mathcal N_V\) have span below \(L\).  When \(a>mb\), assume in addition that after reduction at every prime \(\lambda\) the nonzero ratio
 \[
  \chi_\eta^a/(\chi_\omega^b\mathcal N_V^b)
- \quad\text{belongs to}\quad\mathbb F_\ell(h_1,\ldots,h_{q-1}).
+ \quad\text{belongs to}\quad\mathbb F_\lambda(h_1,\ldots,h_{q-1}).
 \]
 Then \(A_0=g_0\).
 \end{lemma}
 \begin{proof}
-If a prime \(\ell\mid A_0/g_0\) existed, divide by \(g_0\) before reducing.  Both quotients and all primitive normalizers survive, but their top coefficients vanish.  A source largest index \(2\le j\le b\) must match a candidate pivot:
+Suppose \(\lambda\mid A_0/g_0\) is prime.  Divide both quotients by \(g_0\) and reduce over \(k=\mathbb F_\lambda\); both survive, but their top coefficients vanish.  The source pivot coefficient is \(\pm\kappa(f)\chi_\omega^{j-1}\), and the candidate coefficient is \(\pm\kappa(s_U)\chi_\eta^{j-1}\), by \Cref{lem:finite-caps}.  Both have span below \(L\) and survive by primitivity.  Thus on either side the largest outer index of a nonconstant polynomial over \(k\) gives the largest target pivot: the coefficient of its highest power survives by induction on the index.  The normalizers are units in \(k(h_{<L})\), so they cannot change a pivot above \(L\).  If the largest index of \(\bar R\) is \(2\le j\le b\), it must therefore match a candidate pivot:
 \[
- jp+w=kq+u,\quad a(j-1)=b(k-m).
+ jp+w=iq+u,\quad a(j-1)=b(i-m).
 \]
-Coprimality makes \(j\equiv1\pmod b\), impossible.  Hence \(\bar R=c h_1^{b+1}\).  The candidate top is at most \(m\).  Since the ribbon \(v_V\) is monic up to sign in \(h_m\), expand \(\bar T=\sum v_V^jH_j\) in the smaller generators.  Comparing powers of the transcendental top of \(f\) leaves
+Coprimality makes \(j\equiv1\pmod b\), impossible.  Hence \(\bar R=c h_1^{b+1}\) with \(c\ne0\), and \(\bar T\) involves no generator above \(h_m\).  Since the ribbon \(\bar v_V\) is monic up to sign in \(h_m\), write \(\bar T=\sum_j\bar v_V^jH_j\) with \(H_j\) in the smaller generators.  Their fine-map images lie below \(L\), and substitution on them is injective by triangularity.  Comparing powers of \(\bar f\), affine with nonzero slope in the free generator \(h_L\), leaves
 \[
- \bar T=v_V^{b+1}H,\qquad \operatorname{wt}H=a-mb\ne0.
+ \bar T=\bar v_V^{b+1}H,\qquad \operatorname{wt}H=a-mb\ne0.
 \]
-If \(a-mb<0\), this is impossible for a polynomial.  If \(a-mb>0\), cancellation gives
+The weight is nonzero since \(b\nmid a\).  If \(a<mb\), negative weight contradicts \(\bar T\ne0\), without any field bound below \(q\).  If \(a>mb\), cancellation gives
 \[
  \Phi_\eta(H)=\epsilon c\frac{\chi_\eta^a}
- {\chi_\omega^b\mathcal N_V^b}\in\mathbb F_\ell(h_{<q}),
+ {\chi_\omega^b\mathcal N_V^b}\in k(h_{<q}),
 \]
 by the specified finer-field bound.  A nonconstant \(H\) has a fresh pivot above that field.  This is again impossible.  No characteristic-free derivative-faithfulness assertion is needed: the maps, not their derivatives, remain injective.
 \end{proof}
@@ -945,17 +1374,302 @@ Let a uniform ribbon candidate have the actual cutting-strip presentation of \Cr
 The original outside determinant and its consecutive-block expansion give precisely the appropriate zero-, one-, or two-end formula of \Cref{lem:oo-window-construction}.  Its top coefficient is positive.  The integral normalization therefore forces the listed cut identities and constructs the output ribbon.  Reflection covers a unique last minimal end.  Equal component functions alone are not among the literal applicability assumptions.
 \end{proof}
 
-\begin{proposition}\label{prop:older-probe-consumers}
-Under the standing lower package, the one-cell candidate cell, every uniform positive-gap candidate cell in all attachment types (source zero joins allowed), and the uniform-ribbon zero-join mixed/mixed cell satisfying the literal endpoint and complementary-pencil hypotheses of \Cref{lem:ribbon-end-recognition} are excluded.  Their last step is always an actual smaller rooted comparison, not a root inferred from a high polynomial.
+\begin{proposition}\label{prop:mixed-zero-join-probes}
+In the strict nondividing beta comparison of \Cref{sec:recovered-entry},
+let the two original charts be proper and source-minimal, with mixed
+marks and nonline inners, and suppose the candidate outer has a zero row gap and its
+interior components are ribbons of one Schur function.  The actual
+candidate satisfies the endpoint and pencil conditions of
+\Cref{lem:ribbon-end-recognition}.  There are ribbons \(J,B_0\) of sizes
+\(b+1,a+m\), respectively, such that the proper connected probes through
+the supplied marks satisfy
+\[
+ s_{J\circ_\omega E}=s_{B_0\circ_\eta U},\qquad
+ |J\circ_\omega E|=|B_0\circ_\eta U|\le n-\ell(K-1)<n.
+\]
+Here \(n\) is the parent area and \(K\) is the sum of the section
+increments.  The construction uses no lower-area hypothesis.  Under
+source-minimal key invariance for already rooted mates of area below \(n\),
+such a pair is impossible.
 \end{proposition}
 \begin{proof}
-In the one-cell case, Lemma~\ref{lem:alpha-row-candidate} and the section congruences give a literal candidate regrouping at \(\ell=bp=aq\), with ribbon outer of size \(K\) and coarse inner the \((a+1)\)-row power of \(U\).  In the uniform positive-gap candidate case, with no restriction on source zero joins or source attachment, ordinary-degree comparison in Lemma~\ref{lem:long-high-identity} gives \(r(V)=1\): the right side has degree \((t+1)r(V)\), while the left has degree at most \(tr(V)+1\).  Thus \(V=(m)\) and candidate rows are \(m+ak_i\).  They regroup literally with inner the \((a+m)\)-row power.  The extreme \(m\)-copy subchains give the coarse marks; full intersection, connected complements and private singletons verify I--IV, with \(a>m\).  Any necessary identification of the actual source inner with its smaller row fiber uses landing explicitly.
+Write \(P=s_F=s_H\).  By \Cref{prop:beta-reduction} there is an actual
+\(V\subset C^-\) with \(f=s_E=s_{V\circ_\eta U}\); put \(g=s_V\),
+\(m=N_V\ge2\) and \(L=p+w=mq+u\).  Candidate normalizers have span
+below \(q\); all the candidate children have function \(f\) by the fixed
+map and the common ribbon function (equal ribbon functions have equal
+row and column counts).  Comparing multiplicities at \(f\) in
+\Cref{thm:corner-transport} gives exactly \(t=|D^-|\) components.
+Rotate each whole chart independently, if necessary, to the \(V,H\)
+reading of \Cref{lem:mixed-covariance}.  This gives \(0<\rho_\omega<p\)
+and \(0<\rho_\eta<q\); rotation reverses the row gaps and transports
+the mark.  Until the probes are constructed we use these readings.
 
-In either case the candidate has an actual coarse ribbon chart.  Every ordered common-period derivative of total weight \(K-1\) reads a scalar times that coarse inner.  Injectivity makes the source high tail a one-dimensional line.  Its direction has unit primitive top: clear primitive normalizers in the equality with the actual coarse inner, compare integer contents, then take its unique highest-generator coefficient.  For mixed source marks use Lemma~\ref{lem:two-window-recognition}.  For ordinary sources, both common-period Hall and weighted derivatives pull back with the same normalization multiplier up to scalar signs: in the vertical case the two multipliers differ only by powers of \(-1\).  Their candidate pullbacks have weight one and therefore span the same coarse-inner line.  The source high weighted derivative is nonzero, and the joint line permits the auxiliary positive phase \(2V+\delta\), avoiding any assertion that the ordinary phase is positive.  This proves the positive-gap uniform candidate conclusion for ordinary sources even when their outer has zero joins; it is not an extrapolation of a mixed-only theorem.  The resulting source ribbon composed through the supplied fine mark and the candidate coarse inner have the same unique high connected factor.  All other factors have smaller span, so UFD and positive primitive normalization make their functions equal.
+\Cref{lem:corner-spacing} gives source section sizes \(1+bk_i\) and
+candidate response spans \(m+a\widetilde k_i\), with the same multiset
+of positive increments, not necessarily the same order.  In candidate
+order the component starts are \(a\sum_{j<i}\widetilde k_j\), taking
+the first content to be zero.  Thus \(N_C=m+aK\), \(K\ge t+1\ge2\),
+\(a>m\), and the two collars of width \(m\) contain no component.
+Form the actual cutting strip \(\mathcal T\) of \eqref{eq:oo-outside},
+using the east step at every exit from a doubled interval.  Its word
+on the interval of \(V_i\) is literally that of \(V_i\); equality of
+component functions is not being used to identify their words.  Denote
+the monic normalization of a ribbon function by a hat, and put
+\(G=\widehat g\).  Use southwest-to-northeast cuts at both ends,
+translating the last window to the origin.
 
-In the uniform-ribbon zero-join case, Lemmas~\ref{lem:high-quotients} and \ref{lem:modular-saturation}, with Proposition~\ref{prop:exact-high-identity}, give unit primitive rays on both sides.  For \(w<q\), the source mark and hat are \(q\)-low.  The inner corner of a ribbon composition has only candidate normalizers below \(q\), so the source middle and the remaining factors are \(q\)-low too.  Their primitive reductions give the finer-field hypothesis.  For \(w\ge q\), the source mark prime is neither a fine normalizer nor a candidate child, by the strict nondividing grid.  Its source corner exponent is zero.  Thus all source row gaps are one, its rows have lengths \(1+bk_i\), and its high quotient is \(R=c h_{b+1}\), \(c\ne0\), by the whole-row expansion in \Cref{thm:heterogeneous-reduction}.  Its content equals its absolute top coefficient.  The common-content and top-coefficient identities therefore give integral normalized rays directly in this width order, without the narrower-field saturation argument.  Lemmas~\ref{lem:two-window-recognition} and \ref{lem:ribbon-end-recognition} give the two actual ribbons.  Their connected compositions are equal by the exact marked identity and high-factor comparison.
+First take the \emph{long} shift \(N_C-m=aK\).  Every source section
+has size at least three, so \Cref{lem:long-high-identity} gives
+\[
+ (qV_{aK}+\rho_\eta\delta_{aK})s_C
+     =\pm\{p+(1-\iota_D)\rho_\omega\}g^{t+1}.
+\]
+Here \(\kappa(g)=1\) and \(\kappa(s_C)=g^t\).  The empty collars make
+the extreme \(m\)-windows of the cutting strip the literal ends of
+\(C\).  In the consecutive-block expansion of \eqref{eq:oo-outside},
+before specialization to the short shift, \(qV_{aK}+\rho_\eta\delta_{aK}\)
+annihilates \(g\) and every
+proper block: its span is at most \(m+a(K-1)<aK\).  After removing the
+full-block sign and \(g^t\), the left side is the zero-end pencil
+\eqref{eq:oo-window-sum} of the two actual extreme \(m\)-windows of
+\(\mathcal T\), with \(Q=q\), \(\theta=\rho_\eta\) and the actual
+exterior flags \(U',V'\).  Its top is \(mq+(1-U'-V')\rho_\eta>0\), so
+its monic normalization is \(G\).
+The zero-end row of \Cref{lem:oo-window-construction}, at window size
+\(m\), forces the two cut sets to coincide and their common ribbon
+polynomial to be \(G\).  This includes the single midpoint at \(m=2\).
+Call the common cut set \(R_0\).  This conclusion concerns the global
+ends, not yet the adjacent components.
 
-Every resulting probe divides a nonzero parent derivative of weight loss \(\ell(K-1)\).  Its area is at most \(n-\ell(K-1)<n\); its supplied fine chart is proper and source-minimal by Lemma~\ref{lem:outer-minimal}.  Lower rooted-key invariance forces its two periods equal, contradicting \(p>q\).  This final lower call is indispensable in this argument.  The proof requires neither a root of the full source outer nor a general constructive root of the full candidate outer.
+Now take the \emph{short} shift, with
+\(D_s=qV_s+\rho_\eta\delta_s\), \(s=a(K-1)\), and \(N=a+m\).
+By \Cref{lem:high-quotients}, \(T=g^{-t}D_s s_C\) is a polynomial.
+The full block and the blocks omitting one minimal endpoint section are
+the only surviving terms of the outside expansion.  If neither end is
+minimal there is no word or pencil hypothesis to discharge in row zero.
+Suppose the first end alone is minimal, and let \(Y\) be its diagonal
+strip of size \(N\), \(Z\) the complementary strip of span \(s+m\).
+With monic ribbon signs the split term in the short expression is
+\(-\widehat s_Y D_s\widehat s_Z/G\); the full-block term is polynomial.
+Since \(\widehat s_Y\) is monic at \(h_N\), it survives modulo \(G\).
+Thus \(G\mid D_s\widehat s_Z\).  The latter is a weight-\(m\) pencil
+whose first window is the first actual component and whose last window
+is the global last word \(R_0\).  Its flags are zero at the exit from
+the first component and \(e_0\) at the other end, where \(e_0\) is the
+cut at \(a\) in the translated last \(N\)-window.  Its top is
+\(mq+(1-e_0)\rho_\eta>0\); consequently the whole pencil is exactly
+this scalar times \(G\).  The zero-end row at size \(m\) again gives
+literal equality of its two words.  The global first word was already
+\(R_0\).  The entrance and exit at the minimal component are east, so
+there are no cuts at \(a,N\) in the first strip window and its exterior
+boundary, respectively.  These are precisely the one-end assumptions;
+no cut at the optional seam is prescribed.  Reflection gives the
+unique last minimal end with the reflected flags.
+
+For two minimal ends we need a second consequence of the original
+parent equality.  Let \(Y_L,Y_R\) be the first and last diagonal
+strips, both of size \(N\).  In the common residue modulo \(f\),
+localized over \(\mathbb Q(h_{<L})\), the outside determinants on both
+sides are products of their actual diagonal responses: the candidate
+subdiagonal \(g\) and the source subdiagonal \(h_1\) map to zero.
+Each response has a fresh linear pivot with unit coefficient in the
+localized ring, and becomes monic upon division by that coefficient.
+Prime-factor matching in \Cref{lem:corner-spacing} therefore supplies source sections
+\(S_L,S_R\) of size \(b+1\) with, for \(i=L,R\),
+\[
+ \Phi_\eta(\widehat s_{Y_i})\equiv
+ \frac{\gamma_\eta(a+m)}{\gamma_\omega(b+1)}
+ \Phi_\omega(\widehat s_{S_i})\pmod f.
+\]
+Here \(\gamma_\xi(j)\) is the actual signed coefficient of the fresh
+generator in \(\Phi_\xi(h_j)\).  Both pivots are \(h_{L+\ell}\), so
+the displayed nonzero ratio is the same at both ends, not a separately
+chosen associate for each section.  All factors of this ratio have span
+below \(L\).
+
+Subtract these identities.  At \(h_1=0\) the source difference has
+no \(h_{b+1}\) by monicity, and no \(h_b\), since that would require
+\(h_bh_1\).  If nonzero it therefore has highest index \(2\le j\le b-1\)
+and highest original pivot \(jp+w>L\).  On the fine side first reduce
+by the monic linear polynomial \(G\) in \(h_m\).  A remainder involving
+no generator above \(m\) maps below \(L\); otherwise its largest
+generator \(h_k\), \(k>m\), has fresh pivot \(kq+u\).  Indeed the
+fixed-map substitution below \(m\) is injective by triangularity and
+uses no \(h_L\).  Eliminating \(h_L\) by the affine equation of \(f\)
+over \(\mathbb Q(h_{<L})\) leaves these images nonzero.  Induction on
+the higher generators then preserves their largest pivots: the highest
+power has as coefficient a nonzero lower image times a power of the
+nonzero fresh coefficient.  This proves injectivity on remainders
+modulo \(G\); the same argument works on the source modulo \(h_1\).
+Matching pivots would require \(a(j-1)=b(k-m)\), hence
+\(j\equiv1\pmod b\), impossible in the indicated interval (empty for
+\(b=2\)).  Both differences consequently vanish in their respective
+residues.  In particular
+\[
+                \widehat s_{Y_L}-\widehat s_{Y_R}\in(G).
+\]
+
+Write \(V_L,V_R\) for the first and last component words.  In the
+short expression the two split terms have the same minus sign: each
+split contributes one minus and the denominator \(G\) in the monic
+consecutive-block expansion of \eqref{eq:oo-outside}.  Their
+undifferentiated factors \(\widehat s_{Y_L},\widehat s_{Y_R}\) have
+the same nonzero residue.  Polynomiality of \(T\) thus makes the
+\emph{sum} of the two complementary pencils a multiple of \(G\).
+It has weight \(m\), so it equals its top coefficient times \(G\).
+Its window pairs are \((V_L,R_0)\) and \((R_0,V_R)\).
+
+The long shift and the inventory give monic function \(G\) for
+all three words.  At \(x+y=m\), \(x<y\), its \(h_xh_y\) coefficient
+fixes the sum of the two cut bits, and at a midpoint its square
+coefficient fixes the single bit.  A mismatch at a distinct pair
+can therefore only swap \(10\) and \(01\).  Let \(e_L,e_R\) indicate
+such swaps relative to \(R_0\).  Compare the pencil sum with the same
+two pencils having both windows \(R_0\) and the original exterior flags.
+They have the same tops and the latter sum is also its top times \(G\).
+In the \(h_xh_y\) coefficient of their difference the flag terms
+cancel because the bit counts agree.  The linear length terms of
+\eqref{eq:oo-window-sum} contribute opposite multiples of
+\((y-x)q\) on swapping the first and second windows, and the coincident
+cut term loses \(\rho_\eta\) at each swap.  Thus
+\[
+     0=\pm(y-x)q(e_L-e_R)-\rho_\eta(e_L+e_R).
+\]
+One swap is impossible since \(0<\rho_\eta<q\); two give
+\(-2\rho_\eta\ne0\).  Both required component words are literally
+\(R_0\), independently of any internal aliases.  In the first full
+window (cuts \(A\)) and the translated last window (cuts \(C'\)), the
+first and last \(m\)-words therefore all have cuts \(R_0\).  At the first
+minimal band the east entrance and exit give \(a\notin A\) and zero
+first exterior flag.  At the last they give \(m\notin C'\) and zero
+last exterior flag.  The bits \([m\in A]\) and \([a\in C']\) remain free.
+The complementary pencils, now with identical words, have their exact
+values from \eqref{eq:oo-window-sum}.  When \(K=2\) there is just one
+split product: its contribution, with the monic signs, is
+\[
+ -\frac{\widehat s_{Y_L}D_s\widehat s_{Y_R}
+             +\widehat s_{Y_R}D_s\widehat s_{Y_L}}{G}.
+\]
+The two summands are precisely the two corrections in the two-end row
+of \Cref{lem:oo-window-construction}.
+
+For the short rays \(R,T\), \Cref{prop:exact-high-identity} now gives
+\[
+ \chi_\omega^b\Phi_\eta(T)=\pm\mathcal N_V\chi_\eta^a\Phi_\omega(R)
+\]
+with equal integer contents and equal absolute top coefficients.  Here
+\(\Phi_\eta(g)=\mathcal N_V f\), with the complete ribbon normalizer
+\(\mathcal N_V=\pm A_\eta^{c_V-1}B_\eta^{r_V-1}\).
+
+If \(w<u\), the candidate factors are below \(q\) by
+\Cref{lem:finite-caps}; so are the source mark and hat, since
+\(w<u<q\).  The source middle divides \(\kappa(f)\), which has only
+fine cap, mark, hat and middle factors by \Cref{thm:corner-transport}
+on the actual ribbon composition \(V\circ_\eta U\).  Thus the exact
+ratio \(\chi_\eta^a/(\chi_\omega^b\mathcal N_V^b)\) is below \(q\)
+and stays nonzero after reduction at every prime, by primitivity of
+its factors.  This verifies the finer-field hypothesis of
+\Cref{lem:modular-saturation} when \(a>mb\), since
+\(d(a-mb)=u-w\).  When \(a<mb\), all normalizers are below \(L\)
+and the negative residual weight suffices in the same lemma.
+Equality \(a=mb\) is impossible since \(b\nmid a\).  Thus both rays
+divided by their signed top coefficients are integral.
+
+Apply \Cref{lem:two-window-recognition} to the source and
+\Cref{lem:ribbon-end-recognition} with the just-proved actual end data
+to the candidate.  They give \(R=c_Rs_J\), \(T=c_Ts_{B_0}\) with
+the stated ribbon sizes.  Compose through the legal marked inners.
+The two compositions are proper and connected and have span
+\((b+1)p+w=(a+m)q+u=L+\ell\).  In the exact marked identity their
+functions are the unique irreducible factors of that span: all
+composition normalizers involve only indices below \(L\).  Primitivity
+and Schur positivity fix the associates, giving equality of the two
+functions.  Moreover, clearing the source denominator in the original
+derivative gives
+\[
+ \mathcal N_D V_{\ell(K-1)}P
+ =\chi_\omega^{b(K-1)}f^t c_R\mathcal N_Js_{J\circ_\omega E}.
+\]
+The right side is nonzero; the probe prime cannot divide
+\(\mathcal N_D\) by span.  It therefore divides the derivative itself,
+of weight \(n-\ell(K-1)<n\), proving the area bound.  On each side
+whose chart was rotated to choose its phase, rotate the whole probe
+chart back, including its ribbon outer.  This preserves its Schur
+function and area and restores exactly the supplied inner and mark.
+Both proper probe charts inherit their source minima by
+\Cref{lem:outer-minimal}.  Only now use lower rooted-key invariance:
+the two source-minimal keys have equal periods, contrary to \(p>q\).
+\end{proof}
+
+\begin{lemma}\label{lem:supplied-gap-test}
+In the strict discrete-source beta comparison use the two supplied outer
+diagrams, with no ordinary gauge change.  Cut \(D\) at its positive row
+gaps.  Each resulting ribbon section has at least three cells, whether or
+not \(D\) has zero row gaps.  Suppose all nonempty components of \(C^-\)
+have the same function \(g=s_V\).  Then \(\kappa(s_C)=g^t\), with \(V\)
+a ribbon, and the endpoint collars of width \(m=N_V\) contain no
+interior component.  If every row gap of \(C\) is positive, its component
+diagrams are rows of length \(m\); each row gap is \(m\) and its row
+lengths are \(m+ak_i\) as a multiset.  Otherwise \(C\) has an actual
+row join of overlap one.
+\end{lemma}
+\begin{proof}
+The gap between consecutive rows is their overlap minus one, nonnegative
+by connectedness.  For the discrete source the only possibilities are
+zero and one: the gap counts the consecutive cells of the corresponding
+row of \(D^-\).  Thus the sections above are the zero-gap sections of
+\Cref{lem:corner-spacing}, which gives their areas \(1+bk_i\) with
+\(k_i\ge1\).  Since \(b\ge2\), all these areas are at least three.  Apply
+\Cref{lem:long-high-identity} now, not before this bound.  The candidate
+has exactly \(t\) occurrences of the maximal function, by the same corner
+comparison: the only factors of span \(L=p+w\) in the parent corner are
+the \(t\) copies of \(f\) on the source, and a candidate child of that
+span corresponds to \(g\).  Under uniformity these are all the components;
+the corner of \(C\) is their product.  \Cref{lem:corner-spacing} puts all
+these occurrences outside both end collars, and
+\Cref{lem:endpoint-ancestry} gives \(\kappa(g)=1\).  In particular none
+of the component diagrams has an interior cell.
+
+If there is no zero row gap, each of the \(r_C-1\) row seams contributes
+one nonempty row interval of \(C^-\).  The number of such rows is the
+sum of the row counts of its components (a row interval cannot meet two
+components).  Equal functions have the same row count, their maximal
+ordinary degree, so \(r_C-1=t r_V\).  After \(\kappa(g)=1\) the
+candidate long identity has right side a nonzero scalar times \(g^{t+1}\)
+of ordinary degree \((t+1)r_V\).  On the left, neither \(V_k\) nor
+\(\delta_k\) increases ordinary degree: each replaces one generator by
+a generator or a constant.  Thus \((t+1)r_V\le t r_V+1\), forcing
+\(r_V=1\).  Each component is now an actual single row, of length \(m\)
+by its span.  Thus every first subdiagonal JT entry of \(C\) is \(h_m\).
+There is no nonzero entry farther below: for \(C=\lambda/\mu\), an entry
+at \((i+2,i)\) of index at least zero would give
+\(\lambda_{i+2}\ge\mu_i+2\), hence two common columns in the three
+consecutive rows, joining two rows of \(C^-\).  Reducing modulo
+\(g=h_m\) therefore leaves the product of the individual diagonal
+entries \(h_{c_i}\), where \(c_i\) are the actual row lengths.  Each
+\(c_i>m\) since it meets a seam of overlap \(m+1\).
+These are exactly the response tops of \Cref{lem:corner-spacing}, proving
+the asserted multiset without identifying the row order on the two
+sides.  If the positive-gap test fails, some overlap is one by the
+definition of the gap.  No source row test entered this dichotomy.
+\end{proof}
+
+\begin{proposition}\label{prop:older-probe-consumers}
+Under the standing lower package, the one-cell candidate case, every uniform positive-gap candidate case in all attachment types (source zero joins allowed), and the mixed/mixed uniform-ribbon candidate case with a zero row gap are excluded.  Their last step is an actual smaller rooted comparison.
+\end{proposition}
+\begin{proof}
+In the one-cell case, \Cref{lem:alpha-row-candidate,lem:alpha-section-grid} give all row gaps of \(C\) equal to one and row lengths \(1+ak_i\), after indexing the increments in candidate order.  In the uniform beta case with no zero row gap of the supplied \(C\), \Cref{lem:supplied-gap-test} gives the row components and the actual row lengths \(m+ak_i\).  Neither assertion uses a change of ordinary gauge.
+
+In both cases, with \(m=1\) in the first, regroup a row of \(m+ak_i\) fine copies into \(k_i\) chains of \(a+m\) copies, starting \(a\) copies apart.  The coarse outer is the ribbon with these \(k_i\) as its row lengths in candidate order; its size is \(K=\sum_i k_i\ge t+1\).  The coarse inner is the actual row power \(G=(a+m)\circ_\eta U\).  Its extreme \(m\)-copy subchains give the coarse mark of period \(\ell=aq\): they form the full end intersection, their deletion leaves connected complements, and the private singleton diagonals separate the hatted pieces.  The width is \(mq+u=L<aq\), since \(a>m\) and \(u<q\).  No ordering of the candidate rows by source sections is required.  Any identification of the literal \(E\) with its smaller row fiber in the beta case uses landing.
+
+On the coarse ribbon outer, each ordered common-period derivative of total shift \(\ell(K-1)\) has weight-one output, hence a scalar multiple of \(h_1\).  Substitution therefore gives a scalar multiple of \(s_G\) after the fixed covariance and composition multipliers are removed.  For a mixed source take the weighted derivatives in its positive mixed reading.  For an ordinary source take the joint Hall and weighted derivatives: their covariance multipliers agree up to scalar signs, also in the vertical reading (\Cref{lem:oo-covariance}); in a mixed coarse reading the unweighted endpoint terms cancel.  Source-map injectivity therefore puts the corresponding source outputs on one line.  The single weighted shift is nonzero: on the coarse ribbon its output up to sign is \(\{\ell+(1-\iota)\vartheta\}h_1\), where \(\iota\) counts singleton end rows and \(|\vartheta|<\ell\).
+
+After dividing the source single-shift output by its \(t\) seam factors \(h_1\), its integer content equals the absolute value of its top coefficient.  Indeed, clear the primitive factors in its image equality with a scalar times \(s_G\).  Comparing integer contents, first in the equality itself and then in its coefficient at \(h_{L+\ell}\), gives the same scalar content: the fresh coefficient of the source map and the corner of \(s_G\) are primitive.  For a mixed source \Cref{lem:two-window-recognition} now gives a ribbon \(J\) of size \(b+1\).  For an ordinary source use \(2V_s+\delta_s\) on the outer, with \(s=b(K-1)\): this combination is on the joint line and has nonzero top by the same lemma with parameters \(2,1\).  Thus its top normalization is the same, without a sign assumption on the supplied ordinary phase.  Substituting \(s_J\) through the fine mark, the only connected factor of span \(L+\ell\) is \(s_{J\circ_\omega E}\); on the candidate side it is \(s_G\).  Primitivity and Schur positivity give equality.  If a mixed source was rotated, rotate its whole probe back to the supplied mark.
+
+For a uniform ribbon candidate with a zero row gap and two mixed marks, \Cref{prop:mixed-zero-join-probes} gives the equal proper probes through the supplied marks and the contradiction under lower rooted-key invariance.
+
+In the first two cases the common probe function divides the nonzero single weighted parent derivative: the clearing normalizer has span less than \(L+\ell\).  Hence the common area is at most \(n-\ell(K-1)<n\).  Both probes are proper.  Their fine charts through \(E\) and \(U\) retain the original minima by \Cref{lem:outer-minimal}, since both inners are nonline.  Lower rooted-key invariance now forces \(p=q\), a contradiction.
 \end{proof}
 
 \begin{proposition}\label{prop:heterogeneous-ribbon}
@@ -1176,7 +1890,7 @@ Primitive triangularity in every characteristic gives common integer content, an
 \[
  \Phi_\eta(\widehat T)=\lambda_*\Phi_\omega(\widehat R).
 \]
-For \(w<q\), the ribbon inner corner has only fine normalizers below \(q\).  The source middle divides that corner, so \(\chi_\omega,\chi_\eta,\nu\) are all \(q\)-low, also when \(w\ge u\).  Lemma~\ref{lem:modular-saturation} applies.  Its lowest-pivot exception is retained: reduction would give \(\bar T=G^{b+1}H\) with \(\operatorname{wt}H=a-bm\).  Negative weight is impossible, zero violates coprimality, and positive weight gives a fresh fine pivot above the required \(q\)-low field.  Thus both normalized rays are integral.
+For \(w<q\), the ribbon inner corner has only fine normalizer factors below \(q\).  The source middle divides that corner, and the source mark and hat have span at most \(w\).  Thus \(\chi_\omega,\chi_\eta,\nu\) are all below \(q\) and primitive, providing the finer-field bound of \Cref{lem:modular-saturation} whenever \(a>mb\).  When \(a<mb\) that lemma needs no such bound.  Both normalized rays are therefore integral.
 
 For \(w\ge q\), the mark mismatch already forced all source joins one and \(R=c h_{b+1}\).  Its content equals its absolute top coefficient, so the common-content identity directly makes \(\widehat T\) integral, without narrow-field saturation.  Extracting the actual source row probe cancels \(A^b\) before any finer-field assertion.  Source factors need only their own below-\(p\) bound.  In fact a wide source cannot have both ordinary gauges: the same mark mismatch on \(D\) and \(\operatorname{AT}(D)\) would force both row and column counts to equal \(t+1\), giving \(bK=2t\), contrary to \(K\ge t+1\).  Its original phase is already positive.
 
@@ -1268,7 +1982,7 @@ with nonempty discrete \(D^-\), nonribbon \(E\), ordinary marks, \(p>q\), \(q\nm
 No literal root of the original \(C\) is required.  A line candidate inner is permitted.  Once these actual smaller probes exist, their uniform beta finish uses only the source minimum and lower rooted source-fiber transport, by Lemma~\ref{lem:oo-rooted-finish}.  Candidate source-minimality remains a premise of the full theorem's imported entry scope.
 \end{theorem}
 \begin{proof}
-The one-cell case uses \Cref{prop:older-probe-consumers} in the supplied gauges.  In the beta case, \Cref{prop:oo-residue-reduction} applies the original signed covariance before any positive-gauge normalization and leaves \(\kappa(s_C)=g^t\), with ribbon \(V\).  \Cref{thm:ordinary-probes} then constructs actual proper connected equal probes and proves their strict area bound.  Only now does \Cref{lem:oo-rooted-finish} use the source minimum and lower rooted transport to obtain \(p\mid q\), contrary to \(p>q\).  The candidate minimum remains part of the original entry, not a hypothesis on the constructed probe.
+In the one-cell case \(s_E=s_U\), so \(E,U\) have the same area and span.  Since \(E\) is nonribbon, \(U\) is nonribbon and in particular nonline.  Thus \Cref{prop:older-probe-consumers} applies in the supplied gauges.  In the beta case, \Cref{prop:oo-residue-reduction} applies the original signed covariance before any positive-gauge normalization and leaves \(\kappa(s_C)=g^t\), with ribbon \(V\).  \Cref{thm:ordinary-probes} then constructs actual proper connected equal probes and proves their strict area bound.  Only now does \Cref{lem:oo-rooted-finish} use the source minimum and lower rooted transport to obtain \(p\mid q\), contrary to \(p>q\).  The candidate minimum remains part of the original entry, not a hypothesis on the constructed probe.
 \end{proof}
 
 \section{Empty candidates and transfer to parents}\label{sec:parent}
@@ -1342,9 +2056,9 @@ Off residue zero modulo \(q\), the empty composition repeats the bits of \(U\). 
 If \(0<u<b-1\), put \(t=ua\bmod b\).  Counting residues below \(a\) and above \(b-a\) gives height at content \(ad-1\) equal to \(1-\mathbf1_{t>b-a}\).  Positivity gives \(t<b-a\); equality would mean \(u=b-1\).  But \(w=N_E-p\ge q\) implies \(w\ge2q-ad\), and both \(td\) and \(td+q\) lie strictly between zero and \(w\).  They produce two strict \(A\)-comparisons, a contradiction.  Thus \(u=0\) or \(b-1\).  All nonzero \(d\)-residues are periodic, and joining bits are uniformly \((0,0)\) or \((1,1)\).  The first \(d\) diagonals form a connected skew board ending at height one, and the literal boundary words reconstruct its row or column repetition.
 \end{proof}
 
-\subsection{The original determinant and actual hook support}\label{subsec:determinant-import}
+\subsection{The determinant defect and empty roots}\label{subsec:determinant-import}
 
-The following determinant input is independent of lower-area transport.  Let connected \(U,W\) have literally equal complete first and last windows, of spans \(q=b\delta\) and \(w=v\delta\).  Require matching ordinary private-cut directions, their singleton boundary diagonals, and actual connected overlap and edge chains, including the prefixes and suffixes used in elimination.  Suppose
+The following determinant input is independent of lower-area transport.  Let \(U,W\) be connected, of spans \(q=b\delta\) and \(w=v\delta\), respectively.  Suppose the first and last width-\(w\) bands of \(U\) are translates of the complete diagram \(W\).  Require matching ordinary private-cut directions, their singleton boundary diagonals, and actual connected overlap and edge chains, including the prefixes and suffixes used in elimination.  Suppose
 \[
  K_U=\Lambda^b,\qquad K_W=\Lambda^v,\qquad
  b\ge3,\quad1\le v\le b-2,\quad\gcd(b,v)=1.
@@ -1363,7 +2077,7 @@ Residues are taken at the actual prime \(\psi\), after elimination of its affine
 Under these hypotheses, either \(\operatorname{ord}_\psi\Theta_U\le r(b-v)\), or \(U\) is a literal empty row or column composition of \(b\) copies of an inner of span \(\delta\).  At least two active residue classes improve the bound to \(r(b-v)-1\); the pure inventory \(\Lambda=\psi\) improves the bound to \(b-v-1\).  The alternatives need not be exclusive.  At \(v=b-1\), matching complete ordinary windows force the specified literal root without residue matching.
 \end{proposition}
 \begin{proof}
-The determinant defect or literal repetition theorem and the full-window boundary lemma in \cite{Shields2026CornerDescent} give these conclusions.  Its active classes are the factors with nonzero exponent in the rational residue function, obtained from the actual eliminated response word.  The bound retains both caps and complete normal-dependent unit blocks; neither a smaller-prime extension nor a root theorem from merely equal window functions is used.
+The determinant defect or literal repetition theorem and the full-window boundary lemma in \cite{Shields2026SkewCornerDescent} give these conclusions.  Its active classes are the factors with nonzero exponent in the rational residue function, obtained from the actual eliminated response word.  The bound retains both caps and complete normal-dependent unit blocks; neither a smaller-prime extension nor a root theorem from merely equal window functions is used.
 \end{proof}
 
 The common-core identity proved in the same reference supplies, for actual opposite content-end extensions,
@@ -1413,11 +2127,11 @@ Since \(\operatorname{ord}_\psi K_W=rv<rb\), this shorter bridge cannot replace 
 \end{proof}
 
 \begin{proposition}\label{prop:empty-parent-entry}
-For an ordinary-source, empty-candidate beta comparison, section congruences and corner equality construct an actual source row probe \(G=(b+1)\circ_\omega E\), with
+In the strict discrete-source beta comparison of \Cref{sec:recovered-entry} with ordinary source and empty candidate, section congruences and corner equality give an actual source row probe \(G=(b+1)\circ_\omega E\) with
 \[
  s_G/\kappa(s_G)\in\operatorname{Frac}\Psi_U(\mathbb Q[h]).
 \]
-For a ribbon inherited \(V\), nonsquare ordinary caps are impossible.  Square caps force complete literal end windows and \(K_U=\Lambda^b\), \(K_W=\Lambda^v\), so the imported determinant theorem applies after landing and exact residue matching.  An empty ribbon candidate inner instead gives an actual smaller rooted mate by the skew quotient projection.
+For \(0<w=vd<q\) and a ribbon inherited component \(V\), nonsquare ordinary caps are impossible.  The two source marks are complete end bands of \(E\), and \(K_U=\Lambda^b\), \(K_W=\Lambda^v\).  An empty ribbon candidate inner instead gives an actual smaller rooted mate by the skew quotient projection.
 \end{proposition}
 \begin{proof}
 First the source has no zero joins.  Its connected mark prime \(A\) has span \(w\not\equiv0\pmod q\).  If \(w\ge q\), no candidate factor has that span.  If \(w<q\), it divides neither the source finite caps nor its hat.  For the latter, the actual identity \(f^2-Ab_2=\pm Bc_2\) shows that a prime dividing both \(A\) and \(B\) would divide \(f\), impossible by connected irreducibility and their different spans.  Let \(\alpha=\operatorname{ord}_A K_U\), and let \(z_r(D)=r_D-1-t\) count the zero row gaps of the discrete source.  Matching high child spans in the two corners gives
@@ -1426,26 +2140,72 @@ First the source has no zero joins.  Its connected mark prime \(A\) has span \(w
 \]
 Here \(N_C-mN_D=-w(N_D-1)/q<0\); both sides have nonnegative valuations, forcing \(\alpha=z_r(D)=0\).
 
-Thus rows have lengths \(1+bk_i\), and literal row regrouping gives \(F=R\circ_\Omega G\), with ribbon \(R\) of size \(K=\sum k_i\ge2\), period \(\ell=bp\), and coarse width \(N_E\).  The coarse mark consists of the two extreme copies of \(E\); their full intersection, private singleton and connected-complement checks give I--IV.  Lemma~\ref{lem:long-high-identity} on this ribbon chart gives
-\(\kappa(s_G)V_{\ell(K-1)}P=\lambda s_G\kappa(P)\), \(\lambda\ne0\).
+Thus rows have lengths \(1+bk_i\), and literal row regrouping gives \(F=R\circ_\Omega G\), with ribbon \(R\) of size \(K=\sum k_i\ge2\), period \(\ell=bp\), and coarse width \(N_E\).  The coarse mark consists of the two extreme copies of \(E\); their full intersection, private singleton and connected-complement checks give I--IV.  The coarse mark is ordinary in the source reading.
+
+Put \(\sigma=(-1)^{r_R-1}\), and let \(\iota_R\) count the singleton end rows of \(R\).  In the ribbon coarsening expansion only the whole block contributes to \(V_{K-1}s_R=\sigma h_1\).  For \(\delta_{K-1}\) each singleton end subtracts \(\sigma h_1\), giving \(\delta_{K-1}s_R=\sigma(1-\iota_R)h_1\); at \(K=2\) the column split \(h_1^2\) gives two Leibniz terms.  Since \(R^-=\varnothing\), corner transport gives
+\[
+ \mathcal N_{\Omega,R}\kappa(P)/\kappa(s_G)
+   =\pm(A_\Omega B_\Omega Z_\Omega)^{K-1}.
+\]
+The signed ordinary covariance of \Cref{lem:oo-covariance} therefore gives
+\[
+ \kappa(s_G)V_{\ell(K-1)}P=\lambda s_G\kappa(P),\qquad
+ \lambda=\pm\{\ell+(1-\iota_R)\rho_\Omega\}\ne0,
+\]
+since \(|\rho_\Omega|<\ell\).
 On the empty candidate, \(P=K_U^{N_C}\Psi_U(s_C)\) and its corner has the same prefactor.  Empty covariance keeps the indicated derivative in that image field, giving the required membership.
 
-Let \(\Theta,B\) be the source finite-cap and hat factors.  Corner matching gives
+Write \(v=w/d\), \(J=(b+1)m-v\), and let \(\Theta,B\) be the source finite-cap and hat factors.  Corner matching gives
 \[
  \Theta^{bK-t}=B^{bK-2t}K_U^{vK},\qquad
  \operatorname{ord}_\pi\eta=\frac tK(2\operatorname{ord}_\pi B-\operatorname{ord}_\pi\Theta),\quad
  \eta=K_U^v(B/\Theta)^b.
 \]
-For ordinary caps, the aligned sets \(X,Y\) have intersection \(W^-\), union \(\widehat W\), and each difference from their intersection is one connected ribbon fringe or empty.  This follows from their opposite justified thin tails, whose new eroded cells follow consecutive boundary steps.  If total fringe area is \(f_0\), then \(2\deg B-\deg\Theta=f_0\).  For ribbon \(V\), \(\kappa(s_G)=K_U^J\eta\); polynomialization makes the reduced numerator of \(\eta\) constant.  But if \(f_0>0\), its weight is \((t/K)f_0>0\), impossible.  Hence both fringes are empty, \(X=Y=W^-=\widehat W\), and the middle contributes no tail inside either mark band.  Each mark is therefore the complete end band.  Now \(\Theta=B^2\) in the prime balance gives \(K_U^v=B^b\); coprimality yields \(K_U=\Lambda^b,B=\Lambda^v\).  After landing the actual nesting, the full source windows lie in the extreme copies of \(U\); hence they are its complete equal windows and \(B=K_W\).  The boundary \(v=b-1\) is the full-window boundary lemma of \cite{Shields2026CornerDescent}; for \(1\le v\le b-2\), \Cref{prop:determinant-import} applies once exact residue matching has also been supplied.  Wide marks are already handled by the literal theorem after landing, and nonribbon \(V\) by Lemma~\ref{lem:empty-nonribbon}.
+For ordinary caps, the aligned sets \(X,Y\) have intersection \(W^-\), union \(\widehat W\), and each difference from their intersection is one connected ribbon fringe or empty.  This follows from their opposite justified thin tails, whose new eroded cells follow consecutive boundary steps.  If total fringe area is \(f_0\), then \(2\deg B-\deg\Theta=f_0\).  Suppose \(w<q\) and \(V\) is a ribbon.  Then \(\kappa(s_G)=K_U^J\eta\), and the factors in \(\eta\) have indices below \(q\), so \Cref{lem:polynomialization} makes its reduced numerator constant.  But if \(f_0>0\), its weight is \((t/K)f_0>0\), impossible.  Hence both fringes are empty, \(X=Y=W^-=\widehat W\), and the middle contributes no tail inside either mark band.  Each mark is therefore a complete end band of \(E\), and \(B=K_W\).  Substituting \(\Theta=B^2\) in the prime balance gives \(K_U^v=B^b\); coprimality yields \(K_U=\Lambda^b,B=\Lambda^v\).
+
+After literal ribbon landing, these bands are windows of \(U\).  At \(v=b-1\) the full-window boundary lemma of \cite{Shields2026SkewCornerDescent} gives its root.  For \(1\le v\le b-2\) and nonribbon \(U\), \Cref{prop:square-cap-root} obtains both the residue match and a lower bound on the defect order from \(G\).  For wide marks use \Cref{lem:wide-ordinary} after landing; for narrow marks with nonribbon \(V\) use \Cref{lem:empty-nonribbon}.
 
 If \(U\) is ribbon, \(K_U=1\), and \(\Phi_U(h_j)=\pm h_{jq}+\text{lower}\).  Its image is factorially closed because the ambient ring is a polynomial extension by the nonpivot generators.  The coarse high identity and \(\kappa(s_G)\mid\kappa(P)\) thus give \(s_G\in\operatorname{Im}\Phi_U\).  Apply the skew quotient projection \(h_i\mapsto0\) unless \(q\mid i\), \(h_{jq}\mapsto\epsilon^jh_j\).  The classical skew quotient determinant, obtained by sorting JT beta lists by residues, is zero if the residue counts differ, otherwise a signed product of actual quotient skew functions.  It is nonzero here and is a left inverse of \(\Phi_U\).  Mapping back and using irreducibility of \(s_G\) leaves exactly one connected nonempty quotient component \(B_0\).  Thus \(s_G=s_{B_0\circ U}\), not necessarily a literal chart on \(G\).  Both probes are proper: the quotient has span \(J=(b+1)m-v\ge2\), and the source outer has size \(b+1\).  The connected source probe divides the original nonzero high derivative after the lower-span normalizers are cleared, so its area is at most \(n-\ell(K-1)<n\).  Both probes are therefore actual smaller rooted diagrams.  The lower rooted-key theorem and \Cref{lem:oo-rooted-finish} give the contradiction.  The final call is distinct from the algebraic image recognition.
 \end{proof}
 
+\begin{proposition}\label{prop:square-cap-root}
+In the strict discrete-source beta comparison of \Cref{sec:recovered-entry}, suppose the source mark is ordinary with square caps as in \Cref{prop:empty-parent-entry}, the candidate mark is empty, the inherited component \(V\) is a ribbon, and \(U\) is nonribbon.  Write \(q=N_U=bd\), \(w=vd\), with \(d=\gcd(p,q)\) and \(1\le v\le b-2\).  Suppose that, up to transported rotation and the empty gauge, the source inner has a literal composition \(E=V'\circ_\varnothing U\) with ribbon outer \(V'\).  Then \(U\) is a proper empty row or column composition of \(b\) copies of one connected nonline inner of span \(d\).
+\end{proposition}
+\begin{proof}
+Rotate the whole source chart if needed so the landed inner is \(U\), and use the horizontal empty reading, antitransposing the empty-chart outer when changing readings.  This does not change the image field in \Cref{prop:empty-parent-entry}: the vertical row generator of index \(j\) is the horizontal image of \(e_j\), and normalization by \(K_U^j\) respects this homogeneous change of generators.  Keep the ordinary source reading.  Since \(N_E=p+w=mq\), the ribbon \(V'\) has \(m\) cells.  Write \(h,z\) for its numbers of horizontal and vertical edges, so \(h+z=m-1\).
+
+In this literal composition the copies of \(U\) occupy consecutive disjoint content bands.  By \Cref{prop:empty-parent-entry}, the two source marks are the complete end bands of \(E\).  Since \(w<q\), they give the complete prefix and suffix of width \(w\) of \(U\), both translates of \(W\).  The private diagonals at contents \(w,p-1\) of \(E\) are singletons by the local geometry of legal marks \cite{Shields2026SkewCornerDescent}.  They have contents \(w,q-w-1\) in the extreme copies of \(U\); the cuts there retain the two source attachments, both horizontal or both vertical.
+
+Set \(k=b+1\), \(G=(k)\circ_\omega E\), and \(S=s_G\).  In either ordinary source reading a row places translates of \(E\) at successive multiples of the mark displacement, without supplemental copies.  Thus \(G\) is the chain obtained by repeating the edge word of \(V'\) in each of \(k\) blocks, with \(b\) full-window overlaps between blocks.  More generally, at an overlap the two diagonal row intervals coincide on every shared content, and the appended copy continues both boundary paths by its own steps.  An empty edge joins the singleton ends by the indicated step.  These splices give connected skew chains, including every consecutive subchain: an omitted end copy adds no cells to the retained content interval.  Its endpoints there are singletons, so truncation at the low end removes lower rows and shortens at most the bottom row on the left, and truncation at the high end does the reverse.  This also gives the opposite-end extensions used in \eqref{eq:shared-core-import}, even if two overlap windows in one copy meet.
+
+Put \(K=K_U\), \(B=K_W\), and \(J=km-v\).  The square caps give \(\Theta=B^2\), \(K=\Lambda^b\), \(B=\Lambda^v\) by \Cref{prop:empty-parent-entry}, with \(\gcd(b,v)=1\) since \(p/d=mb-v\).  The ribbon composition gives \(\kappa(s_E)=K^m=\Theta Z\).  Hence \(N_G=kp+w=qJ\), and \Cref{lem:finite-caps} gives the exact corner
+\[
+ \kappa(S)=\Theta Z^k B^b=K^{km}(B/\Theta)^b=K^J,
+\]
+since \(K^v(B/\Theta)^b=1\).  Now \Cref{prop:empty-parent-entry} gives \(S/K^J\in\operatorname{Frac}\Psi_U(\mathbb Q[h])\).  Before reducing at any prime, apply \Cref{lem:polynomialization} with multiplier one: \(S=\Phi(Q)\) for a polynomial \(Q\in\mathbb Q[h_1,h_2,\ldots]\) homogeneous of weight \(J\).
+
+Choose a connected prime \(\psi\) of maximal generator span in \(\Lambda\), of multiplicity \(r\); one exists since \(U\) is nonribbon.  In the localization at \((\psi)\), \(K\) has order \(rb\), and \(B\) has order \(rv\); the other prime factors, including any ties in span, are units.  Put \(f=s_U\), \(A=s_W\), \(u=s_{UHU}/f^2\), and \(u_\varepsilon=s_{U\amalg_W U}/f^2\).  Here \(1-u=s_{UVU}/f^2\) by the empty-join identity.  Since \(\psi\mid K_W\), its span is less than \(w\).  The five connected functions for \(U,W,UHU,UVU,U\amalg_W U\) have spans \(q,w,2q,2q,2q-w\), respectively.  By \Cref{lem:cofactor} all are units at \(\psi\).
+
+The first congruence of \Cref{thm:chain-transfer}, applied to \(G\) and to each horizontal row power \(\beta_j=\Phi(h_j)\), gives in this local ring
+\[
+ S\equiv f^{km}u^{kh}(1-u)^{kz}u_\varepsilon^b,\qquad
+ \beta_j\equiv f^j u^{j-1}\pmod K.
+\]
+Let \(T(X)=Q(h_j\mapsto X^{j-1},\,j\ge1)\).  By weight \(J\), the second congruence gives \(S=\Phi(Q)\equiv f^J T(u)\pmod K\).  Comparing these two values of the same polynomial and dividing by units yields
+\[
+ f^v u_\varepsilon^b-\rho(u)\equiv0\pmod K,\qquad
+ \rho(X)=\frac{T(X)}{X^{kh}(1-X)^{kz}}\in\mathbb Q(X).
+\]
+Only for the residue do we replace the overlap: \eqref{eq:shared-core-import} with core \(W\) gives \(A s_{U\amalg_W U}-f^2\in(B)\).  Consequently \(\rho(\bar u)=\overline{f^v/A^b}\ne0\).  This is the exact residue match in \Cref{prop:determinant-import}; its defect \eqref{eq:imported-defect} has order at least \(rb>r(b-v)\) by the congruence modulo \(K\), not merely modulo \(B\).
+
+The remaining alternative gives \(U\) as a literal empty row or column composition of \(b\) copies of a connected band \(T_0\) of span \(d\).  The copies are disjoint, so \(|T_0|=|U|/b>q/b=d\) because \(U\) is nonribbon.  Thus \(T_0\) is itself nonribbon, in particular nonline, and the chart is proper.
+\end{proof}
+
 \section{Rooted transport and conditional comparison}\label{sec:assembly}
 
-For connected classes of area at most \(n\), let \(\mathrm{TR}_{\le n}\) denote terminal rigidity (TR) \cite{Shields2026Gluing}: a chartless \(F\) has class \(\{F,F^*\}\).  Let \(\mathrm K_{\le n}\) denote rooted-key invariance (RI): already rooted Schur mates have the same source-minimal key.  Let \(\mathrm{Restore}_{\le n}\) mean that a class with a rooted member consists of rooted members, and \(\mathrm{Exists}_{\le n}\) that every nonrotation class has a rooted member.  A nonrotation class contains two diagrams not related by rotation.  These assertions have different domains.
+For connected classes of area at most \(n\), let \(\mathrm{TR}_{\le n}\) denote terminal rigidity (TR) \cite{Shields2026SkewGluing}: a chartless \(F\) has class \(\{F,F^*\}\).  Let \(\mathrm K_{\le n}\) denote rooted-key invariance (RI): already rooted Schur mates have the same source-minimal key.  Let \(\mathrm{Restore}_{\le n}\) mean that a class with a rooted member consists of rooted members, and \(\mathrm{Exists}_{\le n}\) that every nonrotation class has a rooted member.  A nonrotation class contains two diagrams not related by rotation.  These assertions have different domains.
 
-For a prescribed source-minimal chart \(\chi=(D,E,\omega)\) of rooted \(F\), its component key is \([(\omega,s_D)]\), modulo translations, transported rotation, and the legal ordinary gauge \((\omega_a,Q)\sim(\omega_b,\iota Q)\) \cite{Shields2026Gluing}.  Its fiber \(\mathcal F_\chi\) consists of actual proper compositions with those marked data and outer function, including the permitted transported rotations.  The key is not the class by definition.  The source-minimal domination theorem and component-key criterion identify \(\mathcal F_\chi\) with the rooted common-factor component.
+For a prescribed source-minimal chart \(\chi=(D,E,\omega)\) of rooted \(F\), its component key is \([(\omega,s_D)]\), modulo translations, transported rotation, and the legal ordinary gauge \((\omega_a,Q)\sim(\omega_b,\iota Q)\) \cite{Shields2026SkewGluing}.  Its fiber \(\mathcal F_\chi\) consists of actual proper compositions with those marked data and outer function, including the permitted transported rotations.  The key is not the class by definition.  The source-minimal domination theorem and component-key criterion identify \(\mathcal F_\chi\) with the rooted common-factor component.
 
 \begin{proposition}\label{prop:rooted-interface}
 On any fixed connected class universe closed under Schur equality and rotation,
@@ -1470,16 +2230,16 @@ Assume the legal composition laws and same-parent gluing.  At area \(n\), the fo
 \begin{enumerate}
 \item The actual-window theorem imported in \Cref{prop:determinant-import} and the primitive comparison \Cref{thm:nonparallel-lcm,thm:parallel-lcm} require no lower-area transport.
 \item Actual proper equal probes \(J\circ_\omega E\), \(B_0\circ_\eta U\) of area below \(n\), with the source chart inherited from a source-minimal nonline inner, imply \(p\mid q\) under \(\mathrm K_{\le n-1}\), the lower-area form of (RI).  This is the uniform finish of \Cref{thm:positive-oo}; the full theorem retains its legal-chart, original minima, strict-entry, and lower-package premises.
-\item The alpha and uniform positive-gap constructions in \Cref{prop:older-probe-consumers}, and its mixed uniform-ribbon construction with the stated actual endpoint applicability, give a contradiction under the lower package.  Each lower call follows construction of equal proper probes and the bound \(|G|\le n-\ell(K-1)<n\).
-\item The heterogeneous mixed residue obstruction, mixed cap-thickness obstruction, and Hall obstruction for a mixed source and ordinary candidate require no additional lower call after their exact function-level entry.  The opposite Hall ordering requires an actual smaller mixed chart on the inner.  Landing this chart on an arbitrary equal realization uses lower restoration and keys.
-\item The wide ordinary conclusion requires literal nesting.  The square-cap parent application requires landing, actual full windows, and the finite hook-template support on both sides of \Cref{thm:chain-transfer}.  Empty-ribbon image recognition supplies an actual smaller rooted mate; its comparison still uses lower rooted transport, and does not itself put a chart on the source probe.
+\item The alpha and uniform positive-gap cases are excluded under the lower package.  In the strict mixed/mixed beta case with uniform ribbon candidate inventory and a candidate zero row gap, the supplied charts alone give equal proper source-minimal probes of area at most \(n-\ell(K-1)<n\); lower rooted-key invariance excludes this case.
+\item The heterogeneous nonribbon-maximum comparison with two mixed marks is impossible on the supplied strict beta charts.  The mixed cap-thickness obstruction and the Hall obstruction for a mixed source and ordinary candidate require no lower call after their stated function-level entry.  The opposite Hall ordering, including empty ordinary source readings, requires an actual smaller mixed chart on the inner.  Landing this chart on an arbitrary equal realization uses lower restoration and keys.
+\item The wide ordinary conclusion requires literal nesting.  In the narrow square-cap case of \Cref{prop:square-cap-root}, literal ribbon nesting suffices to force a proper empty line-outer root on \(U\); no second ribbon probe is needed.  Empty-ribbon image recognition supplies an actual smaller rooted mate; its comparison still uses lower rooted transport, and does not itself put a chart on the source probe.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-The first assertion follows from \cite{Shields2026CornerDescent} and \Cref{sec:lcm}.  The second is \Cref{lem:oo-rooted-finish}, with \Cref{prop:rooted-interface} identifying its precise lower hypothesis.  The third is the area estimate and actual constructions of \Cref{prop:older-probe-consumers}.  The fourth follows from \Cref{thm:heterogeneous-reduction,prop:heterogeneous-ribbon,cor:cross-type,prop:empty-mo}; the effective coefficient field in the opposite Hall ordering uses the actual mixed chart in \Cref{lem:ordinary-transfer}.  The fifth combines \Cref{lem:wide-ordinary,prop:empty-parent-entry,thm:chain-transfer}.  Whenever landing is invoked, the inherited child has area \(|E|<n\); restoration first makes its mate rooted, and key invariance then transfers the prescribed smaller fiber by \Cref{prop:rooted-interface}.
+The first assertion follows from \cite{Shields2026SkewCornerDescent} and \Cref{sec:lcm}.  The second is \Cref{lem:oo-rooted-finish}, with \Cref{prop:rooted-interface} identifying its precise lower hypothesis.  For the third, \Cref{lem:alpha-section-grid} supplies the one-cell section matching and \Cref{lem:supplied-gap-test} gives the beta section and row tests used in \Cref{prop:older-probe-consumers}.  In the mixed zero-gap case, \Cref{prop:mixed-zero-join-probes} proves the endpoint conditions from the original parent equality and bounds the probe area before comparing keys.  The fourth follows from \Cref{thm:heterogeneous-reduction,prop:heterogeneous-ribbon,cor:cross-type,prop:empty-mo,prop:empty-source-mixed}; the effective coefficient field in the opposite Hall ordering uses the actual mixed chart in \Cref{lem:ordinary-transfer}.  The fifth combines \Cref{lem:wide-ordinary,prop:square-cap-root,prop:empty-parent-entry}.  Whenever landing is invoked, the inherited child has area \(|E|<n\); restoration first makes its mate rooted, and key invariance then transfers the prescribed smaller fiber by \Cref{prop:rooted-interface}.
 \end{proof}
 
-The primitive comparison is excluded without lower-area transport.  Under the stated entry hypotheses, \Cref{thm:ordinary-probes} constructs actual proper connected Schur-equal probes of strictly smaller area.  For these probes, the lower-area form of (RI) gives \(p\mid q\) by \Cref{lem:oo-rooted-finish}, without restoration or existence in that final step.  These results do not cover arbitrary ribbon-outer comparisons, identify marked keys from equality of periods alone, or establish current-area restoration and existence from the lower package alone.  The connectivity reduction of \cite{Shields2026Gluing} identifies (TR) and (RI) jointly with connectedness of the rotation-augmented common-factor graph of each class.  Its reduction of composition necessity requires both assertions in every connected Schur class.  No such global conclusion is proved or used here.
+The primitive comparison is excluded without lower-area transport.  Under the stated entry hypotheses, \Cref{thm:ordinary-probes} constructs actual proper connected Schur-equal probes of strictly smaller area.  For these probes, the lower-area form of (RI) gives \(p\mid q\) by \Cref{lem:oo-rooted-finish}, without restoration or existence in that final step.  These results do not cover arbitrary ribbon-outer comparisons, identify marked keys from equality of periods alone, or establish current-area restoration and existence from the lower package alone.  The connectivity reduction of \cite{Shields2026SkewGluing} identifies (TR) and (RI) jointly with connectedness of the rotation-augmented common-factor graph of each class.  Its reduction of composition necessity requires both assertions in every connected Schur class.  No such global conclusion is proved or used here.
 
 \appendix
 \section{Hall tails and cross-type comparison}\label{sec:cross}
@@ -1582,6 +2342,124 @@ In the first case \(s>q\), so the whole low field is fixed, and Theorem~\ref{thm
 For parent exclusion one additionally uses ordinary active-mode annihilator descent: mixed-reduced parent and fixed ordinary normalizers force every active \(\Phi(p_j)\) to be mixed-reduced.  The largest outer mode is active by the corner coefficient.  Span equality alone gives \(N_C=m+aK\) in the first case and \(N_D=1+aK\) in the second, so it reaches the cutoff.  In the first case even \(m\ge1\) suffices; no literal landing is consumed by this arithmetic.  In the second, the mixed chart on the source inner must be landed before using the cap argument.  The active-mode descent and geometric width/beta-coding inputs remain explicitly external to the Bell algebra.
 \end{proof}
 
+\begin{proposition}\label{prop:empty-source-mixed}
+In the strict nondividing discrete-source beta comparison, let the source
+reading be ordinary and empty, and the candidate reading mixed.  If the
+literal source inner has the inherited mixed chart of period \(q\), the
+parent functions cannot be equal.  This holds in each empty reading.  For
+\(p=ad>q=bd\), \((a,b)=1\), and every prime power \(L_0=\lambda^e>1\)
+dividing \(a\), the ordinary map in that reading satisfies
+\[
+ \delta_s\Phi_\omega(p_j)\ne0\quad
+ (s=(a/L_0)q,\quad j\ge b-\lfloor b/L_0\rfloor+1).
+\]
+Here \(p_j\) is the power sum.  The lower package is sufficient to supply
+the mixed chart on the literal inner.
+\end{proposition}
+\begin{proof}
+Corner transport gives \(s_E=s_{V\circ_\eta U}\) with \(m=N_V\ge2\).
+The child on the right is proper, source-minimal by
+\Cref{lem:outer-minimal}, and of area \(|E|<|F|\).  For the last assertion,
+restore rootedness on \(E\) at this smaller area.  Lower key invariance and
+source-minimal domination put \(E\) in the fiber of this prescribed child
+chart, hence give a literal composition on \(E\) through the transported
+mixed mark; the landed outer need not be \(V\).  A mixed mark admits no
+ordinary gauge change.  If necessary rotate the whole source chart, taking
+the landed chart with its inner, so the mixed row-beta set of \(E\) is
+downward \(q\)-closed as in \Cref{lem:mixed-width}.  This preserves the
+ordinary attachment type and all row-power functions (rotation takes a row
+to a row).  Function-level mixed reduction alone would not give this beta
+set.
+
+Here \(P=p=N_E\), \(A_\omega=B_\omega=1\),
+\(Z_\omega=\kappa(s_E)\), and \(w=0<q\).  In
+\Cref{lem:ordinary-transfer} use the final cut \(c=P-1\): it is the last
+occupied diagonal of \(E\), a singleton.  Its translates in the row powers
+are private, by the empty-copy placement (no mark band).  Equivalently the
+last private cut is the reflection of the first private cut \(w\) on the
+rotated board, since \(N_E-1-w=P-1\).  We give the effective coefficients
+explicitly because \(s\) can be smaller than \(P\).
+
+In increasing order on both beta lists, let the left lists end at \(P-1\),
+the balanced interior lists lie in \([P,2P-1]\), and the right lists lie in
+\([P,P]\).  The column count minus the row count at the cut is the diagonal
+height, one.  Thus the left board \(L_c\) has one extra column, the right
+board one extra row, and \(L_c\ell_c=0\) for its signed maximal-minor
+column \(\ell_c\).  Every entry of \(\ell_c\) is killed by every
+\(\delta_{kq}\): it uses the entire prefix of the mixed row-beta set, so
+shifting a single row down by \(kq\) gives either another retained row or
+an all-zero row.  The right maximal minors are constants.  The determinant
+of the balanced period block \(M_0\) equals \(B_\omega Z_\omega\):
+removing the two extreme beta events for the highest-generator cofactor
+adds one diagonal block \(M_0\) per extra copy, and
+\Cref{lem:finite-caps} gives the ratio of the unsigned corners.  Thus
+\(\theta=(-1)^{\#\mathrm{rows}(M_0)}\det M_0\) is primitive and mixed-fixed
+by \Cref{lem:mixed-width}.  These statements include empty minor blocks.
+
+For clarity, in the inverse-symbol formula of \Cref{lem:ordinary-transfer}
+the bulk series has no finite correction; in the outgoing and cross blocks
+any subtracted \(h_i\) has \(0\le i\le w=0\).  Indeed for offset \(v\)
+the series starting at power zero is \(H_v\) for \(0\le v<P\),
+\(tH_{P+v}\) for \(-P<v<0\), and
+\((H_{v-P}-h_{v-P})/t\) for \(P\le v<2P\); starting the outgoing series at
+power one subtracts \(h_v\), there with \(v\le0\).  In the incoming block
+with row \(x\) in the period and column \(y\) on the left, the subtraction
+is \(t^{-1}h_{x-P-y}\).  For \(x>P\) only the translated copy has a row
+event there, so \(x-P\) is an actual row event of \(E\) in the left prefix.
+The subtracted row contracts to zero against \(\ell_c\).  For \(x=P\) it
+has only constant entries.  Consequently the coefficients needed outside
+\(t=\theta z\) and the residue series are in the field generated by
+\(\theta\), the cap minors and these contracted corrections, all fixed by
+\(\delta_{kq}\).  We do not assert fixedness of
+\(\mathbb Q(h_1,\ldots,h_{P-1})\).  After reduction modulo \(\lambda\)
+use the field generated by the reductions; the block inverse has primitive
+nonzero constant determinant, and \(F(z)=1+\sum_{j\ge1}b_jz^j\) is a
+unit.  No division by a mark, cap minor, or vanishing constant is needed.
+
+The determinant scale also fixes the sign of the Hall iterate.  Let
+\(\theta_H=\delta_Ps_E\); the only movable generator at that shift is
+\(h_P\), so \(\theta_H=(-1)^{r_E-1}\kappa(s_E)\).  Ordinary covariance
+in the actual reading gives
+\(\delta_{kP}F/F=\epsilon^{k-1}(\theta_H z)^k\), the factor
+\(\epsilon^{k-1}\) being the involution on the \(k\)-th power sum,
+with \(\epsilon=1\) for horizontal and \(-1\) for vertical.  To identify
+the scale with \(t\), apply this at \(k=1,2\) to the cap expression
+\(R(H_0,\ldots,H_{P-1};t)=F\).  All its low coefficients and \(t\)
+are fixed by the aligned shifts, and \(\delta_{kP}H_i=t^kH_i\).
+After division by \(t^k\) the left side is the same Euler logarithmic
+derivative \(\sum_i H_i R_{H_i}/R\) for both \(k\).  Consequently
+\(\theta_H/\theta=\epsilon(\theta_H/\theta)^2\); the factors are
+nonzero, so \(\theta_H/\theta=\epsilon\).  This proves the signed
+identity at the scale furnished by the actual minors.
+
+Use actual row powers in both readings.  The signed Hall identity of
+\Cref{lem:ordinary-transfer} gives
+\(\delta_{kP}F/F=\epsilon t^k\), where \(\epsilon=1\) for \(H,H\) and
+\(\epsilon=-1\) for \(V,V\).  Equivalently, at width zero the vertical
+map sends \(h_j\) to the horizontal image of \(e_j\) by the empty gauge:
+the new outer is the antitransposed row and both column and row
+normalizers are one.  Hence on \(p_j\) the two images differ by
+\((-1)^{j-1}\), not by a change in the set of active indices.  In
+characteristic \(\lambda\), \(\delta_s^{L_0}=\delta_{L_0s}=\delta_{bP}\)
+by \Cref{lem:bell}; its quotient on \(F\) is \(\epsilon t^b\), nonzero for
+both signs.  Since \(s\) is a multiple of \(q\) and \(\lambda\nmid b\),
+\Cref{thm:hall-tail} gives the indicated cutoff, including modes divisible
+by \(\lambda\): its integral coefficient is obtained from \(F^{-1}\delta_sF\)
+before reduction.  This is the second direction of \Cref{cor:cross-type},
+not the empty-candidate direction.
+
+Finally parent spans give \((N_D-1)p=(N_C-m)q\), hence
+\(N_D=1+bK\) for an integer \(K\ge1\) since \(D\) is proper.  This is an
+active index: \(s_D\) is affine in \(h_{N_D}\) with nonzero corner and
+\([p_{N_D}]h_{N_D}=1/N_D\); lower generators cannot involve that power
+sum.  Now \(N_D\ge b+1\) reaches the cutoff.  The mixed candidate kills
+all positive \(q\)-harmonics of the common parent.  By
+\Cref{lem:active-descent} it therefore kills the active ordinary image at
+\(N_D\) in particular under \(\delta_s\), a contradiction.  The only area
+comparison was \(|E|<|F|\) for landing; the cut, field and derivative
+arguments use \(K\ge1\), not a minimum number of parent cells.
+\end{proof}
+
 \begin{proposition}\label{prop:empty-mo}
 The mixed/ordinary exclusion of Corollary~\ref{cor:cross-type} also holds for an empty ordinary candidate mark.  Thus every mixed-source/ordinary-candidate strict nondividing discrete comparison is excluded by the same Hall-tail argument, using function-level beta span data and no landing.
 \end{proposition}
@@ -1607,7 +2485,7 @@ Since \(a>b\ge L\), \(s=aq/L>q\) fixes the entire low field.  Theorem~\ref{thm:h
 \noindent\textbf{Data availability.} No datasets were generated or analyzed.
 
 \smallskip
-\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/papers}.
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/math}.
 
 \smallskip
 \noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6 Astra, GPT-6.1 Sol) and Anthropic's Claude (Opus 5.5, Sonnet 5.5) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
@@ -1637,13 +2515,13 @@ V.~Reiner, K.~M.~Shaw, and S.~van Willigenburg,
 Adv.  Math. \textbf{216} (2007), no.~1, 118--152,
 DOI: \href{https://doi.org/10.1016/j.aim.2007.05.006}{10.1016/\allowbreak j.aim.2007.05.006}.
 
-\bibitem{Shields2026Gluing}
+\bibitem{Shields2026SkewGluing}
 J.~Shields,
 \emph{Local common-factor gluing and reduction of composition necessity for skew Schur functions},
 preprint, 2026,
 DOI: \href{https://doi.org/10.5281/zenodo.23133702}{10.5281/\allowbreak zenodo.23133702}.
 
-\bibitem{Shields2026CornerDescent}
+\bibitem{Shields2026SkewCornerDescent}
 J.~Shields,
 \emph{Corner descent and repeated inners in skew Schur compositions},
 preprint, 2026,

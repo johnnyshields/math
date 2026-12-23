@@ -10,7 +10,7 @@ import SkewRibbonCoarsenings.DepthFamilies
 /-!
 # The main theorems
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, sections `sec:introduction` and `sec:recognition`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, sections `sec:introduction` and `sec:recognition`
 (`thm:main-structure`, `eq:congruence`, `eq:REV`, `cor:class`, `thm:main-recognition`,
 `eq:main-modular`, `thm:main-depth`, `eq:frontier`, `eq:old-inclusion`).
 

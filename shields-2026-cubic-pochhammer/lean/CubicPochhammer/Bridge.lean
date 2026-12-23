@@ -161,15 +161,12 @@ theorem cmw_symm (w : ℕ → ℝ) {m : ℕ} (hm : 2 ≤ m)
     omega
   · intro a ha
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp ha
-    dsimp only
     omega
   · intro a ha
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp ha
-    dsimp only
     omega
   · intro a ha
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp ha
-    dsimp only
     have hback : m - (m - a) = a := by omega
     rw [hback, hsym a h1 h2]
     ring
@@ -250,11 +247,9 @@ theorem aint_eq (m : ℕ) (hm : 2 ≤ m) (w : ℕ → ℝ) {u v : ℝ} (hu : 0 <
     (fun r => 3 * r) (fun r => 3 * (m - r)) _ (3 * m) hu hv
     (fun r hr => by
       obtain ⟨hr1, hr2⟩ := Finset.mem_Icc.mp hr
-      dsimp only
       omega)
     (fun r hr => by
       obtain ⟨hr1, hr2⟩ := Finset.mem_Icc.mp hr
-      dsimp only
       exact_mod_cast congrArg (fun n : ℕ => (n : ℝ))
         (choose_mul_factorial_residue (by norm_num) hm hr1 hr2))
 

@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/EmptyFold.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/EmptyFold.lean`. -/
 import GluingCore.SmallOverlap.EmptyBuild
 
 /-!
 # A proper root of width zero: the period-`g` root
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`), the case of an empty root.
 
 * `Chart.IsProperRoot.exists_emptyRoot_gcd`: if a diagram has a proper root of width zero and

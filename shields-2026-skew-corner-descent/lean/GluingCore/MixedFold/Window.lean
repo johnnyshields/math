@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedFold/Window.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedFold/Window.lean`. -/
 import GluingCore.MixedFold.Drift
 
 /-!
 # Window sums of deviations
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Pairs involving mixed charts»
+Formalizes `shields-2026-skew-gluing.tex`, «Pairs involving mixed charts»
 (`prop:gluing-mixed-fold`), as bookkeeping for the drift argument.
 
 `mixFold_winSum A B Ab Bb n j` is the sum of the deviations over the `j` positions

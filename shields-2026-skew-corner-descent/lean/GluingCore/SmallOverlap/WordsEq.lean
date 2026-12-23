@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/WordsEq.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/WordsEq.lean`. -/
 import GluingCore.SmallOverlap.ConstructBasic
 
 /-!
 # The words of the composite of a width-one mark with an outer
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`), the singleton construction.
 
 For a legal width-one mark `ω` of period `g`, case (a), (b) or (d), and a connected outer `D` of

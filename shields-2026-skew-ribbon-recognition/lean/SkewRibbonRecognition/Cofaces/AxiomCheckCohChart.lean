@@ -1,0 +1,10 @@
+import SkewRibbonRecognition.Cofaces.CohChartPoint
+import SkewRibbonRecognition.Cofaces.LetterInvariance
+
+#print axioms SkewRibbonRecognition.coh_point
+#print axioms SkewRibbonRecognition.lambda_point_gen
+#print axioms SkewRibbonRecognition.fixed_solution_gen
+#print axioms SkewRibbonRecognition.coh_jtK_det_ne_zero
+#print axioms SkewRibbonRecognition.coeff_eq_zero_of_sum_top
+#print axioms SkewRibbonRecognition.eq_zero_of_eval_top
+#print axioms SkewRibbonRecognition.mem_of_clock_rational

@@ -1,0 +1,56 @@
+/-
+Copyright (c) 2026 Johnny Shields. All rights reserved.
+Released under the MIT license as described in the file LICENSE.txt.
+Authors: Johnny Shields
+-/
+import SkewRestorationClock.Grid.FreeActionTied
+import SkewRestorationClock.Grid.FreeActionCell
+
+/-!
+# The native head for `a ∈ {1, t}` with the one-cell case
+
+Formalizes `shields-2026-skew-restoration-clock.tex`, «Compensated inputs and the last column»
+(`lem:free-action`, second sentence).
+
+`lem_free_action_native_all` is `lem_free_action_native` with the one-cell case `t = 1` supplied by
+`lem_free_action_cell_tied`.
+
+Sorry-free.
+-/
+
+namespace SkewRestorationClock.Grid
+
+open SkewGluing SkewRestorationClock.Operators SkewRestorationClock.Windows SkewRestorationClock.Ribbon
+
+/-- **`FreeNative` of the free head for `a ∈ {1, t}`, every case.** -/
+theorem lem_free_action_native_all {r p w M a : ℕ} {P₁ P₂ : Profile (r + 1)}
+    (hS : P₁.schur = P₂.schur) {χ : Chart} (hχ : χ.IsProperLegal) (hch : χ.IsChartOf P₁.cells)
+    (hper : χ.period = p) (hwid : χ.ω.width = w) (hspD : span χ.D = M)
+    {A B : ℕ} (h0 : IsPosComp (profRows P₂, profCols P₂) A B) (hl : p ≤ B - A)
+    (ha : a = 1 ∨ a * p + w = B - A)
+    (hIH : ∀ (A B : ℕ) (h0 : IsPosComp (profRows P₂, profCols P₂) A B), p ≤ B - A →
+      ∀ (S : Setting p w (B - A) (compProfile h0).schur P₁ P₂) (k : ℕ), 1 ≤ k →
+      k ≤ S.O₂.r → p + w < span (S.cellOf k) →
+      ∃ χ' : Chart, χ'.IsProperLegal ∧ χ'.period = p ∧ χ'.ω.width = w ∧
+        χ'.IsChartOf (S.cellOf k))
+    (hwin : WindowsAgree p χ.ω.E P₂.cells ∨
+      (WindowsAgree p χ.ω.rotate.E P₂.cells ∧ WindowsAgree p χ.ω.E P₂.rotate.cells))
+    (hfree : ∀ a₀ l, LargeComp P₂ p w a₀ l → ¬ (a₀ ≤ a ∧ a ≤ a₀ + l))
+    (haM : a < M)
+    (c1 : IsCut (Prof.properPaddedInverse P₂) (a * p))
+    (c2 : IsCut (Prof.properPaddedInverse P₂) (a * p + (w + 1)))
+    (hdev : Cell.headDev (Prof.properPaddedInverse P₂) p w a = 0) :
+    (WindowsAgree p χ.ω.E P₂.cells ∧ FreeNative P₂ χ.ω p M a) ∨
+      (WindowsAgree p χ.ω.rotate.E P₂.cells ∧ FreeNative P₂ χ.ω.rotate p M a) := by
+  refine lem_free_action_native hS hχ hch hper hwid hspD h0 hl ha hIH hwin hfree ?_ haM c1 c2 hdev
+  intro hc
+  obtain ⟨-, -, -, hp2, -⟩ := IsProperLegalOfPitch.span_data ⟨hχ, hper⟩ hch
+  have ha1 : a = 1 := by
+    rcases ha with h | h
+    · exact h
+    · have : a * p = 1 * p := by omega
+      exact Nat.eq_of_mul_eq_mul_right (by omega) this
+  subst ha1
+  exact lem_free_action_cell_tied hS hχ hch hper hwid hspD h0 hl hc hIH hwin hfree
+
+end SkewRestorationClock.Grid

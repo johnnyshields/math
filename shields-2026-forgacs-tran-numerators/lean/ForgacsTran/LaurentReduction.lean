@@ -537,7 +537,7 @@ theorem canonical_factorization_unique {l l' : ℤ} {B B' : K[X]} (hB : B.coeff 
     have hk0 : k = 0 := by
       by_contra hne
       apply hC
-      rw [h2, Polynomial.mul_coeff_zero, Polynomial.coeff_X_pow, if_neg (Ne.symm hne),
+      rw [h2, Polynomial.mul_coeff_zero, Polynomial.coeff_X_pow, ite_eq_right (Ne.symm hne),
         zero_mul]
     refine ⟨by omega, ?_⟩
     rw [h2, hk0, pow_zero, one_mul]
@@ -563,7 +563,7 @@ noncomputable def laurentWeight (Q : K[X]) (r : ℕ) (N : (K[X])[X]) : K[X] :=
 theorem laurentCanon_spec {f : K[T;T⁻¹]} (hf : f ≠ 0) :
     (laurentCanon f).2.coeff 0 ≠ 0 ∧ f = T (laurentCanon f).1 * toLaurent (laurentCanon f).2 := by
   classical
-  rw [laurentCanon, dif_neg hf]
+  rw [laurentCanon, dite_eq_right hf]
   exact (exists_canonical_factorization hf).choose_spec
 
 /-- **Paper `eq:canonical-Laurent-factorization`.**  `L_N = t^{λ_N} B_N` with
@@ -773,8 +773,8 @@ theorem coeff_swapVars_denomPencil (Q : K[X]) (r j : ℕ) :
     Polynomial.map_pow, Polynomial.map_X, hmono, ftDenom, Polynomial.coeff_add,
     Polynomial.coeff_map, Polynomial.coeff_monomial]
   by_cases h : j = r
-  · rw [if_pos h, if_pos h.symm]
-  · rw [if_neg h, if_neg (fun hc => h hc.symm)]
+  · rw [ite_eq_left h, ite_eq_left h.symm]
+  · rw [ite_eq_right h, ite_eq_right (fun hc => h hc.symm)]
 
 /-- Paper `prop:initial-data` (supporting): multiplication of polynomials is the
 denominator convolution of their coefficients. -/
@@ -789,7 +789,7 @@ theorem denomConv_shift {A : Type*} [CommRing A] (d P : ℕ → A) (k m : ℕ) :
       = if k ≤ m then denomConv d P (m - k) else 0 := by
   simp only [denomConv]
   by_cases hk : k ≤ m
-  · rw [if_pos hk]
+  · rw [ite_eq_left hk]
     have hle : m - k + 1 ≤ m + 1 := by omega
     have hsub : Finset.range (m - k + 1) ⊆ Finset.range (m + 1) := by
       intro x hx
@@ -801,19 +801,19 @@ theorem denomConv_shift {A : Type*} [CommRing A] (d P : ℕ → A) (k m : ℕ) :
       have h1 : ¬ (j < m - k + 1) := fun h => hj2 (Finset.mem_range.mpr h)
       have h2 : j < m + 1 := Finset.mem_range.mp hj
       have hneg : ¬ (k ≤ m - j) := by omega
-      rw [if_neg hneg, mul_zero]
+      rw [ite_eq_right hneg, mul_zero]
     rw [← Finset.sum_subset hsub hzero]
     refine Finset.sum_congr rfl fun j hj => ?_
     have hj' : j < m - k + 1 := Finset.mem_range.mp hj
     have hpos : k ≤ m - j := by omega
-    rw [if_pos hpos]
+    rw [ite_eq_left hpos]
     congr 2
     omega
-  · rw [if_neg hk]
+  · rw [ite_eq_right hk]
     refine Finset.sum_eq_zero fun j hj => ?_
     have hj' : j < m + 1 := Finset.mem_range.mp hj
     have hneg : ¬ (k ≤ m - j) := by omega
-    rw [if_neg hneg, mul_zero]
+    rw [ite_eq_right hneg, mul_zero]
 
 /-- Paper `sec:reduction` (supporting): the `t`-degree of the exchanged
 numerator is bounded by the `t`-degrees of its `z`-coefficients. -/
@@ -843,12 +843,12 @@ theorem coeff_swapVars_denomPencil_max_ne_zero (Q : K[X]) {r : ℕ} (_hr : 1 ≤
   have hQne : Q ≠ 0 := fun h => hQ0 (by rw [h]; simp)
   rw [coeff_swapVars_denomPencil, ftDenom]
   by_cases h : max Q.natDegree r = r
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     intro hc
     have h1 : (Polynomial.C (Q.coeff (max Q.natDegree r)) + X : K[X]).coeff 1
         = (0 : K[X]).coeff 1 := by rw [hc]
     simp at h1
-  · rw [if_neg h, add_zero]
+  · rw [ite_eq_right h, add_zero]
     have hq : max Q.natDegree r = Q.natDegree := by
       rcases max_cases Q.natDegree r with ⟨h1, -⟩ | ⟨h1, -⟩
       · exact h1
@@ -903,8 +903,8 @@ theorem reduction_coeff (Q : K[X]) {r : ℕ} (hr : 1 ≤ r) (hQ0 : Q.coeff 0 ≠
         show (X : K[X][X]) ^ (r * E) * swapVars N = swapVars N * X ^ (r * E) from mul_comm _ _,
         Polynomial.coeff_mul_X_pow']
       by_cases h : r * E ≤ m
-      · rw [if_pos h, if_pos h, hP]
-      · rw [if_neg h, if_neg h]
+      · rw [ite_eq_left h, ite_eq_left h, hP]
+      · rw [ite_eq_right h, ite_eq_right h]
     have hR1 : denomConv d (fun i => (swapVars S).coeff i) m
         = (swapVars (denomPencil Q r) * swapVars S).coeff m := by
       rw [coeff_mul_eq_denomConv]
@@ -917,8 +917,8 @@ theorem reduction_coeff (Q : K[X]) {r : ℕ} (hr : 1 ≤ r) (hQ0 : Q.coeff 0 ≠
           = B.map (Polynomial.C : K →+* K[X]) * X ^ μ from mul_comm _ _,
         Polynomial.coeff_mul_X_pow']
       by_cases h : μ ≤ m
-      · rw [if_pos h, if_pos h, hF, Polynomial.coeff_map]
-      · rw [if_neg h, if_neg h]
+      · rw [ite_eq_left h, ite_eq_left h, hF, Polynomial.coeff_map]
+      · rw [ite_eq_right h, ite_eq_right h]
     have hRsplit : denomConv d (fun i => (swapVars S).coeff i + Fa i) m
         = denomConv d (fun i => (swapVars S).coeff i) m + denomConv d Fa m := by
       simp only [denomConv, mul_add]
@@ -990,7 +990,7 @@ theorem reduction_coeff (Q : K[X]) {r : ℕ} (hr : 1 ≤ r) (hQ0 : Q.coeff 0 ≠
           omega
   have hfun := congrFun heq (m + r * E)
   rw [hPa, hFa] at hfun
-  simp only [if_pos (by omega : r * E ≤ m + r * E), if_pos hμle,
+  simp only [ite_eq_left (by omega : r * E ≤ m + r * E), ite_eq_left hμle,
     Nat.add_sub_cancel] at hfun
   rw [hScoeff (m + r * E) hthr, zero_add] at hfun
   rw [hfun]

@@ -23,6 +23,9 @@ specialization to a row that is a standard basis vector, its two-row form, and t
 * `Shields.det_of_unitRows`, `Shields.det_of_unitRows_of_card`: `k` unit rows deleted at once.
   The surviving minor is taken on strictly monotone selections avoiding the deleted rows, and
   the sign is again `(-1)^{Σ(ι a + κ a)}`.
+* `Shields.det_of_unitRows_avoid`, `Shields.det_of_unitRows_of_card_avoid`: the same, with the
+  surviving columns also avoiding the unit columns `κ`, so the surviving minor is the minor on
+  the complementary rows and columns.
 * `Shields.det_add_smul_eq_sum`: the `q`-expansion of `det(A + qB)` over row subsets, each
   subset taken from `B` contributing a power of `q` equal to its size.
 
@@ -226,37 +229,35 @@ theorem exists_strictMono_succAbove_zero {N k : ℕ} {ν : Fin (k + 1) → Fin (
     rw [Fin.succAbove_of_le_castSucc _ _ hle]
     exact Fin.succ_pred _ _
 
-/-- **Laplace expansion along `k` unit rows.**  If rows `ι 0 < ⋯ < ι (k-1)` of `M` are the
-standard basis vectors `e_{κ 0}, …, e_{κ (k-1)}` with `κ` increasing as well, then `det M` is
-`(-1)^{Σ(ι a + κ a)}` times a minor of `M` taken on strictly increasing selections.
-
-In particular the sign is `+1` whenever `κ a = ι a - c` for a constant `c`, since then each
-`ι a + κ a` differs from `2 ι a` by `c` and the total is congruent to `k·c` modulo 2 -- for the
-mixed staircase `T_{n,2} + qS_n^2`, where `c = 2`, it is always `+1`. -/
-theorem det_of_unitRows (m : ℕ) :
+/-- **Laplace expansion along `k` unit rows, with both surviving selections named.**  The same
+statement as `det_of_unitRows`, with the extra clause that the surviving column selection `g`
+avoids the columns `κ` of the unit rows, just as `f` avoids the unit rows `ι`.  The surviving
+minor is then the minor on the rows and columns complementary to the unit rows and their unit
+columns, which is what identifies it when the unit rows and columns are known by position. -/
+theorem det_of_unitRows_avoid (m : ℕ) :
     ∀ (k : ℕ) (M : Matrix (Fin (m + k)) (Fin (m + k)) R) (ι κ : Fin k → Fin (m + k)),
       StrictMono ι → StrictMono κ →
       (∀ a c, M (ι a) c = if c = κ a then 1 else 0) →
       ∃ f g : Fin m → Fin (m + k), StrictMono f ∧ StrictMono g ∧ (∀ a b, f a ≠ ι b) ∧
+        (∀ a b, g a ≠ κ b) ∧
         M.det = (-1) ^ (∑ a, ((ι a : ℕ) + (κ a : ℕ))) * (M.submatrix f g).det := by
   intro k
   induction k with
   | zero =>
       intro M ι κ _ _ _
-      exact ⟨id, id, strictMono_id, strictMono_id, fun _ b => b.elim0, by simp⟩
+      exact ⟨id, id, strictMono_id, strictMono_id, fun _ b => b.elim0, fun _ b => b.elim0,
+        by simp⟩
   | succ k ih =>
       intro M ι κ hι hκ hrow
-      -- the tails of the two families, peeled at their smallest members
       obtain ⟨ι', hι'mono, hι'val, hιsucc⟩ := exists_strictMono_succAbove_zero hι
       obtain ⟨κ', hκ'mono, hκ'val, hκsucc⟩ := exists_strictMono_succAbove_zero hκ
-      -- the smallest unit row, and its column
       set i₀ : Fin (m + k + 1) := ι 0 with hi₀
       set j₀ : Fin (m + k + 1) := κ 0 with hj₀
       set M' : Matrix (Fin (m + k)) (Fin (m + k)) R :=
         M.submatrix i₀.succAbove j₀.succAbove with hM'
       have hrow' : ∀ a c, M' (ι' a) c = if c = κ' a then 1 else 0 := fun a =>
         submatrix_succAbove_row_eq_single M (hrow a.succ) (hιsucc a) (hκsucc a)
-      obtain ⟨f', g', hf', hg', havoid', hdet'⟩ := ih M' ι' κ' hι'mono hκ'mono hrow'
+      obtain ⟨f', g', hf', hg', havoid', havoidg', hdet'⟩ := ih M' ι' κ' hι'mono hκ'mono hrow'
       have havoid : ∀ (a : Fin m) (b : Fin (k + 1)), i₀.succAbove (f' a) ≠ ι b := by
         intro a b
         refine Fin.cases ?_ ?_ b
@@ -264,11 +265,18 @@ theorem det_of_unitRows (m : ℕ) :
         · intro c hc
           rw [← hιsucc c] at hc
           exact havoid' a c (Fin.succAbove_right_injective (p := i₀) hc)
+      have havoidg : ∀ (a : Fin m) (b : Fin (k + 1)), j₀.succAbove (g' a) ≠ κ b := by
+        intro a b
+        refine Fin.cases ?_ ?_ b
+        · exact hj₀ ▸ Fin.succAbove_ne j₀ (g' a)
+        · intro c hc
+          rw [← hκsucc c] at hc
+          exact havoidg' a c (Fin.succAbove_right_injective (p := j₀) hc)
       refine ⟨i₀.succAbove ∘ f', j₀.succAbove ∘ g',
         (Fin.strictMono_succAbove i₀).comp hf', (Fin.strictMono_succAbove j₀).comp hg',
-        havoid, ?_⟩
-      rw [det_of_row_eq_single M i₀ j₀ (hrow 0), hdet', ← mul_assoc, ← Matrix.submatrix_submatrix,
-        ← hM']
+        havoid, havoidg, ?_⟩
+      rw [det_of_row_eq_single M i₀ j₀ (hrow 0), hdet', ← mul_assoc,
+        ← Matrix.submatrix_submatrix, ← hM']
       congr 1
       have hsum : ∑ a : Fin k, ((ι' a : ℕ) + (κ' a : ℕ)) + 2 * k
           = ∑ a : Fin k, ((ι a.succ : ℕ) + (κ a.succ : ℕ)) := by
@@ -287,6 +295,24 @@ theorem det_of_unitRows (m : ℕ) :
       rw [htot, hpar]
       simp [pow_add]
 
+/-- **Laplace expansion along `k` unit rows.**  If rows `ι 0 < ⋯ < ι (k-1)` of `M` are the
+standard basis vectors `e_{κ 0}, …, e_{κ (k-1)}` with `κ` increasing as well, then `det M` is
+`(-1)^{Σ(ι a + κ a)}` times a minor of `M` taken on strictly increasing selections.
+
+In particular the sign is `+1` whenever `κ a = ι a - c` for a constant `c`, since then each
+`ι a + κ a` differs from `2 ι a` by `c` and the total is congruent to `k·c` modulo 2 -- for the
+mixed staircase `T_{n,2} + qS_n^2`, where `c = 2`, it is always `+1`.  This is
+`det_of_unitRows_avoid` without the clause on `g`. -/
+theorem det_of_unitRows (m : ℕ) :
+    ∀ (k : ℕ) (M : Matrix (Fin (m + k)) (Fin (m + k)) R) (ι κ : Fin k → Fin (m + k)),
+      StrictMono ι → StrictMono κ →
+      (∀ a c, M (ι a) c = if c = κ a then 1 else 0) →
+      ∃ f g : Fin m → Fin (m + k), StrictMono f ∧ StrictMono g ∧ (∀ a b, f a ≠ ι b) ∧
+        M.det = (-1) ^ (∑ a, ((ι a : ℕ) + (κ a : ℕ))) * (M.submatrix f g).det := by
+  intro k M ι κ hι hκ hrow
+  obtain ⟨f, g, hf, hg, hfa, -, hdet⟩ := det_of_unitRows_avoid m k M ι κ hι hκ hrow
+  exact ⟨f, g, hf, hg, hfa, hdet⟩
+
 /-- `det_of_unitRows` on a square matrix of unsplit size, with the split supplied as a
 hypothesis.  A caller enumerating the unit rows as a `Finset` knows `n = s.card + sᶜ.card`
 rather than working in `Fin (m + k)` from the start. -/
@@ -298,6 +324,18 @@ theorem det_of_unitRows_of_card {n m k : ℕ} (hn : n = m + k)
       M.det = (-1) ^ (∑ a, ((ι a : ℕ) + (κ a : ℕ))) * (M.submatrix f g).det := by
   subst hn
   exact det_of_unitRows m k M ι κ hι hκ hrow
+
+/-- `det_of_unitRows_avoid` on a square matrix of unsplit size, with the split supplied as a
+hypothesis. -/
+theorem det_of_unitRows_of_card_avoid {n m k : ℕ} (hn : n = m + k)
+    (M : Matrix (Fin n) (Fin n) R) (ι κ : Fin k → Fin n)
+    (hι : StrictMono ι) (hκ : StrictMono κ)
+    (hrow : ∀ a c, M (ι a) c = if c = κ a then 1 else 0) :
+    ∃ f g : Fin m → Fin n, StrictMono f ∧ StrictMono g ∧ (∀ a b, f a ≠ ι b) ∧
+      (∀ a b, g a ≠ κ b) ∧
+      M.det = (-1) ^ (∑ a, ((ι a : ℕ) + (κ a : ℕ))) * (M.submatrix f g).det := by
+  subst hn
+  exact det_of_unitRows_avoid m k M ι κ hι hκ hrow
 
 end UnitRows
 
@@ -311,6 +349,10 @@ end UnitRows
 /-- info: 'Shields.det_of_unitRows_of_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms det_of_unitRows_of_card
+
+/-- info: 'Shields.det_of_unitRows_of_card_avoid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms det_of_unitRows_of_card_avoid
 
 /-- info: 'Shields.det_add_smul_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

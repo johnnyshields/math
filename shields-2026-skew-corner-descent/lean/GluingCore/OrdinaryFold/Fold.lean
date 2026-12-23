@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/OrdinaryFold/Fold.lean`. -/
+`skew-gluing/lean/SkewGluing/OrdinaryFold/Fold.lean`. -/
 import GluingCore.OrdinaryFold.Params
 import GluingCore.OrdinaryFold.Scalar
 import GluingCore.OrdinaryDrift
@@ -8,7 +8,7 @@ import GluingCore.OrdinaryFold.Empty
 /-!
 # The slot form of the words of two ordinary roots
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Two ordinary roots» (`prop:gluing-ordinary-fold`,
+Formalizes `shields-2026-skew-gluing.tex`, «Two ordinary roots» (`prop:gluing-ordinary-fold`,
 `eq:gluing-ordinary-slot`).
 
 From the setting `GcdPair` of two ordinary roots of nondividing periods whose first root has case

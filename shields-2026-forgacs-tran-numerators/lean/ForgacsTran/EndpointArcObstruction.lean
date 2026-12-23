@@ -95,7 +95,7 @@ in particular it is **not** `0`, and no division-by-zero convention is in play a
 `ftBranchZ (π/r)`. -/
 theorem ftTau_arc_end_eq_one {n r : ℕ} (a : Fin n → ℝ) (hn : 0 < n) (hr : 1 ≤ r) :
     ftTau a r (n - 1) (π / r) = 1 := by
-  rw [ftTau, dif_neg (not_ftBranchAt_arc_end a hn hr)]
+  rw [ftTau, dite_eq_right (not_ftBranchAt_arc_end a hn hr)]
 
 /-- The endpoint value of the spectral parameter, in closed form: the chord
 product of the pencil read at unit radius. -/

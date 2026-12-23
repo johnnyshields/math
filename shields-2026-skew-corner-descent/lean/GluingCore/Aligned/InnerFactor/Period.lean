@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/InnerFactor/Period.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/InnerFactor/Period.lean`. -/
 import GluingCore.Aligned.InnerFactor.Agree
 
 /-!
 # Repetition of a composite with a legal mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`prop:gluing-divisible`), via the two windows of `lem:gluing-local` (3).
 
 For a legal mark `η` of period `Q` and width `w'` and a connected outer `C`, the first `Q` and the

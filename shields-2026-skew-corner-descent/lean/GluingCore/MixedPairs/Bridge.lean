@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedPairs/Bridge.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedPairs/Bridge.lean`. -/
 import GluingCore.Coding
 import GluingCore.CommonFactorGraph
 import GluingCore.MixedPairs.Classes
@@ -7,7 +7,7 @@ import GluingCore.MixedPairs.Classes
 /-!
 # The boundary coding of a proper chart, as data on words
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Pairs involving mixed charts» and
+Formalizes `shields-2026-skew-gluing.tex`, «Pairs involving mixed charts» and
 «Diagonal geometry» (`lem:gluing-coding`: `eq:gluing-holes`, `eq:gluing-caps`).
 
 `MixFoldCoding A B N q w case s t` collects, for two bit words `A, B` of a parent of span `N`, the

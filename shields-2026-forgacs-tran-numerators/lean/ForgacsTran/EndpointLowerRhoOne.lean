@@ -70,11 +70,11 @@ noncomputable def ftBranchZLowerAt {n : ℕ} (a : Fin n → ℝ) (c : ℝ) (r l 
 
 theorem ftBranchZLowerAt_agree {n : ℕ} (a : Fin n → ℝ) (c : ℝ) (r l : ℕ) (aEnd : ℝ)
     {θ : ℝ} (hθ : 0 < θ) : ftBranchZLowerAt a c r l aEnd θ = ftBranchZ a c r l θ := by
-  rw [ftBranchZLowerAt, if_pos hθ]
+  rw [ftBranchZLowerAt, ite_eq_left hθ]
 
 @[simp] theorem ftBranchZLowerAt_zero {n : ℕ} (a : Fin n → ℝ) (c : ℝ) (r l : ℕ)
     (aEnd : ℝ) : ftBranchZLowerAt a c r l aEnd 0 = aEnd := by
-  rw [ftBranchZLowerAt, if_neg (lt_irrefl 0)]
+  rw [ftBranchZLowerAt, ite_eq_right (lt_irrefl 0)]
 
 /-- **The existing extension is the `a = 0` case.**  Nothing consuming
 `ftBranchZLower` is affected by the parameterized form existing. -/

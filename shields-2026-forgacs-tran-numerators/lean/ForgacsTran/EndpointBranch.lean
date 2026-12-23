@@ -480,9 +480,9 @@ theorem tendsto_ftAngleSum_blowup {n : ℕ} {a : Fin n → ℝ} {x₁ s : ℝ} (
   simp only [ftAngleSum]
   refine tendsto_finsetSum _ fun k _ => ?_
   by_cases hk : a k = x₁
-  · rw [if_pos hk, hk]
+  · rw [ite_eq_left hk, hk]
     exact tendsto_ftAngle_blowup_cluster hx₁
-  · rw [if_neg hk]
+  · rw [ite_eq_right hk]
     exact tendsto_ftAngle_blowup_far hx₁ (lt_of_le_of_ne (hmin k) (Ne.symm hk))
 
 /-- The limit in closed form: `ρ` copies of the cluster angle and `n - ρ` of `π`,

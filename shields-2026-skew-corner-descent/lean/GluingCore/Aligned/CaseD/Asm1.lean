@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/Asm1.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/Asm1.lean`. -/
 import GluingCore.Aligned.CaseD.Asm0
 
 /-!
 # Aligned marks, case (d): the heights of `C ∘_η U`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`eq:gluing-mixed-profile`, `eq:gluing-nested-count`).
 
 For a legal case-(d) mark `ω` with a nonempty copy: `height W₋ = height E - [dLo = 1]` on a marked

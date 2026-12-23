@@ -15,7 +15,7 @@ Formalizes a component partition used in `shields-2026-skew-corner-descent.tex`,
 cofactors and common cores» (`sec:corner`, `lem:interior-bounds`, `eq:corner-factors`).
 
 TODO-COPIED: component partition machinery adapted from
-`skew-factor-gluing/lean/SkewGluing/CellSchur.lean`.
+`skew-gluing/lean/SkewGluing/CellSchur.lean`.
 -/
 
 namespace SkewGluing

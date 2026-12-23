@@ -1,0 +1,616 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage[nameinlink,capitalize]{cleveref}
+
+\hypersetup{
+  pdftitle={Gap positions in coarsenings of Schur-equivalent ribbons},
+  pdfauthor={Johnny Shields},
+  pdfkeywords={ribbon Schur function, coarsening, marked gap, skew-equivalence,
+    common inner factor, composition of compositions, factor reversal}
+}
+\pdfinfo{
+  /ORCID (https://orcid.org/0009-0004-3882-4571)
+  /DOI (10.5281/zenodo.25154755)
+}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+
+\title[Gap positions in coarsenings of Schur-equivalent ribbons]{Gap positions in coarsenings\\of Schur-equivalent ribbons}
+\author{Johnny Shields}
+\date{December 13, 2026}
+\thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
+\hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
+\hspace*{\parindent}This work is archived at \href{https://doi.org/10.5281/zenodo.25154755}{doi:10.5281/zenodo.25154755}.}
+\subjclass[2020]{Primary 05E05; Secondary 05A17, 05A19, 05E18}
+\keywords{ribbon Schur function, coarsening, marked gap, skew-equivalence,
+common inner factor, composition of compositions, factor reversal}
+
+\begin{document}
+\begin{abstract}
+Two Schur-equivalent ribbons have equally many coarsenings with each multiset of gap lengths.  We determine the finest partitions of gap starts for which these counts still agree after marking one gap and recording its length and start class.  We require the partitions to respect restriction to subintervals at equal offsets.  A single bijection preserves the length and start class of every gap simultaneously.  For unit gaps the classes are residues modulo the weight of the greatest common inner factor in the given readings.  Unless the ribbons are translates or half-turns, exchanges of coarsened prefixes and insertions into marked gaps recover a proper nonunit common inner factor after turning one ribbon if necessary.  This gives a geometric proof of the Billera--Thomas--van Willigenburg classification.  Canonical factor reversals lift to commuting involutions on coarsenings preserving the classes for each pair.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+The complete homogeneous expansion of a ribbon Schur function records the lengths of the parts of a coarsening, but loses their order.  How much of the position of each part can a single bijection between the coarsenings of two Schur-equivalent ribbons preserve?
+
+A \emph{ribbon} is a nonempty connected skew Young diagram containing no \(2\times2\) square.  Identify ribbons up to translation.  On the path through the \(n\) cells of a ribbon \(P\) from southwest to northeast, put \(P_i=1\) if step \(i\), after cell \(i\), goes north, and \(P_i=0\) if it goes east.  Thus the ones of the word \(P_1\cdots P_{n-1}\) are the \emph{cuts}, the proper partial sums of the row lengths from bottom to top.  Retain any subset of the cuts.  The successive distances between retained cuts, including 0 and \(n\) as boundaries, form a \emph{coarsening} of this composition.  Call the intervals so obtained \emph{gaps}.  A gap of length \(j\) starting at \(a\) comprises cells \(a+1,\ldots,a+j\).  The weight of \(P\) is \(|P|=n\), and its half-turn \(P^*\) reverses its word.
+
+\begin{example}\label{ex:turn}
+Take the words \(\mathtt{101111}\) and \(\mathtt{111101}\).  They are half-turns, so reversing each coarsening gives a bijection preserving the multiset of lengths.  It sends \((1,4,2)\) to \((2,4,1)\), moving the four from start 1 to start 2.  In fact one can preserve the parity of the start of every four, even while retaining all the available position information for the other lengths.
+\end{example}
+
+\subsection{Main results}\label{subsec:results}
+Fix ribbons \(P,Q\) of weight \(n\).  For each integer \(0\le t<n\), give the possible starts \(0,\ldots,t\) of a gap of length \(n-t\) a common partition.  Write \(a\equiv_t b\) for membership in the same class.  The partitions are \emph{coherent} if, for every integer offset \(h\),
+\begin{equation}\label{eq:clip}
+ a\equiv_t b\quad\Longrightarrow\quad a+h\equiv_{t'} b+h
+ \qquad (t\le t'<n,\quad 0\le h\le t'-t).
+\end{equation}
+Indeed, a gap of length \(n-t'\) fits at each of these offsets \(h\) inside a gap of length \(n-t\).  The condition is on intervals, whether or not a particular coarsening uses them.
+
+Mark one occurrence of \(n-t\) in a coarsening.  Its \emph{exterior} is the multiset of all the other lengths, of total weight \(t\).  The partitions are \emph{balanced} for \(P,Q\) if, for every \(t\), every exterior and every class of starts, the two ribbons have the same number of marked coarsenings with those data.  Both conditions can also be imposed just for \(0\le t\le T\), where \(T<n\).
+
+In \(A\circ E\) each cell of \(A\) is replaced by a copy of \(E\), and the steps of \(A\) join successive copies.  We call \(E\) an \emph{inner factor}.  A common inner factor means the same word in both ribbons.  The one-cell ribbon is the unit.  Write \(s_P\) for the skew Schur function of \(P\).
+
+\begin{theorem}[Positions of gaps]\label{thm:positions}
+Let \(P,Q\) be ribbons of weight \(n\) with \(s_P=s_Q\), in fixed orientations.
+\begin{enumerate}
+\item[\textup{(i)}] There is a unique finest coherent balanced family of partitions of the starts.  Its restriction to \(0\le t\le T\) is finest there for every \(T<n\).
+\item[\textup{(ii)}] At \(t=n-1\) its classes are exactly the residues modulo \(D(P,Q)\), the greatest weight of a common inner factor.  Every common inner weight divides \(D(P,Q)\).
+\item[\textup{(iii)}] There is a bijection of coarsenings of \(P\) and \(Q\) with a correspondence of their gap occurrences preserving the length \(j\) and the class of the start at \(t=n-j\), for all occurrences simultaneously.
+\end{enumerate}
+\end{theorem}
+
+The modulus in part (ii) can be 1.  Turning just one ribbon can change it.  Call \(i\) an asymmetric step of \(F\) if \(F_i\ne F_{|F|-i}\), and call \(F\) nonpalindromic if \(F\ne F^*\).
+
+\begin{theorem}[Common inner factor]\label{thm:common-inner}
+Suppose \(s_F=s_G\) and \(G\notin\{F,F^*\}\).  There is a first asymmetric step of \(F\), and exactly one of \(G,G^*\), say \(G'\), agrees with \(F\) there.  Then
+\[
+ F=A\circ E,\qquad G'=A'\circ E,\qquad s_A=s_{A'},
+ \qquad |E|=D(F,G').
+\]
+All three factors \(A,A',E\) are nonpalindromic and have weights at least three and strictly less than \(|F|\).
+\end{theorem}
+
+\subsection{Prior work}\label{subsec:prior}
+Billera, Thomas and van Willigenburg proved uniqueness of the irreducible factorization and classified Schur-equivalent ribbons by independent reversals of its factors \cite[Def.~3.5, Thms.~3.6 and~4.1, Cor.~4.2]{Billera2006DecomposableCompositions}.  The common inner factor formulation is due to \cite{Shields2026SkewRibbonAYB}; the Fourier proof \cite{Shields2026SkewRibbonFourier} also gives nonpalindromicity of the three factors.  In place of mixed-derivative propagation \cite{Shields2026SkewRibbonClock} or a spectral test, we use exchanges of coarsened prefixes and insertions into marked gaps.  The factor reversals themselves admit commuting lifts to the coarsenings, with the position property of \Cref{thm:positions} for each pair of ribbons in the class.
+
+\subsection{Proof strategy and organization}\label{subsec:organization}
+
+When a new identification of starts is forced, one multiset leaves a surplus of exactly one marked coarsening on each ribbon, in different classes.  For Schur-equivalent ribbons the first missed identification is therefore detected by parity in the class of \(0\).  Sample the steps at regular intervals and attach to each sampled cell the intervening word of steps.  If a forced identification first moves a gap to a different word, the two surpluses give places to try the same insertion.  With the spacing chosen by \Cref{lem:fold}, three inserted lengths then give whole-ribbon counts differing by one or two.
+
+\Cref{sec:exchange,sec:residues} construct the partitions by prefix exchanges and identify the terminal classes.  \Cref{sec:sampling,sec:insertion} recover the common inner factor from one sampled pair.  \Cref{sec:factors} gives the classification and determines the partitions from the innermost differing factor.  In \Cref{sec:transport} the three-prefix exchange preserves the start classes of earlier marks as each new mark is added.  Applying the resulting matchings to runs of copies gives commuting lifts of the factor reversals.
+
+\section{Exchange of prefixes and marked gaps}\label{sec:exchange}
+
+For a multiset \(M\) of positive integers let \(|M|\) be its sum, \(\ell(M)\) its cardinality with multiplicity and \(h_M\) the product of the corresponding complete homogeneous symmetric functions.  Let \(I_P(M)\) count the distinct orders of \(M\) that are coarsenings of \(P\).  These numbers constitute the \emph{inventory} of \(P\).  For a list \(A\) write \(|A|\) for its sum as well.
+
+For the ribbon expansion and the resulting inventory criterion, see Billera, Thomas and van Willigenburg \cite[Prop.~2.1 and Thm.~2.6]{Billera2006DecomposableCompositions}.
+
+\begin{lemma}\label{lem:inventory}
+Two ribbons have the same Schur function if and only if their inventories agree.
+\end{lemma}
+\begin{proof}
+Write \(0=c_0<c_1<\cdots<c_a<c_{a+1}=n\) for the cuts and boundaries of \(P\).  With the rows read from bottom to top, the one-column overlaps of successive rows give the Jacobi--Trudi matrix \((h_{c_i-c_j})_{1\le i\le a+1,\ 0\le j\le a}\), with \(h_0=1\) and \(h_k=0\) for \(k<0\).  Expansion at the first column selects the first retained stop \(c_i\), removes a triangular block with unit diagonal and leaves the determinant for the remaining rows.  Each skipped cut contributes one minus sign.  Hence
+\[
+             s_P=\sum_{|M|=n}(-1)^{a+1-\ell(M)}I_P(M)h_M .
+\]
+The weight is \(n\) and the largest ordinary degree in the independent generators \(h_i\), \(i>0\), is \(a+1\): only the order retaining all cuts attains it.  Thus equality on either side determines the signs and gives equality on the other.
+\end{proof}
+
+A \emph{prefix} on \(L\) is a list of positive integers whose nonempty partial sums, including the last, are cuts of \(L\).  It may skip cuts or be empty.  Write \([L,H]\) for pairs of prefixes on \(L,H\) with prescribed combined multiset \(M\).  A split of \(M\) assigns multiplicities without naming equal parts.  For words \(P,Q\) of weight \(n\) and \(|M|=t<n\) put
+\[
+ C_P=[P,P^*],\qquad C_Q=[Q,Q^*],\qquad J_P=[P,Q],\qquad J_Q=[Q,P].
+\]
+As in the marked-block formula of \cite{Shields2026SkewRibbonCoarsenings}, the pair \((A,B)\in C_P\) gives a coarsening by reading \(A\), then the distinguished gap \(n-t\), then \(B\) backwards.  Call this pair a \emph{context}.  Its start is \(|A|\).  The empty arms allow the gap to touch either boundary.  If \(M\) contains \(l\) copies of \(n-t\), then
+\begin{equation}\label{eq:marked}
+              \# C_P=(l+1)I_P(M\sqcup\{n-t\}).
+\end{equation}
+The pairs in \(J_P\) have both arms read from the left, on different words.  They need not come from a single coarsening.
+
+\subsection{Graphs of starts}\label{subsec:graphs}
+A \emph{switch} is a position \(i\) with \(P_i\ne Q_i\).  Construct a set \(\mathcal A=\mathcal A(P,Q)\) of lengths as follows.  Let \(H_0^-=H_0\) be the graph on the single vertex \(0\).  For \(1\le t<n\) let \(H_t^-\) have vertices \(0,\ldots,t\) and all edges at distances already in \(\mathcal A\).  If 0 and \(t\) are in different components, add \(t\) to \(\mathcal A\) in either of the following cases:
+\begin{enumerate}
+\item[\textup{(a)}] \(P_t\ne Q_t\);
+\item[\textup{(b)}] \(P_t=Q_t\) and \(P_{t-s}\ne P_t\) for some earlier \(s\in\mathcal A\).
+\end{enumerate}
+Call such an addition a \emph{birth} at \(t\).  In case (b) record the least such \(s\).  Let \(H_t\) be \(H_t^-\) with the edge \(0,t\) added at a birth and unchanged otherwise.  In \Cref{ex:turn} the births are 2 and 5.  Thus \(H_3\) gives the two parity classes, whereas \(H_6\) is connected.
+
+Reflection in the interval, \(a\mapsto t-a\), preserves both graphs.  Every translate of \(H_u\) fitting in \([0,t]\), \(u<t\), lies in \(H_t^-\).  In particular the component partitions of the \(H_t\) are coherent.
+
+On each component of \(H_t\) not containing 0 the two words agree and their bits are constant.  Indeed, the induced graph on \([0,t-1]\) is \(H_{t-1}\).  If the component of the new vertex \(t\) stays separate from 0, every neighbor was outside the old component of 0, and neither birth test holds.  The assertion follows by induction.  In particular each switch \(s\) is connected to 0 in \(H_s\), even if it is not a birth.
+
+\begin{lemma}\label{lem:exchange}
+For any \(P,Q\) there is a bijection \(J_P\longrightarrow J_Q\) preserving the component of the first weight in \(H_t\).
+\end{lemma}
+\begin{proof}
+For two cut masks \(L,H\) write \(L^{[v]}_i=L_{v+i}\), and let \(L\cap H\) be their pointwise intersection.  Only positions through the remaining total are needed.  Define an exchange \(\mathcal E(L,H;A,B)\) from \([L,H]\) to \([H,L]\).
+
+If \(A\) has a stop forbidden by \(H\), split \(A=\alpha A_1\) at the first such stop, of weight \(v=|\alpha|\).  Compute \((C,D)=\mathcal E(L^{[v]},H;A_1,B)\) and return \((C,\alpha D)\), where juxtaposition concatenates lists.
+
+Otherwise \(A\) is legal on \(L\cap H\).  If \(B\) has a stop forbidden by \(L\), split \(B=\beta B_1\) at the first such stop, of weight \(v=|\beta|\).  Compute \((C,D)=\mathcal E(L\cap H,H^{[v]};A,B_1)\) and return \((\beta C,D)\).  If neither test applies, return \((A,B)\).
+
+Each recursive call removes positive weight.  For the inverse test the \emph{second} output first, looking for a stop forbidden by \(H\).  Only the first case has one, and the first such stop recovers \(\alpha\).  Failing this, test the first output for a stop forbidden by \(L\).  This recovers \(\beta\) in the second case, and the second output is legal on the intersection.  Remove the recovered piece, invert the smaller call and put the piece back on its original arm.  With neither failure the pair is unchanged.
+
+Start the exchange at \(P,Q\).  When the consumed weight is \(u\), each current mask tests a nonempty conjunction of original bits at offsets in \([0,u]\).  The offsets, the two consumed arm weights and \(u\) all belong to the component of 0 in \(H_u\).  This holds initially.  A failure at relative weight \(v\) tests the bits at the offsets translated by \(v\), all connected to \(u+v\) in \(H_{u+v}\).  If this component missed 0, all the bits would coincide, whereas one mask permits the stop and the other forbids it.  Thus the translated offsets and the increased arm weight are connected to 0.  The unshifted offsets retain their old paths, and intersection introduces no other offsets.
+
+In the final call let \(p,q\) be the consumed weights on the two arms and \(l\) the remaining first weight.  The pieces removed from the second arm appear in order on the first output, so the two first weights are \(p+l,q+l\).  Their path is the path between \(p,q\) translated by \(l\).  It fits since \(p+q+l\le t\).
+\end{proof}
+
+\subsection{The two exceptional pairs}\label{subsec:exceptions}
+For a birth at \(t\) define an exterior \(M_t\) and a number \(\epsilon_t\) by
+\begin{equation}\label{eq:birth}
+\begin{array}{lll}
+ M_t=\{t\}, & \epsilon_t=P_t-Q_t & \text{in case (a)},\\
+ M_t=M_s\sqcup\{t-s\}, & \epsilon_t=(2P_t-1)\epsilon_s & \text{in case (b)}.
+\end{array}
+\end{equation}
+Here \(s\) is the least witness in (b).  Let \(K_0,K_t\) be the components of \(0,t\) in \(H_t^-\).  Write \(J_P(K)\) for the number of pairs in \(J_P\) with first weight in \(K\), and similarly for the other families.
+
+\begin{lemma}\label{lem:unit}
+For \(M_t\), the families \(J_P,J_Q\) admit a matching within components of \(H_t^-\) missing exactly one pair on each side.  The difference \(J_P(K)-J_Q(K)\) is \(-\epsilon_t\) at \(K_0\) and \(\epsilon_t\) at \(K_t\).  The subset sums of \(M_t\) are distinct and lie in \(K_0\cup K_t\).
+\end{lemma}
+\begin{proof}
+At a switched birth the one jump occurs on opposite arms in the two families.  Leave these two pairs unmatched.
+
+In case (b) put \(u=t-s\).  By induction every subset sum of \(M_s\) is connected to 0 in \(H_s\), hence belongs to \(K_0\).  A sum containing the new part \(u\) is the reflection in \(t\) of an old complementary sum, so belongs to \(K_t\).  Within either group the sums are distinct by induction, and the two groups are disjoint.  In particular \(u\) occurs just once.
+
+The words agree at each vertex of \(K_t\): all its old vertices were outside the old component of 0, and \(P_t=Q_t\).  Along any edge in \(K_t\) of length less than \(s\) the common bit is constant.  Below \(t\) this follows from the component property of \(H_{t-1}\); at \(t\) it follows from the least choice of \(s\).
+
+First put \(u\) on the first arm, writing the pair as \((A\,u\,C,B)\).  For nonempty \(C\), exchange \((A,B)\) by \Cref{lem:exchange} and append \(u\,C\) to the new first arm.  For each prefix weight \(l\) of \(C\), including 0 and \(|C|\), translate the first-weight path in \(H_{s-|C|}\) by \(u+l\).  It lies in \([0,t]\), begins at a subset sum containing \(u\), and has only edges shorter than \(s\).  Every appended stop therefore keeps its permission.  The inverse splits at the unique \(u\) and inverts the exchange.
+
+For empty \(C\), use the partial matching on \(M_s\).  Translating \(H_s^-\) by \(u\) puts its two endpoint components in \(K_t\) and uses only edges shorter than \(s\).  Permission to append \(u\) is thus \(P_u\) on the old component of 0 and \(P_t\) on that of \(s\).  Exactly one is 1.  The permitted class contributes its matched pairs and one old exception, with discrepancy \(\epsilon_s\) if \(P_t=1\) and \(-\epsilon_s\) otherwise.  This gives \eqref{eq:birth} on \(K_t\).  For \(u\) on the second arm, interchange arms, use the inverse first-arm matching and interchange back.  The opposite discrepancy now lies in \(K_0\).
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:positions}(i)]
+Fix an exterior \(M\) of weight \(t\) and a union \(K\) of components of \(H_t^-\).  We claim that
+\begin{equation}\label{eq:bridge}
+                 C_P(K)-C_Q(K)=J_P(K)-J_Q(K).
+\end{equation}
+Induct on \(t\), assuming balance of the contexts on the components of \(H_u\) for \(u<t\).  Write \(\#_K\) for the number of triples of prefixes with combined multiset \(M\) and first weight in \(K\).  Then
+\[
+ \begin{aligned}
+  \#_K[\underbrace{P,P^*}_{C_P},Q] &= \#_K[\underbrace{P,Q}_{J_P},P^*],\\
+  \#_K[\underbrace{Q,Q^*}_{C_Q},Q] &= \#_K[\underbrace{Q,P}_{J_Q},P^*].
+ \end{aligned}
+\]
+The top row permutes the last two arms.  For the bottom row fix the first \(Q\)-arm.  The remaining arms in reverse order form a \(Q,Q^*\) context at their own exterior weight.  By \eqref{eq:marked} they have the same count as a \(P,P^*\) context, even if the first arm was empty.  No triple is being read as one coarsening.
+
+In the left column an empty last arm gives \(C_P(K),C_Q(K)\).  For any fixed nonempty last arm the remaining two arms have smaller total and the required first weights are a union of components of the smaller graph.  These contributions agree by induction.  In the right column the empty case gives \(J_P(K),J_Q(K)\), and the nonempty cases agree by \Cref{lem:exchange} on the smaller interval.  This proves \eqref{eq:bridge}, also at \(t=0\), when all arms are empty.  Taking \(K\) to be a component of \(H_t\), the right side vanishes by \Cref{lem:exchange}, giving balance.
+
+Conversely, let a coherent family be balanced through \(T\).  Suppose all earlier birth edges have their endpoints identified.  By \eqref{eq:clip} every component of \(H_t^-\) lies in one class.  At a birth, \Cref{lem:unit} and \eqref{eq:bridge} give a difference of one in opposite directions on the two endpoint components for \(M_t\), with no other differences.  The endpoints must therefore be in the same class.  Induction gives the assertion for all \(t\le T\).  Thus a coherent family is balanced precisely when each of its classes is a union of graph components.
+\end{proof}
+
+For \(s_P=s_Q\), a coherent family is balanced through \(T\) if and only if, at each birth \(t\le T\), the two counts of contexts with exterior \(M_t\) starting in the class of \(0\) have the same parity.  Indeed, at the first birth whose endpoints lie in different classes, the difference on the class of \(0\) is \(-\epsilon_t=\pm1\) by \Cref{lem:unit} and \eqref{eq:bridge}.
+
+For Schur-equivalent ribbons a birth occurs at \(t\) exactly when some exterior gives unequal context counts on a component of \(H_t^-\).  Turning both words reflects the start \(a\) of a marked gap to \(t-a\).  If earlier births agree then the two graphs before the next test agree and are invariant under this reflection.  The discrepancy criterion gives the same decision at \(t\).  It follows that
+\begin{equation}\label{eq:reflection}
+ \mathcal A(P,Q)=\mathcal A(P^*,Q^*)=\mathcal A(Q,P),
+\end{equation}
+the last equality following also by exchanging the two counts.
+
+\subsection{A reversible three-prefix exchange}\label{subsec:buffer}
+Equation~\eqref{eq:bridge} uses just the number of orders on the residual pair.  An ordinary bijection on that pair gives more: one can follow the two exceptional objects all the way to marked gaps.  The spare prefix in the next construction may be empty on entry and nonempty on exit.
+
+\begin{lemma}\label{lem:buffer}
+Given a multiset-preserving bijection of the coarsenings of \(P,Q\), there is a bijection \(\mathcal B_t:C_P\longrightarrow C_Q\) for each exterior, preserving the component of the start in \(H_t\).  On \(M_t\) at a birth there is also a partial bijection preserving components of \(H_t^-\).  It misses one context of \(P\) in \(K_t\) and one of \(Q\) in \(K_0\) if \(\epsilon_t=1\), with the components interchanged if \(\epsilon_t=-1\).
+\end{lemma}
+\begin{proof}
+Lift the given bijection to a map \(\Theta\) on contexts.  Insert the distinguished occurrence, apply the bijection and distinguish the same ordinal occurrence of its length from the left.  Removing it gives the new arms.  This is invertible even when other parts have that length.  No property of the new start is assumed.
+
+Append an empty \(Q\)-prefix \(C\) to \((A,B)\in C_P\).  The following step applies to any triple of type \([P,P^*,Q]\):
+\begin{equation}\label{eq:buffer}
+ (A,B,C)\longmapsto (U,B,V)\longmapsto (U,Y,Z),\qquad
+ \begin{cases}
+ (U,V)=\mathcal E(P,Q;A,C),\\
+ (Z,Y)=\Theta(V,B).
+ \end{cases}
+\end{equation}
+In the second operation the missing gap is \(n-|V|-|B|>0\).  The output has type \([Q,Q^*,Q]\).  Recover \((V,B)\) by \(\Theta^{-1}(Z,Y)\), then \((A,C)\) by inverting the exchange on \((U,V)\).
+
+If \(Z\) is empty, finish with \((U,Y)\).  Otherwise apply \(\mathcal B_{t-|Z|}^{-1}\) to \((U,Y)\), append \(Z\) to the resulting pair, and repeat \eqref{eq:buffer}.  For the inverse begin at an output with empty spare, undo \eqref{eq:buffer} and, on finding a nonempty spare, use the smaller forward map.  At total zero the arms are all empty.
+
+Each return uses a strictly smaller total.  At fixed total and multiset, the triple step is a bijection, and the return is a bijection precisely between triples with nonempty spare.  A trajectory beginning at an empty spare cannot enter a cycle: tracing unique predecessors back would give an incoming return at its initial state.  Finiteness now gives termination in both directions.  The exchange keeps the first weight in its component by \Cref{lem:exchange}, \(\Theta\) fixes \(U\), and the smaller graph on a return is contained in \(H_t\).
+
+For \(M_t\) use the matching of \Cref{lem:unit} in \eqref{eq:buffer} when \(B\) is empty, temporarily matching the two exceptional pairs to each other.  Only this extra match changes the component of the first weight in \(H_t^-\): for nonempty \(B\) the exchange has smaller total, as does every return, and \(\Theta\) fixes \(U\).  Thus the extra match lies on no cycle and hence on a unique path between empty spares.  Omitting this path leaves one unmatched context on each side, in the same component as the exceptional pair on that side.
+\end{proof}
+
+In \Cref{lem:buffer}, fix \(0\le t<n\).  Suppose the labels of the starts induce coherent partitions and the counts agree by label for every exterior of weight less than \(t\).  By \Cref{thm:positions}(i) each component of \(H_t^-\) has a single label.  Thus \(\mathcal B_t\) and its inverse can change only the endpoint labels, and only if these differ.  At a first disagreement the opposite surpluses on \(M_t\) occur at the two endpoint \emph{labels}, not necessarily at the endpoints themselves.
+
+\section{Terminal residues}\label{sec:residues}
+
+A divisor \(e\) of \(n\) is the weight of a common inner factor of \(P,Q\) if and only if, in each nonzero residue modulo \(e\), all steps of both words have the same bit.  Indeed these positions are exactly the interiors of copies of the first \(e\) cells.  The two words supply their own joins at the proper multiples of \(e\).
+
+We adapt the reflected comparison in the proof of the greatest common inner factor in \cite{Shields2026SkewRibbonClock}, using birth lengths in place of the support of the boundary quotient.
+
+\begin{proof}[Proof of \Cref{thm:positions}(ii)]
+Put \(D=\gcd(n,\mathcal A)\), with \(D=n\) if \(\mathcal A\) is empty.  Identical words have no births and the assertion follows.  Otherwise let \(S\) be the switches and \(g=\gcd(n,S)\).  Two-part counts give
+\begin{equation}\label{eq:reflected-sums}
+                 P_i+P_{n-i}=Q_i+Q_{n-i}\qquad(0<i<n).
+\end{equation}
+At a midpoint there is just one order and the two individual bits agree.  Thus switches occur in distinct complementary pairs and \(g\le n/3\).
+
+For \(b\mid g\) keep, on \([0,n-1]\), just the edges of birth lengths strictly below \(n-b\).  Require that this graph connect each residue modulo \(b\), possibly connecting different residues too.  The choice \(b=g\) works.  In fact any switch \(s\) can be followed by a path from 0 to \(s\) in \(H_s\), and hence by translation wherever an \(s\)-step fits.  Its complement supplies the wrapping part of cyclic translation by \(s\), traversed backwards.  Unless \(n-g\) is a switch, all these lengths are strictly below \(n-g\), and cyclic translations by the switches generate each \(g\)-class.  If \(n-g\) is switched, its complement \(g<n-g\) alone supplies every consecutive \(g\)-step.
+
+Choose the least \(b\mid g\) meeting the requirement.  Every birth \(v<n-b\) is divisible by \(b\).  Otherwise all starts \(0,\ldots,b-1\) fit a \(v\)-step.  Each residue is connected to its translate by \(v\), hence the graph connects each class modulo \(\gcd(b,v)\).  The smaller divisor allows at least the same edges, a contradiction.
+
+The graph \(H_{n-b}\) therefore has only steps divisible by \(b\), since the possible new length \(n-b\) is itself divisible by \(b\).  Consider an edge of length \(v<n-b\) from \(j\) to \(j+v<n\), with \(b\nmid j\).  If \(j+v\le n-b\), the component misses 0 in \(H_{n-b}\), so the two positions have a common bit in the two words.  If \(j+v>n-b\), then \(v\le n-2b\) gives \(j>b\).  The reflected edge fits since \(0<n-j-v<n-j<n-b\).  By \eqref{eq:reflection} it belongs to the same graph for the turned ribbons.  The comparison there supplies precisely the missing bits here.  Connectivity gives constant common bits on each nonzero residue modulo \(b\), so \(b\) is a common inner weight.
+
+Conversely, any common inner weight \(e\) divides every birth.  Inductively, a position off the \(e\)-grid is not switched, and every neighbor at an earlier birth distance has its bit.  Neither test applies.  In particular \(b\mid D\); the short path from 0 to \(b\) gives \(D\mid b\).  Thus \(D=b\), all terminal edges stay in the indicated classes and those classes are connected.
+\end{proof}
+
+\begin{corollary}\label{cor:short-test}
+Let \(P,Q\) be ribbons of weight \(n\) with \(s_P=s_Q\).  For \(h\mid n\), \(h<n\), the following are equivalent:
+\begin{enumerate}
+\item[\textup{(i)}] \(h\mid D(P,Q)\);
+\item[\textup{(ii)}] \(h\mid t\) at every birth \(t<n-h\);
+\item[\textup{(iii)}] for every exterior of weight \(t<n-h\), the numbers of contexts starting at a multiple of \(h\) agree.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Part (i) implies (ii), which gives (iii) by balance on components.  At the first birth violating (ii) the components of \(H_t^-\) lie in single \(h\)-residues.  By \Cref{lem:unit} and \eqref{eq:bridge} the difference at residue zero on \(M_t\) is \(-\epsilon_t\), contradicting (iii).
+
+Suppose (ii) holds and the words differ.  The smaller member of each switch pair lies below \(n/2\le n-h\) and is reached from 0 by birth lengths no greater than itself.  Thus, in the notation of the proof of \Cref{thm:positions}(ii), \(h\mid g\).  Restrict the choice of \(b\) there to multiples of \(h\) dividing \(g\).  The reduction to \(\gcd(b,v)\) remains in that set since \(v<n-b\le n-h\).  The resulting common inner weight is divisible by \(h\), giving (i).  Identical words satisfy all three conditions.
+\end{proof}
+
+Sampling a word at multiples of any \(h\mid n\) gives a ribbon of weight \(n/h\).  Its coarsenings correspond, by multiplying every part by \(h\), to the original coarsenings all of whose parts are divisible by \(h\).  Thus equality of inventories descends to the samples.
+
+If \(h\mid D(P,Q)\), the births of \(P,Q\) are exactly \(h\) times the births of their samples.  Indeed every birth is on the grid, and at a multiple of \(h\) the test of connectivity from 0 and both bit tests reduce by division.  On residue \(0\le r<h\), \(r\le t\), the graph \(H_t\) is the sampled graph at total \(\lfloor(t-r)/h\rfloor\) lifted by \(x\mapsto r+hx\).  This includes the last, possibly shorter, copy.  Divisibility of \(D(P,Q)\) does not require that \(h\) itself be an inner weight.
+
+\section{Sampling and the internal steps}\label{sec:sampling}
+
+In fixed orientations the greatest common inner weight can be one.  For \(F,G\) as in \Cref{thm:common-inner}, we need a reading of \(G\) for which the terminal graph is disconnected.
+
+A word \(\gamma\) on a cyclic group with values in \(\{-1,0,1\}\) is \emph{odd} if \(\gamma_{-r}=-\gamma_r\) for every \(r\).
+
+\begin{lemma}\label{lem:fold}
+Let \(F,G\) of weight \(N\) have equal two-part counts, with \(G\notin\{F,F^*\}\).  Choose \(G'\in\{G,G^*\}\) agreeing at the first asymmetric step \(p\) of \(F\), and put \(S=\{i:F_i\ne G'_i\}\).  Suppose the counts also agree for triples with exactly one switched length.  There is a divisor \(d\) of \(\gcd(N,S)\), \(d\ge 2p+1\), and an odd word \(\gamma\) on \(\mathbb Z/d\mathbb Z\) of least period \(d\) such that
+\begin{equation}\label{eq:profile}
+       F_i=G'_i,\qquad F_i-F_{N-i}=\gamma_{i\bmod d}
+                        \qquad(d\nmid i).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If \(F\) had no asymmetric step, \eqref{eq:reflected-sums} would force \(F=G\).  At its first such step the reflected sum is one on each ribbon, so the choice of \(G'\) is unique.  Since neither reading gives \(F\), the first switch \(q=\min S\) satisfies \(p<q<N/2\).
+
+Color step \(i\) by \(\tau_i=F_i-G'_{N-i}\), calling zero blank.  By \eqref{eq:reflected-sums}, \(\tau_i=G'_i-F_{N-i}\), the color is odd under reflection and switches are blank.  Take \(s\in S\) and \(i+j=s\) with \(i,j\notin S\).  The switched length \(N-s\) differs from both.  Orders with it in the middle use only common stops.  With it last, only the word having a cut at \(s\) can contribute; with it first, only the other word can.  Thus the choices of a cut among \(i,j\) and among \(N-i,N-j\) are equinumerous.  For \(i=j\) each side has just one possible choice.  It follows that
+\begin{equation}\label{eq:fold}
+                        \tau_i=-\tau_j .
+\end{equation}
+Let \(s'\) be the next switch after \(s\), or \(N\) at the last switch.  For \(0<i<s'-s\), \(i\notin S\), apply \eqref{eq:fold} at \(N-s\) to \(i,N-s-i\).  Since \(s+i\) is not switched, this gives \(\tau_{s+i}=\tau_i\), strictly before \(s'\).
+
+At \(s=q\), \eqref{eq:fold} makes the first \(q-1\) colors, with zero at the head, an odd word modulo \(q\).  Suppose the switches through \(s\) have gcd \(a\) and an odd word \(c\) modulo \(a\) gives the colors below \(s\) off the \(a\)-grid.  The preceding advance extends it up to but not including \(s'\).  Indeed, subtracting \(s\) preserves the residue; the predecessor is not switched, and in a long gap we use the positions in increasing order.
+
+If \(a\mid s'\) keep the word.  Otherwise \(s'\) is a switch, since the final gcd divides both \(q\) and \(N-q\).  Write \(w=s'\bmod a\).  For \(0<r<a\), \(r\ne w\), the two positions \(r,s'-r\) are off the old grid.  Thus \eqref{eq:fold} gives \(c_r=-c_{w-r}=c_{r-w}\).  The nonzero multiples \(w,2w,\ldots,-w\) before first return all agree.  By oddness they are blank, also when \(w=-w\).  This gives the missing comparisons at 0 and \(w\).  The word descends to length \(\gcd(a,s')\), whose grid contains the old one.  The first nonblank position \(p\) remains below this length, since otherwise its color would occur earlier or at zero.
+
+Take the least period \(d\) of the final word, including its blank head.  It divides the final gcd and oddness gives \(d-p>p\).  Off the \(d\)-grid the words agree and their reflected difference is the asserted color.  No color was prescribed at the actual joins.
+\end{proof}
+
+The gcd reduction in \Cref{lem:fold} uses the comparisons at successive switches; compare \cite[Lem.~5.5]{Billera2006DecomposableCompositions} for a period from partial antisymmetries.  At a blank position \eqref{eq:profile} does not distinguish two cuts from two noncuts.
+
+Now take any two ribbons \(F,G\) of weight \(N=dn\) agreeing off the \(d\)-grid.  Let \(P_i=F_{di}\), \(Q_i=G_{di}\) be their samples, \(1\le i<n\).  For \(0\le b<n\), sampled cell \(b\) carries the common internal word \(Z_b=(F_{db+1},\ldots,F_{db+d-1})\).  Attach to the sampled gap of length \(n-t\) starting at \(a\) the ordered window
+\begin{equation}\label{eq:window}
+                   W_t(a)=(Z_a,\ldots,Z_{a+n-t-1}).
+\end{equation}
+Equality of these labels is coherent.  The window omits the grid steps, not the order of the others.
+
+\begin{proposition}[Window balance and common inner weights]\label{prop:lift}
+Suppose the sampled inventories agree.  The following conditions are equivalent:
+\begin{enumerate}
+\item[\textup{(i)}] the sampled contexts balance by the windows \eqref{eq:window};
+\item[\textup{(ii)}] for every birth \(t\) of \(P,Q\) one has \(Z_b=Z_{b+t}\) for \(0\le b<n-t\);
+\item[\textup{(iii)}] \(Z\) is constant on each component of \(H_{n-1}\) for \(P,Q\);
+\item[\textup{(iv)}] \(F,G\) have a common inner weight divisible by \(d\).
+\end{enumerate}
+If these conditions hold, the greatest common inner weight is \(dD(P,Q)\), the corresponding outers have equal Schur functions, and \(s_F=s_G\).
+\end{proposition}
+\begin{proof}
+At a birth the equality \(W_t(0)=W_t(t)\) is precisely the set of comparisons in (ii).  Those equalities give all their translates by clipping.  Thus \Cref{thm:positions}(i) gives the equivalence of (i) and (ii).  Condition (iii) says the same thing as (ii) on the terminal graph.
+
+Write \(D=D(P,Q)\).  The components in (iii) are the residues modulo \(D\), and the sampled steps already agree and repeat off the \(D\)-grid by \Cref{thm:positions}(ii).  Interleaving those steps with the repeating words \(Z_b\) gives the same interior in each block of \(dD\) cells on both paths.  Conversely a full common inner weight \(de\) gives a sampled common inner weight \(e\), so \(e\mid D\), and the internal words repeat by \(e\), hence by \(D\).  If \(u\) is any other full common inner weight, so is \(\operatorname{lcm}(u,dD)\): a nonzero residue modulo this lcm is nonzero modulo at least one of the two weights.  Dividing the lcm by \(d\) gives a sampled common inner weight dividing \(D\), so \(u\mid dD\).
+
+The steps at multiples of \(D\) in the samples give the two outer ribbons.  Their inventories agree by dividing sampled orders all of whose gaps are multiples of \(D\).  These very steps occur at multiples of \(dD\) in the full ribbons.
+
+To reinstall the common inner \(E\), retain first just the chosen joins between copies.  They give an outer coarsening.  In a run of \(v\) copies between retained joins the remaining choices are exactly the coarsenings of \(E^{\odot v}\), the word of \(v\) copies joined east, since no intervening join is retained.  The choices on the runs are independent.  For two orders of the same run sizes one may carry the internal lists to runs of equal size, matching repeated sizes in order of occurrence.  Thus the number of refinements with any prescribed multiset depends only on the multiset of run sizes.  Summing gives \(s_F=s_G\) by \Cref{lem:inventory}.  This is the order form of the substitution and outer recovery identities in \cite{Shields2026SkewRibbonCoarsenings}.
+\end{proof}
+
+\begin{example}\label{ex:pitch}
+The ribbons \(\mathtt{01100}\circ\mathtt{01}\) and \(\mathtt{00110}\circ\mathtt{01}\) have equal inventories by the run argument, since their outers are turns.  The switches are 6 and 12.  At spacing 3 the samples have births 2 and 3: the common bit at 3 differs from the one at 1.  The greatest full inner weight is therefore 3.  At spacing 6 the samples are the turns \(\mathtt{10},\mathtt{01}\), with a connected terminal graph, but the three internal words are \(\mathtt{01001},\mathtt{01101},\mathtt{01001}\).  The reflected color word \((0,-1,1,0,-1,1)\) has least period 3, not 6.  Equality of the full inventories does not imply (i) at an arbitrary spacing.
+\end{example}
+
+Equal clips need not have the same start.  Fix a label \(W\) distinct from both endpoint labels at total \(t\).  For three prefixes of weights \(a,h,c\) totaling \(t\), require \(W_t(a)=W_t(a+h)=W\), so \(a,c>0\).  Assuming balance at smaller totals, compare
+\[
+                  [P,P,Q],\qquad [P,Q,P],\qquad [Q,P,P].
+\]
+Apply \Cref{lem:exchange} to the last two arms, then the first two.  The moving clips come from \(W_{t-a}(h)\) at offset \(a\) and \(W_{t-c}(a)\) at offset \(0\), respectively.  For a fixed nonempty middle arm, exchanging the outside arms compares the first and third families directly: both labels are clips of \(W_{t-h}(a)\) at offsets \(0,h\).  Each exchange preserves the clips by \Cref{thm:positions}(i).  For \(h=0\) only the original pair remains.
+
+\begin{example}\label{ex:clips}
+For \(F=\mathtt{110}\circ\mathtt{01011}\) and \(G=\mathtt{011}\circ\mathtt{01011}\) take \(d=2\).  The outer words are turns and the common inner has weight 6, so \Cref{prop:lift} applies.  The prefixes \((1),(3),(1)\) on \(P,P,Q\) give \(a=1,h=3,c=1\).  In \Cref{fig:clips} the two restrictions of \(W_2(1)\) agree, although their starts differ.  Their word differs from both endpoint words \(W_5(0)=\mathtt{0010010}\) and \(W_5(5)=\mathtt{1001001}\).
+\end{example}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=9mm,y=7mm,font=\small]
+  \node[anchor=east] at (-.75,1) {step of \(F\)};
+  \foreach \x/\v in {0/3,1/5,2/7,3/9,4/11,5/13,6/15,7/17,8/19,9/21}
+    \node at (\x,1) {\v};
+  \draw[fill=black!6] (-.5,-.43) rectangle (9.5,.43);
+  \draw (-.5,-1.43) rectangle (6.5,-.57);
+  \draw (2.5,-2.43) rectangle (9.5,-1.57);
+  \draw[densely dotted] (2.5,-.43)--(2.5,-1.57) (6.5,-1.43)--(6.5,-2.43);
+  \node[anchor=east] at (-.75,0) {\(W_2(1)\)};
+  \node[anchor=east] at (-.75,-1) {\(W_5(1)\)};
+  \node[anchor=east] at (-.75,-2) {\(W_5(4)\)};
+  \foreach \x/\v in {0/0,1/1,2/0,3/0,4/1,5/0,6/0,7/1,8/0,9/0}
+    \node at (\x,0) {\(\v\)};
+  \foreach \x/\v in {0/0,1/1,2/0,3/0,4/1,5/0,6/0}
+    \node at (\x,-1) {\(\v\)};
+  \foreach \x/\v in {3/0,4/1,5/0,6/0,7/1,8/0,9/0}
+    \node at (\x,-2) {\(\v\)};
+\end{tikzpicture}
+\caption{The two restrictions in \Cref{ex:clips}.  The columns are the original odd step positions.  Sampled starts 1 and 4 give starts 2 and 8 on \(F\).}
+\label{fig:clips}
+\end{figure}
+
+\section{Insertion into a marked gap}\label{sec:insertion}
+
+Keep the notation of \Cref{prop:lift} and assume equality of the sampled inventories.  Suppose \(t\) is the first birth at which \(W_t(0)\ne W_t(t)\).  Put
+\[
+              m=d(n-t),\qquad X=W_t(0),\qquad Y=W_t(t).
+\]
+Index these two windows by the original relative positions \(0<i<m\), \(d\nmid i\).  Thus \(X_i=F_i\) and \(Y_i=F_{dt+i}\).  All earlier birth edges preserve every fitting clip, so every component of \(H_t^-\) carries one label.  On the exterior \(M_t\), the differences of context counts, first ribbon minus second, are \(-\epsilon_t\) at \(X\) and \(\epsilon_t\) at \(Y\), by \eqref{eq:bridge} and \Cref{lem:unit}.
+
+For a multiset \(B\) of total \(m\) such that every nonempty proper submultiset has total off the \(d\)-grid, let \(I_X(B)\) count the orders of \(B\) for which \(X\) has a 1 at every internal stop, and similarly for \(Y\).  Write \(dM\) for multiplication of each part of \(M\) by \(d\).
+
+\begin{lemma}\label{lem:insertion}
+For every such \(B\),
+\begin{equation}\label{eq:insertion}
+ I_F(dM_t\sqcup B)-I_G(dM_t\sqcup B)
+                 =\epsilon_t\bigl(I_Y(B)-I_X(B)\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If \(B=\{m\}\), the whole counts agree by division by \(d\), and each window admits the unique order.  Otherwise every part of \(B\) is off the grid.
+
+In a full order take the interval from the first through the last off-grid part.  It may contain grid parts, say the multiset \(dJ\) for \(J\subseteq M_t\).  Collapse the entire interval to a distinguished occurrence of \(m+d|J|\).  Dividing by \(d\) gives a sampled context with exterior \(M_t\setminus J\).
+
+Conversely, scale such a context by \(d\) and insert an order of \(B\sqcup dJ\) beginning and ending off the grid.  Every internal stop has used a nonempty proper submultiset of \(B\), so its position is off the grid.  Legality depends only on the ordered window.  These operations are inverse, even if the collapsed length occurs elsewhere: its occurrence is distinguished, whereas the equal parts of the insertion are not named.
+
+When \(J\ne\varnothing\) the exterior has smaller total.  The counts agree at each label by \Cref{thm:positions}(i), and each context of that label permits the same inserted lists.  For \(J=\varnothing\) the two unit differences at \(X,Y\) give exactly \eqref{eq:insertion}.
+\end{proof}
+
+For \(\ell(B)\ge2\), an ordinary bijection on the sampled pair lets us carry each inserted list unchanged over the smaller maps of \Cref{lem:buffer} if \(J\ne\varnothing\), and over the partial matching at \(t\) otherwise.  This leaves the orders that fit into two particular gaps on opposite ribbons.  These gaps have types \(X,Y\); their starts need not be the endpoints of \([0,t]\).
+
+\begin{example}\label{ex:seat}
+In \(\mathtt{10}\circ\mathtt{1000}\) and \(\mathtt{01}\circ\mathtt{1000}\) change the bits at 2 and 13 from 0 to 1 in both words.  This gives
+\[
+            F=\mathtt{11001100001010},\qquad G=\mathtt{11000100011010} .
+\]
+At spacing 5 the samples are still turns, with \(M_1=\{1\}\) and \(\epsilon_1=1\).  For the insertion \((6,2,2)\) the terminal window on \(F\) has cuts at 11 and 13.  In the initial window on \(G\) the corresponding positions are 6 and 8, and 8 is not a cut (\Cref{fig:insertion}).  Neither other order of \(\{2,2,6\}\) fits either window.  The interleaving \((6,5,2,2)\) fits both ribbons, whereas \((5,6,2,2)\) fits only \(F\).  Thus \(\{2,2,5,6\}\) has two orders on \(F\) and one on \(G\), so these ribbons are not Schur-equivalent.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=6.6mm,y=10mm,font=\small]
+  \fill[black!6] (5,-1.22) rectangle (15,1.22);
+  \draw[densely dashed] (11,-1)--(11,1) (13,-1)--(13,1);
+  \draw (5,-.15)--(5,.15) (15,-.15)--(15,.15) (5,0)--(15,0);
+  \foreach \x/\v in {8/6,12/2,14/2}
+    \node[fill=black!6,inner sep=1.5pt] at (\x,0) {\(\v\)};
+  \node at (-1,1) {\(F\)};
+  \node at (4,-1) {\(G\)};
+  \begin{scope}[shift={(0,1)}]
+    \draw (0,0)--(15,0);
+    \foreach \x in {0,...,15} \node[above=4pt] at (\x,0) {\x};
+    \foreach \x in {0,15} \draw[fill=white] (\x,0) ++(-2.4pt,-2.4pt) rectangle ++(4.8pt,4.8pt);
+    \foreach \x in {1,2,5,6,11,13} \fill (\x,0) circle (2.2pt);
+    \foreach \x in {3,4,7,8,9,10,12,14} \draw[fill=white] (\x,0) circle (2.2pt);
+    \foreach \x in {11,13} \draw (\x,0) circle (4.5pt);
+  \end{scope}
+  \begin{scope}[shift={(5,-1)}]
+    \draw (0,0)--(15,0);
+    \foreach \x in {0,...,15} \node[below=4pt] at (\x,0) {\x};
+    \foreach \x in {0,15} \draw[fill=white] (\x,0) ++(-2.4pt,-2.4pt) rectangle ++(4.8pt,4.8pt);
+    \foreach \x in {1,2,6,10,11,13} \fill (\x,0) circle (2.2pt);
+    \foreach \x in {3,4,5,7,8,9,12,14} \draw[fill=white] (\x,0) circle (2.2pt);
+    \foreach \x in {6,8} \draw (\x,0) circle (4.5pt);
+  \end{scope}
+\end{tikzpicture}
+\caption{The missing cut in \Cref{ex:seat}.  Squares mark the ribbon boundaries, solid dots cuts and open dots noncuts.  The shaded gaps are aligned at their starts.  The rings mark the stops required by \((6,2,2)\); the open center at 8 on \(G\) prevents the split that fits on \(F\).}
+\label{fig:insertion}
+\end{figure}
+
+\subsection{Two stops in the same window}\label{subsec:contacts}
+Assume now that the difference \(F_i-F_{N-i}\) off the grid is given by an odd word \(\gamma\) of least period \(d\ge3\), with \(\gamma_0=0\).  Since the two windows begin at 0 and \(dt\),
+\begin{equation}\label{eq:contacts}
+              X_i-Y_{m-i}=Y_i-X_{m-i}=\gamma_{i\bmod d} .
+\end{equation}
+Thus at a colored residue the two windows agree and their reflected bits have the opposite value.  At a blank residue, the two end permissions exchange between windows.
+
+The choice of a colored residue and the comparison of overlapping periods follow the column argument of \cite{Shields2026SkewRibbonFourier}.  Here orders of three inserted lengths replace the comparison of matrix entries.
+
+\begin{lemma}\label{lem:contacts}
+Either some three-part multiset \(B\) in \Cref{lem:insertion} gives a whole count difference of absolute value one or two, or \(X_i-Y_i\) is constant as \(i\) ranges over each nonzero residue modulo \(d\) in the window.
+\end{lemma}
+\begin{proof}
+Fix a blank residue \(0<r<d\).  Some colored \(v\) has \(\gamma_v\ne\gamma_{r+v}\), with subscripts taken modulo \(d\).  Otherwise translation by \(r\) preserves each of the two nonzero levels, hence their complement, contrary to least period.  We cannot have \(r+v=d\) since \(-v\) is colored.  If \(r+v>d\), replace both residues by their negatives in \(\{1,\ldots,d-1\}\); \eqref{eq:contacts} recovers the original comparison by reflection.  Take \(r+v<d\) and put
+\begin{equation}\label{eq:fitted}
+ h=d-r-v,\qquad i=r+ud,\qquad j=m-h-i=v+(n-t-1-u)d,
+ \qquad 0\le u<n-t .
+\end{equation}
+Even at the last lift, \(j>0\).  The lengths \(i,j,h\) and their pair sums are off the grid.  As \(i\) varies, \(i+j=m-h\) stays at the same position in the two windows.
+
+An order of these three lengths is allowed precisely when its first length is a cut distance from the left and its last a cut distance from the right.  The colored length \(j\) can occupy just one of the two ends, the same in both windows.
+
+If \(h\) is colored it has the color of \(j\), by oddness and the choice of \(v\).  Hence \(i\) must occupy the other end.  Keep every common order fixed.  If the permission for \(i\) there differs, one window admits two extra orders, or one when \(j=h\).  Otherwise \(X_i=Y_i\) by \eqref{eq:contacts}.
+
+Suppose \(h\) is blank.  Reverse the orders with \(j\) in the middle.  The two blank end permissions in \eqref{eq:contacts} make this a bijection between the middle families.  In the remaining orders \(j\) occupies its permitted end.  Match common orders by identity.  If different blank end choices remain on the two sides, exchange \(i,h\).  All unmatched choices are now on one side, at most two of them.  When \(i=h\) there is just one choice, not two.
+
+If the remaining counts agree and \(i\ne h\), they give \(X_i+X_h=Y_i+Y_h\) when \(j\) is last and the same equation with sides exchanged when it is first.  If \(i=h\), the single choice gives \(X_h=Y_h\).  In either case \(X_i-Y_i=Y_h-X_h\), independent of \(u\).  The colored columns already agree.  Any unmatched orders give the asserted whole difference by \eqref{eq:insertion}.
+\end{proof}
+
+In the partial matching of \Cref{lem:buffer}, the identity, reversal and exchange in this proof act inside the two unmatched gaps.  Collapse the inserted triple at one context and expand its mate at the other.  The two exterior arms at each context stay fixed.  The inverse uses the same two contexts and the inverse operation on the triple.
+
+\begin{proposition}\label{prop:obstruction}
+Under the least-period hypothesis above, let \(t\) be the first birth with \(W_t(0)\ne W_t(t)\).  Then some triple \(B\) of the form \eqref{eq:fitted} gives a difference of absolute value one or two in \eqref{eq:insertion}.  The distinguishing multiset \(dM_t\sqcup B\) has at most \(3+\lfloor\log_2(n-1)\rfloor\) parts.
+\end{proposition}
+\begin{proof}
+Suppose \(X_i-Y_i\) is constant in each column \(i\bmod d\).  Since \(X\ne Y\), some column has a nonzero constant difference.  For \(2t<n\) the entries of \(Z_0,Z_t,Z_{2t}\) in that column would change strictly twice in the same direction, which is impossible for bits.  Thus \(2t\ge n\).
+
+The samples differ, since identical words have no births.  Let \(s\) be their first switch.  It is the first birth and \(s<n/2\le t\), so \(Z_{b+s}=Z_b\) for \(0\le b<n-s\).  If \(n-t\ge s\), the two portions of length \(s\) beginning at 0 and \(t\) are permutations of one period of the sequence of internal words.  They have the same number of cuts in each column, excluding a strict direction.  This uses no divisibility of \(n\) by \(s\).  We conclude that \(t>n-s\).
+
+Every sampled switch and its complement now precede \(t\).  Each switch is reached from 0 by a path in its own interval.  Translating that path shows that the switch preserves the internal words wherever it fits.  Its complement gives the wrapped comparisons backwards.  Thus the least cyclic period \(L\) of \((Z_0,\ldots,Z_{n-1})\) divides the gcd of \(n\) and the sampled switches, so \(L\le n/3\).
+
+Comparing a whole period again forces \(n-t<L\).  Every birth \(v\le n-L\) is earlier than \(t\) and preserves an entire \(L\)-window, so \(L\mid v\).  By \Cref{cor:short-test}, \(L\mid D(P,Q)\).  In particular \(L\) divides both \(n\) and \(t\), contrary to \(0<n-t<L\).
+
+Thus \(X_i-Y_i\) varies in some column.  The proof of \Cref{lem:contacts} gives a triple \eqref{eq:fitted} with the asserted discrepancy.  The column has at least two lifts, so \(t\le n-2\).  The distinct subset sums in \Cref{lem:unit} give \(2^{\ell(M_t)}\le t+1\le n-1\).  Adding the three inserted parts proves the bound.
+\end{proof}
+
+Under the hypotheses of \Cref{prop:lift}, suppose in addition that off the \(d\)-grid the differences \(F_i-F_{N-i}\) are given by an odd word of least period \(d\ge3\).  Then the four conditions of \Cref{prop:lift} are also equivalent to \(s_F=s_G\).  Indeed, if (ii) fails, the first birth with unequal endpoint windows gives unequal inventories by \Cref{prop:obstruction}, hence \(s_F\ne s_G\) by \Cref{lem:inventory}.
+
+\begin{proof}[Proof of \Cref{thm:common-inner}]
+Choose \(G'\) and \(d\) by \Cref{lem:fold}.  Let \(S\) be the switches of \(F,G'\) and \(q=\min S\).  The samples \(P,Q\) of \(F,G'\) at multiples of \(d\) have equal inventories by division.  Since \(s_F=s_{G'}\), the converse just proved and \Cref{prop:lift} give
+\[
+                      e=D(F,G')=dD(P,Q).
+\]
+Take \(E\) to be the first \(e\) cells of \(F\).  The same interior occurs in order in every copy on both paths, including the last.  Read off \(A,A'\) at the positions \(je\), \(0<je<N\), of \(F,G'\), respectively.  These are the outers of \Cref{prop:lift}, so \(s_A=s_{A'}\).
+
+Every switch is a join, so \(3\le d\le e\le\gcd(N,S)\le N/3\).  The first color at \(p\) and the last copy give \(E_p=F_p\ne F_{N-p}=E_{e-p}\).  At \(q/e,(N-q)/e\) the reflected bits differ in each outer, since \(q,N-q\) are switches.  This proves all the weight and nonpalindromicity assertions.
+\end{proof}
+
+\begin{lemma}\label{lem:ordinary}
+For every pair of Schur-equivalent ribbons there is a recursive multiset-preserving bijection of coarsenings.  In the preceding insertion comparison the matching of contexts can be realized by \Cref{lem:buffer} using only smaller whole weights.
+\end{lemma}
+\begin{proof}
+Induct on the weight \(N\).  Use identity on identical words, including the unit, and reversal on turns.  Otherwise take the factorization of \Cref{thm:common-inner}.  In each order record the retained joins between copies of \(E\).  The resulting order of run sizes is a coarsening of \(A\).  Apply the bijection for the outers \(A,A'\) of weight \(N/|E|<N\).  Carry the actual coarsening of each run \(E^{\odot v}\) to the run of size \(v\) with the same ordinal among runs of that size.  This works also for a single run.  Reverse the whole output if \(G'\ne G\).  Reversing these operations recovers the input.
+
+The count proof of \Cref{thm:common-inner} did not choose a bijection on either inventory.  To realize its two exceptional contexts during the same induction step, the residual orders in \eqref{eq:buffer} are on the samples of weight \(N/d<N\), whose inventories agree before the split is known.  Their ordinary bijection is already available by induction.  The returns in \Cref{lem:buffer} decrease the exterior total at that fixed sampled weight.
+\end{proof}
+
+\section{Canonical factors and the first differing layer}\label{sec:factors}
+
+Composition is associative: in a product of three ribbons a step is internal to a smallest copy, between such copies within a middle block, or between middle blocks, independently of bracketing.  Reflection gives \((A\circ E)^*=A^*\circ E^*\) in the same factor order.  A split into two factors is trivial if one is the unit, both are rows, or both are columns.  A factor list is \emph{canonical} if it has no unit, no entry admitting a nontrivial split, and no neighboring pair composing trivially.  This is the irreducible convention of \cite[Def.~3.5]{Billera2006DecomposableCompositions}; the unit has empty list.
+
+As in the proof of uniqueness of the canonical list in \cite{Shields2026SkewRibbonAYB}, we order the inner weights by divisibility.  Here we compare the first covers in an interval directly.
+
+\begin{theorem}[Billera--Thomas--van Willigenburg]\label{thm:classification}
+Every ribbon has a unique canonical list.  Two ribbons have the same Schur function if and only if their lists have equal length and corresponding factors are identical or reversals of one another.  If \(r\) entries differ from their reversals, the class has exactly \(2^r\) members up to translation.
+\end{theorem}
+\begin{proof}
+Call a divisor \(a\) of the weight admissible if it is an inner weight.  The inner and outer words at that weight are uniquely determined.  A factorization into nonunits is a chain of admissible weights from 1 to the whole weight, read from inside out.  Indeed, between admissible \(a\mid b\) the intervening word has the bits at \(ja\), \(0<ja<b\).  For \(u\mid b/a\), the weight \(au\) is admissible exactly when \(u\) is admissible in that word: off the \(a\)-grid use repetition modulo \(a\), and on it reduce modulo \(b\).
+
+For incomparable admissible \(a,b\), put \(c=\gcd(a,b)\) and \(v=\operatorname{lcm}(a,b)\).  Every pair of residues modulo \(a,b\) agreeing modulo \(c\) occurs modulo \(v\), by the Chinese remainder theorem after division by \(c\).  In a nonzero class modulo \(c\), every residue on the first side therefore meets every residue on the second, so all bits agree.  In the zero class, each nonzero multiple of \(c\) modulo \(a\) meets every nonzero multiple modulo \(b\).  Both sets are nonempty by incomparability.  The common bit also fixes the positions where just one residue is zero.  Thus \(c,v\) are admissible, and all positions on the \(c\)-grid off the \(v\)-grid have one bit.  The intervening factor is a line, a row or a column, and every intermediate divisor is admissible.
+
+In a saturated chain merge each maximal string of successive rows, and likewise of columns.  The result is independent of the chain, by induction on the size of an interval of admissible weights.  If two chains have the same first cover, apply induction above it.  Otherwise the meet of their first covers is the bottom of the interval, and their join lies in the interval.  The line up to their join permits a saturated path through either cover.  By induction above each cover, one may replace the original continuations by these paths followed by the same continuation above the join, without changing their merged lists.  The two paths through the line merge to the same factor before any neighboring merges.  A singleton interval starts the induction.  A saturated factor cannot split into nonunits and a line splits only into lines of the same type.  Thus the merged list is canonical and any canonical list can refine only by splitting its lines.  This proves uniqueness.
+
+For necessity induct on the weight.  Identical words and turns already have corresponding presentations, empty for the unit.  Otherwise append the common inner of \Cref{thm:common-inner} to the paired lists of the smaller outers.  Undo an initial turn by turning each factor in place.  Refine corresponding entries together, using turned splits on reversed entries, then merge like lines on both sides.  By uniqueness the resulting lists are canonical.
+
+Conversely, reversing the order of the gaps within each run of copies of \(E\) replaces \(E\) by \(E^*\).  An outer equivalence passes through a common inner by the run argument of \Cref{prop:lift}.  Hence independent reversals preserve the inventory.  They preserve canonicity as well: a nontrivial split turns back to one, and the two line types are unchanged.  The \(2^r\) choices give distinct canonical lists.
+\end{proof}
+
+\begin{proposition}\label{prop:layer}
+Let \(F,G\) be distinct Schur-equivalent ribbons in fixed orientations.  Suppose their innermost differing canonical entries are \(K,K^*\), of weight \(k\), with identical suffix of weight \(e\) below them, taking \(e=1\) for the empty suffix.  Then
+\begin{equation}\label{eq:layer}
+                   \mathcal A(F,G)=e\,\mathcal A(K,K^*).
+\end{equation}
+In particular \(D(F,G)=e\), and for \(t\ge ek-1\) the components are already the residues modulo \(e\) in \([0,t]\).
+\end{proposition}
+\begin{proof}
+The common suffix permits sampling at \(e\) and dilation of the birth lengths by \(e\).  In the samples the first \(k-1\) bits are precisely those of \(K,K^*\).  The nonpalindromic canonical entry \(K\) is not a line, so a proper nonunit inner would give a nontrivial split.  Since \(K\ne K^*\), this gives \(D(K,K^*)=1\).  By \Cref{thm:positions}(ii) the graph on the first \(k\) vertices is connected.  Every longer interval is covered by overlapping translates of this one, so the new endpoint is connected to 0 before the birth test.  This proves \eqref{eq:layer} without using the entries preceding \(K,K^*\).  At \(t\ge ek-1\) every residue copy has at least \(k\) vertices and is connected, giving both remaining assertions.
+\end{proof}
+
+The partitions for pairs in a single class are nested at every \(t\).  For a pair first differing farther out, every birth length is a multiple of \(ek\).  Whenever such a length fits, the graph of \Cref{prop:layer} already connects its endpoints.  Pairs first differing at the same layer give identical graphs.  For identical words every class is a singleton.
+
+\section{Simultaneous transport of gap positions}\label{sec:transport}
+
+\begin{proof}[Proof of \Cref{thm:positions}(iii)]
+Give distinct names to any subset of the occurrences, prescribing the names and their lengths but not their positions.  Fix an order on the names.  We first construct a bijection of these named orders preserving the start class of each named gap.  For no names use \Cref{lem:ordinary} on the fixed pair \(P,Q\).
+
+Split at the last name in the prescribed order, on a gap of length \(n-t\).  Set this name aside and run \eqref{eq:buffer} with the other names on the arms.  The new gap will retain its class by the first-weight assertion of \Cref{lem:buffer}.  For older names the relevant intervals can be different.
+
+In the exchange of the two left arms, each piece removed before the final call reappears on the opposite output with the same preceding pieces of its own arm.  Its named occurrences keep their starts.  In an unconsumed tail, a gap of length \(j\) at offset \(l\) has starts \(p+l,q+l\) in some order, where \(p,q\) are the consumed weights.  The path between \(p,q\) in \(H_{p+q}\) translates by \(l\) into \(H_{n-j}\), since \(p+q+l+j\le n\).  On a right arm label a gap at inward offset \(a\) by the class of its absolute start \(n-j-a\).  Reflection preserves connectivity but may interchange components.
+
+In the residual pair \((V,B)\) insert the missing gap without naming it.  Apply the bijection for the older names on these two arms.  Remove the gap of the same length and ordinal, counting from the left among unnamed gaps of that length on both sides.  The starts on the left and right are measured from the actual ends of the ribbon, independently of the length of the gap inserted between them.  The names on \(U\) are untouched.  Reinsertion in \((Z,Y)\) and the inverse bijection undo the operation.
+
+On a return with \(Z\ne\varnothing\), use the inverse context map on \((U,Y)\) with an auxiliary distinguished name ordered last, keeping \(Z\) apart.  The residual call used strictly fewer names than the original problem.  The return, counting the auxiliary name, has fewer names or the same number and strictly smaller exterior total \(t-|Z|\).  This is induction first on the number of names, then on the exterior total.  For a fixed multiset of lengths and prescribed names, the triple step and the return on nonempty spares are invertible, so the same finite path argument applies.  With empty spare restore the last name to the distinguished gap.  This proves the assertion for named orders.
+
+Finally prescribe distinct names for all \(m_j\) occurrences of each length \(j\).  Each unmarked order admits \(\prod_j m_j!\) assignments of names.  For each matched pair of named orders, join the underlying unmarked orders by an edge.  This gives a regular bipartite multigraph of that degree, with a correspondence of occurrences on each edge.  Any subset of left vertices has at least as many neighbors, by counting incident edges.  To extend a partial matching, follow alternating paths from unmatched left vertices.  If none reaches a free right vertex, every neighbor of the reached left set is matched back into that set, missing at least one of its vertices, a contradiction.  Augment along such a path until the matching is perfect.  Keep the recorded correspondence on every chosen edge.
+\end{proof}
+
+A coherent family of partitions is therefore balanced if and only if the two ribbons have equally many coarsenings with each multiset of pairs (gap length, start class).  Indeed, each class of a balanced family is a union of finest classes.  Conversely, the multiset gives the number of choices of a mark of each length and start class.  In \Cref{ex:turn}, \((2,1,4)\) is a possible image of \((1,4,2)\): the four starts at 3, and \(H_5,H_6\) are connected.  It has the same multiset of pairs as any image given by the theorem, so exchanging those two outputs if necessary retains the required classes.
+
+\begin{theorem}[Commuting reversals]\label{thm:action}
+The independent reversals of the nonpalindromic canonical factors act by commuting involutions on the disjoint union of the coarsening families in a ribbon Schur class.  They can be chosen to commute also on the individual gap correspondences, with every resulting map between two members preserving their finest start classes.
+\end{theorem}
+\begin{proof}
+Encode a coarsening by a tree of runs, reading the canonical list from outside to inside.  The root receives one copy of the outermost factor.  At a node receiving \(u\) copies of a factor \(K\), the successive run sizes form a coarsening of \(K^{\odot u}\).  A part \(v\) sends \(v\) copies to its child at the next factor.  At the last level the parts are the actual gaps.  Indeed, the retained joins between copies of the remaining suffix delimit precisely these runs.  A join omitted at a preceding level cannot be retained inside the child, which accounts for the east joins in \(K^{\odot u}\).  Conversely these choices specify every retained step.  Repeated sizes index separate children in their physical order.  The unit has one order and no moves.
+
+For each nonpalindromic level and incoming multiplicity \(u\), fix a bijection with occurrence correspondence as in \Cref{thm:positions}(iii) between \(K^{\odot u}\) and \((K^*)^{\odot u}\).  These words are turns.  Use the inverse in the reverse direction.  Apply this rule at all nodes of the selected level, carrying each entire child with its corresponding occurrence.  A second application undoes the move.  A moved child has the same incoming multiplicity, and its own rule does not depend on where it sits.  Applying the two levels in either order therefore gives the same tree and the same correspondence of leaves.
+
+Let \(k=|K|\) and let \(e\) be the weight of the suffix below the selected level.  The local pair starts with \(K,K^*\); as in the proof of \Cref{prop:layer}, its first \(k\) vertices are connected, so its birth set is exactly \(\mathcal A(K,K^*)\).  A part of size \(v\) moves between starts connected by a local path on \([0,uk-v]\).  By \eqref{eq:layer} each edge length multiplied by \(e\) is a birth length for the global pair.
+
+For a node beginning at \(a\), a leaf of length \(j\) at offset \(l\) in that child satisfies \(l+j\le ev\), and \(a+euk\le N\), the total weight.  Thus every point \(x\) on the local path satisfies
+\[
+              0\le a+ex+l\le a+e(uk-v)+l\le N-j .
+\]
+The translated and dilated path lies in the graph for the leaf's own length, even for the last leaf of the last copy.  At the last level take \(e=1\), \(l=0\), \(v=j\).
+
+Cancel repeated levels in a product of moves by commutation.  If none remain, the product is the identity.  Otherwise, by \Cref{prop:layer}, the innermost remaining move gives the finest start partition of the resulting pair at each gap length.  The component partition for each other remaining move refines this partition.  Hence every move in the reduced product keeps the start of each leaf in the same class for the resulting pair.
+\end{proof}
+
+\section*{Declarations}
+{\footnotesize
+
+\noindent\textbf{Funding.} This research received no external funding.
+
+\smallskip
+\noindent\textbf{Competing interests.} The author has no relevant interests to disclose.
+
+\smallskip
+\noindent\textbf{Data availability.} No datasets were generated or analyzed.
+
+\smallskip
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/math}.
+
+\smallskip
+\noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra) and Anthropic's Claude (Sonnet 5.5) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
+
+\begin{thebibliography}{99}
+
+\bibitem{Billera2006DecomposableCompositions}
+L.~J. Billera, H.~Thomas and S.~van Willigenburg,
+\emph{Decomposable compositions, symmetric quasisymmetric functions and equality of ribbon Schur functions},
+Adv. Math. \textbf{204} (2006), no.~1, 204--240,
+DOI: \href{https://doi.org/10.1016/j.aim.2005.05.014}{10.1016/\allowbreak j.aim.2005.05.014}.
+
+\bibitem{Shields2026SkewRibbonAYB}
+J.~Shields, \emph{A common-factor proof of ribbon Schur equivalence}, preprint, December 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.24838091}{10.5281/\allowbreak zenodo.24838091}.
+
+\bibitem{Shields2026SkewRibbonClock}
+J.~Shields, \emph{A proof of ribbon Schur equivalence by mixed derivatives}, preprint, December 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.25154711}{10.5281/\allowbreak zenodo.25154711}.
+
+\bibitem{Shields2026SkewRibbonCoarsenings}
+J.~Shields, \emph{Short coarsenings determine ribbon Schur equivalence}, preprint, October 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.23644543}{10.5281/\allowbreak zenodo.23644543}.
+
+\bibitem{Shields2026SkewRibbonFourier}
+J.~Shields, \emph{A Fourier proof of ribbon Schur equivalence}, preprint, December 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.25154740}{10.5281/\allowbreak zenodo.\allowbreak 25154740}.
+
+\end{thebibliography}
+\end{document}

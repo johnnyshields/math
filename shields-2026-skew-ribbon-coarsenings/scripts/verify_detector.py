@@ -69,7 +69,7 @@ def check_fiber():
 def check_antichain():
     rng = random.Random(11)
     cases = 0
-    for r in (3, 4, 5):
+    for r in (2, 3, 4, 5):
         verts = [m for m in range(1, (1 << r) - 1)]
         full = (1 << r) - 1
 
@@ -105,7 +105,24 @@ def check_antichain():
             rhs = sum(delta[m] * Z(F, 0, m) * Z(F, m, full) for m in A)
             assert lhs == rhs, (r, F, A)
             cases += 1
-    print(f"PASS  lem:antichain: {cases} random vertex weightings and antichains on 2^M, |M| = 3..5")
+            # cor:deletion: opposite changes at a singleton and its complement.
+            delta = rng.choice((-3, -2, -1, 1, 2, 3))
+            F3 = dict(F)
+            F3[1] += delta
+            F3[full ^ 1] -= delta
+            translated = ordinary = 0
+            for order in itertools.permutations(range(1, r)):
+                mask = 0
+                p_shifted = p_plain = 1
+                for i in order[:-1]:
+                    mask |= 1 << i
+                    p_shifted *= F[mask | 1]
+                    p_plain *= F[mask]
+                translated += p_shifted
+                ordinary += p_plain
+            assert Z(F3, 0, full) - Z(F, 0, full) == delta * (translated - ordinary)
+    print(f"PASS  lem:antichain, cor:deletion: {cases} vertex weightings on 2^M, "
+          f"|M| = 2..5; antichain identity and complementary deletion")
 
 
 # ----------------------------------------------------------- lem:four-start
@@ -210,6 +227,18 @@ def check_four_start_periodicity():
 
 # --------------------------------------------------------------- thm:nested
 def check_nested():
+    def translated_difference(S, shift, parts):
+        total = 0
+        for order in itertools.permutations(parts):
+            position = 0
+            shifted = plain = 1
+            for length in order[:-1]:
+                position += length
+                shifted *= S.b[(shift + position) % S.n]
+                plain *= S.b[position % S.n]
+            total += shifted - plain
+        return total
+
     rng = random.Random(2026)
     total = nonzero = 0
     by_L = {}
@@ -233,12 +262,20 @@ def check_nested():
                 rhs = -S.v[a] * Delta * prod * H(S, ys[0], r, s, z)
                 assert lhs == rhs, (n, chain, labels, lhs, rhs)              # eq:nested-product
                 assert abs(lhs) <= 2
+                for i in range(L):
+                    factor = S.v[a] * Delta
+                    for k in range(i, L - 1):
+                        factor *= theta_i(S, k, ys[k], ys[k + 1])
+                    remaining = ys[:i][::-1] + [r, s, z]
+                    assert lhs == factor * translated_difference(S, ys[i], remaining), (
+                        "eq:deletion-invariant", n, chain, labels, i)
                 total += 1
                 nonzero += lhs != 0
                 by_L[L] = by_L.get(L, 0) + 1
     assert nonzero > 20 and set(by_L) >= {1, 2, 3}, (nonzero, by_L)
-    print(f"PASS  thm:nested (eq:nested-product): {total} lists of L + 4 labels, {nonzero} with "
-          f"Delta K != 0, all |Delta K| <= 2; chain lengths L covered: {dict(sorted(by_L.items()))}")
+    print(f"PASS  thm:nested (eq:nested-product, eq:deletion-invariant): {total} lists of "
+          f"L + 4 labels, {nonzero} with Delta K != 0, all |Delta K| <= 2; "
+          f"chain lengths L covered: {dict(sorted(by_L.items()))}")
 
 
 # --------------------------------------------------------------- lem:bottom

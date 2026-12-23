@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Children.SplArrNuGeneral
+
+#print axioms SkewRibbonRecognition.absAdjSpec_diff_general
+#print axioms SkewRibbonRecognition.arr_nuMap_general

@@ -235,7 +235,7 @@ theorem integral_eq_sum_bmom {G : ℝ → ℝ} (t : Finset ℕ) (c : ℕ → ℝ
     (intervalIntegrable_betaKer (by positivity) (by positivity)).const_mul _
   have hne : ∀ᵐ (p : ℝ), p ≠ 1 := by
     have hpoint : (volume ({(1:ℝ)} : Set ℝ)) = 0 := by simp
-    simpa [Set.compl_def] using MeasureTheory.compl_mem_ae_iff.mpr hpoint
+    exact MeasureTheory.compl_mem_ae_iff.mpr hpoint
   rw [intervalIntegral.integral_congr_ae
       (g := fun p => ∑ k ∈ t, c k * (p ^ (u + (a k : ℝ) - 1) * (1 - p) ^ (v + (b k : ℝ) - 1))) ?_,
     intervalIntegral.integral_finsetSum hint]
@@ -399,7 +399,7 @@ theorem integral_mul_nonpos_of_crossing {a b c : ℝ} (hab : a ≤ b) {H g : ℝ
     ← intervalIntegral.integral_neg]
   refine intervalIntegral.integral_nonneg_of_ae_restrict hab ?_
   change ∀ᵐ x ∂ (volume.restrict (Set.Icc a b)), 0 ≤ -((H x - H c) * g x)
-  rw [← MeasureTheory.ae_restrict_congr_set MeasureTheory.Ico_ae_eq_Icc]
+  refine (MeasureTheory.ae_restrict_congr_set MeasureTheory.Ico_ae_eq_Icc).1 ?_
   refine MeasureTheory.ae_restrict_of_forall_mem measurableSet_Ico (fun p hp => ?_)
   have hpIcc : p ∈ Set.Icc a b := ⟨hp.1, hp.2.le⟩
   rcases lt_trichotomy p c with hpc | hpc | hpc
@@ -462,7 +462,7 @@ theorem uIcc_half_one_subset : Set.uIcc (1/2:ℝ) 1 ⊆ Set.uIcc (0:ℝ) 1 := by
 
 theorem intervalIntegrable_betaKer' {s d : ℝ} (hlo : 0 < s / 2 + d) (hhi : 0 < s / 2 - d) :
     IntervalIntegrable (betaKer s d) volume 0 1 := by
-  simpa [betaKer] using intervalIntegrable_betaKer hlo hhi
+  exact intervalIntegrable_betaKer hlo hhi
 
 theorem intervalIntegrable_mul_betaKer {H : ℝ → ℝ} (hHc : Continuous H) {s d : ℝ}
     (hlo : 0 < s / 2 + d) (hhi : 0 < s / 2 - d) :
@@ -502,7 +502,7 @@ theorem intervalIntegrable_foldKer {s d : ℝ} (hlo : 0 < s / 2 + d) (hhi : 0 < 
     have h := hlower.comp_sub_left 1
     rw [show (1:ℝ) - 0 = 1 by norm_num, show (1:ℝ) - 1/2 = 1/2 by norm_num] at h
     exact h.symm
-  simpa [foldKer] using hupper.add hreflected
+  exact hupper.add hreflected
 
 theorem intervalIntegrable_mul_foldKer {H : ℝ → ℝ} (hHc : Continuous H) {s d : ℝ}
     (hlo : 0 < s / 2 + d) (hhi : 0 < s / 2 - d) :

@@ -10,7 +10,7 @@ import SkewRibbonCoarsenings.Coordinates
 /-!
 # The lift identity, the extraction, and the unit witness
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:depth`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:depth`
 (`thm:lift`: `eq:lift-difference`, `eq:lift-extraction`, and the exact-degree clause).
 
 `lift_difference` expands the two alternative seams of the lifted roots with `eq:seam` and the

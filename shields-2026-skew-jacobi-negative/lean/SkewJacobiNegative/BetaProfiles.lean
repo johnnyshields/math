@@ -8,8 +8,8 @@ import SkewJacobiNegative.ExteriorGaps
 /-!
 # Ordered beta profiles
 
-The row-length and adjacent-overlap reading of `eq:profile` in
-`shields-2026-skew-cofactor-independence.tex`.  The profile determines the
+The row-length and adjacent-overlap reading in
+`shields-2026-skew-cofactor-independence.tex#eq:profile`.  The profile determines the
 actual decreasing beta lists up to a common translation, including diagrams
 with gaps.  Half-turn reverses the profile.
 -/

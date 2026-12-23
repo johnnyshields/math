@@ -15,9 +15,9 @@ import SkewCoframeRigidity.FixedCap.CapDescent
 import SkewCoframeRigidity.FixedCap.CellExample
 
 /-!
-# Rigidity with the same literal cap
+# Rigidity with a fixed literal cap
 
-Formalizes `shields-2026-skew-coframe-rigidity.tex`, «Rigidity with the same literal cap»
+Formalizes `shields-2026-skew-coframe-rigidity.tex`, «Cap rigidity and coframe comparison»
 (`sec:fixed-caps`): the splice identity `sc:splice-identity`, the coherent form of the two
 observations `sc:fcp-observations`, the prefix of zero coefficients `sc:fcp-prefix-zero`,
 and the descent that proves `sc:fixed-cap` for every connected normalized cap

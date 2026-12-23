@@ -170,7 +170,7 @@ theorem denomConv_dlin_linCoeffPoly (R : ℂ[X]) {q0 : ℝ} (hq0 : q0 ≠ 0) (q1
   | succ n =>
       rw [denomConv_dlin_succ]
       have := linCoeffPoly_recurrence R hq0 q1 n
-      simp only [if_neg (Nat.succ_ne_zero n)]
+      simp only [ite_eq_right (Nat.succ_ne_zero n)]
       linear_combination (norm := ring_nf) this
 
 /-- **`prop:linear-case`, identification.**  Any sequence satisfying the linear-case

@@ -1,0 +1,7 @@
+import SkewRibbonRecognition.Cofaces.OrdinaryGRelationMarked
+import SkewRibbonRecognition.Children.OrdinaryPSideMarked
+
+#print axioms SkewRibbonRecognition.ordinary_active_dichotomy_marked
+#print axioms SkewRibbonRecognition.ordinary_active_G_relation_marked
+#print axioms SkewRibbonRecognition.ordinary_active_P_relation_marked
+#print axioms SkewRibbonRecognition.markCofactor_data

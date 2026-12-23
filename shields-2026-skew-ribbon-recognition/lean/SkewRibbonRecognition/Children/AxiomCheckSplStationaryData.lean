@@ -1,0 +1,5 @@
+import SkewRibbonRecognition.Children.SplStationaryData
+
+#print axioms SkewRibbonRecognition.Comparison.hhom_monomial
+#print axioms SkewRibbonRecognition.Comparison.mixed_stationary_data
+#print axioms SkewRibbonRecognition.Comparison.stationary_hw_of_active_line

@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.SplMatchedRecognition
+
+#print axioms SkewRibbonRecognition.recognition_of_landing_ribbon_matched

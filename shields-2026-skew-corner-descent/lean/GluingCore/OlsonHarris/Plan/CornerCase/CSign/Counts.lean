@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/CSign/Counts.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/CSign/Counts.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.CSign.Northbound
 
 /-!
 # Counting the northbound cells diagonal by diagonal
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): thesis Lemma 5.5.10 (`OlsonHarris2024HopfApplications`),
 `ξ(D) = ξ(D*)`: in a connected skew diagram `C` with first rows `ℓ_c` and last rows `h_c`, the
 number of cells with a cell to the north on the same northwest ribbon, and the number of cells

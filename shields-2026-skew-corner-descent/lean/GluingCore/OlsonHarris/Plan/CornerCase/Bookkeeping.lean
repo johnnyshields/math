@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Bookkeeping.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Bookkeeping.lean
 import GluingCore.CellSchurTableau
 import GluingCore.OlsonHarris.Plan.Defs
 
 /-!
 # Rows, columns, diagonals and the northbound count over the components of a skew diagram
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the bookkeeping in the proof of thesis Lemma 5.5.12
 (`OlsonHarris2024HopfApplications`), "where the exponents come from counting boxes as in the proof
 of Lemma 5.4.6": the numbers of rows, of columns and of diagonals, and the northbound count `ξ`,

@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/CornerCase/Crem/RightFinal.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.Crem.RightSep
 import GluingCore.OlsonHarris.Plan.CornerCase.Crem.RightCount
@@ -7,7 +7,7 @@ import GluingCore.OlsonHarris.Plan.CornerCase.Crem.Components
 /-!
 # The remainder after removing the lift of a ribbon removable on the right
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): thesis Lemma 5.5.8
 (`OlsonHarris2024HopfApplications`), the clause for ribbons removable on the right.
 

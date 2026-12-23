@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/InnerFactor/Agree.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/InnerFactor/Agree.lean`. -/
 import GluingCore.Aligned.InnerFactor.Windows
 
 /-!
 # Repetition of the outer from the repetition of the composite
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`prop:gluing-divisible`), via `eq:gluing-offsets` and `eq:gluing-mixed-profile`.
 
 Let `F = D ∘_ω E` for a legal mark `ω` of period `q` and width `w`, and suppose that on the

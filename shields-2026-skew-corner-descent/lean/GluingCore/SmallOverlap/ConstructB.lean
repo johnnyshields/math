@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/ConstructB.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/ConstructB.lean`. -/
 import GluingCore.SmallOverlap.WordsEq
 
 /-!
 # The singleton root of period `g`, case (b)
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`), the singleton construction in the case of two vertical
 attachments.
 

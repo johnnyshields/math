@@ -18,7 +18,7 @@ relative content `a = c - c₀`, where `c₀` is the least content of `E`.  The 
 intersection, so on a marked diagonal `a < w` it consists of the rows `r` with `r ∈ E_a` and
 `r + p ∈ E_{a+q}`, where `v = (p, p + q)`.
 
-TODO-COPIED: copied from skew-factor-gluing.
+TODO-COPIED: copied from skew-gluing.
 
 Sorry-free.
 -/

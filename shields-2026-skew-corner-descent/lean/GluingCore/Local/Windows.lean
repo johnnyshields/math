@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Local/Windows.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Local/Windows.lean
 import GluingCore.Local.ComposeRotate
 
 /-!
 # The two windows of a composite
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3)).
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3)).
 
 For a legal mark of width `w` and period `q` and a connected outer `D` with contents `[m, M]`, the
 first `q` diagonals of `D ∘_ω E` are those of `E` placed at the origin of the southwest cell of

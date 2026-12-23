@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/MurnaghanNakayama/RowMove.lean
 import GluingCore.OlsonHarris.Plan.MurnaghanNakayama.RibbonCells
 
 /-!
 # Adding a ribbon to a Young diagram, row by row
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): thesis §5.1.3 (`OlsonHarris2024HopfApplications`), the
 description of a ribbon `ν / μ` of `m` cells by its rows.
 

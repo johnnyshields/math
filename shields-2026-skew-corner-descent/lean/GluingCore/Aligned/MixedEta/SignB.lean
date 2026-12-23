@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/MixedEta/SignB.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/MixedEta/SignB.lean`. -/
 import GluingCore.Aligned.MixedEta.Package
 import GluingCore.Aligned.MixedEta.Upper
 
 /-!
 # Ordinary `ω` of case (b) and mixed `η`: the diagonal package
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, case (b) of the inner mark): `b > 0`, and the rotation of `V` satisfies
 the diagonal package of the lower mark.
 

@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/MixedEta/Package.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/MixedEta/Package.lean`. -/
 import GluingCore.Aligned.Statement
 import GluingCore.Aligned.Lattice
 import GluingCore.Local
@@ -8,7 +8,7 @@ import GluingCore.Aligned.MixedEta.Base
 /-!
 # The lower mark of an aligned pair: legality from diagonal data
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, `eq:gluing-walk-signs`), the legality checks for the lower mark
 `Z = V ∩ (V - z)` of case (d).
 

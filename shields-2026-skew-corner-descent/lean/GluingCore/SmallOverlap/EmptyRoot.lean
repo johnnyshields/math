@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/EmptyRoot.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/EmptyRoot.lean`. -/
 import GluingCore.SmallOverlap.Periodic
 
 /-!
 # An empty root and its partner
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`), the case of a root of width zero.
 
 * `Chart.IsProperRoot.empty_mixed_false`: a diagram with an empty proper root of period `p` and a

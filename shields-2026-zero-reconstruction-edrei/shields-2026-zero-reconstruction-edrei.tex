@@ -1,0 +1,2322 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{longtable}
+\usepackage{tikz}
+% Figure colors.  Three separated levels: data darkest, the highlighted series
+% mid, guides and annotation lightest.  Each hue is pinned to its level, so the
+% three survive a grayscale conversion 0.15 apart in luminance, and a reader
+% with a color vision deficiency keeps full discrimination from lightness
+% alone.  Color carries no information by itself here: every series is also set
+% apart by line style and marker.
+\definecolor{cblue}{RGB}{0,79,170}
+\definecolor{cred}{RGB}{214,85,11}
+\definecolor{cgreen}{RGB}{101,174,171}
+% Monochrome fallback, for a journal that asks for grayscale figures.  These
+% levels are chosen for separation, not obtained by converting the colors
+% above: a direct conversion puts cgreen within three points of cred, and the
+% two stop being distinguishable.
+%   \definecolor{cblue}{gray}{0.13}
+%   \definecolor{cred}{gray}{0.42}
+%   \definecolor{cgreen}{gray}{0.58}
+
+\usepackage{microtype}
+% Keep protrusion but disable font expansion: microtype's automatic expansion
+% aborts on the scaled Euler-Fraktur/script math fonts (\mathfrak, \mathscr) at
+% script sizes on some TeX installations ("pdfTeX error: auto expansion is only
+% possible with scalable fonts"). Disabling expansion keeps the build portable.
+\microtypesetup{expansion=false}
+% With expansion off a few lines that it had absorbed become overfull; a little
+% emergency stretch takes them up without altering any prose.
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Reconstruction of Schoenberg--Edrei symbols from a limiting zero measure},
+  pdfauthor={Johnny Shields}
+}
+\pdfinfo{ /ORCID (https://orcid.org/0009-0004-3882-4571) }
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Res}{\operatorname*{Res}}
+\newcommand{\what}{\widehat}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\Xfrak}{\mathfrak X}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+\begin{document}
+
+\title[Reconstruction of Schoenberg--Edrei symbols from a limiting zero measure]{Reconstruction of Schoenberg--Edrei symbols\\ from a limiting zero measure}
+
+\author{Johnny Shields}
+\thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
+\hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
+\hspace*{\parindent}This work is archived at \href{https://doi.org/10.5281/zenodo.21925552}{doi:10.5281/zenodo.21925552}.}
+\date{August 14, 2026}
+\subjclass[2020]{Primary 30E05; Secondary 15B48, 31A05, 47B35}
+\keywords{P\'olya-frequency sequences, total positivity, Toeplitz determinants, limiting zero measures, Hausdorff moment problem, Pick functions, Schur functions}
+
+\begin{abstract}
+A normalized Schoenberg--Edrei symbol carries countably many zeros, countably many poles, and a Plancherel exponent, while the empirical zero measures of its reciprocal-pencil polynomials converge to a single probability measure on \([0,1]\).  No parameter is lost: that measure determines the symbol up to dilation of the argument, and the inverse is explicit, the transform \(\Xi_\mu(w)=w\exp\{-\int\log(1-wp)\,d\mu(p)\}\) recovering the principal inverse of \(1-f\) in normalized coordinates and its compositional inverse the normalized germ.  A probability measure on \([0,1]\) is a Schoenberg--Edrei spectral measure exactly when \(-uf'(u)/f(u)\), for the germ \(f\) reconstructed from \(\Xi_\mu\), is a meromorphic Pick function with residues quantized by their pole locations, equivalently when every Schur determinant in the Lagrange-reconstructed coefficients is nonnegative.  No fixed finite collection of moment-Schur inequalities cuts out the image.  On the normalization slice \(d_1=1\) the spectral map is a homeomorphism onto its image, for weak convergence of measures and uniform convergence of germs on a fixed closed disk about the origin, and the reconstruction is Lipschitz in the Kantorovich--Rubinstein distance with an absolute constant.  The scalar measure also generates the exterior hierarchy.  Universal Lagrange polynomials in finitely many of its moments produce a moment--Toeplitz pencil whose generalized eigenvalues are exactly the finite exterior zero arrays, wherever those arrays are defined.  At odd rank \(k\ge3\), on a domain covering the surviving nonrational strata and the rational strata alike, a limiting transform \(\mathcal T_k\) carries the rank-one measure to the rank-\(k\) one, and is not affine in that measure, hence neither a universal pushforward nor an integration against a fixed Markov kernel.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+The Schoenberg--Edrei theorem classifies the generating functions of one-sided P\'olya-frequency sequences~\cite[Eq.~(7) and Thm.~1]{Aissen1952GeneratingFunctions},~\cite[Thm.~A]{Edrei1952GeneratingFunctions},~\cite[\S4]{Edrei1953ProofConjecture}: after normalization they are precisely
+\begin{equation}\label{eq:intro-SE}
+ D(z)=e^{\gamma z}
+ \frac{\prod_{i\ge1}(1+\alpha_iz)}
+      {\prod_{j\ge1}(1-\beta_jz)},
+ \qquad
+ \alpha_i,\beta_j,\gamma\ge0,
+ \qquad
+ \sum_i\alpha_i+\sum_j\beta_j<\infty.
+\end{equation}
+Reflect the symbol, \(f(t)=D(-t)\), and form for a spectral parameter \(p\in(0,1)\) the reciprocal pencil
+\begin{equation}\label{eq:intro-pencil}
+ F_p(t)=\frac1{1-p+pf(t)}=\sum_{n\ge0}B_n(p)t^n.
+\end{equation}
+Br\"and\'en and Leite~\cite[Thm.~4.4]{Branden2026TotallyNonnegative} prove that each \(B_n\) is real-rooted with all its zeros in \([0,1]\), and Theorem~\ref{thm:power-sums} computes the power sums of those zeros exactly and identifies the weak limit of their empirical measures as a probability measure \(\mu_f\) on \([0,1]\).
+
+The passage from \(D\) to \(\mu_f\) looks lossy.  Countably many zero parameters \(\alpha_i\), countably many pole parameters \(\beta_j\), and a Plancherel exponent \(\gamma\) enter; one compactly supported probability measure comes out.  No parameter is lost.  The map is injective modulo dilation of the argument, its inverse is an explicit transform, its image is cut out by an exact analytic condition and by an exact moment condition, and on the normalization slice it is a homeomorphism onto that image.
+
+Reconstruction runs through the transform
+\[
+ \Xi_\mu(w)=w\exp\left\{-\int_{[0,1]}\log(1-wp)\,d\mu(p)\right\}.
+\]
+Theorem~\ref{thm:reconstruction} identifies \(\Xi_{\mu_f}\) with \(d_1\chi_f\), where \(\chi_f\) is the principal inverse of \(1-f\) and \(d_1=-f'(0)\), so that \(1-\Xi_{\mu_f}^{\langle-1\rangle}\) returns the normalized germ \(f(\cdot/d_1)\).  Two symbols carry the same rank-one measure exactly when one is a dilation of the other, and \(\mu_f\) therefore determines the normalized Edrei parameters, the zero multiset of every finite staircase array that does not vanish identically, and every limiting exterior measure.  Equivalently, its pushforward to the compactified interval \([-\infty,0]\) under \(p\mapsto-(1-p)/p\) is a complete invariant and reconstructs the same hierarchy; see Corollary~\ref{cor:fugacity-reconstruction}.
+
+The range admits an analytic and a formal description.  Theorem~\ref{thm:spectral-image} makes \(\mu\) a spectral measure exactly when \(-uf'(u)/f(u)\), for the germ \(f\) reconstructed from \(\Xi_\mu\), extends to a meromorphic Pick function whose residues are quantized by their pole locations, equivalently when the associated parameter measure \(\tau_\mu\) on \([-1,1]\) is purely atomic with \(\tau_\mu(\{s\})/|s|\in\N\) for \(s\ne0\); the atoms then sit at the Edrei parameters themselves, with \(\gamma\) at the origin.  Theorem~\ref{thm:Hausdorff-Toeplitz} replaces analysis by combinatorics: the same condition holds exactly when every Schur determinant in the Lagrange-reconstructed coefficients \(\what d_j(\mu)\) is nonnegative, each such determinant being a polynomial inequality in finitely many Hausdorff moments.  In normalized coordinates the reconstruction and its moment-side counterpart assemble into one diagram,
+
+\vspace{2.5ex}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\footnotesize,
+                    every node/.style={inner sep=2pt}]
+  \node (rho) at (0,0)    {\(\{\rho_{n,j}\}\)};
+  \node (mu)  at (2.5,0)  {\(\mu_n\Rightarrow\mu\)};
+  \node (Xi)  at (5.9,0)  {\(\Xi_\mu\)};
+  \node (f)   at (9.0,0)  {\(f_\mu\)};
+  \node (tau) at (11.7,0) {\(\tau_\mu\)};
+  \draw[->] (rho) -- (mu);
+  \draw[->] (mu) -- node[above] {\eqref{eq:Xi-mu}} (Xi);
+  \draw[->] (Xi) -- node[above] {\(1-\Xi_\mu^{\langle-1\rangle}\)} (f);
+  \draw[->] (f) -- node[above] {\(-f_\mu'/f_\mu\)} (tau);
+  \node (d) at (3.4,-1.7) {\(\what d_r(\mu)\)};
+  \node (S) at (0.3,-1.7) {Schur/Toeplitz};
+  \node (T) at (7.6,-1.7) {\(\Pi_{n,k}^\mu\rightsquigarrow\mathcal T_k(\mu)\)};
+  \draw[->] (mu) -- node[right] {\((m_r)\)} (d);
+  \draw[->] (d) -- (S);
+  \draw[->] (d) -- (T);
+\end{tikzpicture}
+\end{center}
+\vspace{2.5ex}
+
+\noindent whose right-hand links Corollary~\ref{cor:topological-embedding} makes a homeomorphism, on the slice \(d_1=1\), among \(\mu\), \(f_\mu\) and \(\tau_\mu\).  Section~\ref{sec:scalar} carries the reconstruction.  Section~\ref{sec:scalar-characterization} gives the characterizations, the topology of the correspondence, and what recognition from finitely many moments can and cannot deliver.  Corollary~\ref{cor:W1-stability} makes the homeomorphism quantitative, bounding the uniform distance between reconstructed germs on a fixed disk about the origin by an absolute multiple of the Kantorovich--Rubinstein distance of the measures.
+
+Section~\ref{sec:scalar-exterior} turns the reconstruction into a construction.  The reconstructed coefficients assemble into a moment--Toeplitz block \(T_{n,k}^\mu\), and the projective pencil built from it has, by Theorem~\ref{thm:moment-Toeplitz}, exactly the finite exterior zero array of rank \(k\) and degree \(n\) as its generalized spectrum wherever that array is defined; finitely many moments suffice at each such \((n,k)\).  In the limit this defines a transform \(\mathcal T_k\) with \(\mathcal T_k(\mu_f)=\mu_{f,k}\), which for a nonrational symbol Theorem~\ref{thm:exterior-Xi} identifies in \(\Xi\)-coordinates as normalized multiplication of the modulus-selected \(k\)-sheet cluster of the maximal continuation of \(\Xi_{\mu_f}\).  The transform is not a measure-theoretic operation.  Proposition~\ref{prop:no-Markov} rules out any affine transform, hence any universal pushforward and any fixed Markov kernel, for odd \(k\ge3\), the obstruction being a balanced terminal rational stratum on which two overlapping scalar measures go to distinct point masses.  In \S\ref{subsec:functor-Hessenberg} the same geometry takes a matrix form, the finite rank-one arrays being the characteristic polynomials of the leading sections of a formal semi-infinite Toeplitz--Hessenberg matrix \(\mathscr H_f\) built from the Laurent coefficients of \(1/\what h\), with Edrei duality acting on it by \(\mathscr H_{f^\vee}=\mathrm{Id}-E\mathscr H_fE\) (\S\ref{subsec:riesz-nonlinear}), and Proposition~\ref{prop:Jacobi-no-go} rules out a three-term recurrence for those arrays.
+
+Section~\ref{sec:frontier} records what is known about the boundary of the meromorphic class and about finite recognition: no fixed finite collection of moment-Schur inequalities cuts out the image (Proposition~\ref{prop:app-no-finite}), and whether the rectangular determinants alone suffice is Conjecture~\ref{conj:rectangular-completeness-main}.  Appendix~\ref{app:spectral-tests} carries the moment-side recognition proofs.
+
+The material used here from the exterior theory --- the survival of exterior rank, the Riesz-measure theorem, the oscillatory transfer block, the rational endpoint atoms, and the M\"obius equality stratum --- is proved in the companion classification preprint~\cite{Shields2026EdreiSpectralClassification} and is quoted in \S\ref{subsec:setup-quoted}.  The rank-one reversed-polynomial identity and the exact power sums are due to the preprint~\cite{Shields2026ExteriorSincHierarchies}; both are reproved in full in \S\ref{subsec:scalar-reversed}.  The boundary profiles of the degenerate strata are treated in the preprint~\cite{Shields2026ToeplitzNewtonBoundary}, and the growing-rank limits in the preprint~\cite{Shields2026GrowingRankEdrei}.  The objects on both sides of the correspondence are classical: total positivity and P\'olya-frequency sequences~\cite{Karlin1968TotalPositivity,Pinkus2010TotallyPositive}, the Jacobi--Trudi parametrization of Toeplitz minors by Schur functions~\cite{Bump2002ToeplitzMinors,Macdonald1995SymmetricFunctions,Stanley1999Vol2}, the Hausdorff moment problem, meromorphic Pick functions~\cite[Ch.~II]{Donoghue1974MonotoneMatrix}, and the Markov--Krein correspondence~\cite{Faraut2016MarkovKrein,Kerov1993TransitionProbabilities}, whose exponential transform is the \(\Xi_\mu\) of \eqref{eq:Xi-mu}.  At rank one the real-rootedness itself belongs to Br\"and\'en and Leite~\cite{Branden2026TotallyNonnegative}, whose Theorem~4.5 settles a problem of Forg\'acs and Tran on zeros of polynomials with rational generating functions~\cite[Problem~13]{Forgacs2016RationalGenerating},~\cite{Forgacs2017RationalDenominator}; what is added here is the inverse direction.
+
+\section{Symbols, pencils, and inherited results}\label{sec:setup}
+
+This section fixes the normalized symbol, the staircase arrays whose zeros subsequent sections reconstruct, and the exterior objects that \S\ref{sec:scalar-exterior} uses.  It closes by quoting, without proof, the results of the companion classification preprint that the reconstruction consumes.  Appendix~\ref{app:notation} indexes every symbol with its defining site.
+
+\subsection{Normalized symbols and staircase arrays}\label{subsec:setup-symbols}
+
+Write
+\begin{equation}\label{eq:SE-symbol}
+ D(z)=e^{\gamma z}\frac{\prod_i(1+\alpha_iz)}{\prod_j(1-\beta_jz)}
+ =\sum_{n\ge0}d_nz^n,
+\end{equation}
+where \(d_0=1\) and \(d_n=0\) for \(n<0\), and set
+\begin{equation}\label{eq:fAC}
+ f(t)=D(-t)=\frac{A(t)}{C(t)},
+ \qquad
+ A(t)=e^{-\gamma t}\prod_i(1-\alpha_it),
+ \qquad
+ C(t)=\prod_j(1+\beta_jt).
+\end{equation}
+Called \emph{normalized}, a symbol or germ satisfies \(d_0=1\), which is in force throughout; the further slice \(d_1=1\) of Theorem~\ref{thm:spectral-image} and Corollary~\ref{cor:topological-embedding} is imposed only where it is displayed.
+
+The \emph{Edrei reflection} of \(D\) is
+\begin{equation}\label{eq:reflection}
+ D^\vee(z)=\frac1{D(-z)},
+ \qquad
+ f^\vee(t)=\frac1{f(-t)},
+\end{equation}
+which interchanges \(\{\alpha_i\}\) with \(\{\beta_j\}\), fixes \(\gamma\), and leaves \(d_1\) unchanged.
+
+Then \eqref{eq:intro-pencil} reads
+\begin{equation}\label{eq:Hp}
+ F_p(t)=\frac{C(t)}{H_p(t)},
+ \qquad
+ H_p(t)=(1-p)C(t)+pA(t),
+\end{equation}
+the poles of \(f\) being removable zeros of \(F_p\).  Let
+\[
+ a=\#\{i:\alpha_i>0\},
+ \qquad
+ b=\#\{j:\beta_j>0\},
+\]
+counted with multiplicity, with values in \(\N_0\cup\{\infty\}\).  The exponent \(\gamma\) is the \emph{Plancherel exponent} of the symbol: it is what remains when every \(\alpha_i\) and \(\beta_j\) vanishes, leaving \(D(z)=e^{\gamma z}\).  Put \(R=\max(a,b)\in\N_0\cup\{\infty\}\).  The symbol is \emph{rational} exactly when \(\gamma=0\) and \(R<\infty\); it is \emph{two-sided} if \(a\ge1\) and \(b\ge1\).  Throughout, \(D\not\equiv1\), so \(d_1>0\).
+
+Extend the coefficients by \(d_n=0\) for \(n<0\) and put
+\begin{equation}\label{eq:candD}
+ c_0(p)=1,
+ \qquad
+ c_m(p)=pd_m\quad(m\ge1),
+ \qquad
+ \cD_{n,k}(p)=\det[c_{k+j-i}(p)]_{i,j=0}^{n-1}
+ =\det[B_{n-i+j}(p)]_{i,j=1}^{k},
+\end{equation}
+the second equality being dual Jacobi--Trudi~\cite[Ch.~I, Eqs.~(3.4)--(3.5)]{Macdonald1995SymmetricFunctions}.  Set
+\begin{equation}\label{eq:Pnk}
+ P_{n,k}(p)=\frac{\cD_{n,k}(p)}{p^k}
+\end{equation}
+for every \(n\ge k\), the division being exact on every stratum.  Whenever \(P_{n,k}\) is nonzero of degree \(n-k\) with all its zeros real, write \(\rho_{n,1}^{(k)}\ge\cdots\ge\rho_{n,n-k}^{(k)}\) for those zeros, listed with multiplicity, abbreviated \(\rho_{n,j}=\rho_{n,j}^{(1)}\).
+
+The staircase determinant is the determinant of a matrix pencil.  Let \(S_n\) be the nilpotent lower shift and put
+\begin{equation}\label{eq:pencil-matrix}
+ T_{n,k}=[d_{k+j-i}]_{i,j=0}^{n-1},
+ \qquad
+ \Delta_{n,k}=\det T_{n,k},
+ \qquad
+ [c_{k+j-i}(p)]_{i,j=0}^{n-1}=pT_{n,k}+(1-p)S_n^k.
+\end{equation}
+In \(T_{n,k}\) and \(\Delta_{n,k}\) the first index is the size of the block and the second its Toeplitz shift, so \(T_{k,n}\) is the complementary \(k\times k\) block at shift \(n\).  Write \(E=\diag(1,-1,1,-1,\ldots)\) for the signature matrix and \(E_n\) for its leading \(n\times n\) section.  Rank \(k\) \emph{survives at degree \(n\)} when \(\Delta_{n,k}>0\) and \(\Delta_{k,n}>0\), and is a \emph{surviving rank} when this holds at every degree \(n>k\); survival holds for all \(n,k\ge1\) when \(D\) is nonrational, and for odd \(k\) with \(k<R\) survival makes \(P_{n,k}\) of degree \(n-k\) with all zeros simple and in \((0,1)\)~\cite{Shields2026EdreiSpectralClassification}.  The restriction \(k<R\) is vacuous when \(R=\infty\) and is needed at the balanced terminal stratum, where for odd \(R\) \eqref{eq:balanced-collapse} makes every zero of \(P_{n,k}\) equal to \(p_*\).  A nonrational symbol may still have \(R<\infty\): the Plancherel symbol \(D(z)=e^{\gamma z}\) has \(a=b=0\), so no \(k\ge1\) satisfies it there.
+
+At rank one, \(\cD_{n,1}=B_n\), and the normalization
+\begin{equation}\label{eq:Qn}
+ Q_n(p)=\frac{B_n(p)}{pd_1^n},
+ \qquad
+ d_1=D'(0)=\gamma+\sum_i\alpha_i+\sum_j\beta_j,
+\end{equation}
+is monic of degree \(n-1\).
+
+\subsection{Inverse branches and the exterior potential}\label{subsec:setup-inverse}
+
+Put \(h=1-f\).  For \(z\ne0\), let \(t_1(z),t_2(z),\ldots\) be the finite solutions of
+\[
+ 1-f(t)=\frac1z,
+\]
+ordered by increasing modulus and counted with multiplicity, so that a confluence of two of them is a repeated entry of the list rather than a shortened list.  Near the origin let \(\chi_1=\chi\) be the principal inverse of \(h\), and order the remaining analytic continuation values by modulus.  For an odd rank \(k\) for which at least \(k\) finite branches exist put
+\[
+ \Xfrak_k(w)=\prod_{\nu=1}^{k}\chi_\nu(w),
+ \qquad
+ \Xfrak_k(1/z)=\prod_{\nu=1}^{k}t_\nu(z).
+\]
+The modulus-selected product is single-valued through every collision internal to the selected cluster; when a \((k+1)\)-st branch exists, the selection itself changes only on the rank-\(k\) switching locus
+\begin{equation}\label{eq:Sigma-k}
+ \Sigma_k=\{z:|t_k(z)|=|t_{k+1}(z)|\}.
+\end{equation}
+The product \(\Xfrak_k\) vanishes simply at the origin, with leading coefficient
+\begin{equation}\label{eq:ak}
+ a_k=\lim_{w\to0}\frac{\Xfrak_k(w)}{w}\ne0,
+\end{equation}
+and the rank-\(k\) exterior potential is
+\begin{equation}\label{eq:Uk}
+ \cU_{f,k}(z)
+ =-\log\left|\frac{\Xfrak_k(1/z)}{a_k}\right|,
+\end{equation}
+normalized so that \(\cU_{f,k}(z)=\log|z|+o(1)\) as \(z\to\infty\).  At rank one, \(\Xfrak_1=\chi\) and \(a_1=1/d_1\).
+
+\subsection{Results quoted from the classification paper}\label{subsec:setup-quoted}
+
+The statements collected here are proved in the preprint~\cite{Shields2026EdreiSpectralClassification}, except where another source is cited, and are used below without further comment.  The first concerns a degenerate stratum; the rest supply the exterior objects that the scalar measure generates.
+
+The equality case of the first mixed staircase determinant occurs on one two-sided family only.
+
+\begin{theorem}[M\"obius rigidity]\label{thm:mobius-rigidity}
+For a two-sided Schoenberg--Edrei symbol the following are equivalent:
+\begin{enumerate}
+\item \(d_2^2-d_1d_3=0\);
+\item \(\det(T_{n,2}+qS_n^2)=0\) for some \(n\ge2\) and some \(q>0\);
+\item the mixed second staircase vanishes identically for every \(n\);
+\item \(D(z)=(1+\alpha z)/(1-\beta z)\) with \(\alpha,\beta>0\).
+\end{enumerate}
+Outside this stratum every mixed second-staircase determinant is strictly positive.
+\end{theorem}
+
+The finite exterior arrays have a limiting measure with a potential-theoretic description.
+
+\begin{theorem}[Exterior Riesz-measure theorem]\label{thm:riesz}
+Let \(D\) be nonrational and let \(k\) be an odd surviving rank.  If, for \(n>k\),
+\[
+ \mu_{n,k}=\frac1{n-k}\sum_{j=1}^{n-k}\delta_{\rho_{n,j}^{(k)}},
+\]
+then
+\begin{equation}\label{eq:weak-exterior}
+ \mu_{n,k}\Longrightarrow\mu_{f,k}
+ :=\frac1{2\pi}\Delta\cU_{f,k}.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:potential-identity}
+ \cU_{f,k}(z)=\int\log|z-p|\,d\mu_{f,k}(p),
+\end{equation}
+and
+\begin{equation}\label{eq:support-switching}
+ \supp\mu_{f,k}\subset\Sigma_k\cup\{0,1\}\subset[0,1],
+\end{equation}
+with equality to the closure of the active part of \(\Sigma_k\) when \(\min(a,b)\ge k\), the active part being the set of \(z\in\Sigma_k\) across which the two competing \(k\)-subsets exchange dominance.  The endpoint \(0\) carries no mass when \(b\ge k\), and the endpoint \(1\) carries no mass when \(a\ge k\).  On the generic bi-infinite simple-factor stratum the active part is \(\Sigma_k\) less its two endpoints, so its closure is \(\Sigma_k\)~\cite{Shields2026EdreiSpectralClassification}.
+\end{theorem}
+
+The finite arrays are the spectra of a transfer block.  A \emph{strict rank-\(k\) stratum} is one on which \(k\) is a surviving rank, so the minor positivity is required at every degree; the companion attaches the same name to a single pair \((n,k)\), which is the weaker condition.  For such a stratum set
+\[
+ K_{n,k}=E_nT_{n,k}^{-1}E_n,
+ \qquad
+ m=n-k,
+\]
+and define the upper-right block
+\begin{equation}\label{eq:K-nk}
+ \what K_{n,k}=K_{n,k}[\{0,\ldots,m-1\},\{k,\ldots,n-1\}].
+\end{equation}
+
+\begin{theorem}\label{thm:transfer}
+On a strict rank-\(k\) stratum \(\what K_{n,k}\) is nonsingular, it is oscillatory whenever \(\gamma>0\) or \(k<R\), and
+\begin{equation}\label{eq:operator-det}
+ \frac{\cD_{n,k}(p)}{p^k}
+ =\Delta_{n,k}
+ \det\bigl(p\,\mathrm{Id}_m+(-1)^k(1-p)\what K_{n,k}\bigr).
+\end{equation}
+If \(k\) is odd and \(\lambda_j(\what K_{n,k})>0\), then
+\begin{equation}\label{eq:logistic-spectrum}
+ \rho_{n,j}^{(k)}=\frac{\lambda_j}{1+\lambda_j}.
+\end{equation}
+If \(k\) is even, every finite nontrivial zero is \(\lambda_j/(\lambda_j-1)\) and lies outside \([0,1]\).
+\end{theorem}
+
+For a rational symbol with \(a=b=R\) put
+
+\begin{equation}\label{eq:terminal-resultant}
+ K_{A,C}
+ :=\prod_{j=1}^{b}\beta_j^R A(-\beta_j^{-1})>0,
+ \qquad
+ A_*:=\prod_{i=1}^{a}\alpha_i,
+ \qquad
+ B_*:=\prod_{j=1}^{b}\beta_j.
+\end{equation}
+
+When \(R\) is odd, the terminal staircase collapses onto a single point:
+
+\begin{equation}\label{eq:balanced-collapse}
+ \cD_{n,R}(p)=K_{A,C}(A_*+B_*)^{n-R}p^R(p-p_*)^{n-R},
+ \qquad
+ p_*=\frac{B_*}{A_*+B_*}\in(0,1).
+\end{equation}
+
+The parity is needed: for even \(R\) the terminal staircase has no nonstructural zero in \([0,1]\), as Corollary~\ref{cor:atomic-compactification} records, its finite nontrivial zeros being the \(\lambda_j/(\lambda_j-1)\) of Theorem~\ref{thm:transfer}, so the factor \((p-p_*)^{n-R}\) of \eqref{eq:balanced-collapse} is not present.
+
+Below the terminal rank the rational limits are atomic at the endpoints and absolutely continuous in between.
+
+\begin{corollary}\label{cor:atomic-compactification}
+For a rational symbol and fixed odd \(k<R\), the limiting zero measure has the form
+\begin{equation}\label{eq:atomic-measure}
+ \mu_{f,k}=\theta_0\delta_0+\omega_k\mu_{f,k}^{\mathrm{cont}}+\theta_1\delta_1,
+\end{equation}
+where
+\[
+ \theta_0=
+ \begin{cases}
+ (k-b)/(a-b),&a>b,\ k>b,\\
+ 0,&\text{otherwise},
+ \end{cases}
+ \quad
+ \theta_1=
+ \begin{cases}
+ (k-a)/(b-a),&b>a,\ k>a,\\
+ 0,&\text{otherwise},
+ \end{cases}
+\]
+and \(\omega_k=1-\theta_0-\theta_1\), the residual \(\mu_{f,k}^{\mathrm{cont}}\) being a probability measure on \((0,1)\).  For a rational symbol \eqref{eq:atomic-measure} is the decomposition of Delvaux and Duits~\cite[Def.~2.3 and Thm.~2.11]{Delvaux2010RationalToeplitz} into an absolutely continuous measure and at most two point masses, whose weights are \(\theta_0\) and \(\theta_1\); so \(\mu_{f,k}^{\mathrm{cont}}\) is absolutely continuous.  At the terminal rank the measure is \(\delta_0\) if \(a>b\), \(\delta_1\) if \(b>a\), and \(\delta_{p_*}\) if \(a=b=R\) with \(R\) odd; if \(a=b=R\) with \(R\) even the terminal staircase has no nonstructural zero in \([0,1]\), so no limiting measure on \([0,1]\) arises at the terminal rank.
+\end{corollary}
+
+\section{The scalar spectral image: moments and reconstruction}\label{sec:scalar}
+
+\subsection{Reversed-polynomial identity}\label{subsec:scalar-reversed}
+
+Set
+\begin{equation}\label{eq:hchi}
+ h(t)=1-f(t)=d_1t+O(t^2),
+ \qquad
+ h(\chi(w))=w,
+ \qquad
+ \chi(w)=\frac{w}{d_1}+O(w^2).
+\end{equation}
+Let \(\rho_{n,1}\ge\cdots\ge\rho_{n,n-1}\) be the zeros of \(Q_n\), listed with multiplicity; they need not be distinct, and on the M\"obius and terminal strata they are not, \(Q_n\) being a single \((n-1)\)-fold factor there.  Define the reversed polynomial
+\begin{equation}\label{eq:Rn}
+ R_n(w)=w^{n-1}Q_n(1/w)=\prod_{j=1}^{n-1}(1-\rho_{n,j}w).
+\end{equation}
+Lemma~\ref{lem:reversed} and Theorem~\ref{thm:power-sums} are the rank-one reversed-polynomial identity and the exact power sums of the preprint~\cite{Shields2026ExteriorSincHierarchies}; they depend only on the normalization \eqref{eq:hchi}.
+
+\begin{lemma}\label{lem:reversed}
+As formal series through degree \(n\),
+\begin{equation}\label{eq:reversed-formula}
+ R_n(w)=\frac{w^{n+1}\chi'(w)}{d_1^n\chi(w)^{n+1}}+O(w^{n+1}).
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:log-reversed}
+ \log R_n(w)
+ =-n\log\frac{d_1\chi(w)}{w}
+   +\log\frac{w\chi'(w)}{\chi(w)}+O(w^{n+1}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since \(1-p+pf(t)=1-ph(t)\) and \(h(t)^\ell=O(t^\ell)\),
+\[
+ B_n(p)=\sum_{\ell=1}^{n}p^\ell[t^n]h(t)^\ell
+ \qquad(n\ge1).
+\]
+By \eqref{eq:Rn} and \(Q_n=B_n/(pd_1^n)\),
+\[
+ R_n(w)=\frac{w^nB_n(1/w)}{d_1^n},
+ \qquad\text{hence}\qquad
+ [w^j]R_n(w)=d_1^{-n}[t^n]h(t)^{n-j}
+ \qquad(0\le j\le n),
+\]
+both sides vanishing at \(j=n\), since \([t^n]h(t)^0=0\) for \(n\ge1\).  The substitution \(w=h(t)\), \(t=\chi(w)\) of \eqref{eq:hchi} in the residue form of Lagrange inversion~\cite[Thm.~A.2, Eq.~(15)]{Flajolet2009AnalyticCombinatorics} gives
+\[
+ [t^n]h(t)^{n-j}
+ =\Res_{t=0}\frac{h(t)^{n-j}}{t^{n+1}}\,dt
+ =\Res_{w=0}\frac{w^{n-j}\chi'(w)}{\chi(w)^{n+1}}\,dw
+ =[w^j]\frac{w^{n+1}\chi'(w)}{\chi(w)^{n+1}},
+\]
+which is \eqref{eq:reversed-formula}.  Both sides have constant term one, so formal logarithms preserve the congruence, and
+\[
+ \frac{w^{n+1}\chi'(w)}{d_1^n\chi(w)^{n+1}}
+ =\left(\frac{w}{d_1\chi(w)}\right)^{n}\frac{w\chi'(w)}{\chi(w)}
+\]
+gives \eqref{eq:log-reversed}.
+\end{proof}
+
+\subsection{Exact power sums}\label{subsec:scalar-powers}
+
+\begin{theorem}\label{thm:power-sums}
+For \(1\le\ell\le n\),
+\begin{equation}\label{eq:exact-powers}
+ \sum_{j=1}^{n-1}\rho_{n,j}^{\ell}=n m_\ell+\gamma_\ell,
+\end{equation}
+where
+\begin{align}
+ m_\ell
+ &=\ell[w^\ell]\log\frac{d_1\chi(w)}{w}
+  =[t^\ell]\left(\frac{t}{1-f(t)}\right)^\ell,
+ \label{eq:moments}\\
+ \gamma_\ell
+ &=-\ell[w^\ell]\log\frac{w\chi'(w)}{\chi(w)}.
+ \label{eq:corrections}
+\end{align}
+The empirical measures
+\[
+ \mu_n=\frac1{n-1}\sum_{j=1}^{n-1}\delta_{\rho_{n,j}}
+ \qquad(n\ge2)
+\]
+converge weakly to a probability measure \(\mu_f\) on \([0,1]\) with moments \(m_\ell\).  Its moment transform is
+\begin{equation}\label{eq:M-transform}
+ M_f(w):=\int\frac{d\mu_f(p)}{1-wp}
+ =w\frac{\chi'(w)}{\chi(w)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Comparing coefficients in \eqref{eq:log-reversed} with
+\[
+ \log R_n(w)=-\sum_{\ell\ge1}\frac{w^\ell}{\ell}
+ \sum_j\rho_{n,j}^{\ell}
+\]
+gives \eqref{eq:exact-powers}.  The second formula in \eqref{eq:moments} is the Lagrange--B\"urmann identity~\cite[Thm.~A.2, Eq.~(14), and Note~A.11]{Flajolet2009AnalyticCombinatorics}.  All roots lie in \([0,1]\) by~\cite[Thm.~4.4]{Branden2026TotallyNonnegative}, so convergence of every moment and Hausdorff determinacy give weak convergence.  Summing the moment series yields \eqref{eq:M-transform}.
+\end{proof}
+
+\subsection{Explicit inverse reconstruction}\label{subsec:scalar-reconstruction}
+
+\begin{theorem}\label{thm:reconstruction}
+For a probability measure \(\mu\) on \([0,1]\), define
+\begin{equation}\label{eq:Xi-mu}
+ \Xi_\mu(w)=w\exp\left\{-\int_{[0,1]}\log(1-wp)\,d\mu(p)\right\},
+ \qquad |w|<1.
+\end{equation}
+For the limiting measure of a Schoenberg--Edrei symbol,
+\begin{equation}\label{eq:Xi-chi}
+ \Xi_{\mu_f}(w)=d_1\chi_f(w).
+\end{equation}
+Consequently
+\begin{equation}\label{eq:reconstruct-symbol}
+ f_{\mu_f}(u)
+ :=1-\Xi_{\mu_f}^{\langle-1\rangle}(u)
+ =f(u/d_1).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:rigidity-equivalence}
+ \mu_f=\mu_g
+ \quad\Longleftrightarrow\quad
+ g(ct)=f(t),
+ \qquad c=d_1(f)/d_1(g).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Differentiating \eqref{eq:Xi-mu} gives
+\[
+ w\frac{\Xi_\mu'(w)}{\Xi_\mu(w)}
+ =1+w\int\frac{p}{1-wp}\,d\mu(p)
+ =\int\frac{d\mu(p)}{1-wp}.
+\]
+For \(\mu=\mu_f\) this equals \(w\chi_f'/\chi_f\).  Both \(\Xi_{\mu_f}\) and \(d_1\chi_f\) have derivative one at the origin, proving \eqref{eq:Xi-chi}; compositional inversion gives \eqref{eq:reconstruct-symbol}.  Equality of measures therefore gives equality of normalized symbols.  The converse follows because dilation of \(t\) multiplies every coefficient by the corresponding degree and leaves the normalized parameter polynomials unchanged.
+\end{proof}
+
+Call the set of measures \(\mu_f\) arising from Schoenberg--Edrei symbols the \emph{Schoenberg--Edrei spectral image}.  By \eqref{eq:rigidity-equivalence} it is unchanged if \(f\) is restricted to the normalization slice \(d_1=1\), on which \(f\mapsto\mu_f\) is injective.
+
+Read forwards, the theorem is a procedure.
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\linewidth}
+\smallskip
+\noindent\textbf{Reconstruction from the measure.}
+\[
+ \mu
+ \;\xrightarrow{\;\eqref{eq:Xi-mu}\;}\;
+ \Xi_\mu
+ \;\xrightarrow{\;\eqref{eq:reconstruct-symbol}\;}\;
+ f_\mu=1-\Xi_\mu^{\langle-1\rangle}
+ \;\xrightarrow{\;\eqref{eq:K-R-mu}\;}\;
+ K_\mu=-\frac{f_\mu'}{f_\mu}
+ \;\xrightarrow{\;\eqref{eq:tau-Edrei}\;}\;
+ (\gamma,\{\alpha_i\},\{\beta_j\})
+\]
+
+\noindent Each arrow is explicit: an integral, a compositional inversion, a logarithmic derivative, and a residue count.  The last two steps are carried out in \S\ref{subsec:scalar-logderivative} and \S\ref{subsec:scalar-pick}, where the atoms of \(\tau_\mu\) are shown to be quantized exactly on the spectral image.
+\smallskip
+\end{minipage}}
+\end{center}
+
+The transform \eqref{eq:Xi-mu} is classical.  Writing \(z=1/w\) turns it into
+\begin{equation}\label{eq:Xi-exponential}
+ \Xi_\mu(1/z)=\exp\left\{-\int_{[0,1]}\log(z-p)\,d\mu(p)\right\},
+\end{equation}
+so \(\Xi_\mu(w)/w\) is the moment transform of the Markov--Krein transform of \(\mu\)~\cite[Sect.~3]{Faraut2016MarkovKrein}, and in this form it is the exponential transform relating the Hausdorff and Markov moment problems, which Kerov recalls from Krein and Nudelman~\cite[Sect.~1, Eq.~(1.2)]{Kerov1993TransitionProbabilities}.  On the whole space of probability measures of a compact interval that correspondence is a homeomorphism onto its image for weak convergence~\cite[Sect.~2.5]{Kerov1993TransitionProbabilities}, so the step from \(\mu\) to \(\Xi_\mu\) that Corollary~\ref{cor:topological-embedding} runs through is classical.  The identification \eqref{eq:Xi-chi} of its value on the rank-one measure is proved for entire symbols with simple zeros in the preprint~\cite{Shields2026ExteriorSincHierarchies}; Theorem~\ref{thm:reconstruction} carries it to the whole Schoenberg--Edrei class, poles, repeated zeros and the Plancherel exponent included, on a proof that uses only the normalization \eqref{eq:hchi}.  New here are the \(\mu\)-independent radius that makes the inversion back to \(f_\mu\) uniform, and the characterization of the Schoenberg--Edrei subimage in \S\ref{subsec:scalar-pick} and \S\ref{subsec:scalar-Hausdorff}.
+
+The reconstruction pins down the equality case of the first mixed staircase minor.
+
+\begin{corollary}\label{cor:variance-defect}
+The limiting variance is
+\begin{equation}\label{eq:variance-defect}
+ \operatorname{Var}(\mu_f)
+ =2\frac{d_2^2-d_1d_3}{d_1^4}.
+\end{equation}
+It vanishes exactly when \(\mu_f\) is a point mass \(\delta_c\), that is when the normalized symbol \(\what D(z)=D(z/d_1)\) is
+\begin{equation}\label{eq:variance-equality}
+ \what D(z)=\frac{1+(1-c)z}{1-cz},
+ \qquad c\in[0,1],
+\end{equation}
+the two-sided M\"obius family of Theorem~\ref{thm:mobius-rigidity} together with its one-sided endpoints \(c=0\) and \(c=1\).
+\end{corollary}
+
+\begin{proof}
+Insert \(m_1\) and \(m_2\) from \eqref{eq:moments} and simplify.  A compactly supported measure has vanishing variance exactly when it is a point mass \(\delta_c\), and \(\Xi_{\delta_c}(w)=w/(1-cw)\), so \eqref{eq:reconstruct-symbol} gives \eqref{eq:variance-equality}; conversely each symbol \eqref{eq:variance-equality} has \(\mu_f=\delta_c\).  For \(0<c<1\) this is the stratum of Theorem~\ref{thm:mobius-rigidity}, with \(\alpha=1-c\) and \(\beta=c\); the endpoints \(c=0\) and \(c=1\) give the one-sided symbols \(1+z\) and \(1/(1-z)\), which that theorem does not cover.
+\end{proof}
+
+\subsection{Projective rigidity}\label{subsec:scalar-rigidity}
+
+\begin{corollary}\label{cor:all-arrays-recovered}
+The measure \(\mu_f\) determines the normalized Edrei parameters
+\[
+ \gamma/d_1,
+ \qquad
+ \{\alpha_i/d_1\},
+ \qquad
+ \{\beta_j/d_1\},
+\]
+and hence every \(Q_n\), the zero multiset of every \(P_{n,k}\) that is not identically zero, and every limiting exterior measure \(\mu_{f,k}\) produced by Theorem~\ref{thm:riesz}.  It also determines at which \((n,k)\) the pencil vanishes identically, as \(\what D(z)=1+z\) does at every \(k\ge2\).  For \(P_{n,k}\not\equiv0\), only its zero multiset is determined, not the polynomial: the dilation of \eqref{eq:rigidity-equivalence} multiplies \(\cD_{n,k}\) by \(c^{kn}\).
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:reconstruction} the measure determines the normalized symbol \(\what D(z)=D(z/d_1)\) through \eqref{eq:reconstruct-symbol}, and its Schoenberg--Edrei factorization \eqref{eq:SE-symbol} is unique: the zeros are the \(-d_1/\alpha_i\), the poles the \(d_1/\beta_j\), and \(\gamma/d_1\) the residual exponential rate.  The three normalized families give every \(Q_n\) through \eqref{eq:Qn} and, at every \((n,k)\) where \(P_{n,k}\not\equiv0\), its zero multiset through \eqref{eq:candD} and \eqref{eq:Pnk}, and Theorem~\ref{thm:riesz} then supplies the limiting measures.
+\end{proof}
+
+The normalized parameters carry the probabilistic decomposition of the associated P\'olya-frequency law.
+
+\begin{corollary}\label{cor:count-law}
+Let \(\mu_f\ne\delta_1\), with \(\what D(z)=D(z/d_1)\), so that \(\what D(-u)=f_{\mu_f}(u)\) by \eqref{eq:reconstruct-symbol}, and let
+\[
+ \what\gamma=\gamma/d_1,
+ \qquad
+ \what\alpha_i=\alpha_i/d_1,
+ \qquad
+ \what\beta_j=\beta_j/d_1
+\]
+be the normalized parameters of Corollary~\ref{cor:all-arrays-recovered}.  Then \(\what\beta_j<1\) for every \(j\), the Taylor series of \(\what D\) converges at \(z=1\) with \(\what D(1)<\infty\), and \(\what D(z)/\what D(1)\) is the probability generating function of
+\begin{equation}\label{eq:count-law}
+ N=N_\gamma+\sum_iN_i+\sum_jN_j',
+\end{equation}
+the summands independent with
+\[
+ N_\gamma\sim\mathrm{Poisson}(\what\gamma),
+ \qquad
+ N_i\sim\mathrm{Bernoulli}\!\left(\frac{\what\alpha_i}{1+\what\alpha_i}\right),
+ \qquad
+ N_j'\sim\mathrm{Geom}(1-\what\beta_j)\ \text{on }\N_0.
+\]
+The law of \(N\) is therefore determined by \(\mu_f\), as is its list of components up to order.
+\end{corollary}
+
+\begin{proof}
+Normalization gives \(d_1(\what D)=1\), so \(\what\gamma+\sum_i\what\alpha_i+\sum_j\what\beta_j=1\) by \eqref{eq:Qn} and every \(\what\beta_j\le1\).  Equality in one of them forces the remaining summands to vanish, hence \(\what D(z)=1/(1-z)\) and \(\mu_f=\delta_1\), which is excluded; so \(\what\beta_j<1\) for every \(j\).  If denominator parameters are present, summability makes \(\what\beta_j\to0\), so the supremum is attained and \(\sup_j\what\beta_j<1\); the radius of convergence \(1/\sup_j\what\beta_j\) therefore exceeds one.  If there are none, \(\what D\) is entire and the radius is infinite.  Convergence of \(\sum_i\what\alpha_i\) and \(\sum_j\what\beta_j\) makes \(\prod_i(1+\what\alpha_i)\) and \(\prod_j(1-\what\beta_j)^{-1}\) finite, so \(\what D(1)\in(0,\infty)\) and
+\[
+ \frac{\what D(z)}{\what D(1)}
+ =e^{\what\gamma(z-1)}
+ \prod_i\frac{1+\what\alpha_iz}{1+\what\alpha_i}
+ \prod_j\frac{1-\what\beta_j}{1-\what\beta_jz}.
+\]
+The summands have finite total expectation: the Poisson term contributes \(\what\gamma\), the Bernoulli terms contribute \(\sum_i\what\alpha_i/(1+\what\alpha_i)\le\sum_i\what\alpha_i\), and the geometric terms contribute \(\sum_j\what\beta_j/(1-\what\beta_j)\), which is zero when no denominator parameter is present and at most \((1-\sup_j\what\beta_j)^{-1}\sum_j\what\beta_j\) otherwise, all finite.  A nonnegative sum of finite expectation is finite almost surely, so \eqref{eq:count-law} defines an \(\N_0\)-valued random variable.  The three families of factors are the generating functions of the three families of summands, and a product of generating functions is the generating function of an independent sum.  Corollary~\ref{cor:all-arrays-recovered} supplies the parameters from \(\mu_f\).
+\end{proof}
+
+Only the normalized law is determined.  The dilation of \eqref{eq:rigidity-equivalence} rescales the three parameter families together, so it moves the Bernoulli and geometric parameters and the Poisson mean while fixing \(\mu_f\); and when at least one denominator parameter is present, a large enough dilation brings a pole into the closed unit disk and no count law exists at all.
+
+\subsection{Reflection duality and mixed moments}\label{subsec:scalar-weak}
+
+The moment calculus admits a two-sided refinement.  For \(r,s\ge0\), define
+\begin{equation}\label{eq:mab}
+ m_{r,s}=\int p^r(1-p)^s\,d\mu_f(p).
+\end{equation}
+
+\begin{lemma}\label{lem:reflection-duality}
+For every \(n\ge1\),
+\begin{equation}\label{eq:Bn-reflection}
+ B_n^\vee(1-p)=(-1)^{n+1}\frac{1-p}pB_n(p),
+\end{equation}
+the zeros of \(Q_n^\vee\) are the images of those of \(Q_n\) under \(p\mapsto1-p\) at every degree, and
+\begin{equation}\label{eq:mu-reflection}
+ \mu_{f^\vee}=(p\mapsto1-p)_\#\mu_f.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+From \(f^\vee(t)=1/f(-t)\) in \eqref{eq:reflection} one gets \(F_{1-p}^\vee(t)=f(-t)F_p(-t)\), while \(F_p=1/(1-ph)\) with \(h=1-f\) gives \(fF_p=1/p-\frac{1-p}pF_p\); comparing coefficients of \(t^n\) for \(n\ge1\) yields \eqref{eq:Bn-reflection}.  Since \(Q_n=B_n/(pd_1^n)\) and \eqref{eq:reflection} leaves \(d_1\) unchanged, \eqref{eq:Bn-reflection} reads \(Q_n^\vee(1-p)=(-1)^{n+1}Q_n(p)\), which is the zero correspondence, and the correspondence passes to the weak limit of Theorem~\ref{thm:power-sums}.
+\end{proof}
+
+\begin{proposition}\label{prop:mixed-moments}
+For \(1\le r+s\le n\),
+\[
+ \sum_{j=1}^{n-1}\rho_{n,j}^r(1-\rho_{n,j})^s
+ =n m_{r,s}+\gamma_{r,s},
+\]
+with
+\[
+ \gamma_{r,s}=\sum_{q=0}^{s}(-1)^q\binom sq\gamma_{r+q},
+ \qquad
+ m_0=1,
+ \qquad
+ \gamma_0=-1,
+\]
+extending \eqref{eq:moments} and \eqref{eq:corrections} to \(\ell=0\), where \(\sum_{j=1}^{n-1}1=n-1\) forces exactly that pair of values, and
+\begin{equation}\label{eq:mab-coeff}
+ m_{r,s}
+ =(-1)^s[t^{r+s}]f(t)^s
+ \left(\frac{t}{1-f(t)}\right)^{r+s}.
+\end{equation}
+The bivariate transform satisfies
+\begin{equation}\label{eq:bivariate-transform}
+ (u+v-uv)\sum_{r,s\ge0}m_{r,s}u^rv^s
+ =uM_f(u)+vM_{f^\vee}(v).
+\end{equation}
+In particular, writing \(m_{r,s}^{g}\) for the moments \eqref{eq:mab} formed from a symbol \(g\),
+\begin{equation}\label{eq:mixed-dual}
+ m_{r,s}^{f}=m_{s,r}^{f^\vee}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Expand \((1-\rho)^s\) binomially in \eqref{eq:exact-powers}.  The residue form
+\[
+ m_\ell=\Res_{t=0}\frac{dt}{t(1-f(t))^\ell}
+\]
+gives
+\[
+ m_{r,s}=(-1)^s\Res_{t=0}\frac{f(t)^s}{t(1-f(t))^{r+s}}\,dt,
+\]
+which is \eqref{eq:mab-coeff}.  Finally, \(u(1-v(1-p))+v(1-up)=u+v-uv\), so
+\[
+ \frac{u+v-uv}{(1-up)(1-v(1-p))}
+ =\frac{u}{1-up}
+  +\frac{v}{1-v(1-p)}.
+\]
+Integrating against \(\mu_f\) and expanding both geometric series gives \eqref{eq:bivariate-transform}, the complementary transform being identified by \eqref{eq:mu-reflection}.  Substituting \eqref{eq:mu-reflection} in \eqref{eq:mab} gives \eqref{eq:mixed-dual}.
+\end{proof}
+
+\section{Characterization of the image}\label{sec:scalar-characterization}
+
+Section~\ref{sec:scalar} runs from a symbol to its measure.  This section runs the other way: it starts from an arbitrary probability measure on \([0,1]\) and characterizes those that arise, analytically in \S\ref{subsec:scalar-pick} and by moment inequalities in \S\ref{subsec:scalar-Hausdorff}.
+
+\subsection{Measure-side logarithmic derivative}\label{subsec:scalar-logderivative}
+
+For an arbitrary probability measure \(\mu\) on \([0,1]\), let
+\[
+ \eta_\mu=\Xi_\mu^{\langle-1\rangle},
+ \qquad
+ f_\mu(u)=1-\eta_\mu(u),
+\]
+and define
+\begin{equation}\label{eq:K-R-mu}
+ K_\mu(u)=-\frac{f_\mu'(u)}{f_\mu(u)}
+ =\frac{\eta_\mu'(u)}{1-\eta_\mu(u)},
+ \qquad
+ R_\mu(u)=uK_\mu(u).
+\end{equation}
+Differentiation of \eqref{eq:Xi-mu} gives the measure-side identity
+\begin{equation}\label{eq:direct-Pick-test}
+ R_\mu(\Xi_\mu(w))=\frac{w}{(1-w)M_\mu(w)},
+ \qquad
+ M_\mu(w)=\int_{[0,1]}\frac{d\mu(p)}{1-wp}.
+\end{equation}
+It evaluates \(R_\mu\) along the curve \(w\mapsto\Xi_\mu(w)\) from the moments of \(\mu\) alone, so the Pick condition of \S\ref{subsec:scalar-pick} can be tested without carrying out the compositional inversion.
+
+\subsection{Quantized Pick characterization}\label{subsec:scalar-pick}
+
+A \emph{Pick function} is holomorphic on the upper half-plane with nonnegative imaginary part there; it \emph{extends to a meromorphic Pick function on \(\C\)} when it admits a meromorphic continuation to \(\C\), which is then real on \(\R\) away from its poles.
+
+\begin{theorem}\label{thm:spectral-image}
+For a probability measure \(\mu\) on \([0,1]\), the following are equivalent.
+\begin{enumerate}
+\item \(\mu=\mu_f\) for a normalized Schoenberg--Edrei symbol
+\[
+ f(u)=e^{-\gamma u}
+ \frac{\prod_i(1-\alpha_i u)}{\prod_j(1+\beta_j u)},
+ \qquad
+ \gamma+\sum_i\alpha_i+\sum_j\beta_j=1.
+\]
+\item The germ \(R_\mu\) extends to a meromorphic Pick function on \(\C\), and every nonzero pole \(\lambda\) satisfies
+\begin{equation}\label{eq:residue-quantization}
+ -\frac{\Res_{u=\lambda}R_\mu(u)}{|\lambda|}\in\N.
+\end{equation}
+\item There is a purely atomic probability measure \(\tau_\mu\) on \([-1,1]\) such that
+\begin{equation}\label{eq:parameter-measure}
+ K_\mu(u)=\int_{[-1,1]}\frac{d\tau_\mu(s)}{1-su},
+ \qquad
+ \frac{\tau_\mu(\{s\})}{|s|}\in\N\quad(s\ne0).
+\end{equation}
+\end{enumerate}
+In that case
+\begin{equation}\label{eq:tau-Edrei}
+ \tau_\mu
+ =\gamma\delta_0+
+   \sum_i\alpha_i\delta_{\alpha_i}+
+   \sum_j\beta_j\delta_{-\beta_j},
+\end{equation}
+and \(f_\mu=f\).
+\end{theorem}
+
+\begin{proof}
+For a normalized Schoenberg--Edrei symbol,
+\[
+ -\frac{f'(u)}{f(u)}
+ =\gamma+\sum_i\frac{\alpha_i}{1-\alpha_i u}
+          +\sum_j\frac{\beta_j}{1+\beta_j u},
+\]
+which is \eqref{eq:parameter-measure} with \eqref{eq:tau-Edrei}; coincident factors give masses equal to integral multiples of \(|s|\).  Conversely, integrating \(-f_\mu'/f_\mu=K_\mu\) in \eqref{eq:parameter-measure}, using \(f_\mu(0)=1\), gives the normalized Schoenberg--Edrei product, the product converging locally uniformly because \(\sum_{s\ne0}\tau_\mu(\{s\})\le1\).  Its inverse germ is \(\Xi_\mu\), so its spectral moment transform is \(M_\mu\); Hausdorff determinacy gives \(\mu_{f_\mu}=\mu\).
+
+For the converse direction, the canonical representation of a Pick function~\cite[Ch.~II, Thm.~I, p.~20]{Donoghue1974MonotoneMatrix} gives
+\[
+ R_\mu(u)=\gamma u+\varkappa+
+ \int\left(\frac1{\lambda-u}-\frac{\lambda}{\lambda^2+1}\right)d\sigma(\lambda),
+ \qquad
+ \int\frac{d\sigma(\lambda)}{\lambda^2+1}<\infty,
+\]
+with \(\gamma\ge0\) and \(\varkappa\) real.  A meromorphic continuation across \(\R\) is a continuation by reflection, so \(\sigma\) puts no mass on any interval free of poles~\cite[Ch.~II, Lem.~2, p.~26]{Donoghue1974MonotoneMatrix}: it is atomic, carried by the poles, with masses \(c_\lambda=-\Res_{u=\lambda}R_\mu>0\).  Since \(R_\mu\) is holomorphic near the origin its poles satisfy \(|\lambda|\ge\delta\) for some \(\delta>0\), so the integrability condition gives
+\[
+ \sum_\lambda\frac{c_\lambda}{\lambda^2}
+ =\sum_\lambda\frac{c_\lambda}{\lambda^2+1}\cdot\frac{\lambda^2+1}{\lambda^2}
+ \le(1+\delta^{-2})\int\frac{d\sigma(\lambda)}{\lambda^2+1}<\infty,
+\]
+and the kernel may be regularized to \(1/(\lambda-u)-1/\lambda\), the change of regularization being absorbed into the real constant and the resulting series converging locally uniformly off the poles.  Only in the regularized form does \(R_\mu(0)=0\) remove the constant, giving
+\[
+ R_\mu(u)=\gamma u+
+ \sum_\lambda c_\lambda
+ \left(\frac1{\lambda-u}-\frac1\lambda\right).
+\]
+Dividing by \(u\) and setting \(s=1/\lambda\) gives \eqref{eq:parameter-measure} with mass \(c_\lambda/\lambda^2\), so
+\[
+ \gamma+\sum_\lambda\frac{c_\lambda}{\lambda^2}=R_\mu'(0)=K_\mu(0)=1
+\]
+and \(\tau_\mu\) is a probability measure.  The condition \eqref{eq:residue-quantization} is exactly the mass quantization in \eqref{eq:parameter-measure}: a nonzero atom carries mass \(n_s|s|\) with \(n_s\in\N\), and total mass one forces \(|s|\le1\).
+
+For the remaining implication, assume (3) and write \eqref{eq:parameter-measure} as
+\[
+ R_\mu(u)=\sum_s\tau_\mu(\{s\})\frac{u}{1-su}.
+\]
+The atom at the origin contributes \(\gamma u\), and for \(s\ne0\)
+\[
+ \frac{u}{1-su}=\frac{1}{s^2}\cdot\frac1{s^{-1}-u}-\frac1s,
+\]
+whose imaginary part on the upper half-plane is \(s^{-2}|s^{-1}-u|^{-2}\operatorname{Im}u>0\).  The masses sum to one and the poles \(1/s\) satisfy \(|1/s|\ge1\), so the series converges locally uniformly off them and \(R_\mu\) is a meromorphic Pick function on \(\C\).  Its residue at \(u=1/s\) is \(-\tau_\mu(\{s\})/s^2\), so \(-\Res_{u=1/s}R_\mu/|1/s|=\tau_\mu(\{s\})/|s|\), which is \eqref{eq:residue-quantization}.
+\end{proof}
+
+Figure~\ref{fig:tau-quantization} shows a generic parameter measure with its quantized atoms.  Figure~\ref{fig:exact-reconstruction} carries one symbol through the whole correspondence, from the finite zero arrays to the recovered parameters.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=5.8cm,y=4cm,>=stealth]
+  \node[anchor=west] at (-1.10,0.43)
+    {\footnotesize \(\tau_\mu(\{s\})/|s|\in\N\) for \(s\ne0\)};
+  \node[anchor=east] at (1.10,0.43)
+    {\footnotesize total mass \(\tfrac14+\tfrac14+\tfrac14+\tfrac14=1\)};
+  \draw[cgreen,dashed] (-0.46,0.25) -- (0.46,0.25);
+  \node[anchor=east,cgreen] at (-0.48,0.25) {\footnotesize \(\tfrac14\)};
+  \draw[->] (-1.12,0) -- (1.16,0) node[below=3pt] {\(s\)};
+  \foreach \x/\l in {-1/{-1},-0.5/{-\tfrac12},0.5/{\tfrac12},1/{1}}
+    \draw (\x,0.014) -- (\x,-0.014) node[below=1pt] {\footnotesize \(\l\)};
+  \foreach \x in {-0.25,0.125,0.25}{
+    \draw[cblue,very thick] (\x,0) -- (\x,0.25);
+    \fill[cblue] (\x,0.25) circle (1.5pt);
+  }
+  \draw[cred,very thick,double,double distance=1.3pt] (0,0) -- (0,0.25);
+  \draw[thick,fill=white] (-0.017,0.235) rectangle (0.017,0.265);
+  \node[anchor=south] at (-0.25,0.265) {\footnotesize \(1\)};
+  \node[anchor=south] at (0.125,0.265) {\footnotesize \(2\)};
+  \node[anchor=south] at (0.25,0.265) {\footnotesize \(1\)};
+  \node[anchor=south] at (0,0.285) {\footnotesize \(\gamma\)};
+  \node[anchor=north] at (-0.25,-0.016) {\footnotesize \(-\tfrac14\)};
+  \node[anchor=north] at (0,-0.016) {\footnotesize \(0\)};
+  \node[anchor=north] at (0.125,-0.016) {\footnotesize \(\tfrac18\)};
+  \node[anchor=north] at (0.25,-0.016) {\footnotesize \(\tfrac14\)};
+  \draw[<->,cgreen] (0.27,-0.22) to[bend left=18] (-0.27,-0.22);
+  \node[anchor=north,cgreen] at (0,-0.185) {\footnotesize \(s\mapsto-s\)};
+\end{tikzpicture}
+\caption{A generic parameter measure \(\tau_\mu\) of \eqref{eq:tau-Edrei}, drawn for \(\gamma=1/4\), numerator parameters \(1/4,1/8,1/8\), and denominator parameter \(1/4\).  Atoms sit at \(\alpha_i\) and \(-\beta_j\) with mass an integral multiple of the distance to the origin, the mass \(\gamma\) sits at \(0\), and the total mass is one.  Edrei reflection acts by \(s\mapsto-s\).}
+\label{fig:tau-quantization}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=4.7cm,y=3.1cm,>=stealth]
+  % Panel A: finite zero arrays against the limiting distribution function
+  \draw[->] (0,0) -- (1.10,0) node[below=2pt,font=\footnotesize] {\(p\)};
+  \draw[->] (0,0) -- (0,1.12);
+  \foreach \x/\l in {0/{0},0.5/{\tfrac12},1/{1}}
+    \draw (\x,0.012) -- (\x,-0.012) node[below=1pt,font=\scriptsize] {\(\l\)};
+  \foreach \y/\l in {0.5/{\tfrac12},1/{1}}
+    \draw (0.012,\y) -- (-0.012,\y) node[left=1pt,font=\scriptsize] {\(\l\)};
+  \draw[cblue,very thick] plot coordinates {(0.0000,0.0000) (0.0004,0.0125) (0.0015,0.0250) (0.0035,0.0375) (0.0062,0.0500) (0.0096,0.0625) (0.0138,0.0750) (0.0188,0.0875) (0.0245,0.1000) (0.0309,0.1125) (0.0381,0.1250) (0.0459,0.1375) (0.0545,0.1500) (0.0638,0.1625) (0.0737,0.1750) (0.0843,0.1875) (0.0955,0.2000) (0.1073,0.2125) (0.1198,0.2250) (0.1328,0.2375) (0.1464,0.2500) (0.1606,0.2625) (0.1753,0.2750) (0.1905,0.2875) (0.2061,0.3000) (0.2222,0.3125) (0.2388,0.3250) (0.2557,0.3375) (0.2730,0.3500) (0.2907,0.3625) (0.3087,0.3750) (0.3269,0.3875) (0.3455,0.4000) (0.3643,0.4125) (0.3833,0.4250) (0.4025,0.4375) (0.4218,0.4500) (0.4412,0.4625) (0.4608,0.4750) (0.4804,0.4875) (0.5000,0.5000) (0.5196,0.5125) (0.5392,0.5250) (0.5588,0.5375) (0.5782,0.5500) (0.5975,0.5625) (0.6167,0.5750) (0.6357,0.5875) (0.6545,0.6000) (0.6731,0.6125) (0.6913,0.6250) (0.7093,0.6375) (0.7270,0.6500) (0.7443,0.6625) (0.7612,0.6750) (0.7778,0.6875) (0.7939,0.7000) (0.8095,0.7125) (0.8247,0.7250) (0.8394,0.7375) (0.8536,0.7500) (0.8672,0.7625) (0.8802,0.7750) (0.8927,0.7875) (0.9045,0.8000) (0.9157,0.8125) (0.9263,0.8250) (0.9362,0.8375) (0.9455,0.8500) (0.9541,0.8625) (0.9619,0.8750) (0.9691,0.8875) (0.9755,0.9000) (0.9812,0.9125) (0.9862,0.9250) (0.9904,0.9375) (0.9938,0.9500) (0.9965,0.9625) (0.9985,0.9750) (0.9996,0.9875) (1.0000,1.0000)};
+  \node[anchor=west,font=\footnotesize] at (0.42,0.30)
+    {\(F(p)=\tfrac2\pi\arcsin\sqrt p\)};
+  \node[anchor=east,font=\scriptsize] at (-0.02,-0.195) {\(n=8\)};
+  \draw (0.0381,-0.17) -- (0.0381,-0.22);
+  \draw (0.1464,-0.17) -- (0.1464,-0.22);
+  \draw (0.3087,-0.17) -- (0.3087,-0.22);
+  \draw (0.5000,-0.17) -- (0.5000,-0.22);
+  \draw (0.6913,-0.17) -- (0.6913,-0.22);
+  \draw (0.8536,-0.17) -- (0.8536,-0.22);
+  \draw (0.9619,-0.17) -- (0.9619,-0.22);
+    \node[anchor=east,font=\scriptsize] at (-0.02,-0.285) {\(n=16\)};
+  \draw (0.0096,-0.26) -- (0.0096,-0.31);
+  \draw (0.0381,-0.26) -- (0.0381,-0.31);
+  \draw (0.0843,-0.26) -- (0.0843,-0.31);
+  \draw (0.1464,-0.26) -- (0.1464,-0.31);
+  \draw (0.2222,-0.26) -- (0.2222,-0.31);
+  \draw (0.3087,-0.26) -- (0.3087,-0.31);
+  \draw (0.4025,-0.26) -- (0.4025,-0.31);
+  \draw (0.5000,-0.26) -- (0.5000,-0.31);
+  \draw (0.5975,-0.26) -- (0.5975,-0.31);
+  \draw (0.6913,-0.26) -- (0.6913,-0.31);
+  \draw (0.7778,-0.26) -- (0.7778,-0.31);
+  \draw (0.8536,-0.26) -- (0.8536,-0.31);
+  \draw (0.9157,-0.26) -- (0.9157,-0.31);
+  \draw (0.9619,-0.26) -- (0.9619,-0.31);
+  \draw (0.9904,-0.26) -- (0.9904,-0.31);
+    \node[anchor=east,font=\scriptsize] at (-0.02,-0.375) {\(n=32\)};
+  \draw (0.0024,-0.35) -- (0.0024,-0.40);
+  \draw (0.0096,-0.35) -- (0.0096,-0.40);
+  \draw (0.0215,-0.35) -- (0.0215,-0.40);
+  \draw (0.0381,-0.35) -- (0.0381,-0.40);
+  \draw (0.0590,-0.35) -- (0.0590,-0.40);
+  \draw (0.0843,-0.35) -- (0.0843,-0.40);
+  \draw (0.1135,-0.35) -- (0.1135,-0.40);
+  \draw (0.1464,-0.35) -- (0.1464,-0.40);
+  \draw (0.1828,-0.35) -- (0.1828,-0.40);
+  \draw (0.2222,-0.35) -- (0.2222,-0.40);
+  \draw (0.2643,-0.35) -- (0.2643,-0.40);
+  \draw (0.3087,-0.35) -- (0.3087,-0.40);
+  \draw (0.3549,-0.35) -- (0.3549,-0.40);
+  \draw (0.4025,-0.35) -- (0.4025,-0.40);
+  \draw (0.4510,-0.35) -- (0.4510,-0.40);
+  \draw (0.5000,-0.35) -- (0.5000,-0.40);
+  \draw (0.5490,-0.35) -- (0.5490,-0.40);
+  \draw (0.5975,-0.35) -- (0.5975,-0.40);
+  \draw (0.6451,-0.35) -- (0.6451,-0.40);
+  \draw (0.6913,-0.35) -- (0.6913,-0.40);
+  \draw (0.7357,-0.35) -- (0.7357,-0.40);
+  \draw (0.7778,-0.35) -- (0.7778,-0.40);
+  \draw (0.8172,-0.35) -- (0.8172,-0.40);
+  \draw (0.8536,-0.35) -- (0.8536,-0.40);
+  \draw (0.8865,-0.35) -- (0.8865,-0.40);
+  \draw (0.9157,-0.35) -- (0.9157,-0.40);
+  \draw (0.9410,-0.35) -- (0.9410,-0.40);
+  \draw (0.9619,-0.35) -- (0.9619,-0.40);
+  \draw (0.9785,-0.35) -- (0.9785,-0.40);
+  \draw (0.9904,-0.35) -- (0.9904,-0.40);
+  \draw (0.9976,-0.35) -- (0.9976,-0.40);
+    \node[anchor=north,font=\footnotesize] at (0.5,-0.46) {(a)};
+\end{tikzpicture}
+\hspace{0.6cm}
+\begin{tikzpicture}[x=3.1cm,y=3.1cm,>=stealth]
+  % Panel B: the recovered parameter measure
+  \draw[cgreen,dashed] (-0.30,0.5) -- (0.30,0.5);
+  \node[anchor=east,cgreen,font=\scriptsize] at (-0.31,0.5) {\(\tfrac12\)};
+  \draw[->] (-0.40,0) -- (0.44,0) node[below=2pt,font=\footnotesize] {\(s\)};
+  \node[anchor=north,font=\scriptsize] at (0,-0.015) {\(0\)};
+  \foreach \x/\l in {-0.25/{-\tfrac14},0.25/{\tfrac14}}
+    \draw (\x,0.012) -- (\x,-0.012) node[below=1pt,font=\scriptsize] {\(\l\)};
+  \foreach \x in {-0.25,0.25}{
+    \draw[very thick] (\x,0) -- (\x,0.5);
+    \fill (\x,0.5) circle (1.5pt);
+  }
+  \node[anchor=south,font=\scriptsize] at (-0.25,0.52) {\(2\)};
+  \node[anchor=south,font=\scriptsize] at (0.25,0.52) {\(2\)};
+  \node[anchor=north,font=\footnotesize] at (0,-0.46) {(b)};
+\end{tikzpicture}
+\caption{One symbol carried through the whole correspondence, for the normalized Cayley square \(\what D(z)=\bigl((1+z/4)/(1-z/4)\bigr)^2\), which is \eqref{eq:app-fractional-Cayley} at \(a=2\) and has \(d_1=1\).  (a) The nontrivial zeros of \(Q_n\) are \(\rho_{n,j}=(1+\cos(j\pi/n))/2\), shown for \(n=8,16,32\), and their empirical measures converge to the arcsine law \(dp/(\pi\sqrt{p(1-p)})\) with distribution function \(F\).  (b) The parameter measure \eqref{eq:tau-Edrei} recovered from it: atoms of mass \(\tfrac12\) at \(\pm\tfrac14\), each carrying the integer \(\tau_\mu(\{s\})/|s|=2\) of \eqref{eq:parameter-measure}, which is the multiplicity of the repeated factor.  Between the panels sits \(\Xi_\mu(w)=4(1-\sqrt{1-w})/(1+\sqrt{1-w})\) of \eqref{eq:Xi-mu}, whose compositional inverse \(\eta_\mu\) returns the symbol as \(\what D(-u)=1-\eta_\mu(u)\) by \eqref{eq:reconstruct-symbol}.}
+\label{fig:exact-reconstruction}
+\end{figure}
+
+\begin{corollary}\label{cor:tau-duality}
+Edrei reflection acts by
+\[
+ \tau_{f^\vee}=(-s)_\#\tau_f,
+ \qquad
+ \mu_{f^\vee}=(p\mapsto1-p)_\#\mu_f.
+\]
+In particular, \(\mu_f\) is symmetric about \(1/2\) if and only if \(\tau_f\) is symmetric about \(0\).
+\end{corollary}
+
+\begin{proof}
+Edrei reflection \eqref{eq:reflection} interchanges \(\{\alpha_i\}\) with \(\{\beta_j\}\) and fixes \(\gamma\), so \eqref{eq:tau-Edrei} gives \(\tau_{f^\vee}=(-s)_\#\tau_f\) directly.  The measure-side statement is the reflection \eqref{eq:mu-reflection}.  Symmetry of \(\mu_f\) about \(1/2\) says \(\mu_{f^\vee}=\mu_f\), which by Theorem~\ref{thm:reconstruction} holds exactly when \(f^\vee\) and \(f\) have the same normalized germ, that is when \(\tau_{f^\vee}=\tau_f\).
+\end{proof}
+
+\subsection{Hausdorff--Toeplitz characterization}\label{subsec:scalar-Hausdorff}
+
+The analytic criterion has a completely formal moment counterpart.  Define
+\begin{equation}\label{eq:dhat-mu}
+ \what d_0(\mu)=1,
+ \qquad
+ \what d_r(\mu)
+ =\frac{(-1)^{r+1}}r[w^{r-1}]
+ \exp\left\{-r\sum_{\ell\ge1}\frac{m_\ell(\mu)}\ell w^\ell\right\}
+ \quad(r\ge1).
+\end{equation}
+Then
+\[
+ \what D_\mu(z):=\sum_{r\ge0}\what d_r(\mu)z^r
+ =1-\eta_\mu(-z).
+\]
+For a partition \(\lambda\), padded with zeros to length \(r\), put
+\begin{equation}\label{eq:Schur-mu}
+ \mathcal S_\lambda(\mu)
+ =\det[\what d_{\lambda_i-i+j}(\mu)]_{i,j=1}^r
+ =s_\lambda(\rho_\mu),
+ \qquad \what d_j=0\ (j<0),
+\end{equation}
+where \(\rho_\mu\) is the symmetric-function specialization with \(h_n(\rho_\mu)=\what d_n(\mu)\), as in Appendix~\ref{app:spectral-tests}.
+
+\begin{theorem}\label{thm:Hausdorff-Toeplitz}
+For a probability measure \(\mu\) on \([0,1]\), the following are equivalent:
+\begin{enumerate}
+\item \(\mu\) belongs to the Schoenberg--Edrei spectral image;
+\item the Toeplitz matrix \([\what d_{j-i}(\mu)]_{i,j\ge0}\) is totally nonnegative;
+\item \(\mathcal S_\lambda(\mu)\ge0\) for every partition \(\lambda\).
+\end{enumerate}
+Each individual condition in (3) is a polynomial inequality in finitely many Hausdorff moments of \(\mu\).
+\end{theorem}
+
+\begin{proof}
+If \(\mu=\mu_f\), then \eqref{eq:dhat-mu} gives \(\what D_\mu(z)=D(z/d_1)\), so the Schoenberg--Edrei theorem gives total nonnegativity.  Conversely, total nonnegativity of the reconstructed Toeplitz sequence implies by~\cite[Thm.~1]{Aissen1952GeneratingFunctions} that \(\what D_\mu\) has a Schoenberg--Edrei factorization; the hypothesis there is on the sequence alone, and convergence of the generating function is part of the conclusion.  Since \(1-\what D_\mu(-u)=\eta_\mu(u)\), the reconstruction theorem identifies its spectral measure with \(\mu\).  The equivalence of (2) and (3) is the Jacobi--Trudi parametrization of Toeplitz minors by skew Schur functions~\cite[Eqs.~(1.16) and~(2.5)]{Bump2002ToeplitzMinors}, together with the fact that all skew Schur functions are nonnegative linear combinations of straight Schur functions; see Lemma~\ref{lem:app-skew-Schur}.
+\end{proof}
+
+\subsection{Topological stability}\label{subsec:scalar-topology}
+
+\begin{corollary}\label{cor:topological-embedding}
+On the slice \(d_1=1\), the following are equivalent for a sequence of Schoenberg--Edrei symbols \(f_m\) with rank-one measures \(\mu_m\):
+\begin{enumerate}
+\item \(\mu_m\Rightarrow\mu\) weakly for some probability measure \(\mu\) on \([0,1]\);
+\item the parameter measures \(\tau_{\mu_m}\) of Theorem~\ref{thm:spectral-image} satisfy \(\tau_{\mu_m}\Rightarrow\tau\) weakly on \([-1,1]\) for some \(\tau\);
+\item \(f_m\to f\) uniformly on the closed disk \(\{|u|\le r_0\}\), for some germ \(f\) and some fixed \(r_0<1/12\).
+\end{enumerate}
+The three limits then correspond: \(\mu\) lies in the Schoenberg--Edrei spectral image, \(f=f_\mu\), and \(\tau=\tau_\mu\).  The convergence in (3) is then uniform on \(\{|u|\le r\}\) for every \(r<1/12\), so the spectral map is a homeomorphism onto its image, for weak convergence of probability measures on \([0,1]\), weak convergence of parameter measures on \([-1,1]\), and locally uniform convergence on \(\{|u|<1/12\}\) for normalized germs.
+\end{corollary}
+
+Kerov's homeomorphism between continuous diagrams and their transition measures~\cite[Sect.~2.5]{Kerov1993TransitionProbabilities} already equates (1) with convergence of \(\Xi_{\mu_m}\), and does so for all probability measures of a compact interval, not only those in the spectral image.  What the Schoenberg--Edrei setting adds is the inversion to \(f_\mu\) on a \(\mu\)-independent radius, the parameter-measure leg (2), and membership of the limit in the image.
+
+\begin{proof}
+All three implications run through one absolute disk.  Since \(0\le m_\ell(\nu)\le1\) for every probability measure \(\nu\) on \([0,1]\), the exponent \(L_\nu(w)=\sum_\ell m_\ell(\nu)w^\ell/\ell\) of \eqref{eq:Xi-mu} obeys \(|L_\nu|\le-\log(1-r)\) and \(|L_\nu'|\le(1-r)^{-1}\) on \(|w|\le r\), whence
+\begin{equation}\label{eq:absolute-radius}
+ |\Xi_\nu'(w)-1|
+ \le\frac r{1-r}+\frac r{(1-r)^2}
+ =\frac{11}{25}<\frac12
+ \qquad\left(|w|\le r=\tfrac16\right).
+\end{equation}
+Thus \(|\Xi_\nu(w)-w|\le1/12\) on \(|w|\le1/6\).  Fix \(u\) with \(|u|<1/12\).  On \(|w|=1/6\) one has \(|\Xi_\nu(w)-w|\le1/12<|w-u|\), so Rouch\'e applied to \(\Xi_\nu(w)-u\) and \(w-u\) gives exactly one solution of \(\Xi_\nu(w)=u\) in \(|w|<1/6\); the inverse branch \(\eta_\nu=\Xi_\nu^{\langle-1\rangle}\) is therefore single-valued and holomorphic on \(\{|u|<1/12\}\) for every such \(\nu\), with \(|\eta_\nu|\le1/6\) there.  Univalence of \(\Xi_\nu\) itself on the convex disk \(|w|\le1/6\) follows from \(\operatorname{Re}\Xi_\nu'>1/2\), which \eqref{eq:absolute-radius} supplies.  Since \(\operatorname{Re}\Xi_\nu'>1/2\) gives \(|\Xi_\nu(w_1)-\Xi_\nu(w_2)|\ge\tfrac12|w_1-w_2|\) on that disk, taking \(w_1=\eta_{\nu'}(u)\) and \(w_2=\eta_\nu(u)\) and using \(\Xi_{\nu'}(w_1)=u=\Xi_\nu(w_2)\) gives
+\begin{equation}\label{eq:inverse-comparison}
+ |\eta_\nu(u)-\eta_{\nu'}(u)|
+ \le2\sup_{|w|\le1/6}|\Xi_\nu(w)-\Xi_{\nu'}(w)|
+ \qquad(|u|<1/12)
+\end{equation}
+for every pair of probability measures \(\nu,\nu'\) on \([0,1]\).
+
+Assume (1).  Weak convergence makes the logarithmic integrals in \eqref{eq:Xi-mu} converge uniformly on compact subsets of the unit disk, so \(\Xi_{\mu_m}\to\Xi_\mu\) there; by the previous paragraph all the \(\eta_{\mu_m}\) and \(\eta_\mu\) are defined on the common disk \(\{|u|<1/12\}\) with values in \(|w|\le1/6\).  By \eqref{eq:inverse-comparison} applied to \(\mu_m\) and \(\mu\), the inverse germs converge uniformly on \(\{|u|\le r\}\) for every \(r<1/12\), and with them the reconstructed germs \(f_m\), which is (3).  Each \(\mathcal S_\lambda\) of \eqref{eq:Schur-mu} is a polynomial in finitely many moments, so \(\mathcal S_\lambda(\mu)=\lim_m\mathcal S_\lambda(\mu_m)\ge0\), and Theorem~\ref{thm:Hausdorff-Toeplitz} places \(\mu\) in the spectral image with \(f=f_\mu\).
+
+Assume (3).  On \(\{|u|\le r_0\}\) the bound \(|\eta_\nu|\le1/6\) of the first paragraph gives \(|f_{\mu_m}|=|1-\eta_{\mu_m}|\ge5/6\), so the \(f_{\mu_m}\) are uniformly bounded away from zero there and Cauchy's estimates carry the uniform convergence of the germs to their derivatives.  By \eqref{eq:K-R-mu} the germ therefore determines \(K_{\mu_m}\) near the origin, and \eqref{eq:parameter-measure} exhibits \(K_{\mu_m}(u)=\int(1-su)^{-1}d\tau_{\mu_m}(s)\) as a function analytic on the unit disk whose Taylor coefficients at the origin are the moments of \(\tau_{\mu_m}\).  Those moments therefore converge, and \(\tau_{\mu_m}\) is supported in the fixed compact \([-1,1]\), so (2) follows.
+
+Assume (2).  Since \(s\mapsto(1-su)^{-1}\) is continuous on \([-1,1]\) for each \(|u|<1\), \(K_{\mu_m}(u)\to\int(1-su)^{-1}d\tau(s)\) locally uniformly on the unit disk; integrating with \(f_{\mu_m}(0)=1\) gives (3), and \(\tau=\tau_\mu\).  From (3) the common disk of \eqref{eq:absolute-radius} gives \(\chi_m\to\chi\) there, so \(M_{\mu_m}=w\chi_m'/\chi_m\) converges coefficientwise by \eqref{eq:M-transform}, every moment of \(\mu_m\) converges, and Hausdorff determinacy on the compact \([0,1]\) gives (1).  No separate argument that the quantized class is weakly closed is needed.
+\end{proof}
+
+Convergence of the symbols themselves on the whole plane is a statement about divisors rather than about locally uniform convergence, since the poles \(1/\beta_j\) move with the parameters; (3) is the germ formulation, which is what the reconstruction controls.
+
+The implication (1)\(\Rightarrow\)(3) is quantitative, with an absolute constant.  Write \(W_1\) for the Kantorovich--Rubinstein distance on \([0,1]\), also called the Wasserstein \(1\)-distance.
+
+\begin{corollary}\label{cor:W1-stability}
+For probability measures \(\mu,\nu\) on \([0,1]\) and every \(r_0<1/12\),
+\begin{equation}\label{eq:W1-stability}
+ \sup_{|u|\le r_0}|f_\mu(u)-f_\nu(u)|
+ \le\frac2{25}W_1(\mu,\nu).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Let \(L_\nu(w)=-\int\log(1-wp)\,d\nu(p)\) be the exponent of \eqref{eq:Xi-mu}, so \(\Xi_\nu(w)=we^{L_\nu(w)}\), and work on \(|w|\le1/6\).  There \(|L_\nu|\le\log\tfrac65\) as in \eqref{eq:absolute-radius}, and \(p\mapsto-\log(1-wp)\) has \(p\)-derivative \(w/(1-wp)\) of modulus at most \(\tfrac16/(1-\tfrac16)=\tfrac15\) on \([0,1]\).  Fix \(w\) and set \(\theta=\arg\int-\log(1-wp)\,d(\mu-\nu)(p)\); its modulus equals \(\int\operatorname{Re}\bigl(-e^{-i\theta}\log(1-wp)\bigr)d(\mu-\nu)(p)\), whose integrand is real-valued and Lipschitz with constant \(\tfrac15\) in \(p\), so Kantorovich--Rubinstein duality gives \(|L_\mu(w)-L_\nu(w)|\le\tfrac15W_1(\mu,\nu)\).  Both values lie in the convex disk \(|z|\le\log\tfrac65\), on which \(|e^{z_1}-e^{z_2}|\le\tfrac65|z_1-z_2|\), so
+\[
+ \sup_{|w|\le1/6}|\Xi_\mu(w)-\Xi_\nu(w)|
+ \le\frac16\cdot\frac65\cdot\frac15W_1(\mu,\nu)
+ =\frac1{25}W_1(\mu,\nu).
+\]
+Comparison \eqref{eq:inverse-comparison}, which the first paragraph of the proof of Corollary~\ref{cor:topological-embedding} establishes for every pair of probability measures on \([0,1]\), then bounds \(|\eta_\mu(u)-\eta_\nu(u)|\) by twice that supremum for \(|u|\le r_0\).  Now \(f_\mu=1-\eta_\mu\).
+\end{proof}
+
+\subsection{Low-order obstructions}\label{subsec:scalar-loworder}
+
+The Hausdorff conditions imply many initial Schur inequalities automatically.  The first genuinely restrictive dual pair is
+\begin{equation}\label{eq:first-Schur-obstruction}
+ 3m_1^2-m_2\ge0,
+ \qquad
+ 2-4m_1+3m_1^2-m_2\ge0,
+\end{equation}
+corresponding, respectively, to the partitions \((3)\) and \((1^3)\).  In terms of the reconstructed coefficient sequence, these are the positivity of the third coefficient of \(\what D_\mu\) and of its Edrei dual.  Proposition~\ref{prop:first-boundary-levels} and Figure~\ref{fig:low-order-region} of Appendix~\ref{app:spectral-tests} give the hook-length-four boundary and the region the pair removes.
+
+\subsection{Finite rational certificates}\label{subsec:scalar-finitecert}
+
+Under an a priori bound on the total degree of a rational \(\what D_\mu=P/Q\), finitely many moments settle membership exactly: if \(\deg P+\deg Q\le N\) then \(\what d_0,\ldots,\what d_{2N}\) determine \(P/Q\) by Pad\'e reconstruction, and the zeros of the result carry the certificate, by Proposition~\ref{prop:app-Pade}.  For such a symbol, bounding \(R\) bounds the total degree, since \(\deg P+\deg Q=a+b\le2R\).  Without such a bound no finite family of moment-Schur inequalities suffices, by Proposition~\ref{prop:app-no-finite}; \S\ref{subsec:scalar-recognition} states what that does and does not settle.
+
+\section{The scalar-to-exterior spectral transform}\label{sec:scalar-exterior}
+
+Formula~\eqref{eq:dhat-mu} is universal: \(\what d_r(\mu)\) depends only on \(m_1(\mu),\ldots,m_{r-1}(\mu)\) and reconstructs the normalized Schoenberg--Edrei Taylor sequence whenever \(\mu\) lies in the spectral image.
+
+\subsection{Finite moment--Toeplitz pencil}\label{subsec:functor-pencil}
+
+For \(n\ge k\), form the normalized moment--Toeplitz block
+\begin{equation}\label{eq:T-mu}
+ T_{n,k}^\mu=[\what d_{k+j-i}(\mu)]_{i,j=0}^{n-1}
+\end{equation}
+and the projective pencil
+\begin{equation}\label{eq:Pi-mu}
+ \Pi_{n,k}^\mu(p)
+ =p^{-k}\det\bigl(pT_{n,k}^\mu+(1-p)S_n^k\bigr).
+\end{equation}
+For odd \(k\), \(n>k\), and \(\mu\) in the Schoenberg--Edrei spectral image with \(\Pi_{n,k}^\mu\not\equiv0\), let \(\mathcal T_{n,k}(\mu)\) denote the normalized zero measure of \eqref{eq:Pi-mu}, structural zeros at \(0\) and \(1\) included with multiplicity.  All four restrictions are needed.  At \(n=k\) the pencil \eqref{eq:Pi-mu} is the constant \(\det T_{k,k}^\mu\) and has no zero divisor.  For even \(k\), Theorem~\ref{thm:transfer} places every finite nontrivial zero outside \([0,1]\).  For \(\mu\) outside the image the zeros of \(\Pi_{n,k}^\mu\) need be neither real nor confined to \([0,1]\).  The last restriction bites at \(n>k\) as well: for \(\what D_\mu(z)=1+z\), where \(\what d_r=0\) for \(r\ge2\), the pencil vanishes identically at every \(k\ge2\), in accordance with the supersymmetric hook law of Appendix~\ref{app:spectral-tests}.
+
+\subsection{Exact finite reconstruction}\label{subsec:functor-finite}
+
+\begin{theorem}\label{thm:moment-Toeplitz}
+Let \(\mu=\mu_f\).  For every \(k\ge1\) and every \(n>k\) at which \(\Pi_{n,k}^{\mu_f}\not\equiv0\), the pencil \eqref{eq:Pi-mu} and \(P_{n,k}\) have the same zero multiset; this clause needs no parity.  If \(k\) is odd and the ordered zeros of \eqref{eq:Pnk} are defined at \((n,k)\), then
+\begin{equation}\label{eq:finite-mu-transform}
+ \mathcal T_{n,k}(\mu_f)=\mu_{n,k}^{f},
+\end{equation}
+where \(\mu_{n,k}^{f}=(n-k)^{-1}\sum_{j=1}^{n-k}\delta_{\rho_{n,j}^{(k)}}\) is the normalized zero measure of the array of \(f\).  Rank \(k\) need not survive at degree \(n\); Remark~\ref{rem:beyond-survival} locates the pairs this adds.  The left side depends only on the moments \(m_1(\mu_f),\ldots,m_{n+k-2}(\mu_f)\).
+\end{theorem}
+
+\begin{proof}
+Lagrange inversion gives \eqref{eq:dhat-mu}; for \(\mu_f\) it yields \(\what d_r=d_r/d_1^r\).  Dilation of the coefficient variable multiplies \eqref{eq:Pi-mu} by a nonzero constant independent of \(p\), so its zero multiset is exactly that of \(P_{n,k}\), which is the first clause and uses no parity.  Where the ordered zeros of \eqref{eq:Pnk} are defined, \(P_{n,k}\) is nonzero of degree \(n-k\) with real zeros, so the first clause gives \(\Pi_{n,k}^{\mu_f}\) those same \(n-k\) zeros, the two normalized zero measures agree, and \eqref{eq:finite-mu-transform} follows; survival enters at no step.  The highest coefficient required is \(\what d_{n+k-1}\), which uses moments only through \(m_{n+k-2}\).
+\end{proof}
+
+\subsection{Logistic transfer operators}\label{subsec:functor-logistic}
+
+\begin{proposition}\label{prop:functor-logistic}
+Let \(\mu=\mu_f\) and \(n>k\).  On a strict rank-\(k\) stratum with \(k\) odd and \(\lambda_j(\what K_{n,k}^\mu)>0\) for every \(j\), if \(\what K_{n,k}^\mu\) is the block constructed from \(T_{n,k}^\mu\) as in \eqref{eq:K-nk}, then
+\begin{equation}\label{eq:L-mu}
+ L_{n,k}^\mu=\what K_{n,k}^\mu(\mathrm{Id}+\what K_{n,k}^\mu)^{-1},
+ \qquad
+ \mathcal T_{n,k}(\mu_f)=\text{the normalized eigenvalue measure of }L_{n,k}^{\mu_f}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Apply Theorem~\ref{thm:transfer} to the normalized Toeplitz block reconstructed from \(\mu_f\).
+\end{proof}
+
+\begin{corollary}\label{cor:fugacity-reconstruction}
+Let
+\begin{equation}\label{eq:fugacity-map}
+ s:[0,1]\longrightarrow[-\infty,0],
+ \qquad
+ s(p)=-\frac{1-p}{p},
+ \qquad
+ s(0)=-\infty,
+\end{equation}
+and put \(\nu_f=s_\#\mu_f\).  Then \(\nu_f\) determines the normalized Schoenberg--Edrei symbol, and hence every finite and limiting exterior array on the domain where that array is defined.  More explicitly, on a strict rank-\(k\) stratum with \(k\) odd, \(n>k\), and \(\lambda_j(\what K_{n,k}^{\mu_f})>0\), define
+\begin{equation}\label{eq:reconstructed-fugacity-polynomial}
+ \mathcal Z_{n,k}^{\mu_f}(z)
+ :=\det\bigl(\mathrm{Id}_{n-k}+z\what K_{n,k}^{\mu_f}\bigr).
+\end{equation}
+Its zeros are exactly
+\begin{equation}\label{eq:reconstructed-fugacity-zeros}
+ s\bigl(\rho_{n,j}^{(k)}\bigr)
+ =-\frac1{\lambda_j\bigl(\what K_{n,k}^{\mu_f}\bigr)}<0,
+\end{equation}
+and \(\nu_f\) determines every polynomial \(\mathcal Z_{n,k}^{\mu_f}\) and every pushed-forward limiting measure
+\begin{equation}\label{eq:exterior-fugacity-measure}
+ \nu_{f,k}:=s_\#\mu_{f,k}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The map \(s\) is an increasing bijection from \([0,1]\) onto the compactified interval \([-\infty,0]\), with inverse \(z\mapsto1/(1-z)\), so \(\nu_f\) determines \(\mu_f\).  Corollary~\ref{cor:all-arrays-recovered} then reconstructs the symbol and all exterior arrays on the domain where they are defined.  Proposition~\ref{prop:functor-logistic} and the identity \(s(\lambda/(1+\lambda))=-\lambda^{-1}\) give \eqref{eq:reconstructed-fugacity-zeros}; the remaining assertions follow by pushforward.
+\end{proof}
+
+The endpoint of the target interval is attained.  The mass \(\nu_f(\{-\infty\})\) equals \(\mu_f(\{0\})\), which is positive for \(D(z)=(1+z)^a\) with \(a\ge2\): there \(b=0\) and \(R=a\), so \eqref{eq:atomic-measure} at \(k=1\) gives \(\theta_0=1/a\).  Thus \(\nu_f\) is a probability measure on \([-\infty,0]\) and not in general on \((-\infty,0]\), while the zeros \eqref{eq:reconstructed-fugacity-zeros} of each \(\mathcal Z_{n,k}^{\mu_f}\) are finite.
+
+\subsection{Toeplitz--Hessenberg realization}\label{subsec:functor-Hessenberg}
+
+The transfer matrices of \S\ref{subsec:functor-logistic} are assembled from the reconstructed moments at rank \(k\); the matrix constructed here is assembled from the germ itself, its level equation returning the scaled branches \(x_j=d_1t_j\) that \S\ref{subsec:riesz-Xi} writes \(\xi_j^{\mu_f}=d_1\chi_j^f\).
+
+Put
+\begin{equation}\label{eq:hhat}
+ \what h(x)=h(x/d_1)=x+O(x^2),
+ \qquad
+ \Lambda_f(x)=\frac1{\what h(x)}
+ =\frac1x+a_0+a_1x+a_2x^2+\cdots.
+\end{equation}
+Here \(h\) is the germ of \eqref{eq:hchi}, so \eqref{eq:hhat} is a rescaling of the coefficient variable and nothing more.  Define the semi-infinite Toeplitz--Hessenberg matrix
+\begin{equation}\label{eq:Hessenberg}
+ \mathscr H_f=
+ \begin{pmatrix}
+ a_0&a_1&a_2&a_3&\cdots\\
+ 1&a_0&a_1&a_2&\cdots\\
+ 0&1&a_0&a_1&\cdots\\
+ 0&0&1&a_0&\cdots\\
+ \vdots&\vdots&\vdots&\vdots&\ddots
+ \end{pmatrix}.
+\end{equation}
+Every statement proved here concerns the leading sections of \(\mathscr H_f\).  No realization of \(\mathscr H_f\) as an operator on a normed sequence space is asserted or used.
+
+\begin{theorem}\label{thm:Hessenberg}
+For every \(m\ge0\),
+\begin{equation}\label{eq:Hessenberg-char}
+ Q_{m+1}(p)=\det\bigl(p\,\mathrm{Id}_m-\mathscr H_f^{[m]}\bigr),
+\end{equation}
+where \(\mathscr H_f^{[m]}\) is the leading \(m\times m\) section.
+\end{theorem}
+
+\begin{proof}
+From \(F_p=1/(1-ph)\) and \(B_n=pd_1^nQ_n\),
+\[
+ \sum_{m\ge0}Q_{m+1}(p)x^m
+ =\frac{\what h(x)}{x(1-p\what h(x))}
+ =\frac1{x(\Lambda_f(x)-p)}.
+\]
+Expanding \(\det(p\,\mathrm{Id}_m-\mathscr H_f^{[m]})\) along its last column gives, with \(\varphi_m=\det(p\,\mathrm{Id}_m-\mathscr H_f^{[m]})\) and \(\varphi_0=1\),
+\[
+ \varphi_m=(p-a_0)\varphi_{m-1}-\sum_{j\ge1}a_j\varphi_{m-1-j}
+ \qquad(m\ge1),
+\]
+the subdiagonal ones supplying the single nonzero cofactor at each step.  Multiplying by \(x^m\) and summing gives \(\sum_m\varphi_mx^m=1/(x(\Lambda_f(x)-p))\), the generating function above.
+\end{proof}
+
+Delvaux and Duits's generalized-spectrum polynomials~\cite[Def.~2.9]{Delvaux2010RationalToeplitz} are the staircase determinants of \(\mathscr H_f\); their index is a diagonal shift, not the exterior rank \(k\) used here.
+
+\begin{remark}
+The level equation of the recurrence is \(\Lambda_f(x)=p\).  Since \(\Lambda_f=1/\what h\) and \(\what h(x)=h(x/d_1)\) by \eqref{eq:hhat}, its solutions are the scaled inverse branches \(x_j=d_1t_j\) of \S\ref{subsec:setup-inverse}.  The geometric solutions of the recurrence in \(m\) have bases \(1/x_j\), so the modulus order reverses and the modulus-minimal \(x_j\) is the dominant base.  For a rational symbol the recurrence has finite order and these are its characteristic roots in the usual sense; for a nonrational symbol \(\Lambda_f\) carries infinitely many Laurent coefficients and the description is asymptotic.
+\end{remark}
+
+Every \(B_n\) is real-rooted~\cite[Thm.~4.4]{Branden2026TotallyNonnegative}, so by \(B_n=pd_1^nQ_n\) the \(Q_n\) have the shape of an orthogonal polynomial sequence.
+
+\begin{proposition}\label{prop:Jacobi-no-go}
+The family \((Q_n)\) is not in general the characteristic-polynomial sequence of nested Jacobi sections, and does not in general satisfy a three-term recurrence.  Hence the arrays \((Q_n)\) are not disguised scalar orthogonal polynomials.
+\end{proposition}
+
+\begin{proof}
+For the elementary symbol \(f(t)=(1-t)/((1+t)(1+2t))\), the first four monic polynomials are
+\[
+ 1,
+ \quad p-\frac58,
+ \quad p^2-\frac54p+\frac{11}{32},
+ \quad p^3-\frac{15}{8}p^2+\frac{69}{64}p-\frac{23}{128}.
+\]
+Writing a hypothetical Jacobi recurrence with diagonal entries \(\sigma_i\) and off-diagonal entries \(\varsigma_i\), its first two steps force \(\sigma_1=\sigma_2=5/8\) and \(\varsigma_1^2=3/64\), but the next difference is \(-3(4p-3)/256\), not a scalar multiple of \(p-5/8\).
+\end{proof}
+
+This does not exclude a Jacobi realization of the limiting measure, which is a weaker statement.
+
+\subsection{Limiting exterior transform}\label{subsec:functor-limit}
+
+\begin{corollary}\label{cor:functor-limit}
+The weak limit
+\begin{equation}\label{eq:Tk-mu}
+ \mathcal T_k(\mu_f)
+ :=\lim_{n\to\infty}\mathcal T_{n,k}(\mu_f)
+ =\mu_{f,k}
+\end{equation}
+exists on the following domain, written \(\operatorname{Dom}(\mathcal T_k)\): every nonrational symbol at an odd surviving rank, by Theorem~\ref{thm:riesz}; every rational symbol at odd \(k<R\), by Corollary~\ref{cor:atomic-compactification}; and the terminal rational rank \(k=R\) odd, where the limit is \(\delta_0\) if \(a>b\), \(\delta_1\) if \(b>a\), and \(\delta_{p_*}\) if \(a=b\), the last because \eqref{eq:balanced-collapse} makes \(\mathcal T_{n,k}(\mu_f)=\delta_{p_*}\) for every \(n>k\).
+
+For odd \(k\), \(n>k\), and \(\mu\) in the Schoenberg--Edrei spectral image, the finite transform \(\mathcal T_{n,k}\) is defined wherever \(\Pi_{n,k}^\mu\not\equiv0\); the limiting measure \(\mathcal T_k\) exists on \(\operatorname{Dom}(\mathcal T_k)\); and the \(\Xi\)-coordinate identity of Theorem~\ref{thm:exterior-Xi} is proved on the nonrational part of \(\operatorname{Dom}(\mathcal T_k)\) and, by Proposition~\ref{prop:terminal-Xi}, at the balanced terminal rational rank.  Each statement in subsequent sections names the one it uses.
+\end{corollary}
+
+\begin{proof}
+For a nonrational symbol this is Theorem~\ref{thm:riesz} applied to the exact finite identity \eqref{eq:finite-mu-transform}.  For a rational symbol at odd \(k<R\), and at the unbalanced terminal rank, rank \(k\) may fail to survive once \(n>R\); Theorem~\ref{thm:moment-Toeplitz} gives \eqref{eq:finite-mu-transform} there regardless, and the limit is Corollary~\ref{cor:atomic-compactification}.  At the terminal rational rank \(k=R\) odd, the unbalanced cases \(a>b\) and \(b>a\) are the terminal cases of that same corollary, while in the balanced case \eqref{eq:balanced-collapse} makes \(\mathcal T_{n,k}(\mu_f)\) independent of \(n\).
+\end{proof}
+
+When \(T_{n,k}^\mu\) is singular, the projective determinant definition remains valid and automatically records endpoint atoms, reduced Sturm factors, and terminal point masses.  Beyond the hook, that is for a rational symbol with \(k>R\) and \(n>b\), the pencil determinant vanishes identically in \(p\), so it has no zero divisor and \(\mathcal T_{n,k}\) is not defined there.  Rationality is required: every rank survives at every degree for a nonrational symbol, so its pencil vanishes at no \((n,k)\).  For a rational symbol the condition is on \(R\) and not on \(a\): at \(a<k<R\) and \(n>b\) the rectangular minor \(\Delta_{n,k}\) vanishes while the pencil does not, and for odd \(k\) Corollary~\ref{cor:atomic-compactification} puts a positive endpoint atom there.  All three hypotheses bind: \(\Delta_{n,k}\ne0\) for every \(n\le b\), and for a nonrational symbol of finite \(R\) it does not vanish at any \(n\).  For odd \(k\) with \(k\le R\), \(\mathcal T_{n,k}(\mu)\) is normalized by the full count \(n-k\), structural zeros at \(0\) and \(1\) included with multiplicity, so those atoms carry masses \(\delta_0(n,k)/(n-k)\) and \(\delta_1(n,k)/(n-k)\), where \(\delta_0(n,k)\) and \(\delta_1(n,k)\) are the multiplicities of \(p=0\) and \(p=1\) as zeros of \(P_{n,k}\), evaluated in closed form in the preprint~\cite{Shields2026EdreiSpectralClassification}; the identity \eqref{eq:finite-mu-transform} is then an equality of probability measures on \([0,1]\) matching Corollary~\ref{cor:atomic-compactification}.  
+
+\begin{remark}\label{rem:beyond-survival}
+For \(\mu=\mu_f\) and \(n>k\), the measure clause of Theorem~\ref{thm:moment-Toeplitz} keeps odd \(k\), the parity being what places the nontrivial zeros in \([0,1]\); its zero-multiset clause carries no parity restriction.  Neither asks rank \(k\) to survive, and for a rational symbol the pairs that adds are exactly
+\[
+ \min(a,b)<k\le R<n:
+\]
+survival at degree \(n\) holds precisely when \(n\le R\) or \(k\le\min(a,b)\), and \(\Pi_{n,k}^\mu\not\equiv0\) precisely when \(k\le R\)~\cite{Shields2026EdreiSpectralClassification}.  A nonrational symbol adds nothing, every rank surviving there, and neither does a balanced one, \(a=b\) making the range empty; what the theorem reaches beyond the surviving strata is the unbalanced rational strata at degrees past \(R\).  The degree count \(\deg P_{n,k}=n-k\) persists there, Theorem~\ref{thm:riesz} supplying it on the nonrational strata and the preceding paragraph normalizing by that same count at \(k\le R\).  Reality of the zeros is separate, and the two halves of the range exhaust it: the reduced Sturm count at odd \(k<R\), and the terminal factorization at \(k=R\), put all \(n-k\) zeros in \([0,1]\) at every degree, neither asking survival~\cite{Shields2026EdreiSpectralClassification}.  What survival supplies, at \(k<R\), is the simplicity of the zeros; survival on its own does not settle it.  Without survival it may fail or persist: at \(D(z)=(1+z)^3\) with \(k=3\) the polynomial \(P_{5,3}=p^2\) has a double zero, while at \(D(z)=1/(1-2z)\) with \(k=1\) the zero of \(P_{2,1}=4(p-1)\) is simple although \(\Delta_{2,1}=0\).  With survival it may still fail at the terminal rank: \(D(z)=(1+z)/(1-z)\) has \(k=R=1\) surviving at every degree, and \(P_{3,1}=2(2p-1)^2\) has a double zero.
+\end{remark}
+
+\subsection{Exteriorization in \texorpdfstring{\(\Xi\)}{Xi}-coordinates}\label{subsec:riesz-Xi}
+
+Let \(\mu=\mu_f\) and let
+\[
+ \xi_1^\mu,\xi_2^\mu,\ldots
+\]
+denote the branches of the maximal analytic continuation of the germ \(\Xi_\mu\).  Thus \(\xi_j^{\mu_f}=d_1\chi_j^f\).  For a surviving odd rank \(k\), select near the origin the modulus-minimal cluster consisting of the principal branch and complete conjugate pairs, and set
+\begin{equation}\label{eq:sheet-product}
+ P_{\mu,k}(w)=\prod_{j=1}^k\xi_j^\mu(w),
+ \qquad
+ a_{\mu,k}=\lim_{w\to0}\frac{P_{\mu,k}(w)}w\ne0.
+\end{equation}
+The product is intrinsic even where labels inside the selected cluster permute.
+
+\begin{theorem}\label{thm:exterior-Xi}
+For every Schoenberg--Edrei spectral measure \(\mu_f\) with \(D\) nonrational and every surviving odd rank \(k\),
+\begin{equation}\label{eq:Xi-exterior}
+ \Xi_{\mu_{f,k}}(w)
+ =\frac{P_{\mu_f,k}(w)}{a_{\mu_f,k}}.
+\end{equation}
+Equivalently, on the nonrational part of the spectral image \(\mathcal T_k(\mu)\) is the measure whose transform is \(P_{\mu,k}/a_{\mu,k}\).  The transform commutes with reflection:
+\begin{equation}\label{eq:Tk-reflection}
+ \mathcal T_k((p\mapsto1-p)_\#\mu)
+ =(p\mapsto1-p)_\#\mathcal T_k(\mu).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let \(G_{f,k}(z)=\int(z-p)^{-1}\,d\mu_{f,k}(p)\) be the Stieltjes transform of \(\mu_{f,k}\).  By \eqref{eq:potential-identity} the potential \(\cU_{f,k}\) is the logarithmic potential of \(\mu_{f,k}\), whose support lies in \(\Sigma_k\cup\{0,1\}\) by \eqref{eq:support-switching}, and differentiation off that support gives
+\[
+ G_{f,k}(z)=-\frac d{dz}\log\Xfrak_k(1/z),
+\]
+with no hypothesis that the active switching set be an interval.
+Putting \(z=1/w\) gives
+\[
+ M_{\mu_{f,k}}(w)=w\frac{\Xfrak_k'(w)}{\Xfrak_k(w)}.
+\]
+For every probability measure \(\nu\), one also has
+\[
+ M_\nu(w)=w\frac{\Xi_\nu'(w)}{\Xi_\nu(w)}.
+\]
+Thus \(\Xi_{\mu_{f,k}}\) and \(\Xfrak_k\) have the same logarithmic derivative.  Their normalizations at the origin give
+\[
+ \Xi_{\mu_{f,k}}(w)=\frac{\Xfrak_k(w)}{a_k}
+ =\frac{P_{\mu_f,k}(w)}{a_{\mu_f,k}}.
+\]
+For \eqref{eq:Tk-reflection}, substituting the coefficient identity \eqref{eq:Bn-reflection} in the second form of \eqref{eq:candD} and extracting the signs by conjugation with \(\diag((-1)^i)\) gives
+\[
+ P_{n,k}^\vee(1-p)=(-1)^{k(n+1)}P_{n,k}(p),
+\]
+so the zeros of \(P_{n,k}^\vee\) and of \(P_{n,k}\) correspond under \(p\mapsto1-p\) at every degree.  Passing to the limit of Theorem~\ref{thm:riesz} gives \eqref{eq:Tk-reflection}.
+\end{proof}
+
+At the balanced terminal rational stratum the same identity holds, and there it needs no potential theory.
+
+\begin{proposition}\label{prop:terminal-Xi}
+Let \(D\) be rational with \(a=b=R\) and \(R\) odd.  Then \eqref{eq:Xi-exterior} holds at \(k=R\).
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:fAC} with \(\gamma=0\), the inverse branches solve \((1-w)C(t)-A(t)=0\), a polynomial equation in \(t\) of degree \(R\) with constant term \(-w\) and leading coefficient \((1-w)B_*+A_*\), nonzero near \(w=0\).  All \(R\) branches therefore lie in the selected cluster, and the product of the roots is
+\[
+ \Xfrak_R(w)=\frac{w}{(A_*+B_*)-B_*w},
+ \qquad
+ a_R=\frac1{A_*+B_*}.
+\]
+Hence \(\Xfrak_R(w)/a_R=w/(1-p_*w)=\Xi_{\delta_{p_*}}(w)\) with \(p_*\) as in \eqref{eq:balanced-collapse}, and Corollary~\ref{cor:functor-limit} identifies the limiting measure at that rank as \(\delta_{p_*}\).
+\end{proof}
+
+\subsection{Duality and intrinsic nonlinearity}\label{subsec:riesz-nonlinear}
+
+The reflection \eqref{eq:Tk-reflection} has a counterpart on the matrix realization of \S\ref{subsec:functor-Hessenberg}.  With the signature matrix \(E\) of~\S\ref{subsec:setup-symbols},
+\begin{equation}\label{eq:operator-duality}
+ \Lambda_{f^\vee}(x)=1-\Lambda_f(-x),
+ \qquad
+ \mathscr H_{f^\vee}=\mathrm{Id}-E\mathscr H_fE.
+\end{equation}
+Indeed \eqref{eq:reflection} leaves \(d_1\) unchanged, so \(\what h^\vee(x)=1-1/f(-x/d_1)=1-1/(1-\what h(-x))\) and hence \(\Lambda_{f^\vee}=1-\Lambda_f(-\,\cdot\,)\); comparing Laurent coefficients in \eqref{eq:hhat} gives \(a_0^\vee=1-a_0\) and \(a_n^\vee=(-1)^{n+1}a_n\) for \(n\ge1\), which is the matrix identity entrywise.
+
+\begin{proposition}\label{prop:no-Markov}
+For every odd \(k\ge3\), there is no affine map \(T\) from the Borel probability measures of \([0,1]\) to themselves with \(\mathcal T_k(\mu)=T\mu\) throughout the domain of \(\mathcal T_k\) described in Corollary~\ref{cor:functor-limit}.  In particular there is no universal Borel map \(\phi_k\) and no fixed Markov kernel \(K_k(p,dq)\) with
+\[
+ \mathcal T_k(\mu)=\phi_{k\#}\mu
+ \qquad\text{or}\qquad
+ \mathcal T_k(\mu)(dq)=\int K_k(p,dq)\,d\mu(p)
+\]
+there.  Hence exteriorization is not affine in the scalar measure, and so is neither a universal pushforward nor a fixed linear averaging of it.
+\end{proposition}
+
+\begin{proof}
+At the balanced terminal rational stratum \(a=b=k\), \eqref{eq:Pnk} and \eqref{eq:balanced-collapse} make \(P_{n,k}\) a nonzero constant multiple of \((p-p_*(D))^{n-k}\) for every \(n>k\), where
+\[
+ p_*(D)=\frac{\prod_j\beta_j}{\prod_i\alpha_i+\prod_j\beta_j},
+\]
+so Theorem~\ref{thm:moment-Toeplitz} gives \(\mathcal T_{n,k}(\mu_D)=\delta_{p_*(D)}\) for every \(n>k\) and hence \(\mathcal T_k(\mu_D)=\delta_{p_*(D)}\) along a constant sequence.
+Two symbols of that stratum with the required properties are
+\[
+ D_1(z)=\left(\frac{1+z}{1-z}\right)^{k},
+ \qquad
+ D_2(z)=\frac{(1+z)^{k}}{(1-2z)(1-z)^{k-1}},
+\]
+with terminal points \(p_1=1/2\) and \(p_2=2/3\) by \eqref{eq:balanced-collapse}.  Both have \(a=b=k\), hence \(R=k\), so rank one satisfies the hypothesis \(1<R\) of Corollary~\ref{cor:atomic-compactification}; since \(a=b\) that corollary gives \(\theta_0=\theta_1=0\) and \(\omega_1=1\), making each \(\mu_i=\mu_{D_i}\) an absolutely continuous probability measure on \([0,1]\).  For \(\mu_1\), \(d_1(D_1)=2k\), so \(\what D_1(z)=D_1(z/(2k))\) is the fractional Cayley germ \eqref{eq:app-fractional-Cayley} at \(a=k>1\), whose density \eqref{eq:app-fractional-density} is strictly positive on all of \((0,1)\).  A \(\mu_1\)-null set is therefore Lebesgue-null, hence \(\mu_2\)-null, and \(\mu_2\ll\mu_1\).
+
+Let \(T\) be affine on the Borel probability measures of \([0,1]\) and agree with \(\mathcal T_k\) there.  Extend it to the nonzero finite positive measures by \(T\nu:=\nu([0,1])\,T\bigl(\nu/\nu([0,1])\bigr)\), with \(T0=0\); affineness makes the extension additive and positively homogeneous on that cone, hence linear on the finite signed measures, positive, and mass-preserving on the cone.  Write \(\mu_2=h\mu_1\) and \(\nu_M=\min\{h,M\}\mu_1\).  Then \(M\mu_1-\nu_M\ge0\), so \(0\le T\nu_M\le M\,T\mu_1=M\delta_{p_1}\) and \(T\nu_M\) gives no mass to \(S=[0,1]\setminus\{p_1\}\), while \(T(\mu_2-\nu_M)(S)\le(\mu_2-\nu_M)([0,1])=\int\max\{h-M,0\}\,d\mu_1\), which tends to \(0\) as \(M\to\infty\).  Hence \(T\mu_2(S)=0\), against \(T\mu_2=\delta_{p_2}\) with \(p_2\ne p_1\).  A fixed Markov kernel gives such a \(T\), and a Borel pushforward is the kernel \(K_k(p,\cdot)=\delta_{\phi_k(p)}\).
+\end{proof}
+
+\section{Recognition beyond the meromorphic class}\label{sec:frontier}
+
+Theorem~\ref{thm:spectral-image} characterizes the spectral image inside the real meromorphic class.  This section records what is known and what is not about the boundary of that class and about finite recognition.
+
+\subsection{Fractional branched extension}\label{subsec:maximality-fractional}
+
+The natural nonmeromorphic candidate
+\[
+ D_a(z)=\left(\frac{1+z}{1-z}\right)^a
+       =\sum_{m\ge0}d_m(a)z^m
+\]
+has the Pick and angular geometry for real \(a\), but all-degree mixed Toeplitz positivity is unresolved for noninteger \(a>2\), and can fail for noninteger \(a<2\), the failure at \(a=11/10\) being exhibited in Appendix~\ref{app:spectral-tests}; above \(2\) no such failure is known.  The missing statement is a restricted skew-Schur positivity theorem for the specialization \(p_{2m}=0\), \(p_{2m+1}=2a\).  Within real meromorphic symbols the Pick condition on \(-zf'/f\) already forces the Schoenberg--Edrei factorization~\cite{Shields2026EdreiSpectralClassification}, so Theorem~\ref{thm:spectral-image} is not a restriction to a conveniently chosen subfamily; the fractional family is the precise frontier beyond it.
+
+\begin{conjecture}
+\label{conj:fractional-cayley}
+Put \(T_{n,2}^{(a)}=[d_{2+j-i}(a)]_{i,j=0}^{n-1}\).  Then
+\[
+ \det\!\left(T_{n,2}^{(a)}+qS_n^2\right)>0
+ \qquad(n\ge2,\ q\ge0)
+\]
+for every noninteger \(a>2\).  A proof would produce a genuinely nonmeromorphic Pick--Toeplitz family with continuous collision multiplicity and order-\(a\) boundary profiles.  Conversely, if a noninteger fractional Cayley specialization has all rectangles nonnegative but fails some nonrectangular Schur inequality, it would disprove Conjecture~\ref{conj:rectangular-completeness-main}.  Whether the positivity persists after multiplication by finitely many simple Schoenberg--Edrei factors is open.
+\end{conjecture}
+
+\subsection{Finite recognition}\label{subsec:scalar-recognition}
+
+No finite collection of moment-Schur inequalities characterizes the full image: by Proposition~\ref{prop:app-no-finite}, every fixed collection remains strictly positive on suitable noninteger fractional-Cayley perturbations of a large integral point, although the reconstructed symbol is then branched.  That settles the Schur-inequality form of the question and no more.  Whether membership can be certified from finitely many moments by some other means, with no a priori bound on \(R\), is left open here: such a test is a condition on \((m_1,\ldots,m_N)\) rather than a family of Schur inequalities, so the proposition does not settle it.
+
+\subsection{Further directions}\label{subsec:further-directions}
+
+Nonnegativity of the rectangular tests implies nonnegativity of the straight ones through largest hook length four (Appendix~\ref{app:spectral-tests}).  Whether the rectangles alone suffice in all degrees is open, and the fractional Cayley family of Conjecture~\ref{conj:fractional-cayley} is the natural place to look for a counterexample.
+
+\begin{conjecture}
+\label{conj:rectangular-completeness-main}
+For a probability measure \(\mu\) on \([0,1]\), let \(\what d_j(\mu)\) be given by \eqref{eq:dhat-mu}.  Suppose every moment-derived rectangular determinant is nonnegative:
+\[
+ R_{r,k}(\mu)
+ :=\det[\what d_{k+j-i}(\mu)]_{i,j=0}^{r-1}\ge0
+ \qquad(r,k\ge1).
+\]
+Then
+\[
+ \mathcal S_\lambda(\mu)\ge0
+ \qquad\text{for every partition }\lambda,
+\]
+and hence \(\mu\) belongs to the Schoenberg--Edrei spectral image.  The implication holds when every rectangular determinant is strictly positive, by Proposition~\ref{prop:app-strict-rectangles}, and through largest hook length four; the unresolved issue is whether a nonnegative Hausdorff--Lagrange rectangle array can carry a non-Edrei zero pattern.  An affirmative answer follows if the nonnegative rectangular locus is the closure of its strictly positive part.
+\end{conjecture}
+
+\section{Concluding perspective}\label{sec:conclusion}
+
+The rank-one limiting zero measure is a complete spectral coordinate for the normalized Schoenberg--Edrei class.  It determines the symbol up to dilation of the argument, hence every normalized Edrei parameter, the zero multiset of every nonvanishing finite staircase array and every limiting exterior measure, and the reconstruction is constructive rather than existential: the transform \(\Xi_\mu\) of \eqref{eq:Xi-mu}, its compositional inverse, and the logarithmic derivative of the result recover the product parameters from the atoms and residues of one meromorphic Pick function.  The limiting variance is \(2(d_2^2-d_1d_3)/d_1^4\), and by Corollary~\ref{cor:variance-defect} it vanishes exactly on the closed M\"obius family, where \(\mu_f\) is a point mass.  And for \(\mu_f\ne\delta_1\), Corollary~\ref{cor:count-law} makes the normalized symbol divided by its value at \(1\) the probability generating function of an independent sum of a Poisson variable, one Bernoulli variable per zero parameter and one geometric variable per pole parameter, so the associated P\'olya-frequency count law is determined as well.
+
+The image is cut out twice over, analytically by residue-quantized meromorphic Pick geometry and formally by nonnegativity of the Schur determinants in the Lagrange-reconstructed coefficients.  On the normalization slice the correspondence is topological as well as bijective, and by Corollary~\ref{cor:W1-stability} the germ-level dependence on the measure is Lipschitz in the Kantorovich--Rubinstein metric, so the coordinate is stable and not merely injective.
+
+No further spectral data are needed for higher exterior rank.  Finitely many moments produce each finite exterior array on its domain of definition, and on the domain of Corollary~\ref{cor:functor-limit} the transform \(\mathcal T_k\) of \eqref{eq:Tk-mu} produces each limiting one, by normalized multiplication of the modulus-selected inverse sheets for a nonrational symbol and at the balanced terminal rational rank.  In matrix form, by Theorem~\ref{thm:Hessenberg}, the finite rank-one arrays are the characteristic polynomials of the leading sections of a formal Toeplitz--Hessenberg matrix built from the reciprocal of \(1-f\) in normalized coordinates, and the level equation \(\Lambda_f(x)=p\) returns the scaled inverse branches.
+
+Neither of two natural reductions is available.  Exteriorization acts on the analytically continued inverse branches, so for odd \(k\ge3\) Proposition~\ref{prop:no-Markov} excludes every affine transform of the scalar measure, hence every universal pushforward and every fixed Markov kernel, the balanced terminal rational stratum collapsing two overlapping scalar measures onto two distinct point masses.  And by Proposition~\ref{prop:Jacobi-no-go} the finite rank-one arrays are not in general characteristic polynomials of nested Jacobi sections, so they are not disguised scalar orthogonal polynomials; the limiting measure may nonetheless admit a Jacobi realization, which is a weaker statement and is not excluded here.
+
+\appendix
+
+\section{Spectral-image Schur tests}\label{app:spectral-tests}
+
+This appendix proves the moment-side recognition statements used in
+\S\ref{sec:scalar-characterization}.  Throughout, \(\mu\) is a probability measure on
+\([0,1]\), with Hausdorff moments
+\[
+ m_j=m_j(\mu)=\int_0^1p^j\,d\mu(p),
+ \qquad j\ge1.
+\]
+We write \(\what d_j=\what d_j(\mu)\) for the Lagrange-reconstructed
+coefficients in \eqref{eq:dhat-mu}, set \(\what d_j=0\) for \(j<0\), and put
+\[
+ T_\mu=[\what d_{i-j}]_{i,j\ge0}.
+\]
+This is the lower-triangular orientation of the Toeplitz matrix of Theorem~\ref{thm:Hausdorff-Toeplitz}.  Total nonnegativity is invariant under transposition, so the two orientations carry the same information and Lemma~\ref{lem:app-skew-Schur} is unaffected; the lower-triangular one is fixed here because the initial-minor criterion used in Proposition~\ref{prop:app-finite-depth} is stated for it.
+
+\subsection{Lagrange polynomials in the Hausdorff moments}
+
+The coefficient formula \eqref{eq:dhat-mu} can be made entirely explicit.
+Let
+\[
+ L_\mu(w)=\sum_{j\ge1}\frac{m_j}{j}w^j
+ =-\int_0^1\log(1-wp)\,d\mu(p),
+ \qquad
+ \Xi_\mu(w)=we^{L_\mu(w)}.
+\]
+If \(\eta_\mu=\Xi_\mu^{\langle-1\rangle}\), then
+\[
+ \what D_\mu(z)=1-\eta_\mu(-z)
+ =\sum_{n\ge0}\what d_nz^n.
+\]
+
+\begin{proposition}
+\label{prop:app-Lagrange-coefficients}
+For \(n\ge1\),
+\begin{equation}\label{eq:app-dhat}
+ \what d_n
+ =\frac{(-1)^{n+1}}{n}[w^{n-1}]e^{-nL_\mu(w)}.
+\end{equation}
+Consequently \(\what d_n\) is a polynomial in
+\(m_1,\ldots,m_{n-1}\).  The first coefficients are
+\begin{align}
+ \what d_0&=1,
+ &\what d_1&=1,
+ &\what d_2&=m_1,\notag\\
+ \what d_3&=\frac{3m_1^2-m_2}{2},
+ &\what d_4&=\frac{8m_1^3-6m_1m_2+m_3}{3},
+ \label{eq:app-first-coefficients}\\
+ \what d_5
+ &=\frac{125m_1^4-150m_1^2m_2+40m_1m_3
+       +15m_2^2-6m_4}{24}.\notag
+\end{align}
+\end{proposition}
+
+\begin{proof}
+The Lagrange--B\"urmann formula gives
+\[
+ [u^n]\eta_\mu(u)
+ =\frac1n[w^{n-1}]
+   \left(\frac{w}{\Xi_\mu(w)}\right)^n
+ =\frac1n[w^{n-1}]e^{-nL_\mu(w)}.
+\]
+Since
+\(\what D_\mu(z)=1-\eta_\mu(-z)\),
+this is \eqref{eq:app-dhat}.  Only the terms of \(L_\mu\) through degree
+\(n-1\) contribute.  Expanding the exponential gives
+\eqref{eq:app-first-coefficients}.
+\end{proof}
+
+\subsection{From arbitrary Toeplitz minors to straight partitions}
+
+The reduction to straight Schur tests is exact, not merely sufficient.
+Associate with the sequence \((\what d_n)\) the specialization \(\rho_\mu\)
+of the symmetric functions determined by
+\[
+ h_n(\rho_\mu)=\what d_n,
+ \qquad n\ge0.
+\]
+
+\begin{lemma}
+\label{lem:app-skew-Schur}
+Every finite minor of \(T_\mu\) is a skew Schur specialization
+\(s_{\lambda/\nu}(\rho_\mu)\), up to deletion of rows and columns that force a
+zero determinant.  Conversely, every straight Schur specialization
+\(\mathcal S_\lambda(\mu)=s_\lambda(\rho_\mu)\), as recorded at \eqref{eq:Schur-mu}, is a Toeplitz minor.
+Consequently,
+\begin{equation}\label{eq:app-straight-equivalence}
+ T_\mu\text{ is totally nonnegative}
+ \quad\Longleftrightarrow\quad
+ \mathcal S_\lambda(\mu)\ge0
+ \quad\text{for every partition }\lambda.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first assertion is the Jacobi--Trudi correspondence between Toeplitz
+minors and skew Schur functions; see
+\cite[Ch.~I, \S5, Rem.~4]{Macdonald1995SymmetricFunctions} or
+\cite[Thm.~7.16.1]{Stanley1999Vol2}.  The Littlewood--Richardson expansion~\cite[Ch.~I, Eq.~(9.1)]{Macdonald1995SymmetricFunctions},~\cite[Eq.~(7.64) and Cor.~7.18.6]{Stanley1999Vol2} gives
+\[
+ s_{\lambda/\nu}
+ =\sum_\kappa c_{\nu\kappa}^{\lambda}s_\kappa,
+ \qquad
+ c_{\nu\kappa}^{\lambda}\in\N_0.
+\]
+Thus nonnegativity of every straight specialization implies nonnegativity of
+every skew specialization and hence of every Toeplitz minor.  The converse is
+immediate because \(s_\lambda\) itself is a Jacobi--Trudi Toeplitz minor.
+\end{proof}
+
+There is also an exact finite-depth version.  Let
+\[
+ T_{\mu,N}=[\what d_{i-j}]_{i,j=0}^{N-1}
+\]
+be the \(N\times N\) lower-triangular Toeplitz truncation.  For a nonempty
+partition \(\lambda\), write
+\[
+ h_{11}(\lambda)=\lambda_1+\ell(\lambda)-1
+\]
+for its largest hook length.
+
+\begin{proposition}
+\label{prop:app-finite-depth}
+The matrix \(T_{\mu,N}\) is totally nonnegative if and only if
+\begin{equation}\label{eq:app-finite-depth-condition}
+ \mathcal S_\lambda(\mu)\ge0
+ \qquad
+ \text{for every }\lambda\text{ with }h_{11}(\lambda)\le N-1.
+\end{equation}
+There are exactly \(2^{N-1}-1\) nonempty partitions in this family.
+\end{proposition}
+
+\begin{proof}
+The criterion for an invertible lower-triangular matrix states that total
+nonnegativity is equivalent to nonnegativity of all minors using a consecutive
+initial block of columns (quasi-initial minors in the terminology of
+\cite[Def.~3.3.3]{Fallat2011TotallyNonnegative}); see \cite[Lem.~3.3.4]{Fallat2011TotallyNonnegative} and
+\cite[Thm.~2.14]{Pinkus2010TotallyPositive}.  The invertibility hypothesis holds here:
+\(\what d_0=1\), so \(T_{\mu,N}\) is unitriangular.  For a Toeplitz matrix these initial minors are
+exactly the Jacobi--Trudi determinants in
+\eqref{eq:app-finite-depth-condition}.  More explicitly, reversing rows and
+columns in an initial minor with row set
+\(0\le i_1<\cdots<i_r\le N-1\) produces the partition
+\[
+ \lambda_u=i_{r+1-u}-r+u,
+ \qquad 1\le u\le r,
+\]
+after deleting trailing zeros, and
+\(h_{11}(\lambda)=i_r-r+\ell(\lambda)\le i_r\le N-1\).  Row sets with \(i_1\ge1\) give
+\(h_{11}(\lambda)=i_r\) and already realize every partition of the family, so the
+correspondence is reversible there.
+
+For the count, the beta set
+\[
+ B(\lambda)=
+ \{\lambda_i+\ell(\lambda)-i:1\le i\le\ell(\lambda)\}
+\]
+is a bijection between partitions satisfying
+\(h_{11}(\lambda)\le N-1\) and subsets of
+\(\{1,\ldots,N-1\}\).  The empty subset corresponds to the empty partition,
+leaving \(2^{N-1}-1\) nontrivial inequalities.
+\end{proof}
+
+At hook depth \(H=N-1\), the rectangular subfamily
+\(R_{r,k}=\mathcal S_{(k^r)}\) with \(r+k-1\le H\) contains only
+\[
+ \sum_{r=1}^{H}(H-r+1)=\frac{H(H+1)}2
+\]
+tests.  Conjecture~\ref{conj:rectangular-completeness-main} asks whether this
+quadratic-size family is already complete on the nonnegative boundary.
+
+\subsection{The automatic Hausdorff block and the first obstruction}
+
+The Hausdorff origin of the coefficients forces several Schur inequalities
+that need not hold for a general Toeplitz sequence.
+
+\begin{proposition}
+\label{prop:app-automatic-block}
+For every probability measure \(\mu\) on \([0,1]\),
+\begin{align*}
+ \mathcal S_{(1)}&=1,
+ &\mathcal S_{(2)}&=m_1,
+ &\mathcal S_{(1,1)}&=1-m_1,\\
+ 2\mathcal S_{(2,1)}
+ &=m_2-m_1^2+2m_1(1-m_1),
+ &2\mathcal S_{(2,2)}&=m_2-m_1^2.
+\end{align*}
+In particular,
+\begin{equation}\label{eq:app-automatic-square}
+ \lambda\subseteq(2,2)
+ \quad\Longrightarrow\quad
+ \mathcal S_\lambda(\mu)\ge0.
+\end{equation}
+The first straight-Schur tests not forced by the Hausdorff inequalities are
+\begin{align}
+ 2\mathcal S_{(3)}
+ &=3m_1^2-m_2,\label{eq:app-obstruction-3}\\
+ 2\mathcal S_{(1^3)}
+ &=2-4m_1+3m_1^2-m_2.\label{eq:app-obstruction-111}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Insert the coefficients in \eqref{eq:app-first-coefficients} into the
+Jacobi--Trudi determinants.  The claimed nonnegativity follows from
+\[
+ 0\le m_1\le1,
+ \qquad
+ m_1^2\le m_2,
+\]
+the latter being the variance inequality.  The two remaining formulas are
+the third coefficient of \(\what D_\mu\) and the third coefficient of its
+Edrei reflection.
+\end{proof}
+
+The pair \eqref{eq:app-obstruction-3}--\eqref{eq:app-obstruction-111} is
+genuinely restrictive.  A single one-parameter Hausdorff family also shows
+that no new universally automatic shape occurs at the next hook level.
+
+\begin{lemma}
+\label{lem:app-Bernoulli}
+Let
+\[
+ \mu_t=(1-t)\delta_0+t\delta_1,
+ \qquad 0\le t\le1.
+\]
+Then \(m_j=t\) for \(j\ge1\), and the reconstructed generating function is the
+unique formal solution of
+\begin{equation}\label{eq:app-Bernoulli-functional}
+ D_t(z)=1+zD_t(z)^t.
+\end{equation}
+Its coefficients are
+\begin{equation}\label{eq:app-Bernoulli-coefficients}
+ d_n(t)=\frac1n\binom{nt}{n-1}.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:app-Bernoulli-conjugation}
+ \mathcal S_{\lambda'}(\mu_t)
+ =\mathcal S_\lambda(\mu_{1-t}).
+\end{equation}
+For the nonconjugate shapes outside the \(2\times2\) square with
+\(h_{11}\le4\),
+\begin{align}
+ \mathcal S_{(3)}(\mu_t)
+ &=\frac{t(3t-1)}2,\notag\\
+ \mathcal S_{(4)}(\mu_t)
+ &=\frac{t(2t-1)(4t-1)}3,\notag\\
+ \mathcal S_{(3,1)}(\mu_t)
+ &=\frac{t(1-t)(16t-5)}6,\label{eq:app-Bernoulli-table}\\
+ \mathcal S_{(3,2)}(\mu_t)
+ &=\frac{t(1-t)(7t-2)}6,\notag\\
+ \mathcal S_{(3,3)}(\mu_t)
+ &=\frac{t^2(1-t)(5t-1)}{12}.\notag
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Here
+\(\Xi_t(w)=w(1-w)^{-t}\).
+If \(D_t(z)=1-\eta_t(-z)\), the identity
+\(\Xi_t(\eta_t(u))=u\) gives
+\eqref{eq:app-Bernoulli-functional}; Lagrange inversion then yields
+\eqref{eq:app-Bernoulli-coefficients}.  Reflection sends \(\mu_t\) to
+\(\mu_{1-t}\) and acts on symmetric functions by the standard involution
+\(\omega(s_\lambda)=s_{\lambda'}\), proving
+\eqref{eq:app-Bernoulli-conjugation}.  Substitution of
+\eqref{eq:app-Bernoulli-coefficients} into Jacobi--Trudi gives
+\eqref{eq:app-Bernoulli-table}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:app-automatic-hook4}
+For every partition \(\lambda\) with \(h_{11}(\lambda)\le4\),
+\begin{equation}\label{eq:app-automatic-hook4}
+ \mathcal S_\lambda(\mu)\ge0
+ \text{ for every probability measure }\mu
+ \quad\Longleftrightarrow\quad
+ \lambda\subseteq(2,2).
+\end{equation}
+In particular, \((3)\) and \((1^3)\) form the first genuine dual obstruction.
+\end{corollary}
+
+\begin{proof}
+The forward implication for \(\lambda\subseteq(2,2)\) is
+Proposition~\ref{prop:app-automatic-block}.  The first line of
+\eqref{eq:app-Bernoulli-table} is negative for \(0<t<1/3\).  The remaining
+four displayed expressions are negative, respectively, on
+\[
+ (1/4,1/2),
+ \qquad
+ (0,5/16),
+ \qquad
+ (0,2/7),
+ \qquad
+ (0,1/5).
+\]
+Their conjugate shapes fail by
+\eqref{eq:app-Bernoulli-conjugation}.  These are all partitions outside the
+\(2\times2\) square with largest hook length at most four.
+\end{proof}
+
+\subsection{Rectangles, condensation, and the nonnegative boundary}
+
+Put
+\begin{equation}\label{eq:app-Rrk}
+ R_{r,k}(\mu)
+ =\mathcal S_{(k^r)}(\mu)
+ =\det[\what d_{k+j-i}]_{i,j=0}^{r-1},
+ \qquad r,k\ge1,
+\end{equation}
+and set \(R_{0,k}=R_{r,0}=1\).  These are precisely the nontrivial solid
+minors of the coefficient Toeplitz matrix.
+
+\begin{proposition}
+\label{prop:app-strict-rectangles}
+Let \(\lambda\) be a nonempty partition.  If
+\[
+ R_{r,k}(\mu)>0
+ \qquad(r,k\ge1,\ r+k\le h_{11}(\lambda)+1),
+\]
+then \(\mathcal S_\lambda(\mu)>0\).  In particular \(R_{r,k}(\mu)>0\) for all \(r,k\ge1\)
+gives \(\mathcal S_\lambda(\mu)>0\) for every partition \(\lambda\).
+\end{proposition}
+
+\begin{proof}
+Put \(N=h_{11}(\lambda)+1\), so that by Proposition~\ref{prop:app-finite-depth} the
+lower-triangular Toeplitz truncation \(T_{\mu,N}\) contains the Jacobi--Trudi minor for
+\(\lambda\).  Because the truncation is
+triangular with structural zeros, the applicable criterion is not Fekete's
+consecutive-minor test for a full matrix but its triangular form: if a lower
+triangular \(N\times N\) matrix \(A\) satisfies
+\(A\bigl(i+1,\ldots,i+k;1,\ldots,k\bigr)>0\) for \(0\le i\le N-k\) and
+\(1\le k\le N\), then \(A\) is lower strictly totally positive, so that every
+minor whose row indices weakly dominate its column indices, \(i_m\ge j_m\) for
+all \(m\), is positive~\cite[Thm.~2.8]{Pinkus2010TotallyPositive}.  The test minors are exactly
+the rectangles of \eqref{eq:app-Rrk}: the submatrix of \(T_\mu=[\what d_{i-j}]\)
+on rows \(i,\ldots,i+k-1\) and columns \(0,\ldots,k-1\) is the transpose of the
+matrix defining \(R_{k,i}\), and determinants are transpose-invariant; those with
+\(i=0\) are unitriangular with determinant one, and the remaining ones carry
+\(k+i\le N\), so the hypothesis supplies every one of them.  The Jacobi--Trudi minor
+\(\mathcal S_\lambda(\mu)\) has column set an initial block and row indices
+weakly dominating them, so it is positive.
+\end{proof}
+
+The proof cannot simply be weakened from \(>0\) to \(\ge0\): on the totally
+nonnegative boundary the zero cell matters.  The rectangle array nevertheless
+has a rigid condensation law.
+
+\begin{proposition}
+\label{prop:app-T-system}
+For \(r,k\ge1\),
+\begin{equation}\label{eq:app-T-system}
+ R_{r,k}^2
+ =R_{r,k-1}R_{r,k+1}
+  +R_{r-1,k}R_{r+1,k}.
+\end{equation}
+If every rectangle is nonnegative and \(R_{r,k}=0\), then
+\begin{equation}\label{eq:app-zero-propagation}
+ R_{r,k-1}R_{r,k+1}=0,
+ \qquad
+ R_{r-1,k}R_{r+1,k}=0.
+\end{equation}
+Thus a rectangular zero cannot occur in isolation.
+\end{proposition}
+
+\begin{proof}
+Apply the Desnanot--Jacobi identity to the
+\((r+1)\times(r+1)\) Toeplitz determinant \(R_{r+1,k}\).  Toeplitz translation
+identifies the two equal central minors and gives
+\eqref{eq:app-T-system}.  Under nonnegativity, both summands on the right are
+nonnegative, so vanishing of the left side forces
+\eqref{eq:app-zero-propagation}.
+\end{proof}
+
+For a finite rational Schoenberg--Edrei specialization with \(a\) numerator and
+\(b\) denominator variables, the propagated zero set is the supersymmetric
+hook~\cite[Ch.~I, \S3, Ex.~23 and \S5, Ex.~23(a)]{Macdonald1995SymmetricFunctions}
+\[
+ R_{r,k}=0
+ \quad\Longleftrightarrow\quad
+ r>b\text{ and }k>a.
+\]
+
+\subsection{Rectangle completeness through largest hook length four}
+
+\begin{proposition}\label{prop:first-boundary-levels}
+If every moment-derived rectangular Schur determinant of hook length at most four is nonnegative, then every straight-Schur determinant of hook length at most four is nonnegative.
+\end{proposition}
+
+On this range the nine nontrivial rectangular tests of hook length at most four imply the whole family.  The tenth pair \((r,k)=(1,1)\) counted by the \(H(H+1)/2\) above gives \(R_{1,1}=\what d_1=1\), which is no test at all.  The three contained in \((2,2)\) are automatic from the Hausdorff conditions, and of the remaining six the two of hook length three are the dual pair \((3)\) and \((1^3)\).  Figure~\ref{fig:low-order-region} shows the region that dual pair removes.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=6.2cm,y=6.2cm,>=stealth]
+  \fill[cblue!14] plot coordinates {(0.0000,0.0000) (0.0104,0.0001) (0.0208,0.0004) (0.0312,0.0010) (0.0417,0.0017) (0.0521,0.0027) (0.0625,0.0039) (0.0729,0.0053) (0.0833,0.0069) (0.0938,0.0088) (0.1042,0.0109) (0.1146,0.0131) (0.1250,0.0156) (0.1354,0.0183) (0.1458,0.0213) (0.1562,0.0244) (0.1667,0.0278) (0.1771,0.0314) (0.1875,0.0352) (0.1979,0.0392) (0.2083,0.0434) (0.2188,0.0479) (0.2292,0.0525) (0.2396,0.0574) (0.2500,0.0625) (0.2604,0.0678) (0.2708,0.0734) (0.2812,0.0791) (0.2917,0.0851) (0.3021,0.0913) (0.3125,0.0977) (0.3229,0.1043) (0.3333,0.1111) (0.3438,0.1182) (0.3542,0.1254) (0.3646,0.1329) (0.3750,0.1406) (0.3854,0.1485) (0.3958,0.1567) (0.4062,0.1650) (0.4167,0.1736) (0.4271,0.1824) (0.4375,0.1914) (0.4479,0.2006) (0.4583,0.2101) (0.4688,0.2197) (0.4792,0.2296) (0.4896,0.2397) (0.5000,0.2500) (0.5104,0.2605) (0.5208,0.2713) (0.5312,0.2822) (0.5417,0.2934) (0.5521,0.3048) (0.5625,0.3164) (0.5729,0.3282) (0.5833,0.3403) (0.5938,0.3525) (0.6042,0.3650) (0.6146,0.3777) (0.6250,0.3906) (0.6354,0.4038) (0.6458,0.4171) (0.6562,0.4307) (0.6667,0.4444) (0.6771,0.4584) (0.6875,0.4727) (0.6979,0.4871) (0.7083,0.5017) (0.7188,0.5166) (0.7292,0.5317) (0.7396,0.5470) (0.7500,0.5625) (0.7604,0.5782) (0.7708,0.5942) (0.7812,0.6104) (0.7917,0.6267) (0.8021,0.6433) (0.8125,0.6602) (0.8229,0.6772) (0.8333,0.6944) (0.8438,0.7119) (0.8542,0.7296) (0.8646,0.7475) (0.8750,0.7656) (0.8854,0.7840) (0.8958,0.8025) (0.9062,0.8213) (0.9167,0.8403) (0.9271,0.8595) (0.9375,0.8789) (0.9479,0.8985) (0.9583,0.9184) (0.9688,0.9385) (0.9792,0.9588) (0.9896,0.9793) (1.0000,1.0000)} -- plot coordinates {(1.0000,1.0000) (0.9896,0.9795) (0.9792,0.9596) (0.9688,0.9404) (0.9583,0.9219) (0.9479,0.9040) (0.9375,0.8867) (0.9271,0.8701) (0.9167,0.8542) (0.9062,0.8389) (0.8958,0.8242) (0.8854,0.8102) (0.8750,0.7969) (0.8646,0.7842) (0.8542,0.7721) (0.8438,0.7607) (0.8333,0.7500) (0.8229,0.7399) (0.8125,0.7305) (0.8021,0.7217) (0.7917,0.7135) (0.7812,0.7061) (0.7708,0.6992) (0.7604,0.6930) (0.7500,0.6875) (0.7396,0.6826) (0.7292,0.6784) (0.7188,0.6748) (0.7083,0.6719) (0.6979,0.6696) (0.6875,0.6680) (0.6771,0.6670) (0.6667,0.6667) (0.3333,0.3333) (0.3229,0.3128) (0.3125,0.2930) (0.3021,0.2738) (0.2917,0.2552) (0.2812,0.2373) (0.2708,0.2201) (0.2604,0.2035) (0.2500,0.1875) (0.2396,0.1722) (0.2292,0.1576) (0.2188,0.1436) (0.2083,0.1302) (0.1979,0.1175) (0.1875,0.1055) (0.1771,0.0941) (0.1667,0.0833) (0.1562,0.0732) (0.1458,0.0638) (0.1354,0.0550) (0.1250,0.0469) (0.1146,0.0394) (0.1042,0.0326) (0.0938,0.0264) (0.0833,0.0208) (0.0729,0.0160) (0.0625,0.0117) (0.0521,0.0081) (0.0417,0.0052) (0.0312,0.0029) (0.0208,0.0013) (0.0104,0.0003) (0.0000,0.0000)} -- cycle;
+  \draw[->] (0,0) -- (1.10,0) node[below=2pt,font=\footnotesize] {\(m_1\)};
+  \draw[->] (0,0) -- (0,1.10) node[left=2pt,font=\footnotesize] {\(m_2\)};
+  \foreach \x/\l in {0/{0},0.3333/{\tfrac13},0.6667/{\tfrac23},1/{1}}
+    \draw (\x,0.008) -- (\x,-0.008) node[below=1pt,font=\scriptsize] {\(\l\)};
+  \foreach \y/\l in {1/{1}}
+    \draw (0.008,\y) -- (-0.008,\y) node[left=1pt,font=\scriptsize] {\(\l\)};
+  \draw[cgreen,dashed] plot coordinates {(0.0000,0.0000) (1.0000,1.0000)};
+  \draw[cblue,line width=1pt] plot coordinates {(0.0000,0.0000) (0.0104,0.0001) (0.0208,0.0004) (0.0312,0.0010) (0.0417,0.0017) (0.0521,0.0027) (0.0625,0.0039) (0.0729,0.0053) (0.0833,0.0069) (0.0938,0.0088) (0.1042,0.0109) (0.1146,0.0131) (0.1250,0.0156) (0.1354,0.0183) (0.1458,0.0213) (0.1562,0.0244) (0.1667,0.0278) (0.1771,0.0314) (0.1875,0.0352) (0.1979,0.0392) (0.2083,0.0434) (0.2188,0.0479) (0.2292,0.0525) (0.2396,0.0574) (0.2500,0.0625) (0.2604,0.0678) (0.2708,0.0734) (0.2812,0.0791) (0.2917,0.0851) (0.3021,0.0913) (0.3125,0.0977) (0.3229,0.1043) (0.3333,0.1111) (0.3438,0.1182) (0.3542,0.1254) (0.3646,0.1329) (0.3750,0.1406) (0.3854,0.1485) (0.3958,0.1567) (0.4062,0.1650) (0.4167,0.1736) (0.4271,0.1824) (0.4375,0.1914) (0.4479,0.2006) (0.4583,0.2101) (0.4688,0.2197) (0.4792,0.2296) (0.4896,0.2397) (0.5000,0.2500) (0.5104,0.2605) (0.5208,0.2713) (0.5312,0.2822) (0.5417,0.2934) (0.5521,0.3048) (0.5625,0.3164) (0.5729,0.3282) (0.5833,0.3403) (0.5938,0.3525) (0.6042,0.3650) (0.6146,0.3777) (0.6250,0.3906) (0.6354,0.4038) (0.6458,0.4171) (0.6562,0.4307) (0.6667,0.4444) (0.6771,0.4584) (0.6875,0.4727) (0.6979,0.4871) (0.7083,0.5017) (0.7188,0.5166) (0.7292,0.5317) (0.7396,0.5470) (0.7500,0.5625) (0.7604,0.5782) (0.7708,0.5942) (0.7812,0.6104) (0.7917,0.6267) (0.8021,0.6433) (0.8125,0.6602) (0.8229,0.6772) (0.8333,0.6944) (0.8438,0.7119) (0.8542,0.7296) (0.8646,0.7475) (0.8750,0.7656) (0.8854,0.7840) (0.8958,0.8025) (0.9062,0.8213) (0.9167,0.8403) (0.9271,0.8595) (0.9375,0.8789) (0.9479,0.8985) (0.9583,0.9184) (0.9688,0.9385) (0.9792,0.9588) (0.9896,0.9793) (1.0000,1.0000)};
+  \draw[cred,line width=1pt] plot coordinates {(0.0000,0.0000) (0.0104,0.0003) (0.0208,0.0013) (0.0312,0.0029) (0.0417,0.0052) (0.0521,0.0081) (0.0625,0.0117) (0.0729,0.0160) (0.0833,0.0208) (0.0938,0.0264) (0.1042,0.0326) (0.1146,0.0394) (0.1250,0.0469) (0.1354,0.0550) (0.1458,0.0638) (0.1562,0.0732) (0.1667,0.0833) (0.1771,0.0941) (0.1875,0.1055) (0.1979,0.1175) (0.2083,0.1302) (0.2188,0.1436) (0.2292,0.1576) (0.2396,0.1722) (0.2500,0.1875) (0.2604,0.2035) (0.2708,0.2201) (0.2812,0.2373) (0.2917,0.2552) (0.3021,0.2738) (0.3125,0.2930) (0.3229,0.3128) (0.3333,0.3333) (0.6667,0.6667) (0.6771,0.6670) (0.6875,0.6680) (0.6979,0.6696) (0.7083,0.6719) (0.7188,0.6748) (0.7292,0.6784) (0.7396,0.6826) (0.7500,0.6875) (0.7604,0.6930) (0.7708,0.6992) (0.7812,0.7061) (0.7917,0.7135) (0.8021,0.7217) (0.8125,0.7305) (0.8229,0.7399) (0.8333,0.7500) (0.8438,0.7607) (0.8542,0.7721) (0.8646,0.7842) (0.8750,0.7969) (0.8854,0.8102) (0.8958,0.8242) (0.9062,0.8389) (0.9167,0.8542) (0.9271,0.8701) (0.9375,0.8867) (0.9479,0.9040) (0.9583,0.9219) (0.9688,0.9404) (0.9792,0.9596) (0.9896,0.9795) (1.0000,1.0000)};
+  \node[anchor=north west,font=\scriptsize] at (0.66,0.415) {\(m_2=m_1^2\)};
+  \node[anchor=south east,font=\scriptsize,cgreen] at (0.52,0.54) {\(m_2=m_1\)};
+  \node[anchor=east,font=\scriptsize] at (0.29,0.41) {\(m_2\le3m_1^2\)};
+  \node[anchor=east,font=\scriptsize] at (0.805,0.90) {\(m_2\le2-4m_1+3m_1^2\)};
+  \draw[->,cgreen] (0.12,0.375) -- (0.218,0.152);
+  \draw[->,cgreen] (0.655,0.868) -- (0.825,0.752);
+\end{tikzpicture}
+\caption{The first genuine obstruction, in the plane of the first two Hausdorff moments.  The Hausdorff conditions on a probability measure on \([0,1]\) confine \((m_1,m_2)\) to the band between \(m_2=m_1^2\) and \(m_2=m_1\).  The dual pair \eqref{eq:first-Schur-obstruction} removes a wedge at each end, leaving the shaded region: \(m_2\le3m_1^2\) is active on \(0<m_1<\tfrac13\) and \(m_2\le2-4m_1+3m_1^2\) on \(\tfrac23<m_1<1\).  The two are exchanged by the moment action \(m_1\mapsto1-m_1\), \(m_2\mapsto1-2m_1+m_2\) of the Edrei reflection of Corollary~\ref{cor:tau-duality}, under which the band itself is invariant.}
+\label{fig:low-order-region}
+\end{figure}
+
+Within this subsection \(a,b,c\) denote the
+reconstructed coefficients of \eqref{eq:dhat-mu}, not the Edrei counts of
+Appendix~\ref{app:notation}.  Put
+\[
+ a=\what d_2=m_1,
+ \qquad
+ b=\what d_3,
+ \qquad
+ c=\what d_4.
+\]
+The rectangular tests with \(r+k-1\le4\) are
+\begin{align}
+ R_{1,2}&=a,
+ &R_{2,1}&=1-a,\notag\\
+ R_{1,3}&=b,
+ &R_{2,2}&=a^2-b,
+ &R_{3,1}&=1-2a+b,\notag\\
+ R_{1,4}&=c,
+ &R_{2,3}&=b^2-ac,\label{eq:app-hook4-rectangles}\\
+ R_{3,2}&=a^3-2ab-ac+b^2+c,
+ &R_{4,1}&=a^2-3a+2b-c+1.\notag
+\end{align}
+
+\begin{proposition}
+\label{prop:app-hook4}
+Assume that all quantities in \eqref{eq:app-hook4-rectangles} are
+nonnegative.  Then
+\[
+ \mathcal S_\lambda(\mu)\ge0
+ \qquad
+ \text{for every }\lambda\text{ with }h_{11}(\lambda)\le4.
+\]
+\end{proposition}
+
+\begin{proof}
+The rectangular assumptions already give all rectangular shapes.  It remains
+to treat
+\[
+ (2,1),\ (3,1),\ (3,2),\ (2,1,1),\ (2,2,1).
+\]
+Suppose first that \(0<a<1\).  From
+\(R_{1,2},R_{2,1},R_{1,3},R_{2,2},R_{3,1}\ge0\),
+\begin{equation}\label{eq:app-ab-region}
+ 0<a<1,
+ \qquad
+ 2a-1\le b\le a^2\le a.
+\end{equation}
+Since \(R_{2,3}\ge0\),
+\[
+ c\le\frac{b^2}{a}.
+\]
+Consequently
+\[
+ \mathcal S_{(2,1)}=a-b\ge0,
+ \qquad
+ \mathcal S_{(3,1)}=b-c\ge0,
+ \qquad
+ \mathcal S_{(3,2)}=ab-c\ge0,
+\]
+because \(b^2/a\le b\) follows from \(b\le a\), and
+\(b^2/a\le ab\) follows from \(b\le a^2\).
+
+The inequality \(R_{3,2}\ge0\) gives the lower bound
+\[
+ c\ge L(a,b)
+ :=\frac{2ab-a^3-b^2}{1-a}.
+\]
+Using \eqref{eq:app-ab-region},
+\begin{align*}
+ L(a,b)-(a^2-a+b)
+ &=\frac{(a-b)(1+b-2a)}{1-a}\ge0,\\
+ L(a,b)-(ab+b-a^2)
+ &=\frac{(a^2-b)(1+b-2a)}{1-a}\ge0.
+\end{align*}
+Hence
+\begin{align*}
+ \mathcal S_{(2,1,1)}
+ &=-a^2+a-b+c\ge0,\\
+ \mathcal S_{(2,2,1)}
+ &=a^2-ab-b+c\ge0.
+\end{align*}
+
+If \(a=0\), then \(a=m_1=0\) and the Hausdorff measure is \(\delta_0\);
+Proposition~\ref{prop:app-Lagrange-coefficients} gives \(b=c=0\).  If \(a=1\),
+then \(\mu=\delta_1\) and \(b=c=1\).  All determinants are nonnegative in both
+endpoint cases.  This completes the list of partitions with largest hook
+length at most four.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:first-boundary-levels}]
+This follows from Proposition~\ref{prop:app-hook4} together with Corollary~\ref{cor:app-automatic-hook4}, which identifies the shapes automatic from the Hausdorff conditions.
+\end{proof}
+
+These proofs identify the exact status at the first boundary depth:
+strict rectangular completeness is automatic depth by depth, the rectangles
+with \(r+k\le h_{11}(\lambda)+1\) forcing \(\mathcal S_\lambda>0\) by
+Proposition~\ref{prop:app-strict-rectangles}; nonnegative rectangular
+completeness holds through hook four by Proposition~\ref{prop:app-hook4}; the
+general nonnegative boundary remains Conjecture~\ref{conj:rectangular-completeness-main}.
+
+\subsection{Finite certificates under a degree bound}
+
+For a rational reconstructed germ, a genuinely finite exact test is possible
+once a bound on the total degree is known in advance.  The bound here is on
+\(\deg P+\deg Q\), not on the rank bound \(R=\max(a,b)\) of \S\ref{subsec:setup-symbols}; the two differ by as much
+as a factor of two, since \(\deg P+\deg Q=a+b\).
+
+\begin{proposition}
+\label{prop:app-Pade}
+Assume
+\[
+ \what D_\mu(z)=\frac{P(z)}{Q(z)},
+ \qquad
+ P(0)=Q(0)=1,
+ \qquad
+ \deg P+\deg Q\le N,
+\]
+with \(P\) and \(Q\) coprime.  Then the coefficients
+\(\what d_0,\ldots,\what d_{2N}\) determine \(P/Q\) uniquely.  The measure
+\(\mu\) belongs to the Schoenberg--Edrei spectral image if and only if the
+reconstructed numerator has only real negative zeros and the reconstructed
+denominator has only real positive zeros.
+\end{proposition}
+
+\begin{proof}
+Suppose \(P/Q\) and \(\widetilde P/\widetilde Q\) both satisfy the degree bound
+and have the same Taylor coefficients through degree \(2N\).  Then
+\[
+ P\widetilde Q-\widetilde P Q
+\]
+has degree at most \(2N\) and vanishes to order at least \(2N+1\) at the origin;
+hence it is identically zero.  Thus the rational function is unique, and it is
+the minimal coprime representation, since any other with the same degree bound
+agrees with it.  To construct it, run the Pad\'e linear system for the
+coefficients of \(Q\) at each degree pair \((\deg P,\deg Q)\) with
+\(\deg P+\deg Q\le N\), recovering \(P\) by truncation of \(Q\what D_\mu\), and
+keep the first pair that reproduces \(\what d_0,\ldots,\what d_{2N}\); a single
+system at the a priori bound may be rank deficient when the actual degrees fall
+below it, whereas the finite search over degree pairs cannot fail, the true
+pair being among them.
+
+A normalized rational generating function is Schoenberg--Edrei precisely
+when, after cancellation, it factors as
+\[
+ \frac{P(z)}{Q(z)}
+ =\frac{\prod_i(1+\alpha_i z)}
+        {\prod_j(1-\beta_j z)},
+ \qquad \alpha_i,\beta_j>0.
+\]
+This is equivalent to the stated root-location test.  Finally,
+\(\what d_0,\ldots,\what d_{2N}\) are determined by the moments through
+\(m_{2N-1}\) via Proposition~\ref{prop:app-Lagrange-coefficients}.
+\end{proof}
+
+Edrei's earlier proof of Schoenberg's conjecture is built on this table.  For a
+totally positive sequence he forms the Pad\'e denominators, shows that
+reflecting \(z\mapsto-z\) makes their coefficients positive, and identifies
+their limit with \(\prod_j(1-\beta_j z)\), the denominator of the
+factorization; the product of the generating function with that limit is then
+entire with nonnegative coefficients~\cite[\S2]{Edrei1953ProofConjecture}.  The degree bound
+above replaces those limits with one finite linear system, and the root
+locations decide membership instead of following from it.
+
+\subsection{No universal finite checklist}
+
+The total-degree bound of Proposition~\ref{prop:app-Pade} cannot be replaced by any fixed finite family of moment-Schur tests.
+The following construction proves the assertion of
+\S\ref{subsec:scalar-recognition}.
+
+For \(a>1\), consider the normalized fractional Cayley germ
+\begin{equation}\label{eq:app-fractional-Cayley}
+ \what D_a(z)
+ =\left(\frac{1+z/(2a)}{1-z/(2a)}\right)^a.
+\end{equation}
+Its reflected symbol has derivative \(-1\) at the origin, and the inverse of
+\(1-\what D_a(-u)\) is
+\[
+ \Xi_a(w)
+ =2a\,\frac{1-(1-w)^{1/a}}{1+(1-w)^{1/a}}.
+\]
+Therefore
+\begin{equation}\label{eq:app-Ma}
+ M_a(w)=w\frac{\Xi_a'(w)}{\Xi_a(w)}
+ =\frac{2w(1-w)^{1/a}}
+ {a(1-w)\bigl(1-(1-w)^{2/a}\bigr)}.
+\end{equation}
+For \(0<x<1\), put
+\[
+ r_a(x)=\left(\frac{1-x}{x}\right)^{1/a},
+ \qquad
+ \theta_a=\frac{\pi}{a}.
+\]
+The Cauchy transform is \(G_a(z)=z^{-1}M_a(z^{-1})\).  On the upper bank of
+\((0,1)\) one has
+\[
+ \left(\frac{z-1}{z}\right)^{1/a}
+ \longrightarrow r_a(x)e^{i\theta_a}.
+\]
+Taking the imaginary part of \(G_a(x+i0)\) gives
+\begin{equation}\label{eq:app-fractional-density}
+ \frac{d\mu_a}{dx}
+ =\frac{2r_a(x)(1+r_a(x)^2)\sin\theta_a}
+ {\pi a x(1-x)
+  \bigl(1-2r_a(x)^2\cos(2\theta_a)+r_a(x)^4\bigr)}.
+\end{equation}
+Fix the branch of \(((z-1)/z)^{1/a}\) by \(\arg\in(-\pi,\pi)\).  As
+\(z\) ranges over \(\C\setminus[0,1]\) the quantity \(\zeta=(z-1)/z=1-z^{-1}\) omits
+\((-\infty,0]\), so that branch is holomorphic there; and \(\zeta^{2/a}=1\) would
+require \(|\arg\zeta|<\pi\) to give \((2/a)\arg\zeta\in2\pi\mathbb Z\), hence
+\(\arg\zeta=0\) and \(|\zeta|=1\), that is \(z=\infty\).  So \(1-(1-w)^{2/a}\) has no
+zero and \eqref{eq:app-Ma} makes \(G_a\) holomorphic on \(\C\setminus[0,1]\)
+without poles.  Next, \(G_a\) is real on \((1,\infty)\), so \(\overline{G_a(\bar z)}=G_a(z)\)
+on the connected set \(\C\setminus[0,1]\) by reflection, and the same holds for the
+Cauchy transform of any positive measure on \([0,1]\); matching imaginary parts on
+\((0,1)\) therefore matches the boundary values from both sides.  The right-hand
+side of \eqref{eq:app-fractional-density} is
+strictly positive because \(0<\theta_a<\pi\), its denominator being
+\(1-2r_a^2\cos2\theta_a+r_a^4=|1-r_a^2e^{2i\theta_a}|^2\), which vanishes only
+for \(r_a=1\) and \(\theta_a\in\{0,\pi\}\), excluded when \(a>1\); and
+\(r_a(x)\to\infty\) as \(x\to0^+\) while \(r_a(x)\to0\) as \(x\to1^-\), so
+\begin{equation}\label{eq:app-cayley-endpoints}
+ \frac{d\mu_a}{dx}
+ =\frac{2\sin\theta_a}{\pi a}\,x^{1/a-1}
+   \bigl(1+O(x^{\min(1,2/a)})\bigr),
+ \qquad
+ \frac{d\mu_a}{dx}
+ =\frac{2\sin\theta_a}{\pi a}\,(1-x)^{1/a-1}
+   \bigl(1+O((1-x)^{\min(1,2/a)})\bigr)
+\end{equation}
+at the two ends, integrable since \(1/a-1>-1\).  Let \(\nu_a\) be the measure
+with that density.  The difference of \(G_a\) and the Cauchy transform of
+\(\nu_a\) has no jump across \([0,1]\), hence continues holomorphically across
+\((0,1)\).  At an endpoint \(e\in\{0,1\}\), \eqref{eq:app-cayley-endpoints} gives a
+density \(O(|x-e|^{1/a-1})\), so its Cauchy transform is \(O(|z-e|^{-q})\) with
+\(q=1-1/a\in(0,1)\), as is \(G_a\) itself by \eqref{eq:app-Ma}, and with them the
+difference.  A function holomorphic on a
+punctured neighborhood of \(e\) with that growth has Laurent coefficients
+\(c_{-n}=O(r^{n-q})\to0\) for every \(n\ge1\) as \(r\to0\), so the singularity is
+removable.  Hence the difference extends to an entire function vanishing at
+infinity and is identically zero.  Stieltjes inversion therefore gives
+\begin{equation}\label{eq:app-cayley-inversion}
+ G_a(z)=\int_0^1\frac{d\mu_a(x)}{z-x},
+ \qquad
+ \frac{d\mu_a}{dx}=-\frac1\pi\operatorname{Im}G_a(x+i0),
+\end{equation}
+which is \eqref{eq:app-fractional-density}.  Moreover
+\(G_a(z)=z^{-1}+O(z^{-2})\) at infinity, so the total mass is one.  Thus
+\(M_a\) is the moment transform of a probability measure \(\mu_a\) on \([0,1]\),
+and reconstruction returns exactly \eqref{eq:app-fractional-Cayley}.
+
+\begin{proposition}
+\label{prop:app-no-finite}
+For every finite collection of partitions \(\mathcal F\), there exists a
+probability measure \(\mu\) on \([0,1]\) that does not belong to the
+Schoenberg--Edrei spectral image but satisfies
+\[
+ \mathcal S_\lambda(\mu)>0
+ \qquad(\lambda\in\mathcal F).
+\]
+\end{proposition}
+
+\begin{proof}
+Choose an integer \(M\) larger than every width and length occurring in
+\(\mathcal F\).  At \(a=M\), the germ \eqref{eq:app-fractional-Cayley} is the
+rational Schoenberg--Edrei product with \(M\) numerator and \(M\) denominator
+factors, all equal to \(1/(2M)\).  The supersymmetric tableau criterion~\cite[Ch.~I, \S5, Ex.~23(b)]{Macdonald1995SymmetricFunctions} gives
+\[
+ \mathcal S_\lambda(\mu_M)>0
+ \qquad(\lambda\in\mathcal F),
+\]
+because every selected partition lies strictly inside the \((M,M)\) hook.
+For each fixed \(\lambda\), the determinant
+\(\mathcal S_\lambda(\mu_a)\) is analytic in \(a\) near \(M\), so these finitely
+many strict inequalities persist for all sufficiently close noninteger
+\(a>1\).  The measure \(\mu_a\) exists by
+\eqref{eq:app-fractional-density}, but the germ
+\eqref{eq:app-fractional-Cayley} has branch points at
+\(z=\pm2a\) when \(a\notin\N\) and therefore is not a meromorphic
+Schoenberg--Edrei function.  The Hausdorff--Toeplitz characterization then
+shows that \(\mu_a\) is not in the spectral image.
+\end{proof}
+
+Mixed Toeplitz positivity itself fails for some noninteger \(a<2\).  With the unnormalized germ \(D_a\) and its coefficients \(d_m(a)\) as in \S\ref{subsec:maximality-fractional}, at \(a=11/10\)
+\[
+ \det\left(\left[d_{2+j-i}(a)\right]_{i,j=0}^{3}+qS_4^2\right)
+ =\frac{847\left(10847q^2-23318q+10847\right)}{125\,000\,000},
+\]
+which is negative at \(q=1\).  This is the failure Conjecture~\ref{conj:fractional-cayley} asserts does not occur above \(2\).
+
+\begin{remark}
+The exact hierarchy is now as follows.
+\begin{enumerate}
+\item All Toeplitz minors are nonnegative if and only if all straight-Schur
+moment determinants are nonnegative.
+\item At \(N\times N\) depth, \(2^{N-1}-1\) straight tests are necessary and
+sufficient without further structure.
+\item No fixed finite subfamily is universally sufficient.
+\item Strict positivity of all rectangles implies positivity of every
+straight test.
+\item Nonnegative rectangular completeness holds through largest hook length
+four and is open in general.
+\end{enumerate}
+Hooks alone do not solve the reduction: Giambelli expresses every
+\(s_\lambda\) as a minor of the infinite hook matrix
+\([s_{(a\mid b)}]_{a,b\ge0}\), but entrywise nonnegativity of that matrix does
+not imply total nonnegativity of all its minors.
+\end{remark}
+
+\clearpage
+
+\section{Notation index}\label{app:notation}
+
+The table lists the symbols that recur across sections, with the site defining each.  A symbol
+introduced wherever it is used (e.g., bound variables, local coordinates) carries no row.  Where
+one letter carries several objects, each row names its mates.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lp{2.45in}l}
+\hline
+Symbol & Meaning & Defined\\
+\hline
+\endfirsthead
+\hline
+Symbol & Meaning & Defined\\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\multicolumn{3}{l}{\emph{Symbol and pencil}}\\
+\(D\) & normalized Schoenberg--Edrei symbol & \eqref{eq:SE-symbol}\\
+\(\gamma,\alpha_i,\beta_j\) & Edrei parameters; \(\gamma\) is the Plancherel exponent & \eqref{eq:SE-symbol}\\
+\(a,b\) & numbers of positive \(\alpha_i\), \(\beta_j\), with multiplicity; never the Edrei parameters themselves.  From \S\ref{subsec:maximality-fractional} onward \(a\) is also the fractional Cayley exponent, and in Appendix~\ref{app:spectral-tests} \(a,b,c\) are instead reconstructed Taylor coefficients & \S\ref{subsec:setup-symbols}\\
+\(f,A,C\) & reflected symbol \(f(t)=D(-t)=A/C\) & \eqref{eq:fAC}\\
+\(H_p,F_p\) & pencil denominator and reciprocal kernel & \eqref{eq:Hp}\\
+\(p\) & spectral parameter, \(0<p<1\); complexified to \(z\) & \eqref{eq:intro-pencil}\\
+\(t\) & argument of \(f\), \(A\), \(C\), \(H_p\) & \eqref{eq:fAC}\\
+\(d_n\) & coefficients of \(D\); \(d_n=0\) for \(n<0\) & \eqref{eq:SE-symbol}\\
+\(h\) & \(h=1-f\) & \eqref{eq:hchi}\\
+\(R\) & \(\max(a,b)\in\N_0\cup\{\infty\}\); finite exactly when both parameter families are finite, hence on the rational stratum and also at \(e^{\gamma z}\).  In Proposition~\ref{prop:app-Pade} the degree bound is \(N\), not~\(R\) & \S\ref{subsec:setup-symbols}\\[2pt]
+\multicolumn{3}{l}{\emph{Finite arrays}}\\
+\(c_m,\cD_{n,k}\) & pencil coefficients and staircase determinant & \eqref{eq:candD}\\
+\(B_n\) & Taylor coefficients of \(F_p\) & \eqref{eq:intro-pencil}\\
+\(P_{n,k}\) & normalized staircase polynomial \(\cD_{n,k}/p^k\) & \eqref{eq:Pnk}\\
+\(\Delta_{n,k}\) & rectangular Toeplitz minor \(\det T_{n,k}\); unrelated to the Laplacian & \eqref{eq:pencil-matrix}\\
+\(\delta_0(n,k),\delta_1(n,k)\) & endpoint multiplicities at \(0\) and \(1\); always written with their arguments & \cite{Shields2026EdreiSpectralClassification}\\
+\(K_{n,k}\) & sign-conjugated inverse \(E_nT_{n,k}^{-1}E_n\) & Thm.~\ref{thm:transfer}\\
+\(\what K_{n,k}\) & exterior transfer block, its upper-right \(m\times m\) corner & \eqref{eq:K-nk}\\
+\(\what h,\Lambda_f,a_j\) & normalized germ \(h(x/d_1)\), its reciprocal, and the Laurent coefficients of \(\Lambda_f\); the \(a_j\) are not the normalizations \(a_k\) below & \eqref{eq:hhat}\\
+\(\mathscr H_f\) & formal semi-infinite Hessenberg matrix & \eqref{eq:Hessenberg}\\
+\(T_{n,k}\) & Toeplitz block \([d_{k+j-i}]_{i,j=0}^{n-1}\); first index the size, second the shift & \eqref{eq:pencil-matrix}\\
+\(S_n,E_n\) & nilpotent lower shift and signature matrix \(\diag(1,-1,\ldots)\) & \eqref{eq:pencil-matrix}\\
+\(Q_n\) & rank-one array \(B_n/(pd_1^n)\) & \eqref{eq:Qn}\\
+\(R_n\) & reversed polynomial \(w^{n-1}Q_n(1/w)\); not the rank bound \(R\), the Pick germ \(R_\mu\), or the rectangles \(R_{r,k}\) & \eqref{eq:Rn}\\
+\(\rho_{n,j}^{(k)}\) & zeros of \(P_{n,k}\), in nonincreasing order and listed with multiplicity; the superscript is dropped at rank one & \eqref{eq:Pnk}\\[2pt]
+\multicolumn{3}{l}{\emph{Inverse geometry}}\\
+\(\chi_\nu\) & inverse branches of \(h=1-f\), ordered by modulus & \S\ref{subsec:setup-inverse}\\
+\(\Xfrak_k\) & exterior inverse product \(\prod_{\nu\le k}\chi_\nu\) & \S\ref{subsec:setup-inverse}\\
+\(a_k\) & normalization of \(\Xfrak_k\) at the origin & \eqref{eq:ak}\\
+\(\Sigma_k\) & rank-\(k\) modulus-switching locus & \eqref{eq:Sigma-k}\\
+\(\cU_{f,k}\) & exterior inverse-root potential & \eqref{eq:Uk}\\
+\(t_\nu(z)\) & level roots of \(1-f(t)=1/z\), ordered by modulus & \S\ref{subsec:setup-inverse}\\[2pt]
+\multicolumn{3}{l}{\emph{Measures and transforms}}\\
+\(\mu_f\) & rank-one limiting zero measure & Thm.~\ref{thm:power-sums}\\
+\(\mu_{f,k}\) & rank-\(k\) limiting zero measure & \eqref{eq:weak-exterior}\\
+\(\theta_0,\theta_1,\omega_k\) & endpoint atoms and continuous mass & \eqref{eq:atomic-measure}\\
+\(\delta_0,\delta_1,\delta_{p_*}\) & unit point mass at the subscript; the endpoint multiplicities \(\delta_0(n,k),\delta_1(n,k)\) always carry their arguments & \eqref{eq:atomic-measure}\\
+\(\Xi_\mu\) & reconstruction transform & \eqref{eq:Xi-mu}\\
+\(M_f,M_\mu\) & moment transforms & \eqref{eq:M-transform}, \eqref{eq:direct-Pick-test}\\
+\(\eta_\mu,f_\mu\) & inverse germ \(\Xi_\mu^{\langle-1\rangle}\) and reconstructed germ \(1-\eta_\mu\) & \eqref{eq:K-R-mu}\\
+\(K_\mu,R_\mu\) & measure-side logarithmic derivative \(-f_\mu'/f_\mu\), and \(R_\mu=uK_\mu\), the Pick germ of Theorem~\ref{thm:spectral-image}; neither is the transfer block \(K_{n,k}\), the kernel \(K_k(p,dq)\) or the resultant \(K_{A,C}\) & \eqref{eq:K-R-mu}\\
+\(\tau_\mu\) & quantized parameter measure on \([-1,1]\) & \eqref{eq:parameter-measure}\\
+\(W_1\) & Kantorovich--Rubinstein distance on \([0,1]\) & \eqref{eq:W1-stability}\\
+\(\mathcal T_k\) & scalar-to-exterior spectral transform & \eqref{eq:Tk-mu}\\
+\(\mathcal T_{n,k}\) & finite scalar-to-exterior transform & \eqref{eq:Pi-mu}\\
+\(P_{\mu,k},a_{\mu,k}\) & sheet product \(\prod_{j\le k}\xi_j^\mu\) and its normalization at the origin; not the staircase polynomial \(P_{n,k}\) & \eqref{eq:sheet-product}\\
+\(K_k(p,dq)\) & Markov kernel excluded by Proposition~\ref{prop:no-Markov}; not the transfer block \(K_{n,k}\) or the germ \(K_\mu\) & \S\ref{subsec:riesz-nonlinear}\\
+\(m_\ell\) & moments of \(\mu_f\) & \eqref{eq:moments}\\
+\(\what d_j,\what D_\mu\) & reconstructed coefficients and their germ & \eqref{eq:dhat-mu}\\
+\(\mathcal S_\lambda\) & Schur determinant in the \(\what d_j\), equal to \(s_\lambda(\rho_\mu)\) in the alphabet \(\rho_\mu\) reconstructed from \(\mu\) & \eqref{eq:Schur-mu}\\
+\(R_{r,k}\) & rectangular determinant \(\mathcal S_{(k^r)}\); not the rank bound \(R\), the Pick germ \(R_\mu\) or the reversed polynomial \(R_n\) & \eqref{eq:app-Rrk}\\[2pt]
+\multicolumn{3}{l}{\emph{Terminal collapse}}\\
+\(p_*\) & terminal collapse point & \eqref{eq:balanced-collapse}\\
+\(A_*,B_*\) & \(\prod_i\alpha_i\), \(\prod_j\beta_j\) for a rational symbol & \eqref{eq:terminal-resultant}\\
+\(K_{A,C}\) & resultant factor \(\prod_j\beta_j^RA(-\beta_j^{-1})>0\); not the transfer block \(K_{n,k}\) or the germ \(K_\mu\) & \eqref{eq:terminal-resultant}\\
+\end{longtable}
+\endgroup
+
+\section*{Declarations}
+{\footnotesize
+
+\noindent\textbf{Funding.} This research received no external funding.
+
+\smallskip
+\noindent\textbf{Competing interests.} The author has no relevant interests to disclose.
+
+\smallskip
+\noindent\textbf{Data availability.} No datasets were generated or analyzed.
+
+\smallskip
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/math}.
+
+\smallskip
+\noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-5.6 Sol) and Anthropic's Claude (Opus 5, Opus 4.8) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
+
+\begin{thebibliography}{99}
+
+\bibitem{Aissen1952GeneratingFunctions}
+M.~Aissen, I.~J.~Schoenberg and A.~M.~Whitney,
+\emph{On the generating functions of totally positive sequences. I},
+J. Analyse Math. \textbf{2} (1952), 93--103.
+\url{https://doi.org/10.1007/BF02786970}
+
+\bibitem{Branden2026TotallyNonnegative}
+P.~Br\"and\'en and L.~Saud Maia Leite,
+\emph{Totally nonnegative matrices, chain enumeration and zeros of polynomials},
+Adv. Math. \textbf{487} (2026), Article 110760.
+\url{https://doi.org/10.1016/j.aim.2025.110760}
+
+\bibitem{Bump2002ToeplitzMinors}
+D.~Bump and P.~Diaconis,
+\emph{Toeplitz minors},
+J. Combin. Theory Ser. A \textbf{97} (2002), no.~2, 252--271.
+\url{https://doi.org/10.1006/jcta.2001.3214}
+
+\bibitem{Delvaux2010RationalToeplitz}
+S.~Delvaux and M.~Duits,
+\emph{An equilibrium problem for the limiting eigenvalue distribution of rational Toeplitz
+matrices},
+SIAM J. Matrix Anal. Appl. \textbf{31} (2010), 1894--1914.
+\url{https://doi.org/10.1137/090778468}
+
+\bibitem{Donoghue1974MonotoneMatrix}
+W.~F.~Donoghue, Jr.,
+\emph{Monotone Matrix Functions and Analytic Continuation},
+Grundlehren Math. Wiss. \textbf{207}, Springer, Berlin, 1974.
+\url{https://doi.org/10.1007/978-3-642-65755-9}
+
+\bibitem{Edrei1952GeneratingFunctions}
+A.~Edrei,
+\emph{On the generating functions of totally positive sequences. II},
+J. Analyse Math. \textbf{2} (1952), 104--109, \url{https://doi.org/10.1007/BF02786971}.
+
+\bibitem{Edrei1953ProofConjecture}
+A.~Edrei,
+\emph{Proof of a conjecture of Schoenberg on the generating function of a totally
+positive sequence},
+Canadian J. Math. \textbf{5} (1953), 86--94, \url{https://doi.org/10.4153/cjm-1953-010-3}.
+
+\bibitem{Fallat2011TotallyNonnegative}
+S.~M.~Fallat and C.~R.~Johnson,
+\emph{Totally Nonnegative Matrices},
+Princeton Ser. Appl. Math., Princeton University Press, Princeton, NJ, 2011.
+\url{https://doi.org/10.23943/princeton/9780691121574.001.0001}
+
+\bibitem{Faraut2016MarkovKrein}
+J.~Faraut and F.~Fourati,
+\emph{Markov--Krein transform},
+Colloq. Math. \textbf{144} (2016), no.~1, 137--156.
+\url{https://doi.org/10.4064/cm6235-10-2015}
+
+\bibitem{Flajolet2009AnalyticCombinatorics}
+P.~Flajolet and R.~Sedgewick,
+\emph{Analytic Combinatorics},
+Cambridge University Press, Cambridge, 2009.
+\url{https://doi.org/10.1017/CBO9780511801655}
+
+\bibitem{Forgacs2016RationalGenerating}
+T.~Forg\'acs and K.~Tran,
+\emph{Polynomials with rational generating functions and real zeros},
+J. Math. Anal. Appl. \textbf{443} (2016), 631--651.
+\url{https://doi.org/10.1016/j.jmaa.2016.05.041}
+
+\bibitem{Forgacs2017RationalDenominator}
+T.~Forg\'acs and K.~Tran,
+\emph{Zeros of polynomials generated by a rational function with a
+hyperbolic-type denominator},
+Constr. Approx. \textbf{46} (2017), 617--643.
+\url{https://doi.org/10.1007/s00365-017-9378-2}
+
+\bibitem{Karlin1968TotalPositivity}
+S.~Karlin,
+\emph{Total Positivity, Vol.\ I},
+Stanford University Press, Stanford, CA, 1968.
+
+\bibitem{Kerov1993TransitionProbabilities}
+S.~V.~Kerov,
+\emph{Transition probabilities for continual Young diagrams and the Markov moment problem},
+Funct. Anal. Appl. \textbf{27} (1993), no.~2, 104--117.
+\url{https://doi.org/10.1007/BF01085981}
+
+\bibitem{Macdonald1995SymmetricFunctions}
+I.~G.~Macdonald,
+\emph{Symmetric Functions and Hall Polynomials},
+2nd ed., Oxford University Press, New York, 1995.
+\url{https://doi.org/10.1093/oso/9780198534891.001.0001}
+
+\bibitem{Pinkus2010TotallyPositive}
+A.~Pinkus,
+\emph{Totally Positive Matrices},
+Cambridge Tracts in Math. \textbf{181}, Cambridge University Press, Cambridge, 2010.
+\url{https://doi.org/10.1017/CBO9780511691713}
+
+\bibitem{Shields2026EdreiSpectralClassification}
+J.~Shields, \emph{Exterior spectral classification for Schoenberg--Edrei Toeplitz pencils},
+preprint, 2026, \href{https://doi.org/10.5281/zenodo.21925542}{doi:10.5281/\allowbreak zenodo.21925542}.
+
+\bibitem{Shields2026ExteriorSincHierarchies}
+J.~Shields,
+\emph{Exterior inverse laws and sinc-edge hierarchies for P\'olya-frequency Toeplitz pencils},
+preprint, 2026, \href{https://doi.org/10.5281/zenodo.21925530}{doi:10.5281/\allowbreak zenodo.21925530}.
+
+\bibitem{Shields2026GrowingRankEdrei}
+J.~Shields, \emph{Growing exterior rank for Schoenberg--Edrei Toeplitz pencils},
+preprint, 2026, \href{https://doi.org/10.5281/zenodo.21925556}{doi:10.5281/\allowbreak zenodo.21925556}.
+
+\bibitem{Shields2026ToeplitzNewtonBoundary}
+J.~Shields, \emph{Newton faces and boundary degenerations of exterior Toeplitz spectra},
+preprint, 2026, \href{https://doi.org/10.5281/zenodo.21925554}{doi:10.5281/\allowbreak zenodo.21925554}.
+
+\bibitem{Stanley1999Vol2}
+R.~P.~Stanley,
+\emph{Enumerative Combinatorics, Volume 2},
+Cambridge Stud. Adv. Math. \textbf{62}, Cambridge University Press, Cambridge, 1999.
+\url{https://doi.org/10.1017/CBO9780511609589}
+
+\end{thebibliography}
+
+\end{document}

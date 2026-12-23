@@ -1,0 +1,5 @@
+import SkewRibbonRecognition.Cofaces.ChildEqualityCeiling
+
+#print axioms SkewRibbonRecognition.topShift_schur_ne
+#print axioms SkewRibbonRecognition.not_dvd_lowLetters
+#print axioms SkewRibbonRecognition.child_equality_ceiling

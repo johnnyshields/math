@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Children.SplBoxArr
+
+#print axioms SkewRibbonRecognition.Comparison.boxArr_diff_eq_adjDiff
+#print axioms SkewRibbonRecognition.Comparison.boxArr_mixedArray_eq_adjDiff

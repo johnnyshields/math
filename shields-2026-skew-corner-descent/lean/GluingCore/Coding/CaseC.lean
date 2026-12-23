@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Coding/CaseC.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Coding/CaseC.lean
 import GluingCore.Coding.Reversal
 
 /-!
 # Case (c) of `lem:gluing-coding`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
 `eq:gluing-holes`, `eq:gluing-caps`, `eq:gluing-interface`, case (c)).
 
 **Differs from the paper's route.**  The paper obtains case (c) by antitransposition; here the

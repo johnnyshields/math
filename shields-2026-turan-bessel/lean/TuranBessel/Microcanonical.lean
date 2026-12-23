@@ -363,7 +363,7 @@ theorem ckappa_eq_condExp (ha : 0 < a) (κ : ℝ) (m : ℕ) :
         (by linarith : (0 : ℝ) < 2 * a + 2 * ((k : ℝ) + 2) - 3).ne'
       rw [condExp_idx_mul ha k, sweight_ratio ha k]
       unfold ckappa
-      rw [if_neg (by omega : ¬(k + 2 = 0)), if_neg (by omega : ¬(k + 2 = 1))]
+      rw [ite_eq_right (by omega : ¬(k + 2 = 0)), ite_eq_right (by omega : ¬(k + 2 = 1))]
       push_cast
       rw [show (2 : ℝ) * (2 * a + 2 * ((k : ℝ) + 2) - 3) = 2 * (2 * a + 2 * (k : ℝ) + 1)
           from by ring]
@@ -573,7 +573,7 @@ theorem beta_eq_condExp (ha : 0 < a) (m : ℕ) :
       have hak : (a + (k : ℝ)) ≠ 0 := (by linarith : (0 : ℝ) < a + (k : ℝ)).ne'
       have hak' : (a + ((k : ℝ) + 1) - 1) ≠ 0 :=
         (by linarith : (0 : ℝ) < a + ((k : ℝ) + 1) - 1).ne'
-      rw [condExp_dfin_mul_xi ha k, βcoef, if_neg (by omega : ¬(k + 1 = 0))]
+      rw [condExp_dfin_mul_xi ha k, βcoef, ite_eq_right (by omega : ¬(k + 1 = 0))]
       push_cast
       field
 

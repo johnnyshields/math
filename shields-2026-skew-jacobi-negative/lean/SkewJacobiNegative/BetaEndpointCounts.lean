@@ -11,7 +11,7 @@ import Mathlib.Order.Interval.Finset.Fin
 # Finite endpoint counts
 
 The strict finite-set enumeration and endpoint-count argument in
-`sec:restoration` of `shields-2026-skew-cofactor-independence.tex`.
+`shields-2026-skew-cofactor-independence.tex#sec:restoration`.
 -/
 
 namespace SkewJacobiNegative

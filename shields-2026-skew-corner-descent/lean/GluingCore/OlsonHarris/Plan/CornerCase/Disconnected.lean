@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Disconnected.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Disconnected.lean
 import GluingCore.CellSchurTableau
 import GluingCore.OlsonHarris.Plan.Defs
 
 /-!
 # From connected diagrams to all skew diagrams: the Leibniz step for `CornerEq`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the reduction in the proof of thesis Lemma 5.5.7 ("it is
 sufficient to prove these in the case that `D` is connected; the result follows for disconnected
 shapes by applying it to each component separately") and of Lemma 5.5.12 (the derivation

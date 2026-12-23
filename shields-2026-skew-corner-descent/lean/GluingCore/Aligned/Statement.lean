@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/Statement.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/Statement.lean`. -/
 import GluingCore.Aligned.Lattice
 import GluingCore.MarkLocality
 
 /-!
 # The conclusion of `lem:gluing-aligned`, and the empty lower mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, `eq:gluing-reassociation`).
 
 `IsReassociation ω η V μ γ` is the conclusion of `lem:gluing-aligned` for the chart

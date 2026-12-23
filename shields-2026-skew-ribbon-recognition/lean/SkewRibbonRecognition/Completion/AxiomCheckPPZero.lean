@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Completion.LineDeckPPZero
+
+#print axioms SkewRibbonRecognition.Comparison.landingPP_zero_of_H
+#print axioms SkewRibbonRecognition.Comparison.landingBranchI_of_H

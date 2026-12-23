@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/Rot0.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/Rot0.lean`. -/
 import GluingCore.Aligned.CaseD.NcD
 
 /-!
 # Aligned marks, case (d): the rotated lower mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, case (c) "by rotation").
 
 Rotation of `V` reflects the rows of its diagonals, `alD_L (rotate V) j = - alD_H V (N - 1 - j)` and

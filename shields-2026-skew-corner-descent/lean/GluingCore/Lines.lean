@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Lines.lean`. -/
+`skew-gluing/lean/SkewGluing/Lines.lean`. -/
 import GluingCore.Lines.ChartRoot
 import GluingCore.Lines.Mates
 import GluingCore.Lines.WordFacts
@@ -7,7 +7,7 @@ import GluingCore.Lines.WordFacts
 /-!
 # Line inners
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-lines`).
 
 **First assertion** (coprime periods): `Chart.IsProperLegal.coprime_periods_line`.

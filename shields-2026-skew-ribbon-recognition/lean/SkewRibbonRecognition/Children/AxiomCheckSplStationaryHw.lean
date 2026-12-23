@@ -1,0 +1,7 @@
+import SkewRibbonRecognition.Children.SplStationaryHw
+
+#print axioms SkewRibbonRecognition.mixed_hw_of_activeGG
+#print axioms SkewRibbonRecognition.active_input_pos_eq
+#print axioms SkewRibbonRecognition.mixed_hw_of_active_entry
+#print axioms SkewRibbonRecognition.mixed_hw_swapped
+#print axioms SkewRibbonRecognition.mixed_hw_of_private_input

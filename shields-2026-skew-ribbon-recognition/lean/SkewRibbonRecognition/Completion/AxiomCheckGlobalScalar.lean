@@ -1,0 +1,7 @@
+import SkewRibbonRecognition.Completion.GlobalScalarBranch
+import SkewRibbonRecognition.Completion.SelfInnerNF
+
+#print axioms SkewRibbonRecognition.globalScalar_of_branch
+#print axioms SkewRibbonRecognition.globalScalar_of_matched_inputs
+#print axioms SkewRibbonRecognition.selfInnerCoarse_of_split_nf
+#print axioms SkewRibbonRecognition.selfInner_of_coarse_nf

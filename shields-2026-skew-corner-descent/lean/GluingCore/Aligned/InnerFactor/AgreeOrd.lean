@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/InnerFactor/AgreeOrd.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/InnerFactor/AgreeOrd.lean`. -/
 import GluingCore.Aligned.InnerFactor.Agree
 
 /-!
 # Repetition of the outer, ordinary marks
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`prop:gluing-divisible`), via `eq:gluing-offsets` and fixed-chart injectivity.
 
 For an ordinary legal mark (empty or not) the diagonal of `D ∘_ω E` on the private residue `w`

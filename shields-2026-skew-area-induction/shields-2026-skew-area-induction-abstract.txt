@@ -1,0 +1,21 @@
+Title
+-----
+An area induction for the combinatorial classification of skew Schur functions
+
+Keywords
+--------
+skew Schur function
+skew-equivalence
+McNamara–van Willigenburg conjecture
+marked composition
+terminal rigidity
+composition period
+corner cofactor
+
+Abstract (Plain)
+----------------
+We reduce the necessity direction of McNamara and van Willigenburg's conjecture on equality of connected skew Schur functions to two assertions about the existence of compositions. At each area, a class with more than one rotation orbit must contain a diagram with a proper legal composition, and every Schur mate of a diagram with such a composition must itself admit one. For two Schur-equal diagrams already known to have proper compositions, the induction hypothesis at smaller areas identifies the marked inner and outer Schur function of their minimal compositions, up to transported rotation and the ordinary change of gauge. The two existence assertions suffice for common left-associated presentations with independently reversible factors, and both are necessary.
+
+Abstract (Rich Text)
+--------------------
+We reduce the necessity direction of McNamara and van Willigenburg's conjecture on equality of connected skew Schur functions to two assertions about the existence of compositions. At each area, a class with more than one rotation orbit must contain a diagram with a proper legal composition, and every Schur mate of a diagram with such a composition must itself admit one. For two Schur-equal diagrams already known to have proper compositions, the induction hypothesis at smaller areas identifies the marked inner and outer Schur function of their minimal compositions, up to transported rotation and the ordinary change of gauge. The two existence assertions suffice for common left-associated presentations with independently reversible factors, and both are necessary.

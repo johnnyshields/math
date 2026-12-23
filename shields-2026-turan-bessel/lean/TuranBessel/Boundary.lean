@@ -229,11 +229,11 @@ theorem sStar_le (ha : 1 / 2 ≤ a) : sStar a ≤ a - 1 / 2 := by
 
 theorem ccoef_of_two (a : ℝ) (hm : 2 ≤ m) :
     ccoef a m = (m : ℝ) * ((m : ℝ) - 1) / (2 * (2 * a + 2 * (m : ℝ) - 3)) := by
-  rw [ccoef, if_neg (by omega : ¬(m ≤ 1))]
+  rw [ccoef, ite_eq_right (by omega : ¬(m ≤ 1))]
 
 theorem βcoef_of_one (a : ℝ) (hm : 1 ≤ m) :
     βcoef a m = (2 * a + (m : ℝ) - 2) / (2 * (a + (m : ℝ) - 1)) := by
-  rw [βcoef, if_neg (by omega : ¬(m = 0))]
+  rw [βcoef, ite_eq_right (by omega : ¬(m = 0))]
 
 theorem two_le_cast (hm : 2 ≤ m) : (2 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
 

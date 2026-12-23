@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/Mark0.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/Mark0.lean`. -/
 import GluingCore.Aligned.CaseD.Data
 
 /-!
 # Aligned marks, case (d): the lower copy `Z = V ∩ (V - z)`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`).
 
 For `z = (θ, θ + a)` the lower copy of the mark `μ` on `V` is `Z = V ∩ (V - z)`, the middle is

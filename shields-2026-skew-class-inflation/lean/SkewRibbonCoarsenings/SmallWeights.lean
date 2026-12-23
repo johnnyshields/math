@@ -10,7 +10,7 @@ import SkewRibbonCoarsenings.Labels
 /-!
 # Weights at most four in the local alternative
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:realization`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:realization`
 (`prop:local-alternative`, `prop:budget`: weights at most four).
 
 At weights `n ≤ 4`, two-block data fix every symmetric cut pair and the midpoint, with at most one

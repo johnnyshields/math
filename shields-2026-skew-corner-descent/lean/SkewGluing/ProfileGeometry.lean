@@ -13,7 +13,7 @@ Supports `shields-2026-skew-corner-descent.tex`, «Corner cofactors and common c
 (`sec:corner`, `eq:jt`, `eq:minor-shape`).  Each valid profile realizes a connected skew diagram.
 
 TODO-COPIED: the skew-convexity and row-connectivity arguments are adapted from
-`skew-factor-gluing/lean/SkewGluing/CellProfile.lean`.
+`skew-gluing/lean/SkewGluing/CellProfile.lean`.
 
 Sorry-free.
 -/

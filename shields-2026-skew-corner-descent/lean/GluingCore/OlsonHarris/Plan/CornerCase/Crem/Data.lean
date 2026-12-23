@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Crem/Data.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Crem/Data.lean
 import GluingCore.Local
 import GluingCore.OlsonHarris.Plan.CornerCase.Lift
 
 /-!
 # Row intervals of the pieces of a case-(c) mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): the shapes `W`, `\overline W`,
 `\overline O` of thesis §5.3.1 and §5.5 (`OlsonHarris2024HopfApplications`) for a legal mark of
 case (c), read on the diagonals of `E`.

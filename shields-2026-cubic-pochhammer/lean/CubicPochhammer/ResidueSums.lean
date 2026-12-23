@@ -198,8 +198,8 @@ theorem moment1 (a j : ℕ) :
     intro k _
     have hpred : ((k + 1) % 3 = a % 3) ↔ (k % 3 = (a + 2) % 3) := by omega
     by_cases hP : (k + 1) % 3 = a % 3
-    · rw [if_pos hP, if_pos (hpred.mp hP)]; exact choose_mul1 j k
-    · rw [if_neg hP, if_neg (fun h => hP (hpred.mpr h))]; ring
+    · rw [ite_eq_left hP, ite_eq_left (hpred.mp hP)]; exact choose_mul1 j k
+    · rw [ite_eq_right hP, ite_eq_right (fun h => hP (hpred.mpr h))]; ring
   rw [Finset.sum_congr rfl step, ← Finset.mul_sum]
   rfl
 
@@ -248,11 +248,11 @@ theorem moment2 (a j : ℕ) :
     simp only [hFdef]
     have hpred : ((l + 2) % 3 = a % 3) ↔ (l % 3 = (a + 1) % 3) := by omega
     by_cases hP : (l + 2) % 3 = a % 3
-    · rw [if_pos hP, if_pos (hpred.mp hP)]
+    · rw [ite_eq_left hP, ite_eq_left (hpred.mp hP)]
       have hc := choose_mul2 j l
       have hcast : (((l + 2 : ℕ) : ℤ) - 1) = ((l + 1 : ℕ) : ℤ) := by push_cast; ring
       rw [hcast]; linear_combination hc
-    · rw [if_neg hP, if_neg (fun h => hP (hpred.mpr h))]; ring
+    · rw [ite_eq_right hP, ite_eq_right (fun h => hP (hpred.mpr h))]; ring
   rw [Finset.sum_congr rfl step, ← Finset.mul_sum]
   rfl
 
@@ -267,6 +267,7 @@ theorem moment_kk_c2 (j : ℕ) :
   · norm_num [Finset.sum_range_succ]
   · have h := moment2 2 i
     rw [residueSum_mod_eq i (show (2 + 1) % 3 = 0 % 3 by norm_num)] at h
-    simpa [Nat.add_sub_cancel] using h
+    have e : ((i : ℤ) + 2 - 1) = (i : ℤ) + 1 := by ring
+    simpa [Nat.add_sub_cancel, add_assoc, one_add_one_eq_two, e] using h
 
 end CubicPochhammer

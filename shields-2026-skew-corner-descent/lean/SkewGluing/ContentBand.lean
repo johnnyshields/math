@@ -21,7 +21,7 @@ a legal mark are skew.
 * `hasDiagonalShape_of_intervals`: a diagram whose diagonals are the given row intervals with
   steps in `{0, 1}` and singleton end diagonals has diagonal shape.
 
-TODO-COPIED: copied from skew-factor-gluing.
+TODO-COPIED: copied from skew-gluing.
 
 Sorry-free.
 -/

@@ -12,7 +12,7 @@ import SkewRibbonCoarsenings.NestedIdentity
 /-!
 # The detector budget
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:realization`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:realization`
 (`prop:local-alternative`, `eq:coarse-local-budget`, `prop:budget`).
 
 A strict chain `eq:chain` of `L` mask increases, from `e` up to `P ∣ d`, has successive ratios

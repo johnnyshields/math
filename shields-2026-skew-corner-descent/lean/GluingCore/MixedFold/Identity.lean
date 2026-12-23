@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedFold/Identity.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedFold/Identity.lean`. -/
 import GluingCore.MixedFold.Outer
 
 /-!
 # The words of the composite equal those of the parent
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Pairs involving mixed charts»
+Formalizes `shields-2026-skew-gluing.tex`, «Pairs involving mixed charts»
 (`prop:gluing-mixed-fold`: "the composition is literally the parent", via `eq:gluing-interface` and
 `eq:gluing-mixed-inverse`).
 

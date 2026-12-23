@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Lines/Rows.lean`. -/
+`skew-gluing/lean/SkewGluing/Lines/Rows.lean`. -/
 import GluingCore.OlsonHarris.RowCase
 import GluingCore.EqualPeriods
 import GluingCore.CommonFactorGraph
@@ -7,7 +7,7 @@ import GluingCore.CommonFactorGraph
 /-!
 # Mates of a diagram with a row inner
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-lines`), second assertion, the row case.
 
 A diagram whose proper chart has a row for inner (read horizontally) is the image of its outer

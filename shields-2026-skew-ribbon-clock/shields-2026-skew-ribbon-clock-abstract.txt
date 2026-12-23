@@ -1,0 +1,21 @@
+Title
+-----
+A proof of ribbon Schur equivalence by mixed derivatives
+
+Keywords
+--------
+ribbon Schur function
+skew-equivalence
+mixed derivatives
+common inner factor
+composition of compositions
+factor reversal
+coarsening
+
+Abstract (Plain)
+----------------
+We prove the Billera–Thomas–van Willigenburg classification of ribbon Schur equivalence by mixed derivatives. For Schur-equal ribbons that are neither translates nor half-turns of one another, we construct a common inner factor after at most one half-turn. At zero in the step coordinates, first derivatives detect disagreements but cannot distinguish two common cuts from two common noncuts at reflected positions. Mixed derivatives of order at most logarithmic in the span force repetition at the least common inner weight divisible by a prescribed period. Induction on the Schur-equal outer ribbons gives the classification and exact class size. For distinct Schur-equal ribbons in fixed orientations, we also determine the greatest common inner weight under divisibility. With the step coordinates left free, the orders of vanishing of the nonzero first derivatives of a boundary quotient have this weight as their gcd. It equals the weight of the longest identical canonical suffix.
+
+Abstract (Rich Text)
+--------------------
+We prove the Billera–Thomas–van Willigenburg classification of ribbon Schur equivalence by mixed derivatives. For Schur-equal ribbons that are neither translates nor half-turns of one another, we construct a common inner factor after at most one half-turn. At zero in the step coordinates, first derivatives detect disagreements but cannot distinguish two common cuts from two common noncuts at reflected positions. Mixed derivatives of order at most logarithmic in the span force repetition at the least common inner weight divisible by a prescribed period. Induction on the Schur-equal outer ribbons gives the classification and exact class size. For distinct Schur-equal ribbons in fixed orientations, we also determine the greatest common inner weight under divisibility. With the step coordinates left free, the orders of vanishing of the nonzero first derivatives of a boundary quotient have this weight as their gcd. It equals the weight of the longest identical canonical suffix.

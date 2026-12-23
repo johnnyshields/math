@@ -9,7 +9,7 @@ import SkewGluing.Local.ComposeCoordinates
 /-!
 # Empty mark composition
 
-TODO-COPIED: skew-factor-gluing/lean/SkewGluing/Local/EmptyMark.lean.
+TODO-COPIED: skew-gluing/lean/SkewGluing/Local/EmptyMark.lean.
 Proves connected skewness of actual empty-mark compositions for
 `lem:row-amalgamation` in `shields-2026-skew-corner-descent.tex`,
 «Marked inners and finite end caps».

@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.ArithmeticBound
 /-!
 # The weight-only upper bound for the arithmetic budget
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:depth`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:depth`
 (`prop:logarithmic-cutoff`, `eq:even-threshold`, `eq:odd-threshold`).
 
 `uBound n` is the right-hand side `U(n)` of `eq:frontier`.  We prove `B(n) ≤ U(n)` for `n ≥ 2`,

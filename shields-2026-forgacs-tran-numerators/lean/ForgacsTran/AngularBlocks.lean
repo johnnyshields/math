@@ -184,7 +184,7 @@ theorem blockLeft_mono {A b ρ : ℝ} (hAb : A ≤ b) {e : ℕ → ℝ} {J : ℕ
   · simpa [blockLeft] using (blockLeft_mem (ρ := ρ) hAb e j).1
   have hj0 : j ≠ 0 := by omega
   have hi0 : i ≠ 0 := by omega
-  simp only [blockLeft, hi0, hj0, if_false]
+  simp only [blockLeft, hi0, hj0, ite_false]
   refine clampTo_mono A b ?_
   rcases eq_or_lt_of_le hij with rfl | hlt
   · exact le_rfl
@@ -204,7 +204,7 @@ theorem blockRight_mono {A b ρ : ℝ} (hAb : A ≤ b) {e : ℕ → ℝ} {J : �
     exact (blockRight_mem (ρ := ρ) hAb e J i).2
   have hiJ : i ≠ J := by omega
   have hjJ' : j ≠ J := by omega
-  simp only [blockRight, hiJ, hjJ', if_false]
+  simp only [blockRight, hiJ, hjJ', ite_false]
   refine clampTo_mono A b ?_
   rcases eq_or_lt_of_le hij with rfl | hlt
   · exact le_rfl
@@ -216,7 +216,7 @@ theorem blockRight_le_blockLeft_succ {A b ρ : ℝ} (hρ : 0 ≤ ρ) (e : ℕ �
     (hi : i < J) :
     blockRight A b ρ e J i ≤ blockLeft A b ρ e (i + 1) := by
   have h1 : i ≠ J := Nat.ne_of_lt hi
-  simp only [blockRight, blockLeft, h1, if_false, Nat.succ_ne_zero, Nat.add_sub_cancel]
+  simp only [blockRight, blockLeft, h1, ite_false, Nat.succ_ne_zero, Nat.add_sub_cancel]
   exact clampTo_mono A b (by linarith)
 
 /-- The blocks are ordered end to end, which is both the disjointness the count

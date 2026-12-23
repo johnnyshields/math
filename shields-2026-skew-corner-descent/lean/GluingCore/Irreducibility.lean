@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Irreducibility.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Irreducibility.lean
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 import Mathlib.Data.Int.Notation
 import Mathlib.Data.Nat.Notation
@@ -15,7 +15,7 @@ import Shields.LinearAlgebra.Matrix.DesnanotJacobi
 /-!
 # Irreducibility of the skew Schur function of a connected diagram
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Local common-factor gluing»
+Formalizes `shields-2026-skew-gluing.tex`, «Local common-factor gluing»
 (`sec:gluing`) and «Source-minimal fibers» (`sec:minimal-fibers`): the literature input, cited
 in the paragraph on profiles and Jacobi--Trudi, that the skew Schur function of a connected
 diagram is irreducible in `Λ`.

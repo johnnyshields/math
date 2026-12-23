@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/CornerCase/CSign/WindowCount.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.CSign.Removal
 
 /-!
 # Northbound cells of a ribbon
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the count of the northbound boxes of a ribbon `A` removable on
 the right or on the left from a connected `D` in the proof of thesis Lemma 5.5.11
 (`OlsonHarris2024HopfApplications`).

@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.HeqNonself
+
+#print axioms SkewRibbonRecognition.betaDiagram_ne_rotate

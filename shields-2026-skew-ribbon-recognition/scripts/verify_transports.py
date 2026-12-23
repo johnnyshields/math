@@ -4,8 +4,9 @@ and `sec:charts` (Marked charts and strict descent), lem:strict-area.
 rt:transports.  Antitransposition (i, j) -> (-j, -i) carries a positive ordinary (b) mark to an
 ordinary (a) mark and a mixed (c) mark to a mixed (d) mark, with the same coarse outer: for every
 connected V, AT(V o_mu J) = V o_{AT mu} AT(J).  Properness, area, period and width are preserved, and
-AT(V o_{EMPTY} Col_r) = AT(V) o_{EMPTY} Row_r for the genuine empty mark.  The marks are transported
-cell by cell and the transported mark is re-tested by `legal`, so legality is not assumed.
+AT(V o_EMPTY J) = AT(V) o_EMPTY AT(J) for the genuine empty mark and every inner.
+The marks are transported cell by cell and the transported positive mark is re-tested by
+`legal`, so legality is not assumed.
 
 lem:strict-area.  In every proper legal composition P = A o_kappa K both factors have strictly
 smaller area than P.
@@ -62,16 +63,19 @@ def main():
                     assert Q == normalize(at_cells(P)) and len(Q) == len(P), \
                         (sorted(J), mk.case, sorted(V))
                     transported += 1
-    # the empty-mark identity: AT(V o_EMPTY Col_r) = AT(V) o_EMPTY Row_r
+    # Both factors are antitransposed in the horizontal empty reading.
     empties = 0
-    for r in range(2, 7):
-        col = frozenset((i, 0) for i in range(r))
-        row = frozenset((0, j) for j in range(r))
+    wrong_outer_detected = False
+    for J in diagrams(CELLS):
+        image_inner = antitranspose(J)
         for V in outers:
-            left = normalize(at_cells(compose(V, empty_mark(col))))
-            right = compose(antitranspose(V), empty_mark(row))
-            assert left == right, (r, sorted(V))
+            left = normalize(at_cells(compose(V, empty_mark(J))))
+            right = compose(antitranspose(V), empty_mark(image_inner))
+            assert left == right, (sorted(J), sorted(V))
+            wrong_outer = compose(V, empty_mark(image_inner))
+            wrong_outer_detected |= left != wrong_outer
             empties += 1
+    assert wrong_outer_detected, "empty transport must detect omission of the outer involution"
     assert transported > 0 and empties > 0 and proper > 0
     print(f'rt:transports: {transported} (V, mark) pairs with AT(V o mu J) = V o AT(mu) AT(J); '
           f'{empties} empty-mark identities; lem:strict-area: {proper} proper compositions with '

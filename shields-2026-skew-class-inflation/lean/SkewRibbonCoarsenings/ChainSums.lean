@@ -10,7 +10,7 @@ import SkewRibbonCoarsenings.Defs
 /-!
 # Chain sums are sums over orderings; the labeled count `K` as a chain sum
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:detector` (the sentence after
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:detector` (the sentence after
 `lem:antichain`: "for a labeled coarsening take `F(I) = b(∑_{i ∈ I} a_i)`; the chain sum is
 `eq:K`").
 

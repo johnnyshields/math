@@ -20,7 +20,7 @@ import SkewJacobiNegative.Gluing.SchurFunction
 /-!
 # Homogenization of `Λ` by a unit variable
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
+Formalizes `shields-2026-skew-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
 the proof of `lem:gluing-row-transport`: the substitution on `Λ` is understood after
 homogenizing with an independent unit variable `h̃₀`, and specializing `h̃₀ = 1` loses no
 information at fixed homogeneous degree.

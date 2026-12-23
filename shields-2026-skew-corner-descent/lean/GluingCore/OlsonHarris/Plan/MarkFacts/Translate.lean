@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/MarkFacts/Translate.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/MarkFacts/Translate.lean
 import GluingCore.Invariance
 import GluingCore.OlsonHarris.Plan.Defs
 
 /-!
 # The modified composition under translation of the outer diagram
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`): translating the outer diagram `D` by `t` translates the
 composite `D ∘_ω E` (`MarkedInner.compose_translate_outer`), so everything that is translation
 invariant (the Schur function, the number of cells, rows, columns and diagonals, the northbound

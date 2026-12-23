@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/LowerBridge.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/LowerBridge.lean`. -/
 import GluingCore.Aligned.LowerRows
 
 /-!
 # Sampling a mark on `V ∘_ω E` at the private residue `w`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, ordinary case, `b > 0`: "private sampling").
 
 For an ordinary legal `ω` and a connected `V`, the diagonal of `V ∘_ω E` at the relative content

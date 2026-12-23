@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Cofaces.OrdinaryPairLinearD
+
+#print axioms SkewRibbonRecognition.ordinary_PG_linear_of_active
+#print axioms SkewRibbonRecognition.ordinary_active_ne_protected

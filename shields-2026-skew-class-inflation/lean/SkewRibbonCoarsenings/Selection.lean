@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.BottomProbes
 /-!
 # Least periods select nonzero probes
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:detector`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:detector`
 (`eq:chain`, `lem:selection`, `eq:probe-bounds`, `eq:sum-congruence`).
 
 `MaskChain` is the strict divisibility chain of `eq:chain`; `thetaProbe` is `θ_i` of `eq:deltaH`.

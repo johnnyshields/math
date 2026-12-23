@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/Rotate.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/Rotate.lean
 import GluingCore.OlsonHarris.Plan.EdgeCase.HatShapes
 import GluingCore.OlsonHarris.Plan.EdgeCase.Reduction
 import GluingCore.OlsonHarris.Rotation
@@ -6,7 +6,7 @@ import GluingCore.OlsonHarris.Rotation
 /-!
 # Rotation of the modified composition
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`): thesis Lemma 5.3.4 (ii) and the proof of Lemma 5.4.3 for
 boxes removable on the right (`OlsonHarris2024HopfApplications`).
 

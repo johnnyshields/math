@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/OrdinaryLower.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/OrdinaryLower.lean`. -/
 import GluingCore.Aligned.OrdinaryEdge
 import GluingCore.Aligned.LowerAssemble
 
 /-!
 # Ordinary charts: the lower mark and the edge displacement
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, ordinary `ω` and ordinary `η`).
 
 * `exists_lowerMark_ordinary_proof` (`b > 0`): the lower mark `μ` on `V` with copy

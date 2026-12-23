@@ -9,8 +9,8 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 /-!
 # Rational complete-generator algebra
 
-The rational polynomial ring of `shields-2026-skew-cofactor-independence.tex`,
-«Beta lists and polynomial readings» (`sec:boundary`).  The coefficient extension
+The rational polynomial ring used in
+`shields-2026-skew-cofactor-independence.tex#sec:boundary`.  The coefficient extension
 from the copied integral ring is injective.  Zero and negative generator indices
 retain the manuscript's conventions.  Sorry-free.
 -/

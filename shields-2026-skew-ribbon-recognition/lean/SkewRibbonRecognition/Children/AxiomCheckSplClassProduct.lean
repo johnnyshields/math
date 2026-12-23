@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Children.SplClassProduct
+
+#print axioms SkewRibbonRecognition.Endpoints.boundaryProd_coeff
+#print axioms SkewRibbonRecognition.Endpoints.coeff_boundaryProd_eq

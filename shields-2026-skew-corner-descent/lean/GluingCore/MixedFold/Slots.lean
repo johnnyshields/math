@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedFold/Slots.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedFold/Slots.lean`. -/
 import GluingCore.MixedFold.Confine
 
 /-!
 # The phases of the first chart, read modulo `g`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Pairs involving mixed charts»
+Formalizes `shields-2026-skew-gluing.tex`, «Pairs involving mixed charts»
 (`prop:gluing-mixed-fold`, `eq:gluing-mixed-phases`).
 
 Each phase `x ∈ {t₁, s₁}` of the first chart carries the initial bit `A_x = 1` and, when `x < w₁`,

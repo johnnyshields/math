@@ -4,7 +4,8 @@ Targets: `lem:ratios`, `eq:T`, `lem:arithmetic-optimization`, `def:arithmetic-bo
 (`eq:arithmetic-bound`), `prop:refined-budget`, `prop:logarithmic-cutoff`
 (`eq:even-threshold`, `eq:odd-threshold`), `eq:OA`, `thm:lift` (`eq:sharpness-lift`,
 `eq:OA-lift`, `eq:lift-extraction`, `eq:lift-difference`), `thm:main-depth`
-(`eq:frontier`, `eq:depth-defs`), `rem:exact-scope`.
+(`eq:frontier`, `eq:depth-defs`, `eq:modular-depth-defs`, `eq:modular-frontier`),
+`rem:exact-scope`.
 
 The arithmetic function T_e(D) is compared with an exhaustive longest-list search over
 divisors, never with its own closed form.  The exact depth C(N) is computed from its
@@ -82,7 +83,7 @@ def B_of(n):
         for e in divisors(d):
             if e >= 4:
                 best = max(best, 4 + T_formula(e, d // e))
-    return min(n, best)
+    return best
 
 
 def U_of(n):
@@ -312,6 +313,70 @@ def check_exact_depth(nmax=19):
     return D
 
 
+def D_modular(n, q):
+    """The largest r such that two inventories of weight n that differ over Z agree modulo q
+    in every degree below r, i.e. max dep_q of eq:modular-depth-defs at weight n (an empty
+    maximum is zero).  Computed from the definition by grouping classes on the reduced
+    truncated inventory."""
+    keys = classes_by_trunc(n)
+    if len(keys) <= 1:
+        return 0
+    best = 0
+    for r in range(1, n + 2):
+        groups = defaultdict(set)
+        for k in keys:
+            groups[tuple(sorted((lam, c % q) for lam, c in k
+                                if len(lam) < r and c % q))].add(k)
+        if any(len(g) > 1 for g in groups.values()):
+            best = r
+        else:
+            break
+    return best
+
+
+def dep_pair(k1, k2, q=None):
+    """dep (q is None) or dep_q of two inventory keys of one weight."""
+    d1, d2 = dict(k1), dict(k2)
+    best = None
+    for lam in set(d1) | set(d2):
+        a, b = d1.get(lam, 0), d2.get(lam, 0)
+        if (a != b) if q is None else ((a - b) % q != 0):
+            best = len(lam) if best is None else min(best, len(lam))
+    return best
+
+
+def check_modular_depth(nmax=14):
+    """eq:modular-depth-defs and eq:modular-frontier: C_q(N) = C(N) for every q >= 3,
+    cumulatively, with the empty maximum at N = 1.  Equality of cumulative maxima is asserted;
+    pairwise equality of dep and dep_q is not, and is only counted."""
+    qs = (3, 4, 5, 6, 7, 8, 9, 10, 12)
+    C, run = {}, 0
+    Cq = {q: {} for q in qs}
+    runq = {q: 0 for q in qs}
+    for n in range(1, nmax + 1):
+        run = max(run, D_equal(n)[0])
+        C[n] = run
+        for q in qs:
+            runq[q] = max(runq[q], D_modular(n, q))
+            Cq[q][n] = runq[q]
+    assert len(classes_by_trunc(1)) == 1 and all(Cq[q][1] == 0 == C[1] for q in qs)  # empty max
+    for q in qs:
+        for n in range(1, nmax + 1):
+            assert Cq[q][n] == C[n] == U_of(n), (q, n, Cq[q][n], C[n])             # eq:modular-frontier
+    # the pairwise depths are not asserted equal: count the pairs where they differ
+    differ = total = 0
+    for n in range(2, 11):
+        keys = classes_by_trunc(n)
+        for k1, k2 in itertools.combinations(keys, 2):
+            total += 1
+            differ += dep_pair(k1, k2) != dep_pair(k1, k2, 4)
+    print(f"PASS  eq:modular-depth-defs, eq:modular-frontier: C_q(N) = C(N) for every N <= {nmax} "
+          f"and q in {qs}, from the definition, with the empty maximum 0 at N = 1; "
+          f"NOTE  dep and dep_4 differ on {differ} of {total} pairs of classes of weight <= 10; "
+          f"pairwise equality is counted here and not asserted, as the paper states only the "
+          f"cumulative equality")
+
+
 # ------------------------------------------------------------------- thm:lift
 def lift(R, S):
     E = odot(R, S)
@@ -446,9 +511,9 @@ def check_lift_chain():
                 got_w = multiplicity(cRp, wl) - multiplicity(cSp, wl)
             assert got_w == witness[1], (name, step, wl, got_w)    # unit witness transported
             R, S, s, witness = Rn, Sn, s + 2, (wl, got_w)
-            verified.append((name, sum(R), s, wl))
+            verified.append((name, sum(R), s, wl, got_w))
     # dep at the transitions, against eq:even-threshold / eq:odd-threshold
-    got = {wt: (name, s) for name, wt, s, _ in verified}
+    got = {wt: (name, s) for name, wt, s, _, _ in verified}
     assert got[12] == ('even', 4) and got[30] == ('odd', 5) and got[72] == ('even', 6) and got[180] == ('odd', 7), got
     print("PASS  thm:lift and thm:main-depth lower bounds: the even family (1,1) vs (2) and the odd "
           "family (1,1,3) vs (1,2,2) lifted twice by eq:sharpness-lift; at each weight the "
@@ -456,15 +521,22 @@ def check_lift_chain():
           "carried by appending 2w, 3w; first lift: OA_(s+2) at odd lengths 1..4 and the exact "
           "first degree; second lift (weights 72, 180): extraction identity and the unit witness "
           "only; " + "; ".join(f"{n}: weight {wt}, first discrepancy degree {s}"
-                                                    for n, wt, s, _ in verified))
+                                                    for n, wt, s, _, _ in verified))
     return verified
 
 
 def check_modular_sharpness(verified):
-    for name, wt, s, wl in verified:
-        pass
-    print("PASS  thm:main-depth (modular sharpness): every threshold witness is a unit discrepancy, "
-          "nonzero modulo every q >= 3 (|diff| = 1 at each recorded witness)")
+    """thm:main-depth, modular sharpness: each threshold witness is a unit discrepancy at its
+    stated degree, so it stays nonzero modulo every integer q >= 3 (composite q included)."""
+    assert len(verified) == 4, verified
+    for name, wt, s, wl, diff in verified:
+        assert len(wl) == s and abs(diff) == 1, (name, wt, s, wl, diff)
+        for q in range(3, 61):
+            assert diff % q != 0, (name, wt, q)
+    print("PASS  thm:main-depth (modular sharpness): at weights "
+          + ", ".join(str(v[1]) for v in verified)
+          + " the recorded witness has |coefficient difference| = 1 at its stated degree, so it is "
+          "nonzero modulo every q in 3..60")
 
 
 def check_exact_scope():
@@ -489,6 +561,7 @@ def main():
     check_lift_small()
     verified = check_lift_chain()
     check_modular_sharpness(verified)
+    check_modular_depth()
     check_exact_scope()
     print("ALL PASS: verify_depth")
 

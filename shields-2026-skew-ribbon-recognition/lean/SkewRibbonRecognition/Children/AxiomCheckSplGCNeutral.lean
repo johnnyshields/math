@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Children.SplGCNeutral
+
+#print axioms SkewRibbonRecognition.hGC_neutral
+#print axioms SkewRibbonRecognition.coeff_coframeOf_top_gen

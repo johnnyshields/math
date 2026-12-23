@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/TFun.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/TFun.lean
 import GluingCore.OlsonHarris.Plan.EdgeCase.Reduction
 import GluingCore.Local.Final
 
 /-!
 # The modified composition of a skew diagram, in terms of cell counts
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): thesis (5.13)
 (`OlsonHarris2024HopfApplications`), `[D] □_W E = [W]^{|D|-row D} [\bar W]^{|D|-col D}
 [\bar O]^{|D|-dia D} [D ∘_W E]`, for a skew diagram `D` that need not be connected.

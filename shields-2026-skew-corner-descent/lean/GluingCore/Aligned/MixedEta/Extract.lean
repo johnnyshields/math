@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/MixedEta/Extract.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/MixedEta/Extract.lean`. -/
 import GluingCore.Aligned.CaseD.Eta
 import GluingCore.Aligned.MixedEta.Package
 
@@ -8,7 +8,7 @@ set_option linter.unusedSectionVars false
 /-!
 # The lower mark of an aligned pair: diagonal data from the upper mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, `eq:gluing-ordinary-endpoints`, `eq:gluing-walk-signs`), the private
 sampling of the upper mark `η` at the singleton diagonal `w` of `E`.
 

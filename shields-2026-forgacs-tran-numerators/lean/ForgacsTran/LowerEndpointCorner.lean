@@ -50,7 +50,7 @@ open Set Real
 /-- To the left of `0` the arc extension is the constant `x₁`. -/
 theorem ftTauLower_of_nonpos {n : ℕ} (a : Fin n → ℝ) (r l : ℕ) (x₁ : ℝ) {θ : ℝ}
     (hθ : θ ≤ 0) : ftTauLower a r l x₁ θ = x₁ := by
-  rw [ftTauLower, if_neg (not_lt.2 hθ)]
+  rw [ftTauLower, ite_eq_right (not_lt.2 hθ)]
 
 /-- Hence its left derivative at `0` is `0`. -/
 theorem hasDerivWithinAt_ftTauLower_Iic {n : ℕ} (a : Fin n → ℝ) (r l : ℕ) (x₁ : ℝ) :

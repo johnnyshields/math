@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.Setting
 /-!
 # Fibers of the functional equation
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:detector`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:detector`
 (`lem:fiber`, `eq:fiber-period`).
 
 The lemma is proved for functions with values in an arbitrary commutative domain `R` of

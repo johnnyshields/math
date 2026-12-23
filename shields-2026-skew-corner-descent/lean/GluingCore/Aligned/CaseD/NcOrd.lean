@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/NcOrd.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/NcOrd.lean`. -/
 import GluingCore.Aligned.CaseD.Nci
 
 /-!
 # Aligned marks, case (d): the nested count for an ordinary lower mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`eq:gluing-nested-count`: "for ordinary lower cases this follows by taking the minimum of the two
 left endpoints and the maximum of the right endpoints").
 

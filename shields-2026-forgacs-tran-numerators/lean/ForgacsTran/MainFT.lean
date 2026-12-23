@@ -132,9 +132,9 @@ theorem exists_ftInputs_of_supply {Q : ℂ[X]} {r : ℕ} (hr : 1 ≤ r)
   set Zfun : ℕ → Finset ℂ := fun m =>
     if h : M₀ ≤ sh m ∧ m1 ≤ m then Zbig (sh m) h.1 else ∅ with hZfun
   have hZpos : ∀ m, ∀ h : M₀ ≤ sh m ∧ m1 ≤ m, Zfun m = Zbig (sh m) h.1 := by
-    intro m h; rw [hZfun]; exact dif_pos h
+    intro m h; rw [hZfun]; exact dite_eq_left h
   have hZneg : ∀ m, ¬(M₀ ≤ sh m ∧ m1 ≤ m) → Zfun m = ∅ := by
-    intro m h; rw [hZfun]; exact dif_neg h
+    intro m h; rw [hZfun]; exact dite_eq_right h
   have hroot : ∀ m, ∀ w ∈ Zfun m, (coeffPoly m).IsRoot w := by
     intro m w hw
     by_cases h : M₀ ≤ sh m ∧ m1 ≤ m

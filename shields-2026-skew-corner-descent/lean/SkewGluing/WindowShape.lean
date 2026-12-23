@@ -13,7 +13,7 @@ import SkewGluing.ContentBand
 Formalizes `shields-2026-skew-corner-descent.tex`, «Marked inners and finite end caps»
 (`eq:erosion-union`, `eq:cap-hat`).  The overlapping two-copy window is a connected skew diagram.
 
-TODO-COPIED: interval construction copied from skew-factor-gluing.
+TODO-COPIED: interval construction copied from skew-gluing.
 
 Sorry-free.
 -/

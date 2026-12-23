@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MinimalFibers/LeastPeriod.lean`. -/
+`skew-gluing/lean/SkewGluing/MinimalFibers/LeastPeriod.lean`. -/
 import GluingCore.MinimalFibers.Domination
 
 /-!
 # The least root period
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Minimizing a chart» (`cor:least-root-period`).
+Formalizes `shields-2026-skew-gluing.tex`, «Minimizing a chart» (`cor:least-root-period`).
 
 * `properPeriods F`: the periods of the proper legal charts of `F`.
 * `least_root_period`: if `F` is rooted and has no proper chart with a line inner, its least proper

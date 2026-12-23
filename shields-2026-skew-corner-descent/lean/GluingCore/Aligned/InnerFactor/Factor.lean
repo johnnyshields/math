@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/InnerFactor/Factor.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/InnerFactor/Factor.lean`. -/
 import GluingCore.Aligned.InnerFactor.Rows
 import GluingCore.Aligned.InnerFactor.Locality
 
 /-!
 # The inner factor of a divisible chart
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`prop:gluing-divisible`).
 
 Let `D` be a connected outer with contents `[m₀, m₀ + r - 1]`, let `0 ≤ b < a` and `m = a + b`,

@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/OlsonHarris/Deductions.lean`. -/
+`skew-gluing/lean/SkewGluing/OlsonHarris/Deductions.lean`. -/
 import GluingCore.OlsonHarris.Cited
 import GluingCore.OlsonHarris.Rotation
 
 /-!
 # Reversal and fibers from the composition theorem
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`, and the paragraph on the fiber `𝓕(ω, Q)`): the reversal
 statement of Olson-Harris (Thm. 5.3.10, the part the paper uses) and the assertion that every
 fiber `𝓕(ω, Q)` lies in one Schur class, as consequences of `OlsonHarrisComposition`.

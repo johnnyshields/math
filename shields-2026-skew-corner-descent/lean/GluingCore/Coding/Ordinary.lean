@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Coding/Ordinary.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Coding/Ordinary.lean
 import GluingCore.Coding.Words
 
 /-!
 # Ordinary composites: class steps
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
 `eq:gluing-holes`, `eq:gluing-caps`, `eq:gluing-ordinary-endpoints`).
 
 For a legal ordinary mark (`ordT = 0` is case (a), `ordT = 1` is case (b)) the first and last rows

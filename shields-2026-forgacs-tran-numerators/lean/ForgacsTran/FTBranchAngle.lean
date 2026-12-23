@@ -272,24 +272,13 @@ theorem tendsto_cos_sub_div_sin_atBot {q : ℝ} (hq : 1 < q) :
   have h := Filter.Tendsto.neg_mul_atTop (by linarith) hnum tendsto_inv_sin_nhdsGT_zero
   simpa only [div_eq_mul_inv] using h
 
-theorem arctan_le_self {t : ℝ} (ht : 0 ≤ t) : arctan t ≤ t := by
-  rcases eq_or_lt_of_le ht with rfl | htp
-  · simp
-  · have hs := arctan_mem_Ioo t
-    have hspos : 0 < arctan t := by
-      have : arctan 0 < arctan t := arctan_strictMono htp
-      simpa using this
-    have h2 := Real.lt_tan hspos hs.2
-    rw [tan_arctan] at h2
-    exact h2.le
-
 /-- `ftArccot Y ≤ 1/Y` for `Y > 0`: how fast the inverse cotangent closes on `0`,
 and hence how fast a branch angle closes on `π`. -/
 theorem ftArccot_le_inv {Y : ℝ} (hY : 0 < Y) : ftArccot Y ≤ Y⁻¹ := by
   have h : ftArccot Y = arctan Y⁻¹ := by
     rw [ftArccot, arctan_inv_of_pos hY]
   rw [h]
-  exact arctan_le_self (by positivity)
+  exact Real.arctan_le_self (by positivity)
 
 theorem pi_sub_ftArccot {X : ℝ} : π - ftArccot X = ftArccot (-X) := by
   simp only [ftArccot, Real.arctan_neg]

@@ -10,7 +10,7 @@ import SkewRibbonCoarsenings.DepthDefs
 /-!
 # The ribbon expansion and ribbon equality
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:algebra` (`eq:ribbon-expansion`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:algebra` (`eq:ribbon-expansion`
 and the equivalence of ribbon equality with equality of coarsening inventories stated after it).
 
 `ribbon n S` is the ribbon Schur function of the composition of weight `n` with cut set `S`: the

@@ -18,5 +18,7 @@ python3 verify_positive_power_steps.py
 python3 verify_unshifted.py
 python3 verify_unshifted_all_p.py
 python3 verify_proof_identities.py
+python3 check_middle_transfer_foil.py
+python3 check_first_rejecting_row.py
 python3 check_paper_crossrefs.py
 printf '%s\n' 'ALL PASS'

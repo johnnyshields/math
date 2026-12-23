@@ -4,7 +4,7 @@ import Vendor.AlgebraicCombinatorics.SymmetricFunctions.Definitions
 /-!
 # Finite alphabets separate symmetric functions
 
-TODO-COPIED from `skew-factor-gluing/lean/SkewGluing/DualEvaluation.lean`.
+TODO-COPIED from `skew-gluing/lean/SkewGluing/DualEvaluation.lean`.
 Supports `shields-2026-skew-corner-descent.tex`, «Corner cofactors and common cores»
 (`sec:corner`, `lem:cofactor`). One-row tableaux identify the complete homogeneous
 polynomials, and algebraic independence separates the abstract generator ring. Sorry-free.

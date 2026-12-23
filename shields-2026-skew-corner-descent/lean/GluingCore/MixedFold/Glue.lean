@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedFold/Glue.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedFold/Glue.lean`. -/
 import GluingCore.MixedFold.Identity
 
 /-!
 # Words of composites at the two ends
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3)),
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3)),
 at the level of the bit words: if two connected skew diagrams agree, after southwest
 normalization, on all cells of content at most `c` (at least `c`, up to a translation `u`), their
 words agree on the positions at most `c` (after the shift by the content of `u`).

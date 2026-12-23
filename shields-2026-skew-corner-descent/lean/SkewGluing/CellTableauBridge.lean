@@ -5,7 +5,7 @@ import SkewGluing.DiagramSchur
 # Connected cell diagrams and tableau specialization
 
 TODO-COPIED: Young-shape translation is adapted from
-`skew-factor-gluing/lean/SkewGluing/CellSchur.lean`.
+`skew-gluing/lean/SkewGluing/CellSchur.lean`.
 Supports `shields-2026-skew-corner-descent.tex`, «Corner cofactors and common cores»
 (`sec:corner`, `eq:jt`, `lem:cofactor`). Sorry-free.
 -/

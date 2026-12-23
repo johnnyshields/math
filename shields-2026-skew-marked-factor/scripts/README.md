@@ -2,7 +2,7 @@
 
 Cross-check scripts for `shields-2026-skew-marked-factor.tex`.  All comparisons use exact integer or rational arithmetic, cell-set geometry, and Jacobi–Trudi determinants; no external composition or symmetric-function engine is imported.
 
-The paper recovers the inner and outer Schur functions from the parent function and a supplied period: ordinary charts allow arbitrary connected outers, while mixed recovery requires a ribbon outer.  Its ordinary power-sum action is Olson-Harris's theorem [1], proved using key-ribbon deletion; the mixed inverse uses weighted derivations and ordered character inversion.  The common-period marked-fiber comparison additionally requires an inner determined up to rotation by its function.
+The paper recovers the factor Schur functions from the parent function and a supplied period: ordinary charts allow arbitrary connected outers, and mixed recovery covers connected outers with empty or discrete southeast interior.  Its ordinary power-sum action is Olson-Harris's theorem [1], proved using key-ribbon deletion; the mixed inverse uses weighted derivations and ordered character inversion.  For proper charts of the same period, a nonempty discrete interior on one outer gives smaller Schur-equal probes without inner rigidity; an inner determined up to rotation by its function gives marked-fiber membership.
 
 The proofs in the paper are noncomputational and do not depend on the code here.
 
@@ -32,7 +32,8 @@ The suite finishes with `ALL PASS`.  It can take several minutes because it expa
 | §2, §4 | `check_hatted_mark.py` | `sec:action`, `sec:extraction` | A nonempty hatted mark in both ordinary conventions, over a row and a square outer |
 | §5, Prop. 5.1 | `verify_mixed_extraction.py` | `sec:mixed-extraction`, `rt:mixed-readout`, `rt:outer-triangle` | Decoder supplied only the parent and period; terminal and penultimate outputs, fractional-alphabet nonvanishing, integer phase content, every outer character value, full signed normalizer, and order/gauge/sign controls |
 | §3, §6 | `verify_transport.py` | `lem:mixed-vanishing`, `sec:transport` | The mark atlas, literal antitransposition gauge, mixed core boundary and annihilation, mixed rejection, and two-row comparisons |
-| §7 | `verify_examples.py` | `sec:examples` | Two-row terminal formulas, the displayed nonrotation pair, its recovered outer polynomial, the ordinary involution control, and the legal mixed hook with its exact weighted tail and supplemental column-domino sign |
+| §7 | `check_discrete_transport.py` | `sec:discrete`, `thm:discrete-transport` | Literal interior and Hessenberg criteria, interval expansion, Hall and weighted activity, the area law, ordinary parent-only probe decoding, the mixed probe identity using the supplied factors, and connectedness and area bounds for the probes |
+| §8 | `verify_examples.py` | `sec:examples` | Two-row terminal formulas, the displayed nonrotation pair, its recovered outer polynomial, the ordinary involution control, and the legal mixed hook with its exact weighted tail and supplemental column-domino sign |
 
 Every script prints `PASS` lines and ends `ALL PASS`; a failed identity raises `AssertionError` and exits nonzero.
 
@@ -48,6 +49,7 @@ Every script prints `PASS` lines and ends `ALL PASS`; a failed identity raises `
 | Recovering ordinary factors | ⚠️ Partial | Every ordinary legal mark, including both empty readings, on inners of two through five cells and all connected outers of two through four cells by the Jacobi–Trudi route; inners of two through seven cells by the second route; the minimum-square monomial on every connected diagram of at most eight cells |
 | Recovering mixed ribbon factors | ⚠️ Partial | Every mixed legal mark on inners of three through five cells and every ribbon outer of one through four cells; the six-cell inner \((4,2;1)\) and its physical transforms add a nonempty hatted mark |
 | Equal functions at a common period | ⚠️ Partial | All legal marks on inners of two through six cells; all connected outers of two through four cells; equality comparisons within the resulting two-row-inner sample |
+| Discrete outers at a common period | ⚠️ Partial | Connected outers through ten cells for the profile, Hall activity, and selected rational specializations; direct weighted operators through eight cells.  Probe identities on inners of two through four cells and discrete-interior outers of four through six cells, with at most fourteen parent rows.  No cross-chart enumeration. |
 | Explicit formulas and examples | ✅ Full | Every displayed example; the general two-row formulas are also swept over a finite parameter box |
 | Concluding remarks | — | Scope summary only |
 
@@ -59,7 +61,7 @@ Refer to `requirements.txt`.  The files below assert nothing about the paper the
 
 | Component | Used by | Description |
 |---|---|---|
-| `schur_tools.py` | the `verify_*` scripts, `_weighted_readout.py`, `check_hatted_mark.py`, `check_primitive_monomial.py` | Cell operations, direct I–IV mark tests, recursive Laplace expansion, polynomial adjoints, a diagram-free ordinary decoder, and a standard-tableau count by corner removal |
+| `schur_tools.py` | the `verify_*` scripts, `_weighted_readout.py`, `check_hatted_mark.py`, `check_primitive_monomial.py`, `check_discrete_transport.py` | Cell operations, direct I–IV mark tests, recursive Laplace expansion, polynomial adjoints, a diagram-free ordinary decoder, and a standard-tableau count by corner removal |
 | `_composition_engine.py` | `check_decoder_modes.py`, `_readout_lib.py`, `_hopf_shapes_lib.py` | Composition of marked diagrams from the four attachment cases and the hypotheses I–V as decidable predicates, used as the engine for shape enumeration and mark logic; run directly it prints a census of equal Jacobi–Trudi determinants and is not part of `run_all.sh` |
 | `_readout_lib.py` | `check_readout_flint.py` | Exact multivariate polynomials in the h-alphabet, a separate Jacobi–Trudi expansion and power-sum adjoint cross-checked against Murnaghan–Nakayama deletion, built once |
 | `_decoder_lib.py` | `check_decoder_modes.py` | Profiles, interiors, Jacobi–Trudi minors and exact polynomial primitives for the decoder; modular evaluation only certifies nonvanishing |

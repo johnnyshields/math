@@ -8,7 +8,7 @@
 
 \hypersetup{
   pdftitle={Factor Schur functions of marked compositions from differential operators},
-  pdfauthor={John Shields},
+  pdfauthor={Johnny Shields},
   pdfkeywords={skew Schur function, marked composition, power-sum adjoint, factor recovery, skew-equivalence, Murnaghan--Nakayama rule, symmetric function}
 }
 \pdfinfo{
@@ -31,8 +31,8 @@
 \newcommand{\Z}{\mathbb Z}
 
 \title[Factor Schur functions from differential operators]{Factor Schur functions of marked compositions\\ from differential operators}
-\author{John Shields}
-\date{October 22, 2026}
+\author{Johnny Shields}
+\date{November 23, 2026}
 \thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
 \hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
 \hspace*{\parindent}This work is archived at \href{https://doi.org/10.5281/zenodo.23665183}{doi:10.5281/zenodo.23665183}.}
@@ -42,14 +42,14 @@
 \begin{document}
 
 \begin{abstract}
-We recover the factor Schur functions of a legal marked composition from its parent function and a supplied period.  Ordinary compositions admit arbitrary connected outer diagrams; for mixed compositions the outer is required to be a ribbon.  In the ordinary case, Olson-Harris's power-sum action gives the terminal derivative order, a reduced-numerator formula for the inner function, and normalized character values for the outer, with the attachment-dependent involution.  Mixed compositions are annihilated by those Hall adjoints.  A weighted derivation instead gives a nonzero terminal ribbon evaluation at a fractional alphabet size and a triangular system recovering the genuine outer function.  In both cases the last two nonzero outputs cancel the entire composition normalization, so its exponents are not inputs.  These inverses recover functions, not arbitrary marked realizations, and do not select an unsupplied period.
+For an ordinary legal marked composition, the Schur function and a supplied period recover the inner function and the outer function in its attachment convention, for any connected outer; terminal power-sum adjoints give the inner as a reduced numerator and the outer through its character values.  For mixed marks these adjoints vanish, but weighted derivations recover both functions when the southeast interior of the outer is empty or consists of isolated cells.  For two Schur-equal proper charts of the same period, a nonempty discrete interior on one outer gives Schur-equal proper compositions with domino or three-cell hook outers, smaller by at least one period.  If the inner function determines its diagram up to rotation, the two charts belong to the same marked fiber up to the ordinary gauge.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}\label{sec:introduction}
 
-A marked composition constructs a skew diagram from an outer diagram and overlapping translates of an inner diagram.  Its Schur function need not determine either diagram.  This paper gives a more limited inverse: from the parent function and a supplied period it recovers both factor \emph{functions}.  Ordinary compositions (whose two end attachments are both horizontal or both vertical) admit arbitrary connected outers.  Mixed compositions (whose attachments are one horizontal and one vertical) are treated when the outer is a ribbon.  No sizes or normalization exponents are required as additional input.
+A marked composition constructs a skew diagram from an outer diagram and overlapping translates of an inner diagram.  Its Schur function need not determine either diagram.  This paper gives a more limited inverse: from the parent function and a supplied period it recovers both factor \emph{functions}.  Ordinary compositions (whose two end attachments are both horizontal or both vertical) admit arbitrary connected outers.  Mixed compositions (whose attachments are one horizontal and one vertical) admit ribbon outers and, more generally, connected outers in which the cells having a southeast diagonal neighbor are pairwise nonadjacent.  No sizes or normalization exponents are required as additional input.
 
 The composition-and-reversal description of ribbon Schur equality is due to Billera, Thomas, and van Willigenburg \cite{Billera2006DecomposableCompositions}.  Reiner, Shaw, and van Willigenburg developed constructions and necessary invariants for general skew Schur equality \cite{Reiner2007Coincidences}.  McNamara and van Willigenburg introduced the marked composition used here and conjectured a corresponding general classification \cite{McNamara2009Classification}.  The forward composition theory and the inverse question are different: constructing equal functions from prescribed factors does not recover factors from an equality.
 
@@ -63,11 +63,11 @@ Write \(P=s_F\), and suppose \(F=D\circ_\eta E\) is an ordinary composition with
 \]
 Here \(\operatorname{prim}\) removes a nonzero rational scalar by the canonical integral normalization described below.  Derivatives indexed by partitions of \(a\), divided by \(\delta_p^aP\), recover the normalized outer character.  They recover \(s_D\) for horizontal attachment and \(\omega(s_D)\) for vertical attachment.
 
-For a mixed chart, \Cref{rt:mixed-readout} replaces the Hall adjoints by the weighted derivations \(V_k=\sum_{j\ge1}j h_j\,\partial/\partial h_{j+k}\).  These are not Hall adjoints.  A nonzero ribbon specialization at a fractional alphabet size makes the terminal weighted output nonzero.  The reduced numerator again recovers the inner; its first weighted derivative recovers the positive phase difference, after which an ordered triangular system gives the genuine outer function.
+For a mixed chart, \Cref{rt:mixed-readout} replaces the Hall adjoints by the weighted derivations \(V_k=\sum_{j\ge1}j h_j\,\partial/\partial h_{j+k}\).  These are not Hall adjoints.  For a ribbon outer the terminal weighted output is nonzero by specialization at a fractional alphabet size.  The reduced numerator again recovers the inner; its first weighted derivative recovers the positive phase difference, after which an ordered triangular system gives the genuine outer function.  When the southeast interior consists of isolated cells, a positive moment expansion gives both terminal nonvanishing and a nonzero coefficient at weight two, and \Cref{prop:mixed-discrete} extends the recovery to these outers.
 
-When an ordinary inner function determines its connected diagram up to rotation, the inverse identifies the marked final factor of a Schur-equal diagram that already has a chart of the same period; see \Cref{thm:transport}.  Two-row inners satisfy this hypothesis (\Cref{cor:two-row}), so for them the parent's connected outer is unrestricted.  The mate's chart need not initially be ordinary: mixed charts are excluded by Hall vanishing.  No corresponding marked-realization conclusion is inferred from mixed factor-function recovery alone.
+When an ordinary inner function determines its connected diagram up to rotation, the inverse identifies the marked final factor of a Schur-equal diagram that already has a chart of the same period; see \Cref{thm:transport}.  Two-row inners satisfy this hypothesis (\Cref{cor:two-row}), so for them the parent's connected outer is unrestricted.  The mate's chart need not initially be ordinary: mixed charts are excluded by Hall vanishing.  If the southeast interior of one outer is nonempty and consists of isolated cells, \Cref{thm:discrete-transport} compares two supplied proper charts of the same period for ordinary or mixed marks.  Replacing the outers by dominoes or three-cell hooks gives proper charts with equal Schur functions and at least \(p\) fewer cells.  Under inner rigidity this gives marked-fiber membership also for mixed marks (\Cref{cor:discrete-rigid}).  No chart is constructed for an arbitrary mate, and no period is selected.
 
-\Cref{sec:action} fixes the geometric conventions and proves the ordinary power-sum action.  \Cref{sec:weighted-action} gives the weighted covariance, including its mixed strip calculation.  \Cref{sec:extraction,sec:mixed-extraction} recover the ordinary and mixed factors on their respective domains.  \Cref{sec:transport} proves the ordinary common-period comparison, and \Cref{sec:examples} gives ordinary nonribbon and mixed ribbon examples.
+\Cref{sec:action} fixes the geometric conventions and proves the ordinary power-sum action.  \Cref{sec:weighted-action} gives the weighted covariance, including its mixed strip calculation.  \Cref{sec:extraction} recovers the ordinary factors for connected outers, and \Cref{sec:mixed-extraction} the mixed factors for ribbon outers.  \Cref{sec:transport} compares ordinary charts with rigid inners.  \Cref{sec:discrete} extends the mixed recovery to discrete interiors and derives the smaller probes, and \Cref{sec:examples} gives ordinary nonribbon and mixed ribbon examples.
 
 \section{Marked composition and the power-sum action}\label{sec:action}
 
@@ -133,11 +133,11 @@ This is the ordinary case of the marked composition in \cite{McNamara2009Classif
 \((j-i)v+(i-\ell_{j-i})e\) in case (c) and
 \((j-i)v+(i-h_{j-i})e\) in case (d).  A vertical neighboring pair in one northwest, respectively southeast, boundary ribbon also contributes the copy of \(W_+\) based at the lower cell's origin plus \(e\), respectively minus \(e\).  These supplemental copies are part of the mixed composition.
 
-A chart \(F=D\circ_\eta E\) is \emph{proper} if \(D,E\) are connected and \(|D|,|E|\ge2\).  This use of proper is separate from Olson-Harris's ``proper'' marked inner, which means Hypothesis IV.  The span formula is
+A chart \(F=D\circ_\eta E\) is \emph{proper} if \(D,E\) are connected and \(|D|,|E|\ge2\).  This use of proper is separate from Olson-Harris's ``proper'' marked inner, which means Hypothesis IV.  For connected \(D\) the span formula is
 \begin{equation}\label{eq:span}
  N_F=pN_D+w.
 \end{equation}
-Indeed the copy on outer content \(t\) occupies \([tp,tp+p+w-1]\); neighboring bands overlap only on marked diagonals.  The supplemental mixed copies lie in those overlaps.
+Indeed the copy on outer content \(t\) occupies \([tp,tp+p+w-1]\); neighboring bands overlap only on marked diagonals.  The supplemental mixed copies lie in those overlaps.  A nonempty outer whose occupied contents form \(c\) runs gives \(pN_D+cw\) instead, since no overlap occurs across a missing diagonal.
 
 \subsection{Ribbon deletion}\label{subsec:ribbon-action}
 
@@ -152,9 +152,9 @@ The next lemma is the geometric form of the ordinary power-sum action.  It is du
 \begin{lemma}\label{lem:ribbon-deletion}
 For a legal case-(a) inner and any skew outer \(D\), the following hold.
 \begin{enumerate}
-\item Neither \(W\), \(\widehat W\), nor \(\widehat O\) has a removable ribbon of positive length divisible by \(p\).
-\item Southeast-removable ribbons of \(kp\) cells in \(D\circ_\eta E\) correspond to southeast-removable ribbons \(R\) of \(k\) cells in \(D\).  The corresponding ribbon has height \(kb+\operatorname{ht}(R)\).
-\item Writing \(D'=D\setminus R\), its deletion leaves a disjoint union with Schur function
+\item[(i)] Neither \(W\), \(\widehat W\), nor \(\widehat O\) has a removable ribbon of positive length divisible by \(p\).
+\item[(ii)] Southeast-removable ribbons of \(kp\) cells in \(D\circ_\eta E\) correspond to southeast-removable ribbons \(R\) of \(k\) cells in \(D\).  The corresponding ribbon has height \(kb+\operatorname{ht}(R)\).
+\item[(iii)] Writing \(D'=D\setminus R\), its deletion leaves a disjoint union with Schur function
 \begin{equation}\label{eq:ribbon-remainder}
  A^{r(D)-r(D')}B^{c(D)-c(D')}C^{N_D-N_{D'}}J_{D'},
 \end{equation}
@@ -184,10 +184,10 @@ Apply the same splitting to a removable \(kp\)-ribbon in the composition.  One o
 
 Use formal symbols \([D]\) for skew diagrams and define \(\partial_k[D]\) by the signed ribbon-deletion sum in \eqref{eq:mn}.  Linear extension is on this formal space; no linear independence of skew Schur functions is assumed.  For a fixed case-(a) inner, define
 \begin{equation}\label{eq:modified}
- \mathcal M([D])=A^{|D|-r(D)}B^{|D|-c(D)}C^{|D|-N_D}J_D,
+ \mathcal M([D])=A^{|D|-r(D)}B^{|D|-c(D)}C^{|D|-N_D}J_D\quad(D\ne\varnothing),
  \qquad \mathcal M([\varnothing])=1.
 \end{equation}
-All exponents are nonnegative.  The value on the empty symbol is algebraic.  It is not the Schur function of the geometric convention \(\varnothing\circ_\eta E=W\).
+All exponents are nonnegative.  The value on the empty symbol is algebraic.  It is not the Schur function of the geometric convention \(\varnothing\circ_\eta E=W\); geometric compositions here always have nonempty outers.
 
 \begin{lemma}[Ordinary power-sum action]\label{lem:action}
 Let \(\Xi=\sigma ABC\).  For every \(k\ge1\),
@@ -222,7 +222,7 @@ If a connected diagram \(F\) has a mixed legal chart of period \(p\), then
 \[
  \delta_{kp}s_F=0\quad(k\ge1).
 \]
-Consequently no Schur-equal diagram has an ordinary chart of period divisible by \(p\).
+Consequently no Schur-equal diagram has an ordinary chart with nonempty outer and period divisible by \(p\).
 \end{lemma}
 \begin{proof}
 Rotate the chart to case (d).  Write \(h_t\) for the bottom row of the content-\(t\) diagonal of \(F\), and \(B_t=h_{t-1}-h_t\) for its southeast boundary steps.  The case-(d) copy origins give
@@ -249,18 +249,18 @@ For any legal marked inner put \(A=s_W\), \(B=s_{\widehat W}\), and \(C=s_{\wide
  b_j=s_{\operatorname{Row}_j\circ_\eta E}\quad(j\ge1),
  \qquad \Psi_\eta(1)=1.
 \end{equation}
-The all-type modified-composition theorem of Olson-Harris \cite{OlsonHarris2024HopfApplications} gives
+The all-type modified-composition theorem of Olson-Harris \cite{OlsonHarris2024HopfApplications} gives, for every nonempty \(D\),
 \begin{equation}\label{eq:full-normalization}
  \Psi_\eta(s_D)=\mathcal N_\eta(D)s_{D\circ_\eta E},\qquad
  \mathcal N_\eta(D)=\varepsilon_\eta(D)
  A^{|D|-r(D)}B^{|D|-c(D)}C^{|D|-N_D}.
 \end{equation}
-Here \(\varepsilon_\eta(D)=1\) in the ordinary cases.  In the mixed cases it is \((-1)^{n(D)}\), where \(n(D)\) is the sum of the heights of the ribbons in the successive northwest-boundary decomposition of \(D\).  The southeast decomposition has the same height sum.  In particular, for a ribbon \(\varepsilon_\eta(D)=(-1)^{r(D)-1}\).  The entire normalizer is retained, including this sign; identities with Laurent monomials are read in the fraction field.
+At exhaustion the algebraic unit \(\Psi_\eta(1)=1\) is retained; it is not the value \(s_W\) of the geometric convention \(\varnothing\circ_\eta E=W\).  Here \(\varepsilon_\eta(D)=1\) in the ordinary cases.  In the mixed cases it is \((-1)^{n(D)}\), where \(n(D)\) is the sum of the heights of the ribbons in the successive northwest-boundary decomposition of \(D\).  The southeast decomposition has the same height sum.  In particular, for a ribbon \(\varepsilon_\eta(D)=(-1)^{r(D)-1}\).  The entire normalizer is retained, including this sign; identities with Laurent monomials are read in the fraction field.
 
 The map \(\Psi_\eta\) is not the formal-diagram map \(\mathcal M\) of \eqref{eq:modified}.  In case (a) their values meet at
 \(\Psi_\eta(s_D)=\mathcal M([D])\), by \eqref{eq:full-normalization}; for a row this says \(\mathcal M([\operatorname{Row}_j])=A^{j-1}b_j\).  Thus \Cref{lem:action} passes to the algebra map without assuming that the symbols \([D]\), or the functions \(s_D\), are linearly independent.
 
-For a positive mark, southwest-normalize \(E\).  Its middle occupies contents \([s,p+t-1]\), where \(1\le s\le w\) and \(0\le t<w\); a mixed mark has \(t<s\).  The local geometry also gives singleton private diagonals \(w,p-1\), at most one middle cell on each marked diagonal, and generator span less than \(p\) for \(A,B,C\).  These are the local-geometry and boundary-coding statements of \cite{Shields2026Gluing}.  For an empty mark put \(s=t=0\) and \(A=1\).
+For a positive mark, southwest-normalize \(E\).  Its middle occupies contents \([s,p+t-1]\), where \(1\le s\le w\) and \(0\le t<w\); a mixed mark has \(t<s\).  The local geometry also gives singleton private diagonals \(w,p-1\), at most one middle cell on each marked diagonal, and generator span less than \(p\) for \(A,B,C\).  These are the local-geometry and boundary-coding statements of \cite{Shields2026SkewGluing}.  For an empty mark put \(s=t=0\) and \(A=1\).
 
 Define the weighted derivations
 \begin{equation}\label{eq:weighted-operator}
@@ -304,7 +304,7 @@ The \(k(-v_1)-1\) column crossings give determinant
 \[
  V_{kp}b_m=(p(m-k)+\rho)(-1)^{-kv_1}(BC)^k b_{m-k}.
 \]
-Multiplying by \(A^{m-1}\) proves \eqref{rt:mixed-intertwining} on \(h_m\).  When \(m=k\), the factor is \(A^{m-1}b_0=A^m\), exactly the factor required by \(\Phi(1)=1\).  When \(k>m\), the row-composite span \(mp+w<kp\) makes the left side zero, and the coarse weight makes the right side zero.  Both sides are \(\Phi\)-derivations, so the identity holds on \(\Lam\).  Taking \(m=k=1\) gives \(V_p s_E=\rho\chi\).  All factors of \(\mathcal N_\eta(D)\) have generator span below \(p\), so every high derivation fixes the entire normalizer.
+Multiplying by \(A^{m-1}\) proves \eqref{rt:mixed-intertwining} on \(h_m\).  When \(m=k\), the factor is \(A^{m-1}b_0=A^m\), exactly the factor required by \(\Phi(1)=1\).  When \(k>m\), the row-composite span \(mp+w<kp\) makes the left side zero, and the coarse weight makes the right side zero.  Both sides are \(\Phi\)-derivations, so the identity holds on \(\Lam\).  Taking \(m=k=1\) gives \(V_p s_E=\rho\chi\).  All factors of \(\mathcal N_\eta(D)\) have generator span below \(p\), so every high derivation annihilates the entire normalizer.
 \end{proof}
 
 \begin{lemma}[Composition covariance]\label{lem:covariance}
@@ -476,7 +476,7 @@ For a ribbon \(D\) and \(0<x<1\), \(s_D(1^x)\ne0\).  To see this, use
 \(s_D(1^x)=(-1)^m s_{D^{\mathsf t}}(1^{-x})\).  Every positive complete function \(h_j(1^{-x})=(-x)_j/j!\) is negative.  In the interval-coarsening expansion of the transposed ribbon, a coarsening into \(k\) parts has sign \((-1)^{r(D^{\mathsf t})-k}\), while its product of complete functions has sign \((-1)^k\).  All terms therefore have the same nonzero sign.
 
 Apply the covariance to
-\(\Phi(s_D)=\mathcal N_\eta(D)P\).  Its full normalizer and \(\chi\) are fixed by every high operator.  Since \(\mathcal B_1^{m-1}s_D\) has weight one and \(\mathcal B_1h_1=\rho\), the nonzero terminal evaluation gives
+\(\Phi(s_D)=\mathcal N_\eta(D)P\).  Its full normalizer and \(\chi\) lie in the kernel of every high operator.  Since \(\mathcal B_1^{m-1}s_D\) has weight one and \(\mathcal B_1h_1=\rho\), the nonzero terminal evaluation gives
 \begin{equation}\label{eq:mixed-terminal-ratio}
  m=\max\{j\ge0:V_p^jP\ne0\},\qquad
  \frac{V_p^{m-1}P}{V_p^mP}=\frac{s_E}{\rho\chi}.
@@ -514,7 +514,7 @@ The ordinary clause follows from the terminal calculation \eqref{eq:penultimate}
 
 \section{Equal functions at a common period}\label{sec:transport}
 
-Suppose the ordinary inverse at a supplied period recovers the inner function and the outer function with its attachment-dependent involution, as in \Cref{thm:extraction}.  A comparison of marked charts also needs the mixed-chart exclusion of \Cref{lem:mixed-vanishing} and uniqueness of the ordinary mark up to the gauge.  The latter is proved below; no equality of periods is inferred.
+\Cref{thm:extraction} recovers, at a supplied period, the inner function and the outer function with its attachment-dependent involution.  A comparison of marked charts also needs the mixed-chart exclusion of \Cref{lem:mixed-vanishing} and uniqueness of the ordinary mark up to the gauge.  The ordinary comparison here places no restriction on the connected outer.  \Cref{sec:discrete} instead restricts one outer and compares both ordinary and mixed marks.  In both comparisons the common period is supplied.
 
 
 For a fixed marked inner \(\eta\), a \emph{marked fiber} consists of compositions with that inner or its transported rotation and with one prescribed outer Schur function.  The ordinary change of attachment uses antitransposition, not literal transposition:
@@ -524,13 +524,13 @@ For a fixed marked inner \(\eta\), a \emph{marked fiber} consists of composition
 \end{equation}
 Indeed, for \(\operatorname{AT}(i,j)=(-j,-i)\), the case-(b) origin is
 \((j-i)v_b+je=(j-i)v_a+ie\).
-The same formula applies to the two empty-edge readings.  This is the ordinary gauge used in \cite{Shields2026Gluing}.
+The same formula applies to the two empty-edge readings.  This is the ordinary gauge used in \cite{Shields2026SkewGluing}.
 
 \begin{lemma}\label{lem:mark-atlas}
 On a fixed connected inner and at a fixed period, there is at most one ordinary mark of each attachment type.  If both types occur, their displacements differ by \(e\) and their compositions are related by \eqref{eq:gauge}.
 \end{lemma}
 \begin{proof}
-The width is \(w=N_E-p\).  By (I), a nonempty lower mark with displacement \(v\) is \(E\cap(E-v)\).  Both \(E\setminus W_-\) and \(E\setminus W_+\) must be skew.  Hence the translate of the southwest cell must be an endpoint of the content-\(p\) interval, and the inverse translate of the northeast cell must be an endpoint of the content-\(w-1\) interval.  On either marked diagonal the middle has at most one cell: the first thick middle diagonal would create adjacent hatted-middle and hatted-mark cells, contrary to (IV).  The endpoint alternatives therefore differ by at most \(e\).  Choosing the southeast alternative at the upper end forces the northwest alternative at the lower end by noncrossing of the two skew boundaries.  These are the horizontal attachments; the other choice gives the vertical attachments.  Maximality fixes the corresponding marks.  Formula \eqref{eq:gauge} proves the assertion about compositions.  At width zero the two explicitly defined edge displacements give the same conclusion.  This is the endpoint argument underlying the equal-period lemma in \cite{Shields2026Gluing}; it uses the inner alone, not equality of the literal parents.
+The width is \(w=N_E-p\).  By (I), a nonempty lower mark with displacement \(v\) is \(E\cap(E-v)\).  Both \(E\setminus W_-\) and \(E\setminus W_+\) must be skew.  Hence the translate of the southwest cell must be an endpoint of the content-\(p\) interval, and the inverse translate of the northeast cell must be an endpoint of the content-\(w-1\) interval.  On either marked diagonal the middle has at most one cell: the first thick middle diagonal would create adjacent hatted-middle and hatted-mark cells, contrary to (IV).  The endpoint alternatives therefore differ by at most \(e\), so at most two displacements are admissible.  Choosing the southeast alternative at the upper end forces the northwest alternative at the lower end by noncrossing of the two skew boundaries.  Thus, when there are two admissible displacements, the larger gives two horizontal attachments and the smaller two vertical attachments, and maximality fixes the mark at each displacement.  Formula \eqref{eq:gauge} proves the assertion about compositions.  At width zero the two explicitly defined edge displacements give the same conclusion.  This is the endpoint argument underlying the equal-period lemma in \cite{Shields2026SkewGluing}; it uses the inner alone, not equality of the literal parents.
 \end{proof}
 
 \begin{theorem}[Common-period comparison]\label{thm:transport}
@@ -551,9 +551,272 @@ Use the profile \((x,y;d)\), where the two row lengths are \(x,y\) and their ove
 The minimum-square monomial identifies the row-length multiset and hence the number of rows of any Schur-equal connected diagram.  The remaining term identifies \(d\): for \(d>0\), it is the smaller of its two subscripts, and \(d=0\) is the single-generator case.  Only interchange of \(x,y\), which rotates the diagram, remains.  Apply \Cref{thm:transport}.
 \end{proof}
 
+\section{Discrete interiors at a common period}\label{sec:discrete}
+
+For a diagram \(G\) put \(G^-=\{x\in G:x+e\in G\}\).  The interior \(G^-\) is \emph{discrete} if each of its edge-connected components is one cell.  For connected \(G\), translation by \(e\) maps \(G^-\) bijectively onto the cells of \(G\) that are not the northwest end of their diagonal, so
+\begin{equation}\label{eq:interior-area}
+ |G|=N_G+|G^-|.
+\end{equation}
+Write a connected diagram with \(n\) rows as \(\lambda/\mu\), rows numbered from the top, so that row \(i\) occupies the columns \([\mu_i+1,\lambda_i]\).  Its profile \((r;g)=(r_1,\ldots,r_n;g_1,\ldots,g_{n-1})\) has \(r_i=\lambda_i-\mu_i\) and \(g_i=\lambda_{i+1}-\mu_i-1\), one less than the overlap of rows \(i,i+1\); thus \(0\le g_i<\min(r_i,r_{i+1})\).  Put \(\operatorname{Col}_2=\operatorname{Row}_2^{\mathsf t}\) and let \(K\) be the hook \((2,1)\).
+
+\begin{lemma}\label{lem:discrete-profile}
+Let \(D\) be connected with profile \((r;g)\).
+\begin{enumerate}
+\item[(i)] \(D^-\) meets row \(i<n\) in \(g_i\) consecutive cells and row \(n\) in none.
+\item[(ii)] \(D^-\) is discrete if and only if every \(g_i\in\{0,1\}\) and \(r_{i+1}\ge3\) whenever \(g_i=g_{i+1}=1\).  Equivalently, \(g_i\le1\) for all \(i\) and the Jacobi--Trudi matrix \eqref{eq:jt} is upper Hessenberg.
+\item[(iii)] If \(D^-\) is discrete, then
+\begin{equation}\label{eq:interval-expansion}
+ s_D=\sum_{S\subseteq[n-1]}(-1)^{|S|}\prod_{i\in S}h_{g_i}\prod_I h_{r_I-g_I},
+\end{equation}
+where \(I\) runs over the blocks into which \([n]\) is cut at the boundaries \(i\notin S\), \(r_I=\sum_{i\in I}r_i\), and \(g_I=\sum_{i,i+1\in I}g_i\).  Every block index \(r_I-g_I\) is positive.
+\item[(iv)] If \(D^-\ne\varnothing\), then \(D\) contains a \(2\times2\) square; hence \(r(D),c(D)\ge2\), \(N_D\ge3\), and \(|D|\ge4\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A cell \((i,j)\) of row \(i<n\) lies in \(D^-\) exactly when \(j+1\le\lambda_{i+1}\), since \(\mu_{i+1}\le\mu_i\).  This gives the interval \([\mu_i+1,\mu_i+g_i]\) and proves (i).  Row \(i\) contains a horizontally adjacent pair of interior cells exactly when \(g_i\ge2\).  Interior cells in rows \(i,i+1\) are vertically adjacent exactly when \(\mu_i-\mu_{i+1}\le g_{i+1}-1\).  Since \(\mu_i-\mu_{i+1}=r_{i+1}-g_i-1\), this is \(r_{i+1}\le g_i+g_{i+1}\).  The same computation gives the Jacobi--Trudi entries
+\[
+ M_{i+1,i}=h_{g_i},\qquad M_{i+2,i}=h_{g_i+g_{i+1}-r_{i+1}},
+\]
+and the indices strictly decrease down each column.  When \(g_i,g_{i+1}\le1\), the inequality \(r_{i+1}\le g_i+g_{i+1}\) can hold only if both gaps are one, because a row meeting a gap one has length at least two.  The same inequality says that \(M_{i+2,i}\ne0\).  This proves (ii).
+
+For an upper Hessenberg matrix, expansion along the first column and induction give the sum over cuts of \([n]\) into consecutive blocks \(I=[k,l]\) of the products \((-1)^{l-k}M_{k,l}\prod_{k\le i<l}M_{i+1,i}\).  The corner entry is \(M_{k,l}=h_{\lambda_k-\mu_l+l-k}\), and telescoping \(\mu_i-\mu_{i+1}\) gives the index \(r_I-g_I\ge r_k\ge1\).  This is \eqref{eq:interval-expansion}.  For (iv), a cell \(x\in D^-\) gives \(x,x+e\in D\), and skewness supplies \(x+(0,1)\) and \(x+(1,0)\).
+\end{proof}
+
+The connected diagram \(\lambda/\mu=(3,2,1)\) has one interior cell and is a \(2\)-core, so \(\delta_2s_D=0\).  The next lemma shows that one of the first two high modes is always available.
+
+\begin{lemma}\label{lem:hall-activity}
+If \(D\) is connected and \(D^-\) is nonempty and discrete, then \(\delta_2s_D\ne0\) or \(\delta_3s_D\ne0\).
+\end{lemma}
+\begin{proof}
+Grade \(\Lam\) by the number of factors \(h_j\) with \(j\ge1\).  In \eqref{eq:interval-expansion}, a term with contraction set \(S\) has degree \(n-|S\cap G_0|\), where \(G_0=\{i:g_i=0\}\).  Its top part, of degree \(n\), is therefore
+\[
+ T_D=\prod_B s_B,
+\]
+the product over the runs \(B\) of rows obtained by cutting at every zero gap; here \(s_B\) is the function of the connected diagram formed by the rows of \(B\).  Write \(\delta_k=\partial/\partial h_k+\delta_k^0\), where \(\delta_k^0=\sum_{j>k}h_{j-k}\partial/\partial h_j\) preserves the degree and the first summand lowers it.  The degree-\(n\) part of \(\delta_ks_D\) is \(\delta_k^0T_D\).  It suffices that \(\delta_2^0T_D\ne0\) or \(\delta_3^0T_D\ne0\).
+
+Write \(d_k=\delta_k^0\).  This derivation lowers the index of a generator, so it is locally nilpotent and \(\exp(zd_k)\) is a ring automorphism of \(\Lam[z]\).  For nonzero \(f\), the degree in \(z\) of \(\exp(zd_k)f\) is the largest \(j\) with \(d_k^jf\ne0\), and it is positive exactly when \(d_kf\ne0\).  Since \(\Lam[z]\) is a domain, this degree is additive over the nonzero factors \(s_B\) of \(T_D\).  It therefore suffices to find one run \(B\) with \(d_2s_B\ne0\) or \(d_3s_B\ne0\).  The interior is nonempty, so some gap is one and some run \(B\) has at least two rows.  Let \(v\) be its number of rows of length one.  The terms of \(s_B\) of least \(h_1\)-valuation form \(h_1^vR\), with \(R=\prod h_{r_i}\) over the rows of \(B\) of length at least two.  Neither \(d_2\) nor \(d_3\) lowers the \(h_1\)-valuation.
+
+\emph{A row of \(B\) of length at least four.}  The \(h_1^v\)-coefficient of \(d_2s_B\) is \(\sum_{r_i\ge4}Rh_{r_i-2}/h_{r_i}\), a sum of monomials with positive coefficients.
+
+\emph{All rows of \(B\) at most three, and two rows of length three joined by a gap one.}  Here \(d_3R=0\).  A term of valuation \(v+1\) contracts exactly one gap one and equals \(-h_1^{v+1}h_{r_i+r_{i+1}-1}R/(h_{r_i}h_{r_{i+1}})\).  Under \(d_3\) the factor \(h_5\) becomes \(h_2\), \(h_4\) becomes \(h_1\), and \(h_3\) is killed.  The \(h_1^{v+1}\)-coefficient of \(d_3s_B\) is therefore \(-\sum Rh_2/h_3^2\), over the joined pairs of length three.
+
+\emph{Otherwise.}  An internal row of a run has length three by \Cref{lem:discrete-profile}(ii), and its neighbors in \(B\) then have length two; so \(B\) is \((2,2)\), \((2,3)\), \((3,2)\), or \((2,3,2)\), with every gap one.  From \eqref{eq:interval-expansion},
+\begin{align*}
+ &s_{(2,2;1)}=h_2^2-h_1h_3,\qquad s_{(2,3;1)}=s_{(3,2;1)}=h_2h_3-h_1h_4,\\
+ &s_{(2,3,2;1,1)}=h_2^2h_3-2h_1h_2h_4+h_1^2h_5.
+\end{align*}
+Here \(d_2s_{(2,2;1)}=-h_1^2\), while \(d_3\) maps the other three to \(-h_1^2\), \(-h_1^2\), and \(-h_1^2h_2\).
+\end{proof}
+
+\begin{lemma}\label{lem:area-law}
+For a legal mark \(\eta\) on a connected \(E\), of period \(p\),
+\[
+ |E|=p+|W|+|\widehat W|+|\widehat O|,
+\]
+and for every connected \(D\),
+\begin{equation}\label{eq:area-law}
+ |D\circ_\eta E|=p|D|+|W|\,r(D)+|\widehat W|\,c(D)+|\widehat O|\,N_D.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In case (a) the complement of the \(p\)-cell bottom key ribbon is the disjoint union of \(W_-\), \(\widehat O\), and a copy of \(\widehat W\) (\Cref{subsec:ribbon-action}).  In case (d) the same decomposition is \eqref{eq:mixed-strip-remainder} at \(m=k=1\), whose first term is then \(W\).  Transposition and rotation carry the remaining cases to these and preserve all four sizes.
+
+By (I), consecutive copies in \(\operatorname{Row}_j\circ_\eta E\) meet in a translate of \(W\), and copies two apart are disjoint by the content bands in \eqref{eq:span}.  Thus \(|\operatorname{Row}_j\circ_\eta E|=j|E|-(j-1)|W|\), and \eqref{eq:algebra-map} multiplies weight by \(|E|\).  Comparing weights in \eqref{eq:full-normalization} gives
+\(|D||E|=(|D|-r(D))|W|+(|D|-c(D))|\widehat W|+(|D|-N_D)|\widehat O|+|D\circ_\eta E|\).  Substituting \(|E|\) proves \eqref{eq:area-law}.
+\end{proof}
+
+\begin{lemma}\label{lem:high-factor}
+Let \(L,L'\in\Q[h_1,\ldots,h_{p-1}]\) be nonzero, and let \(X,X'\) be connected with \(N_X,N_{X'}\ge p\).  If \(Ls_X=L's_{X'}\), then \(s_X=s_{X'}\).
+\end{lemma}
+\begin{proof}
+For connected \(X\), the northeast entry \(h_{N_X}\) is the unique largest generator in the Jacobi--Trudi matrix.  Its complementary minor is the Jacobi--Trudi determinant of \(X^-\), with value one if \(X^-\) is empty.  Hence \(s_X\) has degree one in \(h_{N_X}\); it is irreducible by \cite[Thm.~1 and eq.~(1)]{Barekat2009CoincidencesCorrigendum}.  Degrees in each \(h_j\) add under multiplication, so every divisor of \(L'\) lies in \(\Q[h_1,\ldots,h_{p-1}]\).  Unique factorization makes \(s_X\) a scalar multiple of \(s_{X'}\), and \Cref{lem:primitive} makes the scalar one.
+\end{proof}
+
+\subsection{Ordinary probes}
+
+For partitions \(\lambda,\nu\) write \(\lambda\cup\nu\) for their union, and \(\langle\cdot,\cdot\rangle\) for the Hall inner product.
+
+\begin{proposition}\label{prop:ordinary-probe}
+Let \(F=D\circ_\eta E\) be a proper ordinary legal chart of period \(p\).  Put \(P=s_F\), take \(a,T,U,q_\nu\) from \Cref{thm:extraction}, and set \(\xi=Ts_E/U\).  Mode two is \emph{active} if \(q_{\lambda\cup(2)}\ne0\) for some \(\lambda\vdash a-2\).
+\begin{enumerate}
+\item[(i)] If mode two is active, fix such a \(\lambda\) and put
+\[
+ Z_2=\frac{2}{q_{\lambda\cup(2)}}\Bigl(\frac{\xi^2\delta_{p\lambda}P}{T}-\frac{q_{\lambda\cup(1,1)}}{2}s_E^2\Bigr),\qquad J=\frac{s_E^2+Z_2}{2}.
+\]
+Then \(J=As_{\operatorname{Row}_2\circ_\eta E}\) in case (a) and \(J=Bs_{\operatorname{Col}_2\circ_\eta E}\) in case (b).
+\item[(ii)] If mode two is inactive and \(\lambda\vdash a-3\) satisfies \(q_{\lambda\cup(3)}\ne0\), put
+\[
+ Z_3=\frac{3}{q_{\lambda\cup(3)}}\Bigl(\frac{\xi^3\delta_{p\lambda}P}{T}-\frac{q_{\lambda\cup(1,1,1)}}{6}s_E^3\Bigr),\qquad J=\frac{s_E^3-Z_3}{3}.
+\]
+Then \(J=ABs_{K\circ_\eta E}\) in both cases.
+\end{enumerate}
+In particular \(J\) depends only on \((P,p)\) and the choice of \(\lambda\); different admissible \(\lambda\) give the same \(J\).  If \(D^-\) is nonempty and discrete, then (i) or (ii) applies.
+\end{proposition}
+\begin{proof}
+Use the read-outer convention \((\Phi,Q)\) of \Cref{lem:covariance}, so \(\Phi(Q)=\mathcal N_\eta(D)P\).  The normalizer and \(\xi\) are products of \(\pm A,B,C\) and their images under \(\omega\), hence polynomials in \(h_1,\ldots,h_{p-1}\), annihilated by every \(\delta_{kp}\).  By \Cref{thm:extraction}, \(U/T=s_E/\xi\) and \(q_\nu=\langle p_\nu,Q\rangle/f^D\).  Iterating \eqref{eq:ordinary-covariance},
+\[
+ \frac{\xi^m\delta_{p\lambda}P}{T}=\frac{\Phi(\delta_\lambda Q)}{f^D}
+ =\sum_{\nu\vdash m}\frac{q_{\lambda\cup\nu}}{z_\nu}\prod_i\Phi(p_{\nu_i})
+ \qquad(\lambda\vdash a-m),
+\]
+since \(\delta_\lambda Q=\sum_\nu\langle p_{\lambda\cup\nu},Q\rangle p_\nu/z_\nu\) and \(\Phi(p_1)=s_E\).
+
+Because \(\delta_k\omega=\pm\omega\delta_k\), the operator \(\delta_k\) kills \(Q\) exactly when it kills \(s_D\).  Also \(\delta_kQ\ne0\) if and only if \(\langle p_\lambda,\delta_kQ\rangle=f^Dq_{\lambda\cup(k)}\ne0\) for some \(\lambda\vdash a-k\).  Thus mode two is active exactly when \(\delta_2s_D\ne0\), and the last assertion is \Cref{lem:hall-activity}.  At \(m=2\) the display reads \(q_{\lambda\cup(2)}\Phi(p_2)/2+q_{\lambda\cup(1,1)}s_E^2/2\), so \(Z_2=\Phi(p_2)\) and \(J=\Phi(h_2)\).  At \(m=3\) with mode two inactive, \(q_{\lambda\cup(2,1)}=0\), so \(Z_3=\Phi(p_3)\) and \(J=\Phi(s_K)\), since \(s_K=(p_1^3-p_3)/3\).
+
+Finally \(\Phi=\Psi_\eta\) in case (a) and \(\Psi_\eta\circ\omega\) in case (b), with \(\omega(h_2)=s_{\operatorname{Col}_2}\) and \(\omega(s_K)=s_K\).  Formula \eqref{eq:full-normalization} gives \(\mathcal N_\eta(\operatorname{Row}_2)=A\), \(\mathcal N_\eta(\operatorname{Col}_2)=B\), and \(\mathcal N_\eta(K)=AB\).
+\end{proof}
+
+\subsection{Weighted activity for discrete interiors}
+
+For \(0<x<1\) let \(\varpi_x\) be the probability measure on \((0,1)\) with density proportional to \(y^{-x}(1-y)^x\).  Its moments are
+\[
+ m_j=\int y^j\,d\varpi_x=\frac{(1-x)_j}{(j+1)!},
+\]
+and \(h_j(1^{-x})=(-x)_j/j!=-x\,m_{j-1}\) for \(j\ge1\).  For integers \(b_1,\ldots,b_k\ge1\), and a set \(X\subseteq[k-1]\), cut \([k]\) after each element of \(X\) into blocks \(I\), and put \(b_I=\sum_{i\in I}b_i\).  Define
+\[
+ \Gamma(b)=\sum_{X\subseteq[k-1]}(-1)^{|X|}\prod_Im_{b_I},\qquad
+ \Gamma'(b)=\sum_{X\subseteq[k-1]}(-1)^{|X|}\prod_Im_{b_I}\sum_Ib_I(b_I+1),
+\]
+and \(\Gamma(0)=1\), \(\Gamma'(0)=0\) for a single entry zero.
+
+\begin{lemma}\label{lem:moment-paths}
+For \(0<x<1\) and positive \(b_1,\ldots,b_k\), both \(\Gamma(b)\) and \(\Gamma'(b)\) are positive.
+\end{lemma}
+\begin{proof}
+If \(k=1\), then \(\Gamma(b)=m_{b_1}>0\) and \(\Gamma'(b)=b_1(b_1+1)m_{b_1}>0\).  Assume \(k\ge2\), so that \(L=\sum_ib_i\ge2\).
+The measure has infinite support, so it has monic orthogonal polynomials \(q_0=1,q_1,\ldots\), with
+\[
+ yq_i=q_{i+1}+\varphi_iq_i+\psi_iq_{i-1},\qquad
+ \varphi_i=\frac{\int yq_i^2\,d\varpi_x}{\int q_i^2\,d\varpi_x}>0,\qquad
+ \psi_i=\frac{\int q_i^2\,d\varpi_x}{\int q_{i-1}^2\,d\varpi_x}>0.
+\]
+At \(i=0\) the down term is absent; the formula for \(\psi_i\) is for \(i\ge1\).  Iterating the recurrence writes \(y^L\) as \(\sum_ic_{L,i}q_i\), where \(c_{L,i}\) is the weighted number of paths of \(L\) steps from height \(0\) to height \(i\), never below zero, in which up steps have weight one, a level step at height \(h\) has weight \(\varphi_h\), and a down step from height \(h\) has weight \(\psi_h\).  Integration gives \(m_L=c_{L,0}\).
+
+Let \(\mathcal T\) be the partial sums \(b_1,b_1+b_2,\ldots,b_1+\cdots+b_{k-1}\), which lie in \([1,L-1]\).  By unique concatenation, \(\prod_Im_{b_I}\) is the weight of the paths of length \(L\) at height zero at the times of \(\mathcal T\) indexed by \(X\).  For a path \(\pi\) let \(\mathcal J(\pi)\subseteq\mathcal T\) be its returns at those times.  Its coefficient in \(\Gamma\) is \(\sum_{X\subseteq\mathcal J(\pi)}(-1)^{|X|}\), which is one if \(\mathcal J(\pi)=\varnothing\) and zero otherwise.  The path that rises, stays at height one, and descends avoids every time of \(\mathcal T\) and has positive weight.
+
+Number the steps \(1,\ldots,L\).  Then \(b_I(b_I+1)\) is twice the number of pairs \(y\le z\) of steps in \(I\), and two steps lie in one block exactly when no cut time lies in \([y,z-1]\).  Summing over \(X\) as before, the coefficient of \(\pi\) in \(\Gamma'\) is twice the number of pairs \(y\le z\) with \(\mathcal J(\pi)\subseteq[y,z-1]\).  It is nonnegative, and it equals \(L(L+1)\) when \(\mathcal J(\pi)=\varnothing\).  The path of the preceding paragraph proves \(\Gamma'>0\).
+\end{proof}
+
+Let \(\mathcal E=\sum_{j\ge1}j(j-1)h_j\,\partial/\partial h_j\).
+
+\begin{lemma}\label{lem:negative-specialization}
+Let \(D\) be connected with \(n\) rows and nonempty discrete interior of \(t\) cells, and let \(0<x<1\).  Then
+\[
+ (-1)^{n+t}s_D(1^{-x})>0,\qquad (-1)^{n+t}(\mathcal Es_D)(1^{-x})>0.
+\]
+\end{lemma}
+\begin{proof}
+Specialize \eqref{eq:interval-expansion}.  Split \(S=S_0\sqcup S_1\) into contracted zero gaps and contracted gaps one.  A term has \(n-|S|\) blocks, each with positive index, so it becomes
+\((-1)^{n+|S_1|}x^{n-|S_0|}\prod_Im_{r_I-g_I-1}\).
+Fix \(S_0\), and merge the rows joined across \(S_0\) into classes of lengths \(u_1,\ldots,u_{n-|S_0|}\).  Uncontracted zero gaps cut the classes into runs; inside a run every boundary is a gap one.  If a block \(I\) consists of the classes \(i\in I'\) of one run, then \(r_I-g_I-1=\sum_{i\in I'}(u_i-1)\).  Put \(b_i=u_i-1\).  A run of \(k\ge2\) classes has every \(b_i\ge1\), because each class contains a row meeting a gap one.  Summing over \(S_1\), with cut set \(X\) inside each run, gives
+\[
+ s_D(1^{-x})=(-1)^{n+t}\sum_{S_0}x^{n-|S_0|}\prod_{\text{runs }B}\Gamma(b(B)),
+\]
+because \(|S_1\cap B|=k_B-1-|X_B|\) and the numbers \(k_B-1\) add up to the number of gaps one, which is \(t\) by \Cref{lem:discrete-profile}(i).  Every factor is positive by \Cref{lem:moment-paths}.
+
+The derivation \(\mathcal E\) multiplies a monomial by the sum of \(j(j-1)\) over its factors.  The factors \(h_{g_i}\) contribute zero, and a block factor contributes \(b_I(b_I+1)\).  Hence
+\[
+ (\mathcal Es_D)(1^{-x})=(-1)^{n+t}\sum_{S_0}x^{n-|S_0|}\sum_B\Gamma'(b(B))\prod_{B'\ne B}\Gamma(b(B')).
+\]
+Since \(t\ge1\), every \(S_0\) leaves a run with at least two classes, whose \(\Gamma'\) is positive; the other terms are nonnegative.
+\end{proof}
+
+\begin{proposition}\label{prop:weighted-activity}
+Let \(D\) be connected with nonempty discrete interior, put \(a=|D|\), and put \(\mathcal B_k=pV_k+\rho\delta_k\) on \(\Lam\otimes_{\Q}\mathbb R\), where \(0<\rho<p\).  Then \(\mathcal B_1^as_D\ne0\), and
+\[
+ \mathcal B_1^{a-2}s_D=\alpha_Dh_2+\beta_Dh_1^2,\qquad\alpha_D\ne0.
+\]
+\end{proposition}
+\begin{proof}
+Put \(x=\rho/p\) and \(\mathfrak b_y=V_1+y\delta_1\), so \(\mathcal B_1=p\,\mathfrak b_x\) and \(\mathfrak b_yh_j=(j-1+y)h_{j-1}\).  For homogeneous \(Q\) of weight \(a\), \(\mathfrak b_y^aQ=a!\,Q(1^y)\) by \eqref{eq:mixed-terminal-evaluation}.  For the \(h_2\)-coefficient, one factor \(h_j\) of a monomial stops at \(h_2\) and the others reach \(h_0\).  Compared with complete reduction, that factor lacks the weights \(y(y+1)\), and its multinomial weight carries \(j(j-1)\).  Thus
+\[
+ [h_2]\,\mathfrak b_y^{a-2}Q=\frac{(a-2)!}{y(y+1)}(\mathcal EQ)(1^y)\qquad(y\ne0,-1).
+\]
+The transpose \(D^{\mathsf t}\) has discrete interior of the same size, and \(s_D=\omega s_{D^{\mathsf t}}\).  Since \((\omega f)(1^x)=(-1)^af(1^{-x})\) in weight \(a\), \Cref{lem:negative-specialization} gives \(s_D(1^x)\ne0\), hence \(\mathcal B_1^as_D\ne0\).  By \eqref{eq:physical-operator-transport}, \(\mathfrak b_x\omega=-\omega\mathfrak b_{-x}\).  In weight two \(\omega\) negates the \(h_2\)-coefficient.  Therefore
+\[
+ [h_2]\,\mathfrak b_x^{a-2}s_D=(-1)^{a-1}[h_2]\,\mathfrak b_{-x}^{a-2}s_{D^{\mathsf t}}
+ =(-1)^a\frac{(a-2)!}{x(1-x)}(\mathcal Es_{D^{\mathsf t}})(1^{-x})\ne0,
+\]
+again by \Cref{lem:negative-specialization}.  Multiply by \(p^{a-2}\).
+\end{proof}
+
+\subsection{Mixed probes}
+
+\begin{proposition}\label{prop:mixed-discrete}
+Let \(F=D\circ_\eta E\) be a legal mixed chart of period \(p\), in the positive-phase convention, with connected \(E\) and connected \(D\) whose interior is nonempty and discrete.  Put \(P=s_F\).
+\begin{enumerate}
+\item[(i)] The pair \((P,p)\) determines \(a=|D|\), \(s_E\), \(\rho\), \(\chi\), and \(s_D\), by the formulas of \Cref{rt:mixed-readout}.
+\item[(ii)] With \(\tau_D=\mathcal B_1^as_D\) and \(\alpha_D,\beta_D\) computed from the recovered \(s_D\),
+\[
+ Y=\frac{1}{\alpha_D}\Bigl(\frac{\chi^2\tau_DV_p^{a-2}P}{V_p^aP}-\beta_Ds_E^2\Bigr)=As_{\operatorname{Row}_2\circ_\eta E}.
+\]
+\item[(iii)] Let \(H=D'\circ_\theta U\) be a legal mixed chart of period \(p\) with connected \(D',U\) and \(s_H=P\).  Then \(|D'|=a\), \(s_U=s_E\), \(s_{D'}=s_D\), the phase difference and the factor \(\chi\) agree in the positive-phase convention, and \(Y=A_\theta s_{\operatorname{Row}_2\circ_\theta U}\), where \(A_\theta\) is the mark function of \(\theta\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The proof of \Cref{rt:mixed-readout} uses the ribbon hypothesis only through \(s_D(1^{\rho/p})\ne0\), which \Cref{prop:weighted-activity} supplies.  This proves (i).  For (ii), \Cref{rt:mixed-covariance} and \(\mathcal N_\eta(D)P=\Phi(s_D)\) give
+\[
+ V_p^{a-2}P=\frac{\chi^{a-2}}{\mathcal N_\eta(D)}\bigl(\alpha_DAs_{\operatorname{Row}_2\circ_\eta E}+\beta_Ds_E^2\bigr),
+ \qquad V_p^aP=\frac{\chi^a\tau_D}{\mathcal N_\eta(D)},
+\]
+since \(\Phi(h_2)=Ab_2\), \(\Phi(h_1)=s_E\), and every \(V_{kp}\) annihilates \(\chi\) and the normalizer.
+
+For (iii), rotate the second chart to case (d), put \(a'=|D'|\), and use primes for its phase difference, local factor, and coarse operators.  Since \(V_p^aP\ne0\), covariance on the second chart gives \(a'\ge a\).  For the opposite inequality use the triangular matrix in the proof of \eqref{rt:outer-triangle} before dividing by a terminal output.  In weight \(a'\) its diagonal entries are \((\rho')^{\ell(\lambda)}z_\lambda\ne0\).  Thus some partition \(\nu\vdash a'\) has \(\mathcal B'_\nu s_{D'}\ne0\).  This is a scalar, so covariance gives
+\[
+ \mathcal N_\theta(D')V_{p\nu}P=(\chi')^{a'}\mathcal B'_\nu s_{D'}\ne0.
+\]
+On the first chart the same ordered word acts through \(\mathcal B_\nu\), which lowers weight by \(a'\) and hence kills \(s_D\) if \(a'>a\).  Therefore \(a'=a\).  Now \(V_p^aP\ne0\) and \eqref{eq:mixed-terminal-evaluation} give \(s_{D'}(1^{\rho'/p})\ne0\).  Both charts thus have the same nonzero terminal output at their common weight, and the reconstruction in the proof of \Cref{rt:mixed-readout} uses only the data \((P,p)\).  It therefore returns the same values for \(H\): \(s_U=s_E\), \(\rho'=\rho\), \(\chi'=\chi\), and \(s_{D'}=s_D\).  Hence the numbers in (ii) are the same for \(H\), and the computation in (ii) for \(H\) gives \(Y=A_\theta s_{\operatorname{Row}_2\circ_\theta U}\).
+\end{proof}
+
+\begin{lemma}\label{lem:mixed-atlas}
+If a connected inner carries a mixed legal mark of period \(p\), that mark is its only legal mark of period \(p\).
+\end{lemma}
+\begin{proof}
+The width \(w=N_E-p\) is positive.  Southwest-normalize \(E\), let \([\ell_j,h_j]\) be the row interval on content \(j\), and let \(n\) be the row of the northeast cell.  As in the proof of the equal-period lemma in \cite{Shields2026SkewGluing}, the displacement \((d,d+p)\) must satisfy both endpoint conditions
+\[
+ d\in\{\ell_p,h_p\}\cap\{n-h_{w-1},n-\ell_{w-1}\}.
+\]
+By the endpoint calculation in the proof of \Cref{lem:mark-atlas}, two choices give two horizontal attachments at the larger \(d\) and two vertical attachments at the smaller, so neither is mixed.  Thus the mixed displacement is unique, and (I) fixes its lower mark as \(E\cap(E-v)\), where \(v=(d,d+p)\).
+\end{proof}
+
+\subsection{The comparison}
+
+\begin{theorem}[Discrete-outer comparison]\label{thm:discrete-transport}
+Let \(F=D\circ_\eta E\) and \(H=D'\circ_\theta U\) be proper legal charts of a common period \(p\), with \(s_F=s_H\), and suppose that \(D^-\) is nonempty and discrete.
+\begin{enumerate}
+\item[(i)] The marks \(\eta,\theta\) are both ordinary or both mixed, and \(s_U=s_E\).
+\item[(ii)] Define outers \(X,X'\) as follows.  For mixed marks, \(X=X'=\operatorname{Row}_2\).  For ordinary marks with \(\delta_2s_D\ne0\), \(X\) is \(\operatorname{Row}_2\) or \(\operatorname{Col}_2\) according as \(\eta\) is of case (a) or (b), and \(X'\) is chosen in the same way from \(\theta\).  For ordinary marks with \(\delta_2s_D=0\), \(X=X'=K\).  Then \(X\circ_\eta E\) and \(X'\circ_\theta U\) are proper legal charts of connected diagrams,
+\[
+ s_{X\circ_\eta E}=s_{X'\circ_\theta U},\qquad |X\circ_\eta E|=|X'\circ_\theta U|\le|F|-p.
+\]
+\item[(iii)] If \(U\) is a translate of \(E\) or \(E^*\), then \(F,H\) belong to the same marked fiber, up to transported rotation and the ordinary gauge.  Explicitly, the pairs \((\eta,s_D)\) and \((\theta,s_{D'})\) agree after translation, transported rotation \((\theta,Q)\sim(\theta^*,Q)\), and the relation \((\eta_a,Q)\sim(\eta_b,\omega Q)\) for an ordinary gauge pair.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Put \(P=s_F=s_H\).  If \(\eta\) is ordinary, \(\delta_pP\ne0\) by \Cref{thm:extraction}, and \Cref{lem:mixed-vanishing} makes \(\theta\) ordinary; symmetrically for \(\theta\).  For ordinary marks, \(s_U=s_E\) is \eqref{eq:inner-recovery} for the two charts; for mixed marks it is \Cref{prop:mixed-discrete}(iii), after rotating each chart to case (d), which changes neither factor function.
+
+For (ii), each probe has connected factors of at least two cells and retains its legal mark.  The composition is skew by \cite[Lem.~3.19(i)]{McNamara2009Classification}.  Its content bands in \eqref{eq:span} cover consecutive integers, so it is edge-connected: distinct components of a skew diagram are separated by an empty content diagonal.  Its span is at least \(2p\).  For ordinary marks, choose the mode and an admissible \(\lambda\) on the first chart by \Cref{prop:ordinary-probe}.  Admissibility is tested on the \(q_\nu\), which are the same on both charts by \Cref{thm:extraction}.  Hence the two formulas for the same \(J\) give \(Ls_{X\circ_\eta E}=L's_{X'\circ_\theta U}\), where each multiplier is \(A\), \(B\), or \(AB\) for its own mark.  In the mixed case \Cref{prop:mixed-discrete}(ii),(iii) give \(A_\eta s_{X\circ_\eta E}=A_\theta s_{X'\circ_\theta U}\); rotating a chart back replaces its probe by the rotated probe, with the same function.  The mark functions have span below \(p\), so \Cref{lem:high-factor} gives the equality.  By \Cref{lem:discrete-profile}(iv) and \eqref{eq:area-law},
+every probe outer \(X\), which has \(|X|\le3\), \(r(X),c(X)\le2\), and \(N_X\le3\), satisfies
+\[
+ |F|-|X\circ_\eta E|\ge p(|D|-|X|)\ge p,
+\]
+because \(r(D),c(D)\ge2\), \(N_D\ge3\), and \(|D|\ge4\).  Schur-equal diagrams have equal area, so the bound transfers to the other probe; no hypothesis on \(D'\) enters.
+
+For (iii), replace \(\theta\) by \(\theta^*\) and \(D'\) by \(D'^*\) when \(U=E^*\); this changes neither \(s_H\) nor \(s_{D'}\).  For ordinary marks, \Cref{lem:mark-atlas} makes \(\theta\) equal to \(\eta\) or its gauge partner, and \eqref{eq:outer-recovery}, applied to both charts with the same \((P,p)\), gives \(s_{D'}=s_D\) or \(s_{D'}=\omega s_D\) accordingly.  For mixed marks, \Cref{lem:mixed-atlas} gives \(\theta=\eta\), and \Cref{prop:mixed-discrete}(iii) gives \(s_{D'}=s_D\).
+\end{proof}
+
+\begin{corollary}\label{cor:discrete-rigid}
+In \Cref{thm:discrete-transport}, if every connected diagram with Schur function \(s_E\) is a translate of \(E\) or \(E^*\), then \(F,H\) belong to the same marked fiber, up to transported rotation and the ordinary gauge.
+\end{corollary}
+\begin{proof}
+Part (i) gives \(s_U=s_E\), and part (iii) applies.
+\end{proof}
+
+The probe equality in \Cref{thm:discrete-transport}(ii) requires no rigidity of the inner.
+
 \section{Explicit formulas and examples}\label{sec:examples}
 
-In a profile \((r_1,\ldots,r_n;g_1,\ldots,g_{n-1})\), \(r_i\) is the length of row \(i\), and \(g_i+1\) is the overlap of rows \(i,i+1\).  Thus \(0\le g_i<\min(r_i,r_{i+1})\).  Consider the two-row inner
+In the profile notation of \Cref{sec:discrete}, consider the two-row inner
 \begin{equation}\label{eq:two-row-mark}
  E=(x,y;d),\qquad x,y\ge d+w+1,\qquad p=x+y-d-w.
 \end{equation}
@@ -585,7 +848,7 @@ The reduced numerator gives \(s_E=h_4h_5-h_1h_8\).  The complete character ratio
 \end{equation}
 Both the outer and the parents contain \(2\times2\) blocks, so this is not a ribbon-only example.
 
-The ordinary involution cannot be dropped.  For \(E=(2,1;0)\) with empty overlap, the horizontal displacement is \((-1,2)\) and the vertical displacement is \((-2,1)\), both of period \(3\).  The horizontal composition with the two-cell row equals the vertical composition with its antitranspose, a two-cell column.  The common polynomial recovers \(h_2\); in the vertical reading this is \(\omega(e_2)\), not \(e_2\).
+The ordinary involution cannot be dropped.  For \(E=(2,1;0)\) with the empty mark, the horizontal displacement is \((-1,2)\) and the vertical displacement is \((-2,1)\), both of period \(3\).  The horizontal composition with the two-cell row equals the vertical composition with its antitranspose, a two-cell column.  The common polynomial recovers \(h_2\); in the vertical reading this is \(\omega(e_2)\), not \(e_2\).
 
 For a mixed example take the ordinary partition \(E=(2,1)\) as a cell diagram, with cells \((0,0),(0,1),(1,0)\).  Mark \(W_-=\{(1,0)\}\) and \(W_+=\{(0,1)\}\).  Their displacement is \(v=(-1,1)\), the middle is \(\{(0,0)\}\), and the attachments are vertical below and horizontal above.  Each end deletion is a domino; the two singleton marks are maximal on their diagonals and have one private diagonal between them.  The periodic union has one cell on each content, so both hats are empty and Hypothesis IV holds.  After southwest normalization the phases are \(t=0,s=1\).  Thus
 \[
@@ -603,9 +866,11 @@ For \(D=\operatorname{Row}_2\), the union of \(E\) and \(E+v\) is the skew diagr
 The terminal quotient is \(-s_E/h_1\), and the integer content of \(V_2s_E=-h_1\) gives \(\rho=1\).  The ratios indexed by \((1,1)\) and \((2)\) are \(1\) and \(1/3\).  Since \(\mathcal B_1^2h_2=3\) and \(\mathcal B_2h_2=1\), the triangular readout returns \(h_2\).  The full modifier is \(\Phi(h_2)=h_1P\).  For the column domino the supplemental singleton fills the missing cell of \((3,2,1)/(1)\), and the signed normalization is
 \(\Phi(e_2)=-s_{(3,2,1)}\), not \(s_{(3,2,1)}\).
 
+For the same mixed mark and the square outer \(D=(2,2)\), the interior is a single cell.  The probe of \Cref{prop:mixed-discrete}(ii) is then \(\operatorname{Row}_2\circ_\eta E=(3,2,1)/(1)\), whose function is the \(P\) of \eqref{eq:mixed-example}.
+
 \section{Concluding remarks}\label{sec:conclusion}
 
-At a supplied period, terminal outputs remove the entire composition normalization.  Olson-Harris's power-sum action recovers both factor functions for ordinary charts with arbitrary connected outers; weighted operators do so for mixed charts with ribbon outers.  The formulas use orders as large as the outer area, not a bounded initial collection of derivatives.  Selecting a period without a supplied chart and identifying a marked inner among multiple realizations of its function remain different tasks.
+At a supplied period, terminal outputs remove the entire composition normalization.  Olson-Harris's power-sum action recovers the factor functions for ordinary charts with arbitrary connected outers; weighted operators do so for mixed charts whose outer has empty or discrete southeast interior.  The formulas use orders as large as the outer area.  When one outer has nonempty discrete interior, two Schur-equal proper charts of the same period have Schur-equal probes with at least one period fewer cells.  This compares supplied charts without selecting a period or identifying a nonrigid inner from its Schur function alone.
 
 \section*{Declarations}
 {\footnotesize
@@ -619,7 +884,7 @@ At a supplied period, terminal outputs remove the entire composition normalizati
 \noindent\textbf{Data availability.} No datasets were generated or analyzed.
 
 \smallskip
-\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/papers}.
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/math}.
 
 \smallskip
 \noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6 Astra) and Anthropic's Claude (Opus 5.5) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
@@ -662,7 +927,7 @@ V.~Reiner, K.~M. Shaw and S.~van Willigenburg,
 Adv. Math. \textbf{216} (2007), no.~1, 118--152,
 DOI: \href{https://doi.org/10.1016/j.aim.2007.05.006}{10.1016/\allowbreak j.aim.2007.05.006}.
 
-\bibitem{Shields2026Gluing}
+\bibitem{Shields2026SkewGluing}
 J.~Shields,
 \emph{Local common-factor gluing and reduction of composition necessity for skew Schur functions},
 preprint, 2026,

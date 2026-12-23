@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/CommonFactorGraph.lean`. -/
+`skew-gluing/lean/SkewGluing/CommonFactorGraph.lean`. -/
 import GluingCore.EqualPeriods
 import GluingCore.GraphTheory
 import GluingCore.Invariance
@@ -8,7 +8,7 @@ import GluingCore.CellSchur
 /-!
 # The concrete common-factor graph
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`def:gluing-graph`) and «Source-minimal fibers» (`sec:minimal-fibers`,
 `lem:rotation-components`).
 

@@ -7,7 +7,7 @@ Authors: Johnny Shields
 -- adapted to the copied skew-boundary-reconstruction boundary-inverse namespace.
 
 import SkewJacobiNegative.BetaDiagrams
-import SkewSchurReconstruction.BoundaryReconstruction
+import SkewBoundaryReconstruction.BoundaryReconstruction
 import Mathlib.Order.Fin.Basic
 
 /-!
@@ -39,7 +39,7 @@ namespace BetaDiagram
 variable {n : ℕ}
 
 /-- The strict beta lists associated with the copied partition-boundary diagram. -/
-def ofDiagram (X : SkewSchurReconstruction.Diagram n) : BetaDiagram n where
+def ofDiagram (X : SkewBoundaryReconstruction.Diagram n) : BetaDiagram n where
   row i := (X.outer i : ℤ) - i.val
   col i := (X.inner i : ℤ) - i.val
   row_strictAnti := by
@@ -76,7 +76,7 @@ theorem translated_col_nonneg (D : BetaDiagram n) (hn : 0 < n) (i : Fin n) :
   omega
 
 /-- Every valid nonempty beta diagram has a partition-boundary realization. -/
-def toDiagram (D : BetaDiagram n) (hn : 0 < n) : SkewSchurReconstruction.Diagram n where
+def toDiagram (D : BetaDiagram n) (hn : 0 < n) : SkewBoundaryReconstruction.Diagram n where
   outer i := (D.row i - D.bottomCol hn + i.val).toNat
   inner i := (D.col i - D.bottomCol hn + i.val).toNat
   outer_antitone := by
@@ -112,7 +112,7 @@ theorem ofDiagram_toDiagram_translation (D : BetaDiagram n) (hn : 0 < n) :
     omega
 
 /-- Connectedness agrees across the two representations, including the nonempty condition. -/
-theorem ofDiagram_connected_iff (X : SkewSchurReconstruction.Diagram n) :
+theorem ofDiagram_connected_iff (X : SkewBoundaryReconstruction.Diagram n) :
     (ofDiagram X).Connected ↔ X.Connected := by
   constructor
   · rintro ⟨hn, h⟩
@@ -131,21 +131,21 @@ theorem ofDiagram_connected_iff (X : SkewSchurReconstruction.Diagram n) :
     omega
 
 /-- The beta matrix is the rational image of the copied Jacobi--Trudi matrix. -/
-theorem ofDiagram_matrix (X : SkewSchurReconstruction.Diagram n) :
+theorem ofDiagram_matrix (X : SkewBoundaryReconstruction.Diagram n) :
     (ofDiagram X).matrix = X.jacobiTrudiMatrix.map integerLift := by
   apply Matrix.ext
   intro i j
   change complete (((X.outer i : ℤ) - i.val) - ((X.inner j : ℤ) - j.val)) =
-    integerLift (SkewSchurReconstruction.complete ((X.outer i : ℤ) - X.inner j - i.val + j.val))
+    integerLift (SkewBoundaryReconstruction.complete ((X.outer i : ℤ) - X.inner j - i.val + j.val))
   unfold complete
   congr 2
   ring
 
 /-- The copied integral Schur polynomial and the rational beta determinant are the same object. -/
-theorem ofDiagram_schur (X : SkewSchurReconstruction.Diagram n) :
+theorem ofDiagram_schur (X : SkewBoundaryReconstruction.Diagram n) :
     (ofDiagram X).schur = integerLift X.schurFunction := by
   rw [schur, ofDiagram_matrix, ← integerLift_det,
-    ← SkewSchurReconstruction.Diagram.schurFunction_eq_jacobiTrudiDet]
+    ← SkewBoundaryReconstruction.Diagram.schurFunction_eq_jacobiTrudiDet]
 
 /-- Every nonempty beta determinant is the rational image of its actual Young diagram. -/
 theorem toDiagram_schur (D : BetaDiagram n) (hn : 0 < n) :

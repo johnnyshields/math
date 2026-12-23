@@ -8,7 +8,7 @@
 \usepackage{cleveref}
 \hypersetup{
   pdftitle={Skew Schur equivalence by Jacobi--Trudi negative count},
-  pdfauthor={John Shields},
+  pdfauthor={Johnny Shields},
   pdfkeywords={skew Schur function, skew-equivalence, Jacobi--Trudi determinant,
     negative index, rotation rigidity, row overlap, Toeplitz minor}
 }
@@ -33,7 +33,7 @@
 \title[Skew Schur equivalence by negative count]
 {Skew Schur equivalence\\
 by Jacobi--Trudi negative count}
-\author{John Shields}
+\author{Johnny Shields}
 \date{October 4, 2026}
 \thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
 \hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
@@ -249,10 +249,10 @@ of \(s_D\) is \(n-|X\cap Y|\).
 \begin{proof}
 The maximum degree, minimum-square monomial, largest generator, and
 cofactor readings are the polynomial-readings lemma of
-\cite{Shields2026Cofactor}, applied to the full lists.  For the minimum
+\cite{Shields2026SkewCofactorIndependence}, applied to the full lists.  For the minimum
 degree put \(Z=X\cap Y\), \(A=X\setminus Z\), and
 \(B=Y\setminus Z\).  The exact common-beta path expansion in
-\cite{Shields2026Cofactor} gives
+\cite{Shields2026SkewCofactorIndependence} gives
 \[
  s_D(th_1,th_2,\ldots)
  =\epsilon t^{n-|Z|}\det(h_{a_i-b_j})
@@ -538,7 +538,7 @@ the homogeneous determinant with its unit variable retained, so it is
 injective.
 
 The arbitrary-order nonnegative-board assertion is the
-nonnegative-index rigidity theorem of \cite{Shields2026Cofactor}.
+nonnegative-index rigidity theorem of \cite{Shields2026SkewCofactorIndependence}.
 That theorem compares against arbitrary connected mates and allows
 common beta entries.
 \end{proof}
@@ -3850,7 +3850,7 @@ Both finite-order classifications and their higher-row deductions use
 algebraic arguments in the text.  No execution record, feasibility
 answer, or exclusion certificate is a premise.
 
-The supplement at \url{https://github.com/johnnyshields/papers} contains
+The supplement at \url{https://github.com/johnnyshields/math} contains
 auxiliary checks by signed permutations and column-subset dynamic
 programming.  In formal-label checks, numerical substitution is followed
 by collection: equal numerical indices do not remain independently
@@ -4259,7 +4259,7 @@ Both are connected and zero-free.  All possible component orders are represented
 \end{lemma}
 
 \begin{proof}
-The row-count reading gives seven rows.  Factorization of \([h_N]s_D=h_\ell h_m f\) recovers exactly two one-row factors and one connected four-row factor.  Nonnegative-index rigidity in \cite{Shields2026Cofactor} identifies the latter as \(Q\) or \(Q^*\), against arbitrary mates.  Up to rotation, it lies at an end or between the singletons.  Reading the exterior row and column gaps gives \(u,v>0\); the two component separations give \(g_1,g_2>0\).  These are exactly \eqref{eq:end-lists} and \eqref{eq:middle-lists}.  Conversely their subdiagonal entries are the positive rows of the indicated components, and their separating entries are negative.  The strict lists and positive diagonal give the asserted diagrams.  No hypothesis about a mate's negative partition has been made.
+The row-count reading gives seven rows.  Factorization of \([h_N]s_D=h_\ell h_m f\) recovers exactly two one-row factors and one connected four-row factor.  Nonnegative-index rigidity in \cite{Shields2026SkewCofactorIndependence} identifies the latter as \(Q\) or \(Q^*\), against arbitrary mates.  Up to rotation, it lies at an end or between the singletons.  Reading the exterior row and column gaps gives \(u,v>0\); the two component separations give \(g_1,g_2>0\).  These are exactly \eqref{eq:end-lists} and \eqref{eq:middle-lists}.  Conversely their subdiagonal entries are the positive rows of the indicated components, and their separating entries are negative.  The strict lists and positive diagonal give the asserted diagrams.  No hypothesis about a mate's negative partition has been made.
 \end{proof}
 
 For these forms, set
@@ -5915,7 +5915,7 @@ In congruence notation, the theorem reads
 \noindent\textbf{Data availability.} No datasets were generated or analyzed.
 
 \smallskip
-\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification are available at \url{https://github.com/johnnyshields/papers}.
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification are available at \url{https://github.com/johnnyshields/math}.
 
 \smallskip
 \noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6 Astra, GPT-5.6 Sol) and Anthropic's Claude (Opus 5.5, Opus 5) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.
@@ -5959,7 +5959,7 @@ V.~Reiner, K.~M. Shaw and S.~van Willigenburg,
 Adv. Math. \textbf{216} (2007), no.~1, 118--152,
 DOI: \href{https://doi.org/10.1016/j.aim.2007.05.006}{10.1016/\allowbreak j.aim.2007.05.006}.
 
-\bibitem{Shields2026Cofactor}
+\bibitem{Shields2026SkewCofactorIndependence}
 J.~Shields,
 \emph{Cofactor independence and dilation for skew Schur functions},
 preprint, 2026,

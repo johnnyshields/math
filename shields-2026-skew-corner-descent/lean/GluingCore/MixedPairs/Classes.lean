@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedPairs/Classes.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedPairs/Classes.lean`. -/
 import GluingCore.MixedPairs.Words
 
 /-!
 # Period words restricted to one gcd class
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small overlaps»
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small overlaps»
 (`lem:gluing-periods`) as it is applied in «Pairs involving mixed charts».
 
 `lem:gluing-periods` is stated for words with one exceptional residue per period.  A case-(d) chart

@@ -1,0 +1,21 @@
+Title
+-----
+A Fourier proof of ribbon Schur equivalence
+
+Keywords
+--------
+ribbon Schur function
+skew-equivalence
+composition of compositions
+factor reversal
+finite Fourier transform
+coarsening
+cyclic group
+
+Abstract (Plain)
+----------------
+We give a Fourier proof of the Billera–Thomas–van Willigenburg classification: two ribbons have the same Schur function exactly when their canonical factors agree in order up to independent reversals. For Schur-equal ribbons not related by translation or a half-turn, we recover a common proper inner factor after turning one ribbon if necessary. The outer ribbons have equal Schur functions, and all three factors differ from their reversals. When the two-part coarsening inventories agree, the difference of two counts with pair-dependent weights is a weighted sum of squared differences in three-part multiplicities. For ribbons distinct up to translation and half-turn, agreement through three parts confines the differing cuts in one orientation to a proper subgroup of the cyclic group of positions. A pair of weight fifteen shows that this does not force a common proper inner factor. Under full Schur equality, prefix series identify which subgroup positions join the copies.
+
+Abstract (Rich Text)
+--------------------
+We give a Fourier proof of the Billera–Thomas–van Willigenburg classification: two ribbons have the same Schur function exactly when their canonical factors agree in order up to independent reversals. For Schur-equal ribbons not related by translation or a half-turn, we recover a common proper inner factor after turning one ribbon if necessary. The outer ribbons have equal Schur functions, and all three factors differ from their reversals. When the two-part coarsening inventories agree, the difference of two counts with pair-dependent weights is a weighted sum of squared differences in three-part multiplicities. For ribbons distinct up to translation and half-turn, agreement through three parts confines the differing cuts in one orientation to a proper subgroup of the cyclic group of positions. A pair of weight fifteen shows that this does not force a common proper inner factor. Under full Schur equality, prefix series identify which subgroup positions join the copies.

@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Coding/Mixed.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Coding/Mixed.lean
 import GluingCore.Coding.Ordinary
 
 /-!
 # Case-(d) composites: class steps
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
 `eq:gluing-holes`, `eq:gluing-caps`, `eq:gluing-interface`).
 
 In case (d) the last row of the diagonal of `D ∘_ω E` on the class `(J, a)` is `J v₁ + h_a`

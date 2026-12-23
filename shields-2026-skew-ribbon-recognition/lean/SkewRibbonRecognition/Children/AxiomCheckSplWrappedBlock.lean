@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.SplWrappedBlock
+
+#print axioms SkewRibbonRecognition.Comparison.block_sum_pos

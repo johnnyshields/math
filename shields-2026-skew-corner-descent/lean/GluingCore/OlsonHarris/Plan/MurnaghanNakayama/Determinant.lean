@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/MurnaghanNakayama/Determinant.lean
 import GluingCore.OlsonHarris.Plan.Defs
 
 /-!
 # Differentiating a Jacobi–Trudi determinant
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the first step of the derivation form of thesis Cor. 5.1.15
 (`OlsonHarris2024HopfApplications`), carried out on determinants `det (h_{a_i - b_j})` with
 arbitrary integer lists `a`, `b`.

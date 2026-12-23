@@ -2,7 +2,7 @@ r"""Paper section `sec:recognition` (Recognition by descent and composition cong
 
 Targets: `thm:coarse` (`eq:coarse-certificate`, `eq:coefficient-grid`),
 `rem:shallow-induction`, `prop:budget`, `thm:main-structure` (`eq:congruence`,
-`eq:REV`), `cor:class`, `cor:modular-budget`, `thm:main-recognition`
+`eq:REV`), `cor:class`, `cor:modular-budget` (`eq:ring-recognition`), `thm:main-recognition`
 (`eq:main-modular`), and the algorithms of `sec:recovery` that decide equivalence
 (the cut-array recognition procedure and certificate checking by `eq:subset-dp`).
 
@@ -102,8 +102,12 @@ def lam_has_one_repeat(lam):
 
 def small_cert_exists(ib, ig, maxlen, need_distinct=True):
     for lam in set(ib) | set(ig):
-        if len(lam) <= maxlen and abs(ib.get(lam, 0) - ig.get(lam, 0)) in (1, 2):
-            if not need_distinct or lam_has_one_repeat(lam):
+        difference = abs(ib.get(lam, 0) - ig.get(lam, 0))
+        if len(lam) <= maxlen and difference in (1, 2):
+            if not need_distinct or (
+                lam_has_one_repeat(lam)
+                and (difference == 1 or len(set(lam)) == len(lam))
+            ):
                 return lam
     return None
 
@@ -119,12 +123,14 @@ def check_coarse(nmax_pairs=13):
         for ka, kb in itertools.combinations(keys, 2):
             lam = small_cert_exists(invs[ka], invs[kb], budget)
             assert lam is not None, (n, ka, kb)                           # eq:coarse-certificate
+            if len(set(lam)) < len(lam):
+                assert abs(invs[ka].get(lam, 0) - invs[kb].get(lam, 0)) == 1
             npairs += 1
         ncert += len(keys)
     print(f"PASS  thm:coarse: for all {npairs} pairs of distinct classes of weight 2..{nmax_pairs} "
           f"(= all unequal pairs of compositions) a lambda with ell(lambda) <= Omega(n) + 2, "
-          f"difference in {{-2,-1,1,2}} and at most one repeated pair exists; equal classes carry "
-          f"the factor-reversal witness (previous check)")
+          f"difference in {{-2,-1,1,2}} and at most one repeated pair exists; "
+          f"a repeated pair has unit discrepancy")
 
 
 def check_exclusive_and_psi():
@@ -228,7 +234,7 @@ def check_modular_and_depth_budget(nmax=16):
             tk = tuple(sorted((lam, c) for lam, c in key if len(lam) <= Bn))
             trunc[tk].add(key)
         assert all(len(v) == 1 for v in trunc.values()), (n, Bn)
-        for q in (3, 4, 5, 6, 7, 9):
+        for q in (3, 4, 5, 6, 7, 8, 9, 10, 12):
             tm = defaultdict(set)
             for key in cl:
                 tk = tuple(sorted((lam, c % q) for lam, c in key if len(lam) <= Bn and c % q))
@@ -237,8 +243,65 @@ def check_modular_and_depth_budget(nmax=16):
         rows.append((n, Bn, H_omega(n)))
     print("PASS  eq:main-modular, cor:modular-budget: for every weight 2.." + str(nmax) +
           ", classes agreeing in all coefficients of degree <= B(n) modulo q coincide, for "
-          "q in {3,4,5,6,7,9}; (n, B(n), Omega(n)+2) at n = 8, 12, 16: "
+          "q in {3,...,10,12} (composite q included); (n, B(n), Omega(n)+2) at n = 8, 12, 16: "
           + ", ".join(str(r) for r in rows if r[0] in (8, 12, 16)))
+
+
+def check_ring_recognition(nmax=11):
+    """cor:modular-budget (eq:ring-recognition) over a commutative unital ring A with 2*1_A
+    nonzero.  Only the image of Z in A matters, and it is Z/c with c = 0 or c >= 3, so the
+    ring statement is checked as its proof runs: for every unequal pair of classes the
+    integer difference has a coefficient of absolute value 1 or 2 within the budget B(n)
+    (prop:budget), and that coefficient is nonzero modulo every c >= 3, including composite c
+    where two is not invertible.  The surviving coefficient is read off, not sampled."""
+    from verify_depth import B_of
+    pairs = 0
+    for n in range(2, nmax + 1):
+        keys = list(classes(n))
+        Bn = B_of(n)
+        for k1, k2 in itertools.combinations(keys, 2):
+            d1, d2 = dict(k1), dict(k2)
+            small = [d1.get(l, 0) - d2.get(l, 0) for l in set(d1) | set(d2)
+                     if len(l) <= Bn and d1.get(l, 0) != d2.get(l, 0)]
+            assert small and min(abs(x) for x in small) in (1, 2), (n, k1, k2)   # prop:budget
+            x = min(small, key=abs)
+            assert abs(x) in (1, 2)
+            for c in range(3, 25):                                   # image of Z is Z/c, c >= 3
+                assert x % c != 0, (n, c, x)
+            pairs += 1
+    print(f"PASS  cor:modular-budget (eq:ring-recognition): for all {pairs} pairs of unequal "
+          f"classes of weight 2..{nmax}, the budget B(n) contains a coefficient difference of "
+          f"absolute value 1 or 2, nonzero in Z/c for every c in 3..24 (composite c = 4, 6, 8, "
+          f"9, 10, 12, ... included, two not invertible)")
+
+
+def check_unit_refinement(nmax=11):
+    """thm:coarse, thm:main-recognition and prop:local-alternative (labeled finite-output form):
+    for every pair of unequal classes the budget B(n) contains a partition lambda whose
+    labeled-count discrepancy kappa(lambda)*dm is nonzero with absolute value at most 2, and a
+    certificate can be chosen so that lambda has at most one repeated pair and, when it has
+    one, dm = +-1 (the repeated-pair unit refinement of lem:labels)."""
+    from verify_depth import B_of
+    from _ribbon_common import kappa
+    pairs = repeated = 0
+    for n in range(2, nmax + 1):
+        keys = list(classes(n))
+        Bn = B_of(n)
+        for k1, k2 in itertools.combinations(keys, 2):
+            d1, d2 = dict(k1), dict(k2)
+            good = []
+            for l in set(d1) | set(d2):
+                dm = d1.get(l, 0) - d2.get(l, 0)
+                if dm and len(l) <= Bn and abs(kappa(l) * dm) <= 2:
+                    mult = sorted(Counter(l).values())
+                    if max(mult) <= 2 and mult.count(2) <= 1 and (2 not in mult or abs(dm) == 1):
+                        good.append((l, dm))
+            assert good, (n, k1, k2)
+            pairs += 1
+            repeated += any(2 in Counter(l).values() for l, _ in good)
+    print(f"PASS  thm:coarse / thm:main-recognition / prop:local-alternative: all {pairs} unequal "
+          f"class pairs of weight 2..{nmax} have a certificate within B(n) with |kappa*dm| <= 2, at "
+          f"most one repeated pair and unit dm on it ({repeated} pairs have one with a repeated pair)")
 
 
 # ------------------------------------------------------- the grid projection
@@ -375,6 +438,8 @@ def check_certificates():
             mb = multiplicity(cuts(comps_b), lam)
             assert ma == ia.get(lam, 0) and mb == ib.get(lam, 0)
             assert ma - mb in (-2, -1, 1, 2) and (ma - mb) % 3 != 0
+            if len(set(lam)) < len(lam):
+                assert abs(ma - mb) == 1, (comps_a, comps_b, lam, ma, mb)
             # states of the DP: prod (nu_i + 1) <= 2^r
             nu = Counter(lam)
             states = 1
@@ -398,6 +463,8 @@ def main():
     check_class_corollary()
     check_coefficient_grid()
     check_modular_and_depth_budget()
+    check_ring_recognition()
+    check_unit_refinement()
     check_algorithm()
     reconstruct_and_check()
     check_certificates()

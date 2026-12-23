@@ -3,7 +3,7 @@ import SkewGluing.DisconnectedTableau
 /-!
 # Specialization of every skew cell diagram
 
-TODO-COPIED from `skew-factor-gluing/lean/SkewGluing/CellSchurTableau.lean`,
+TODO-COPIED from `skew-gluing/lean/SkewGluing/CellSchurTableau.lean`,
 adapted to the proof-parameter cell Schur API. Supports
 `shields-2026-skew-corner-descent.tex`, «Corner cofactors and common cores»
 (`sec:corner`, `eq:corner-factors`, `lem:cofactor`). Sorry-free.

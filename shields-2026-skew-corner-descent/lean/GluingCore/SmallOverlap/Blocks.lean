@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/Blocks.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/Blocks.lean`. -/
 import GluingCore.Diagram
 
 /-!
 # Block decomposition of bit words
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`), the construction of the period-`g` inner and outer from the
 boundary words of an empty root.
 

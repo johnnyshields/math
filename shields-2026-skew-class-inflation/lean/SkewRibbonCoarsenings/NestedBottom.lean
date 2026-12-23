@@ -10,7 +10,7 @@ import SkewRibbonCoarsenings.NestedCut
 /-!
 # The bottom three-probe computation
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:detector` (`thm:nested`, last step
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:detector` (`thm:nested`, last step
 of the proof): `𝓙_y(r, s, z) = -H_y(r, s, z)`.  `chainSum_three` expands the chain sum of three
 labels into the six ordered pairs; `pair_term` is the per-pair evaluation (the contribution with
 first label `q₁` and last label `q₃`); `JJ_bottom` assembles them.  Sorry-free.

@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Children.SplCoframeTop
+
+#print axioms SkewRibbonRecognition.Comparison.coframeOf_update_top
+#print axioms SkewRibbonRecognition.Comparison.leftCoframeOf_update_top

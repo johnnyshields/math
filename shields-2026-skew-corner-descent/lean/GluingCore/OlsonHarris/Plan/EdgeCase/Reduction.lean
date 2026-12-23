@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/Reduction.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/Reduction.lean
 import GluingCore.OlsonHarris.Plan.EdgeCase.Counts
 import GluingCore.CellSchurTableau
 
 /-!
 # Reduction of the edge equations to connected diagrams
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): thesis Lemma 5.4.7 and Thm. 5.4.8
 (`OlsonHarris2024HopfApplications`), for diagrams that are not connected.
 

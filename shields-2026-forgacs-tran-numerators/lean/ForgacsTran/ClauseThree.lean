@@ -85,10 +85,10 @@ theorem stripSign_mul_succ (k : ℤ) : stripSign k * stripSign (k + 1) = -1 := b
   · have h1 : ¬ Even (k + 1) := by
       rw [Int.not_even_iff_odd]
       exact Even.add_one hk
-    rw [if_pos hk, if_neg h1]; ring
+    rw [ite_eq_left hk, ite_eq_right h1]; ring
   · have h0 : ¬ Even k := by rw [Int.not_even_iff_odd]; exact hk
     have h1 : Even (k + 1) := Odd.add_one hk
-    rw [if_neg h0, if_pos h1]; ring
+    rw [ite_eq_right h0, ite_eq_left h1]; ring
 
 /-! ### The count on one component of `eq:Omega-M` -/
 

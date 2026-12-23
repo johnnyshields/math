@@ -105,14 +105,13 @@ theorem three_jm_nu (m : ℕ) (hm : 1 ≤ m) (t : ℝ) :
     omega
   · intro r hr
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp hr
-    dsimp only; omega
+    omega
   · intro ν hν
     obtain ⟨h1, h2⟩ := Finset.mem_filter.mp hν
     rw [Finset.mem_range] at h1
-    dsimp only; omega
+    omega
   · intro r hr
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp hr
-    dsimp only
     have hc1 : ((3 * r - 1 : ℕ) : ℝ) = 3 * (r : ℝ) - 1 := by
       rw [Nat.cast_sub (by omega)]; push_cast; ring
     have hc2 : ((3 * m - 2 : ℕ) : ℝ) = 3 * (m : ℝ) - 2 := by
@@ -139,7 +138,7 @@ theorem three_jm_monomial (m : ℕ) (hm : 1 ≤ m) (t : ℝ) :
     · rw [Finset.sum_range_succ]
       have hz : avc (3 * m - 2) M = 0 := by
         unfold avc
-        rw [if_pos (by omega), Nat.choose_eq_zero_of_lt (by omega)]
+        rw [ite_eq_left (by omega), Nat.choose_eq_zero_of_lt (by omega)]
         simp
       rw [hz]; ring
     · rw [Finset.sum_range_succ']
@@ -148,8 +147,8 @@ theorem three_jm_monomial (m : ℕ) (hm : 1 ≤ m) (t : ℝ) :
   refine Finset.sum_congr rfl fun ν _ => ?_
   unfold avc bvc
   by_cases h : ν % 3 = 2
-  · rw [if_pos h, if_pos h, if_pos h, pow_succ]; ring
-  · rw [if_neg h, if_neg h, if_neg h]; ring
+  · rw [ite_eq_left h, ite_eq_left h, ite_eq_left h, pow_succ]; ring
+  · rw [ite_eq_right h, ite_eq_right h, ite_eq_right h]; ring
 
 /-- `S_{n,j}` cast into `ℝ`, termwise. -/
 theorem snj_cast (n j : ℕ) :
@@ -183,9 +182,9 @@ theorem avc_transform (n j : ℕ) (hj : j ≤ n + 1) :
   rw [hcast] at hrevR
   unfold avc
   by_cases h : i % 3 = 2
-  · rw [if_pos h, if_pos h]
+  · rw [ite_eq_left h, ite_eq_left h]
     linear_combination ((i : ℝ) + 1) * hrevR
-  · rw [if_neg h, if_neg h]; ring
+  · rw [ite_eq_right h, ite_eq_right h]; ring
 
 /-- **The `b`-family under the Bernstein transform.**  `revision_two` applied term by
 term: `(n+1)C(n,ν)C(n-ν,j-1-ν) = C(n+1,j)C(j,ν)(j-ν)`, leaving `eq:S-def`'s second
@@ -208,9 +207,9 @@ theorem bvc_transform (n j : ℕ) :
   rw [hcast] at hrevR
   unfold bvc
   by_cases h : ν % 3 = 2
-  · rw [if_pos h, if_pos h]
+  · rw [ite_eq_left h, ite_eq_left h]
     linear_combination ((n : ℝ) - (ν : ℝ) + 1) * hrevR
-  · rw [if_neg h, if_neg h]; ring
+  · rw [ite_eq_right h, ite_eq_right h]; ring
 
 /-- **`eq:P-coeff`**: the `ξ`-coefficients of the transform of `3 J_m` are
 `S_{n,j} C(n+1,j)/(n+1)`.  The two revision identities `revision_one` and
@@ -249,7 +248,7 @@ theorem pcoef_transform (n j : ℕ) (hj : j ≤ n + 1) :
             * (Nat.choose (n + 1 - (ν + 1)) (j - (ν + 1)) : ℝ)
           = bvc n ν * (Nat.choose (n - ν) (j - 1 - ν) : ℝ) := by
       intro ν _
-      rw [if_pos (by omega), show ν + 1 - 1 = ν from by omega,
+      rw [ite_eq_left (by omega), show ν + 1 - 1 = ν from by omega,
         show n + 1 - (ν + 1) = n - ν from by omega, show j - (ν + 1) = j - 1 - ν from by omega]
     rw [Finset.sum_congr rfl hterm]
     simp
@@ -272,8 +271,8 @@ theorem pcoef_transform (n j : ℕ) (hj : j ≤ n + 1) :
   rw [snj_cast]
   refine Finset.sum_congr rfl fun k _ => ?_
   by_cases h : k % 3 = 2
-  · rw [if_pos h, if_pos h, if_pos h]; ring
-  · rw [if_neg h, if_neg h, if_neg h]; ring
+  · rw [ite_eq_left h, ite_eq_left h, ite_eq_left h]; ring
+  · rw [ite_eq_right h, ite_eq_right h, ite_eq_right h]; ring
 
 /-- **The Bernstein coefficient identity (★)** (`eq:P-coeff`).  With `n = 3m-2`,
 `J_m` has Bernstein coefficients `S_{n,j}/(3(n+1))`:

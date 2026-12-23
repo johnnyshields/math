@@ -1,0 +1,9 @@
+import SkewRibbonRecognition.Children.SplHighColumnZero
+
+#print axioms SkewRibbonRecognition.Comparison.entry_zero_high_G
+#print axioms SkewRibbonRecognition.Comparison.high_G_mate
+#print axioms SkewRibbonRecognition.Comparison.active_lt_period
+#print axioms SkewRibbonRecognition.privateAtActiveNeg_of_head
+#print axioms SkewRibbonRecognition.headBound_of_CF0
+#print axioms SkewRibbonRecognition.headBoundNeg_of_CF0
+#print axioms SkewRibbonRecognition.headBoundNeg_of_CF0'

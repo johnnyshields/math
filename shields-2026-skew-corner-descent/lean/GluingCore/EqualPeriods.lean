@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/EqualPeriods.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/EqualPeriods.lean
 import GluingCore.Antitranspose
 import GluingCore.Local
 import GluingCore.Invariance
@@ -8,7 +8,7 @@ import GluingCore.CellSchur
 /-!
 # Equal periods give the same fiber
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-equal`), with `eq:gluing-gauge`, and the fiber clique statement of
 `def:gluing-graph`.
 

@@ -1,4 +1,4 @@
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/Diagram.lean
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/Diagram.lean
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Int.Interval
@@ -16,7 +16,7 @@ import SkewGluing.Tactics
 /-!
 # Diagrams and diagonal geometry
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
+Formalizes `shields-2026-skew-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
 «Diagonal geometry» (`eq:gluing-bits`).
 
 A diagram is a finite set of cells `(i, j) : ℤ × ℤ` (row `i`, column `j`, English notation).

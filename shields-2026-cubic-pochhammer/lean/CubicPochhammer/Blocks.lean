@@ -146,7 +146,7 @@ theorem bblock_center_pos {m k : ℕ} (hk1 : 1 ≤ k) (hcen : 2 * k = m) {t : �
       rw [← hcen]; push_cast; ring
     rw [hm2]; ring
   unfold bblock aterm
-  rw [if_pos hmk.symm, add_zero, hcast,
+  rw [ite_eq_left hmk.symm, add_zero, hcast,
     show (k : ℝ) - (k : ℝ) * t = (k : ℝ) * (1 - t) by ring]
   have hC : (0 : ℝ) < (Nat.choose (3 * m - 2) (3 * k - 1) : ℝ) := by
     have : 0 < Nat.choose (3 * m - 2) (3 * k - 1) := Nat.choose_pos (by omega)
@@ -171,7 +171,7 @@ theorem bblock_eq_hgap {m k : ℕ} (hk1 : 1 ≤ k) (hcen : 2 * k < m) (t : ℝ) 
   have hcd : (((m - 2 * k : ℕ)) : ℝ) = (m : ℝ) - 2 * (k : ℝ) := by
     rw [Nat.cast_sub (by omega)]; push_cast; ring
   unfold bblock aterm hgap
-  rw [if_neg hmk, hCsym, hpow, pow_add, hck, hcd]
+  rw [ite_eq_right hmk, hCsym, hpow, pow_add, hck, hcd]
   ring
 
 /-- The monotonicity behind `lem:block-sign`, before the substitution
@@ -334,7 +334,6 @@ theorem block_sign_change {m : ℕ} (hm : 2 ≤ m) {t : ℝ} (ht0 : 0 < t) (ht1 
   have hL : 1 ≤ m / 2 := by omega
   refine sign_change_of_stepDown (B := fun k => bblock m (k + 1) t)
     (fun j hj h => bblock_nonpos_of_succ (by omega) (by omega) ht0 ht1 h) hL ?_
-  dsimp only
   rw [show m / 2 - 1 + 1 = m / 2 from by omega]
   exact bblock_top_pos hm ht0 ht1
 

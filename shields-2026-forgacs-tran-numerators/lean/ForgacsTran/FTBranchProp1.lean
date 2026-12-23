@@ -127,7 +127,7 @@ theorem ftChordProd_strictMonoOn {n : ℕ} (hn : 0 < n) {a : Fin n → ℝ} (ha 
   intro x hx y hy hxy
   have hcos : Real.cos y < Real.cos x :=
     Real.cos_lt_cos_of_nonneg_of_le_pi hx.1.le hy.2.le hxy
-  refine Finset.prod_lt_prod_of_nonempty (fun k _ => Real.sqrt_pos.2 (ftQuad_pos (ha k) hτ hx))
+  refine Finset.prod_lt_prod_of_nonempty₀ (fun k _ => Real.sqrt_pos.2 (ftQuad_pos (ha k) hτ hx))
     (fun k _ => ?_) (Finset.univ_nonempty_iff.2 (Fin.pos_iff_nonempty.1 hn))
   refine Real.sqrt_lt_sqrt (ftQuad_pos (ha k) hτ hx).le ?_
   nlinarith [mul_pos (mul_pos (ha k) hτ) (sub_pos.2 hcos)]

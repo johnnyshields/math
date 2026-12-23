@@ -85,10 +85,12 @@ def check_labels_lemma():
                     assert abs(dm) in (1, 2), (a, b, lam)
                     mult = sorted(Counter(lam).values())
                     assert max(mult) <= 2 and mult.count(2) <= 1, (a, b, lam)
+                    if 2 in mult:
+                        assert abs(dm) == 1, (a, b, lam, dm)
     assert pairs > 0
     print(f"PASS  lem:labels: K_b = kappa*m for every composition and partition of weight "
           f"<= 9 (three routes agree); {pairs} small-discrepancy certificates all have "
-          f"dm in +-{{1,2}} and at most one repeated pair")
+          f"dm in +-{{1,2}} and at most one repeated pair, whose discrepancy is a unit")
 
 
 def check_modular_order_remark():
@@ -294,6 +296,8 @@ def check_nonlinear():
     for c, s in zip(C, sg):
         comb = padd(comb, pscale(G_poly(c), s))
     assert not comb, comb                                             # the linear relation
+    coefficients = [G_poly(near_power(c, 2)).get((4, 3, 3, 2), 0) for c in C]
+    assert coefficients == [0, 1, 0, 0], coefficients
     sq = Counter()
     for c, s in zip(C, sg):
         sq = padd(sq, pscale(G_poly(near_power(c, 2)), s))

@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Children.SplMatrixPowersFinalInt
+
+#print axioms SkewRibbonRecognition.Comparison.hA_of_monomial_entries_int
+#print axioms SkewRibbonRecognition.Comparison.matrixPowers_of_monomial_int

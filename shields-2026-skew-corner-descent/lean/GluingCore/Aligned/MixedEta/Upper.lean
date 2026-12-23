@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/MixedEta/Upper.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/MixedEta/Upper.lean`. -/
 import GluingCore.Aligned.MixedEta.Extract
 
 /-!
 # The upper copy of an aligned pair
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, `eq:gluing-nested-count`), the identity `W_η = W_μ ∘_ω E`.
 
 `Setup.W_eq_compose` shows `U ∩ (U - v_η) = (V ∩ (V - z)) ∘_ω E` for an ordinary `ω` and a

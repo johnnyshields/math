@@ -6,7 +6,7 @@ Authors: Johnny Shields
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -126,12 +126,11 @@ theorem sum_weighted_nonneg_iff_tails (A : ℕ → ℝ) (L : ℕ) :
       ↔ ∀ σ, 1 ≤ σ → σ ≤ L → 0 ≤ ∑ k ∈ Finset.Icc σ L, A k := by
   constructor
   · intro h σ hσ1 hσL
-    have hind := h (fun k => if σ ≤ k then 1 else 0) (by dsimp only; rw [if_neg (by omega)])
+    have hind := h (fun k => if σ ≤ k then 1 else 0) (by rw [ite_eq_right (by omega)])
       (fun i j hij _ => by
-        dsimp only
         by_cases hi : σ ≤ i
-        · rw [if_pos hi, if_pos (by omega)]
-        · rw [if_neg hi]; split_ifs <;> norm_num)
+        · rw [ite_eq_left hi, ite_eq_left (by omega)]
+        · rw [ite_eq_right hi]; split_ifs <;> norm_num)
     have hval : ∑ k ∈ Finset.Icc 1 L, (if σ ≤ k then (1 : ℝ) else 0) * A k
         = ∑ k ∈ Finset.Icc σ L, A k := by
       have hterms : ∀ k ∈ Finset.Icc 1 L,
@@ -286,10 +285,10 @@ private theorem sum_high_reindex (g : ℕ → ℝ) {m : ℕ} (hm : 2 ≤ m) :
     simp only [Finset.mem_Icc]; omega
   · intro a ha
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp ha
-    dsimp only; omega
+    omega
   · intro a ha
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp ha
-    dsimp only; omega
+    omega
   · intro a ha
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp ha
     rfl
@@ -342,11 +341,11 @@ private theorem sum_pairs_split (w A : ℕ → ℝ) (m : ℕ) :
     have hcen : x = m - x := by
       by_contra hne
       exact hnx (Finset.mem_Icc.mpr ⟨h1, by omega⟩)
-    rw [if_pos hcen, mul_zero]
+    rw [ite_eq_left hcen, mul_zero]
   rw [← Finset.sum_subset hsub hzero]
   refine Finset.sum_congr rfl fun k hk => ?_
   obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp hk
-  rw [if_neg (by omega : ¬ (k = m - k))]
+  rw [ite_eq_right (by omega : ¬ (k = m - k))]
 
 /-- **The pairing identity `eq:B-def`, for an arbitrary term family.**  For
 weights symmetric under `k ↔ m-k`, the weighted sum over `Icc 1 (m-1)` collapses

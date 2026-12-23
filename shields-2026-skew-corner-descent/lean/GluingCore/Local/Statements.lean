@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Local/Statements.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Local/Statements.lean
 import GluingCore.Local.Injective
 
 /-!
 # Statements of `lem:gluing-local`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local`).
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local`).
 
 This file states assertions (1) and (2) of the lemma in set-level form and records the meaning of
 the tail predicates used in the proofs: a lower (upper) marked residue `a` carries a middle tail

@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.HeqAssemble
+
+#print axioms SkewRibbonRecognition.heq_neutral

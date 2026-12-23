@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Cofaces.OrdinaryPairLinear
+
+#print axioms SkewRibbonRecognition.ordinary_PG_linear

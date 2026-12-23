@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/OrdinaryFold/Params.lean`. -/
+`skew-gluing/lean/SkewGluing/OrdinaryFold/Params.lean`. -/
 import GluingCore.OrdinaryFold.Realize
 
 /-!
 # The fold parameters read off two ordinary roots
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Two ordinary roots» (`prop:gluing-ordinary-fold`,
+Formalizes `shields-2026-skew-gluing.tex`, «Two ordinary roots» (`prop:gluing-ordinary-fold`,
 `lem:gluing-ordinary-drift`): from the setting `GcdPair` of two ordinary roots of nondividing
 periods (`GluingCore.OrdinaryDrift.Words`), the facts about the caps of the first root, in terms
 of the generic bits modulo `g`, used to choose the slots `τ`, `σ` of the fold.

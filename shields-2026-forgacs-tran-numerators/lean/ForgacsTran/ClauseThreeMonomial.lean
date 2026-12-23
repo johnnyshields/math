@@ -84,27 +84,27 @@ theorem ftCoeffPoly_X_pow (Q : Polynomial ℂ) (r k : ℕ) :
   | _ M ih =>
     rw [ftCoeffPoly_eq]
     by_cases hMk : M < k
-    · rw [if_pos hMk]
+    · rw [ite_eq_left hMk]
       have hcoeff : (X ^ k : Polynomial ℂ).coeff M = 0 := by
-        rw [Polynomial.coeff_X_pow, if_neg (by omega)]
+        rw [Polynomial.coeff_X_pow, ite_eq_right (by omega)]
       have hsum : ∑ i ∈ Finset.range M, ftDenCoeff Q r (M - i)
           * ftCoeffPoly Q (X ^ k) r i = 0 := by
         refine Finset.sum_eq_zero fun i hi => ?_
         have hiM : i < M := Finset.mem_range.1 hi
-        rw [ih i hiM, if_pos (by omega), mul_zero]
-      rw [hcoeff, hsum, map_zero, sub_zero, mul_zero]
+        rw [ih i hiM, ite_eq_left (by omega), mul_zero]
+      rw [hcoeff, hsum, sub_zero, Polynomial.C_0, mul_zero]
     · push Not at hMk
-      rw [if_neg (by omega), ftCoeffPoly_eq Q 1 r (M - k)]
+      rw [ite_eq_right (by omega), ftCoeffPoly_eq Q 1 r (M - k)]
       have hcoeff : (X ^ k : Polynomial ℂ).coeff M = (1 : Polynomial ℂ).coeff (M - k) := by
         rw [Polynomial.coeff_X_pow, Polynomial.coeff_one]
         by_cases h : M = k
-        · rw [if_pos h, if_pos (by omega)]
-        · rw [if_neg h, if_neg (by omega)]
+        · rw [ite_eq_left h, ite_eq_left (by omega)]
+        · rw [ite_eq_right h, ite_eq_right (by omega)]
       have hlow : ∑ i ∈ Finset.Ico 0 k, ftDenCoeff Q r (M - i)
           * ftCoeffPoly Q (X ^ k) r i = 0 := by
         refine Finset.sum_eq_zero fun i hi => ?_
         have hik : i < k := (Finset.mem_Ico.1 hi).2
-        rw [ih i (by omega), if_pos hik, mul_zero]
+        rw [ih i (by omega), ite_eq_left hik, mul_zero]
       have hcons := Finset.sum_Ico_consecutive
         (fun i => ftDenCoeff Q r (M - i) * ftCoeffPoly Q (X ^ k) r i)
         (Nat.zero_le k) hMk
@@ -115,7 +115,7 @@ theorem ftCoeffPoly_X_pow (Q : Polynomial ℂ) (r k : ℕ) :
         rw [Finset.range_eq_Ico, ← hcons, hlow, zero_add, Finset.sum_Ico_eq_sum_range]
         refine Finset.sum_congr rfl fun j hj => ?_
         have hjM : j < M - k := Finset.mem_range.1 hj
-        rw [ih (k + j) (by omega), if_neg (by omega), Nat.add_sub_cancel_left,
+        rw [ih (k + j) (by omega), ite_eq_right (by omega), Nat.add_sub_cancel_left,
           ← Nat.sub_sub]
       rw [hcoeff, hsum]
 

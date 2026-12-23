@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.OrdinaryPsiNontrivial
+
+#print axioms SkewRibbonRecognition.ordinaryMarkCofactorEq_of_nontrivial

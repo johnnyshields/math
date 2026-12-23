@@ -10,7 +10,7 @@
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
 \usepackage[nameinlink,capitalize]{cleveref}
 \hypersetup{pdftitle={Short coarsenings determine ribbon Schur equivalence},
-  pdfauthor={John Shields},
+  pdfauthor={Johnny Shields},
   pdfkeywords={ribbon Schur function, coarsening inventory, composition, factor reversal, modular recognition, distinguishing depth, symmetric function}}
 \numberwithin{equation}{section}
 \theoremstyle{plain}
@@ -43,11 +43,11 @@
 
 \title
 {Short coarsenings determine ribbon Schur equivalence}
-\author{John Shields}
+\author{Johnny Shields}
 \thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
 \hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
 \hspace*{\parindent}This work is archived at \href{https://doi.org/10.5281/zenodo.23644543}{doi:10.5281/zenodo.23644543}.}
-\date{October 25, 2026}
+\date{October 27, 2026}
 \subjclass[2020]{Primary 05E05; Secondary 05A17, 05A19}
 \keywords{ribbon Schur function, coarsening inventory, composition,
   factor reversal, modular recognition, distinguishing depth, symmetric function}
@@ -57,10 +57,11 @@
 A ribbon Schur equivalence class is determined by coarsening coefficients
 of logarithmic block depth, even when those coefficients are recorded modulo
 three.  More precisely, unequal coarsening inventories have a distinguishing
-coefficient of magnitude one or two within an explicit bound depending on
-the divisors of the weight.  The proof gives an alternative between a short
-distinguishing coarsening and, after reversal if needed, a literal common
-inner factor.  A counting identity detects failures of periodicity; reflection produces positive
+coefficient difference of magnitude one or two within an explicit bound depending on
+the divisors of the weight.  Apart from literal equality and reversal,
+the proof gives an alternative between a short distinguishing coarsening
+and, after reversal if needed, a proper literal common inner factor.
+A counting identity detects failures of periodicity; reflection produces positive
 block lengths whose sum is the weight of the given compositions.  Integral
 substitution permits descent, yielding an independent proof of the
 factor-reversal classification and compatibility with composition on both
@@ -132,7 +133,8 @@ are equal or there is a partition \(\lambda\vdash n\) such that
 Here \(B(n)\) is the explicit arithmetic bound in
 \cref{def:arithmetic-bound}; by \cref{prop:logarithmic-cutoff}, it satisfies
 \(B(n)\le2\log_6n+\log_6 9\).  The partition can be chosen with all parts
-distinct except possibly one repeated pair.  For every integer \(q\ge3\),
+distinct except possibly one repeated pair, in which case the discrepancy
+is \(\pm1\).  For every integer \(q\ge3\),
 \begin{equation}\label{eq:main-modular}
 G_\beta^{[\le B(n)]}\equiv
 G_\gamma^{[\le B(n)]}\pmod q
@@ -144,6 +146,8 @@ The logarithm bounds the number of blocks in a distinguishing coarsening,
 not the number of coefficients supplied or the running time of a recognition
 algorithm.  The modular assertion is proved only after the relevant
 integer multiplicities have been computed and bounded.
+The same cutoff recognizes signed ribbon \(h\)-coefficients
+(\cref{cor:odd-characteristic}).
 
 
 Write \(\cdot\) for concatenation and \(\odot\) for concatenation with
@@ -197,6 +201,18 @@ C(N)=\max_{1\le n\le N}D_{=}(n).
 An empty maximum is zero.  The fixed-weight optimum \(D_{=}(n)\), the
 cumulative optimum \(C(N)\), and the sufficient cutoff \(B(n)\)
 are different quantities.
+For an integer \(q\ge3\) and unequal inventories of common weight \(n\), define
+\begin{equation}\label{eq:modular-depth-defs}
+\begin{aligned}
+\dep_q(\beta,\gamma)
+&=\min\{\ell(\lambda):\lambda\vdash n,\
+ m_\beta(\lambda)\not\equiv m_\gamma(\lambda)\pmod q\},\\
+C_q(N)
+&=\max_{\substack{1\le n\le N\\
+ \beta,\gamma\in\Comp(n),\ G_\beta\ne G_\gamma}}\dep_q(\beta,\gamma).
+\end{aligned}
+\end{equation}
+The minima are finite by \cref{thm:main-recognition}; an empty maximum is zero.
 
 \begin{theorem}[Exact cumulative depth]\label{thm:main-depth}
 For every positive integer \(N\), the maximum first distinguishing depth among weights at most \(N\) is
@@ -211,8 +227,12 @@ C(N)=
 \end{cases}
 \end{equation}
 Both threshold families are attained by recursively defined pairs with a
-unit first discrepancy.  The same cumulative frontier is sharp for the
-modular tests in \eqref{eq:main-modular}, for every \(q\ge3\).
+unit first discrepancy.  For every integer \(q\ge3\) and every \(N\ge1\),
+\begin{equation}\label{eq:modular-frontier}
+C_q(N)=C(N).
+\end{equation}
+This equality of cumulative maxima does not assert equality of the
+integral and modular depths of each individual pair.
 \end{theorem}
 
 The lower-bound construction multiplies weight by six and increases first
@@ -248,7 +268,8 @@ The proof of \cite[Lemma~5.1]{Billera2006DecomposableCompositions} uses equality
 citing that theorem.  The cited theorem alone does not supply the reverse
 containment.  Invoking the completed classification would be circular in
 that deduction: its printed proof uses Lemma~5.1 in the enlargement steps
-of Lemmas~5.9 and~5.10.  Our argument makes no such
+of Lemmas~5.9 and~5.10
+\cite{Billera2006DecomposableCompositions}.  Our argument makes no such
 enlargement.  The issue is this missing implication in the specified
 deduction, not falsity of the classification statement.
 
@@ -316,13 +337,15 @@ K_b(\mathbf a)=\kappa(\lambda)m_\beta(\lambda),\qquad
 \end{equation}
 If \(0<|\Delta K|\le2\), then \(\Delta m\in\{-2,-1,1,2\}\) and
 \(\lambda\) has distinct parts except possibly one repeated pair.
+If a repeated pair occurs, then \(|\Delta m|=1\).
 \end{lemma}
 \begin{proof}
 Every numerical ordering of \(\lambda\) is produced by exactly
 \(\prod_j\nu_j(\lambda)!\) permutations of its labels.  It contributes if and
 only if all proper partial sums are retained cuts.  The final assertions
 follow by exact integer divisibility: a positive product of factorials
-not exceeding two is either one or two.
+not exceeding two is either one or two.  A repeated pair gives
+\(\kappa(\lambda)=2\), so \(\Delta K=\pm2\) and \(\Delta m=\pm1\).
 \end{proof}
 
 \begin{remark}\label{rem:modular-order}
@@ -366,6 +389,9 @@ In particular,
 S(\beta^{\odot m})=\bigcup_{j=0}^{m-1}(jn+S(\beta));
 \]
 there is no cut at an internal seam \(jn\).
+
+The following cut criterion is \cite[Lem.~4.15]{Billera2006DecomposableCompositions},
+with uniqueness at a prescribed inner weight made explicit.
 
 \begin{lemma}\label{lem:literal-factor}
 A composition \(\beta\) of weight \(n\) has a literal inner factor of weight \(p\mid n\) precisely
@@ -426,7 +452,8 @@ retain only \(p\)-grid cuts.  There are none, so its only such coarsening is
 
 \begin{corollary}\label{cor:reversal-suffices}
 Reversing any specified factors of a composition factorization preserves
-\(G\).  This assertion uses neither recognition nor \eqref{eq:REV}.
+\(G\) \cite[Thm.~4.4]{Billera2006DecomposableCompositions}.
+The substitution proof below uses neither recognition nor \eqref{eq:REV}.
 \end{corollary}
 \begin{proof}
 Apply the identities \eqref{eq:Psi-laws} successively and then evaluate on
@@ -439,8 +466,9 @@ extension of near-squaring on their span.  Indeed,
 \[
 G_{(1,1,4)}+G_{(1,2,3)}-G_{(1,4,1)}-G_{(2,1,3)}=0,
 \]
-whereas the same combination of their near-square inventories has
-coefficient one at \(h_4h_3^2h_2\).  Thus no \(\Q\)-linear map on the span of
+whereas the coefficients of \(h_4h_3^2h_2\) in their four near-square
+inventories, in the displayed order, are \(0,1,0,0\).  Their signed sum
+is one.  Thus no \(\Q\)-linear map on the span of
 weight-six inventories sends every \(G_\alpha\) to \(G_{\alpha^{\odot2}}\).
 This does not conflict with \(\Psi_\epsilon\): its inner composition is fixed.
 Reconstruction first determines a class nonlinearly and then proves
@@ -533,8 +561,10 @@ cut and a nonzero constant cut.  Thus \(H\) has no induced four-vertex path.
 
 A connected
 graph on at least two vertices with no induced four-vertex path has
-disconnected complement.  Induct on its number of vertices and remove
-\(z\).  If the remaining graph is disconnected, \(z\) must be adjacent to
+disconnected complement.  For two vertices the graph is a single edge,
+whose complement is disconnected.  For larger graphs, induct on the
+number of vertices and remove \(z\).  If the remaining graph is
+disconnected, \(z\) must be adjacent to
 every remaining vertex.  Otherwise, in a component containing both a
 neighbor and a nonneighbor of \(z\), take an edge crossing these types;
 a neighbor of \(z\) in a different component completes an induced
@@ -583,7 +613,10 @@ as before; the first assertion proves the deletion is inseparable.
 \end{proof}
 
 Let \(U,V\) be skew-ternary matrices on \(X\) with disjoint supports and \(A=U+V\).
-Color their nonzero entries blue and red.  Assume that every triple satisfies
+Color their nonzero entries blue and red.  Each color graph is the
+undirected graph on \(X\) whose edges are the unordered pairs carrying
+a nonzero entry of that color; entry signs remain part of the matrix data.
+Assume that every triple satisfies
 \begin{equation}\label{eq:matrix-triangle}
 \sum_{\mathrm{cyc}(i,j,k)}
 \bigl(U_{ij}V_{jk}+V_{ij}U_{jk}\bigr)=0.
@@ -786,7 +819,7 @@ ordered first and last labels cancels the symmetric terms and gives
 At an active position \(w(x)\ne0\), both values of \(\tau\) equal one.
 Otherwise both are even.  Thus \(\varphi_a\) is ternary and \(w\varphi_a=0\).
 Among three disjoint ternary pairs \((\varphi_a(x),w(x))\), at most two cross-products
-are nonzero.  This proves the integer bound, including repeated labels.
+are nonzero.  This proves the integer bound, including repeated part values.
 
 Fix \(a\in\supp v\) and put \(W=n-a\).  On \(\Z/W\Z\), define
 \(\varphi_a(x)=(\tau(x)-\tau(x+a))/2\) for representatives \(0\le x<W\)
@@ -840,9 +873,11 @@ all equal \(-2c'_r\).  Their sum is zero, because
 \(\sum_{j=0}^{M-1}(T_j-T_{j+t\bmod M})=0\) and the nonwrapped terms
 already vanish.  Thus \(c'_r=0\), and both shifts \(a\) and \(-a\)
 preserve \(\tau\) off the \(e\)-grid.  Repeating this argument for each
-reflected pair in \(\supp v\) covers every support shift.  These shifts
-generate the \(d\)-grid; since \(b=(\tau+w)/2\) there, \(\mathcal B_e\)
-is \(d\)-periodic.
+reflected pair in \(\supp v\) covers every support shift.  Off the
+\(e\)-grid, \(b=(\tau+w)/2\) and \(w\) is \(d\)-periodic, so every
+support shift preserves \(b\) there.  On the \(e\)-grid, which these
+shifts preserve, \(\mathcal B_e\) vanishes.  Since the support shifts
+generate \(d\Z/n\Z\), the mask is \(d\)-periodic.
 \end{proof}
 
 \subsection{An algebraic chain cancellation}
@@ -888,12 +923,18 @@ This gives the translated difference used in the next proof.
 \node[v] (xs) at (0,2.6) {\(xs\)};
 \node[hot,label=right:\(-\delta\)] (rs) at (3,2.6) {\(rs\)};
 \node[v] (all) at (0,3.9) {\(xrs\)};
-\foreach \a/\b in {o/x,o/r,o/s,x/xr,x/xs,r/xr,r/rs,s/xs,s/rs,xr/all,xs/all,rs/all}
-\draw[edge] (\a)--(\b);
+\foreach \a/\b in {o/s,x/xs,r/xr,s/xs,s/rs,xs/all}
+\draw[edge,black!40] (\a)--(\b);
+\foreach \a/\b in {o/x,x/xr,xr/all}
+\draw[->,very thick] (\a)--(\b);
+\foreach \a/\b in {o/r,r/rs,rs/all}
+\draw[->,very thick,dashed] (\a)--(\b);
 \end{tikzpicture}
 \caption{Complementary exceptional vertices.  No maximal chain visits both.
-Deleting the distinguished label leaves the difference of two smaller
-path families.  Numerical equality of labels does not identify vertices.}
+The solid path puts \(x\) first and the dashed path puts it last;
+deleting \(x\) leaves the order \(r,s\) in each.  The signed difference
+of the two weighted path families gives the translated difference on the
+remaining labels.  Equal numerical part values do not identify vertices.}
 \label{fig:antichain}
 \end{figure}
 
@@ -931,6 +972,26 @@ For a labeled list \(\mathbf M=(m_1,\ldots,m_k)\), define
 -\prod_{j=1}^{k-1}b\left(\sum_{h=1}^jm_{\pi(h)}\right)\right].
 \end{equation}
 
+\begin{corollary}\label{cor:deletion}
+Let \(\mathbf M=(x,\mathbf R)\) be a labeled list with \(\mathbf R\)
+nonempty, and let \(s(I)\) be the sum over a subcollection of its labels.
+Suppose \(b(y+s(I))=b(s(I))\) at every proper nonempty subcollection
+except possibly the singleton label \(\{x\}\) and its complement.
+If the increments at these two vertices are \(\delta,-\delta\), respectively, then
+\begin{equation}\label{eq:deletion-rule}
+\Jcal_y(x,\mathbf R)=\delta\,\Jcal_x(\mathbf R).
+\end{equation}
+\end{corollary}
+\begin{proof}
+The two exceptional vertices are incomparable.  By \cref{lem:antichain},
+the difference is \(\delta\) times the chain sum with \(x\) first,
+minus \(\delta\) times the chain sum with \(x\) last, omitting the
+exceptional vertex weights.  Deleting \(x\) leaves the same labeled
+orders of \(\mathbf R\), with intermediate weights \(b(x+s(I))\)
+in the first sum and \(b(s(I))\) in the second.  Their difference is
+\(\Jcal_x(\mathbf R)\).
+\end{proof}
+
 \begin{theorem}\label{thm:nested}
 Under \eqref{eq:chain}--\eqref{eq:layers},
 \begin{equation}\label{eq:nested-product}
@@ -944,10 +1005,12 @@ has \(L+4\) labels.
 The sum \(r+s+z\) is divisible by \(e\).  Every nonempty proper subset
 of these three labels has sum off the \(e\)-grid: for two labels, its
 sum is the negative of the remaining label modulo \(e\).  Adding higher
-labels does not change this.  A subset containing no bottom label has a
-lowest neutral layer, whose contribution cannot be canceled by higher
-layers.  If all bottom labels occur, apply the same observation to the
-complement.  The only proper nonempty subset sums of the full list on the
+labels does not change this.  A subset containing no bottom label and
+at least one neutral label has a lowest neutral layer, whose contribution
+cannot be canceled by higher layers.  The only nonempty subset containing
+neither a bottom nor a neutral label is \(\{a\}\).  If all bottom labels
+occur, apply the same observation to the complement.  The only proper
+nonempty subset sums of the full list on the
 \(d\)-grid are therefore \(a\) and \(n-a\).
 
 Their increments from \(c\) to \(b\) are \(v(a)\) and \(-v(a)\).
@@ -964,9 +1027,18 @@ The two exceptional increments are \(\Delta\) and
 b(n-t)-b(n-a-t)=b(-t)-b(-a-t)=-\Delta.
 \]
 Here \(t,a+t\) lie on the \(e\)-grid and off the \(d\)-grid,
-where the cut values are even under reflection.  Deleting the first or
-last label therefore leaves
+where the cut values are even under reflection.  Applying
+\cref{cor:deletion} therefore leaves
 \(v(a)\Delta\Jcal_t(y_{L-2},\ldots,y_0,r,s,z)\).
+
+For \(i=L-1,L-2,\ldots,0\), the induction identity is
+\begin{equation}\label{eq:deletion-invariant}
+\Delta K=v(a)\Delta
+ \left(\prod_{k=i}^{L-2}\theta_k\right)
+ \Jcal_{y_i}(y_{i-1},\ldots,y_0,r,s,z).
+\end{equation}
+At \(i=0\), the remaining list is \((r,s,z)\).  The case \(i=L-1\)
+was just proved; if \(L=1\), it is already the bottom case.
 
 For an intermediate step \(1\le i<L\), let
 \[
@@ -989,13 +1061,13 @@ b(T_i-x+y_i)-b(T_i-x)
 Both arguments in the first line are off the \(p_i\)-grid.  The second
 line uses period \(p_{i+1}\), and the third uses the zero odd part at
 multiples of \(e\).  If \(\mathbf R_i=(y_{i-2},\ldots,y_0,r,s,z)\),
-with \(\mathbf R_1=(r,s,z)\), antichain contraction gives
+with \(\mathbf R_1=(r,s,z)\), \cref{cor:deletion} gives
 \[
 \Jcal_{y_i}(y_{i-1},\mathbf R_i)
 =\theta_{i-1}\Jcal_{y_{i-1}}(\mathbf R_i).
 \]
-This explicitly removes every intermediate label and leaves
-\(\Jcal_{y_0}(r,s,z)\) times the stated scalar factors.
+This proves the step from \(i\) to \(i-1\) in \eqref{eq:deletion-invariant},
+leaving \(\Jcal_{y_0}(r,s,z)\) times the stated scalar factors.
 
 At the bottom put \(y=y_0\).  Since \(y+r+s+z\equiv0\pmod{p_1}\),
 the contribution with first label \(q_1\) and last label \(q_2\) is
@@ -1028,6 +1100,8 @@ r+s+z\equiv-y\pmod p,\qquad H_y(r,s,z)\ne0.
 \end{equation}
 \end{lemma}
 \begin{proof}
+By \eqref{eq:mask-odd}, \(p\) is also a period of \(w\).
+Since \(w\) has least period \(e\), one has \(e\mid p\).
 The function \(f_y=\mathcal B_e(\cdot+y)-\mathcal B_e\) on \(\Z/p\Z\) is nonzero, vanishes
 on \(e\Z\), has zero sum on every \(e\)-residue class, and satisfies \(wf_y=0\).
 Moreover,
@@ -1147,8 +1221,11 @@ Finally, \(t,a+t\) are neutral off-\(d\)-grid positions, and
 The two minus signs cancel; the entire product retains its sign.
 
 In the fitting orientation, the remaining deficit is a nonnegative
-multiple of \(p_1\).  Add it to one bottom probe.  Every factor in the
-product is unchanged, and the final list satisfies
+multiple of \(p_1\).  Add it to one bottom probe.  Since \(e\mid p_1\),
+its residue modulo \(e\) is unchanged.  Both \(\mathcal B_e\) and \(w\)
+are \(p_1\)-periodic, so every evaluation in the terminal factor is
+unchanged; the higher scalar factors do not involve that probe.
+Thus the product is preserved, and the final list satisfies
 \begin{equation}\label{eq:original-weight}
 a+t+\sum_{i=0}^{L-2}y_i+r+s+z=n.
 \end{equation}
@@ -1284,19 +1361,23 @@ chain inside \(d\) must stabilize.  At its stable value \(p\),
 \(b(x+p)=b(x)\) for \(p\nmid x\).  The two originals agree outside the
 \(p\)-grid because their changed support is contained in \(d\Z\) and
 \(p\mid d\).  Let \(\epsilon\) be the composition of weight \(p\) with cuts
-\(S(\beta)\cap\{1,\ldots,p-1\}\), and let \(\delta,\zeta\) have cuts
-\(\{x:px\in S(\beta)\}\) and \(\{x:px\in S(\gamma)\}\).
+\(S(\beta)\cap\{1,\ldots,p-1\}\), and let \(\delta,\zeta\) be the
+compositions of weight \(n/p\) with cuts
+\(\{x:px\in S(\beta)\}\) and \(\{x:px\in S(\gamma)\}\), respectively.
 Equation \eqref{eq:composition-cuts} proves the literal factorizations
 \eqref{eq:common-factor}.  The bounds follow from \eqref{eq:basic-periods}.
 \end{proof}
 
 \begin{proposition}\label{prop:local-alternative}
-For two compositions of weight \(n\), either they are identical or reversed,
-or, after orientation, a proper literal common inner factor is found,
-or some ordinary coefficient differs by one or two.  The initial tests
-use at most three blocks; failure of the starting mask uses four blocks;
-failure after \(L\ge1\) strict mask increases uses \(L+4\) blocks.
-In the last cases,
+For two compositions of weight \(n\), the procedure below either detects
+literal equality or reversal, finds after orientation a literal common
+inner factor of weight \(3\le p<n\), or produces a positive labeled list
+\(\mathbf a\) of total \(n\) with \(0<|\Delta K(\mathbf a)|\le2\).
+In the last case, the ordinary coefficient at \(\sort(\mathbf a)\)
+differs by one or two.  The initial tests use at most three blocks;
+failure of the starting mask uses four blocks; failure after \(L\ge1\)
+strict mask increases uses \(L+4\) blocks.
+For the last two stages, taking \(L=0\) for the starting mask,
 \begin{equation}\label{eq:coarse-local-budget}
 L\le\Omega(d/e),\qquad
 4+\Omega(d/e)\le\Omega(n)+2.
@@ -1304,9 +1385,13 @@ L\le\Omega(d/e),\qquad
 The distinguishing partition has distinct parts except possibly one pair.
 \end{proposition}
 \begin{proof}
-\Cref{lem:low-order} either supplies a small certificate or establishes exact
-low-order identities.  Remove the identical and reversal cases, and
-normalize by \cref{prop:normalization}.
+Test the two-block coefficients first.  For distinct parts, their
+labeled and ordinary differences coincide; at the midpoint, the ordinary
+count is a binary cut value and the labeled count is twice that value.
+Thus any failure has labeled magnitude at most two.  If these tests
+succeed, \cref{lem:low-order} supplies a three-block labeled certificate
+or establishes exact low-order identities.  Remove the identical and
+reversal cases, and normalize by \cref{prop:normalization}.
 
 If a special four-block expression in \cref{lem:four-start} is nonzero,
 it has labeled magnitude at most two and gives an ordinary certificate
@@ -1314,6 +1399,8 @@ by \cref{lem:labels}.  Otherwise the first mask is \(d\)-periodic.
 At a subsequent defect, \cref{lem:selection,lem:packing,thm:nested}
 supply an original-weight nonzero detector of labeled magnitude at most
 two.  If no defect occurs, \cref{prop:termination} supplies the factor.
+The cut and coefficient tests are finite, and the strict divisor chain
+terminates, so the procedure has one of the stated outputs.
 
 A strict period increase consumes at least one prime factor of \(d/e\).
 Since \(e\ge3\) and \(n/d\ge3\),
@@ -1336,8 +1423,9 @@ factor-reversal witness and \(\Psi_\beta=\Psi_\gamma\), or some
 \ell(\lambda)\le\Omega(n)+2,
 \qquad m_\beta(\lambda)-m_\gamma(\lambda)\in\{-2,-1,1,2\}.
 \end{equation}
-The alternatives are exclusive.  The certificate may have distinct parts
-except possibly one repeated pair.
+The alternatives are exclusive.  The certificate can be chosen with
+distinct parts except possibly one repeated pair, in which case the
+discrepancy is \(\pm1\).
 \end{theorem}
 \begin{proof}
 Use strong induction on \(n\), with both the witness and equality of the
@@ -1441,12 +1529,12 @@ F=\alpha\circ\epsilon,\qquad
 \]
 By \eqref{eq:split}, \(G_\alpha=G_\zeta\).
 
-Suppose first that \(p\nmid n\).  Let \(B\) be the cyclic cut indicator
+Suppose first that \(p\nmid n\).  Let \(b_F\) be the cyclic cut indicator
 of \(F\) on \(\Z/N\Z\).  It is \(n\)-periodic, and its values off the
 \(p\)-grid depend only on the residue modulo \(p\).
-If \(j\in S(\alpha)\), then \(B(pj)=B(pj+n)=1\).
+If \(j\in S(\alpha)\), then \(b_F(pj)=b_F(pj+n)=1\).
 Since \(pj+n\) and \(n\) are off the \(p\)-grid and congruent modulo
-\(p\), this gives \(B(n)=1\), contrary to the absence of near-power
+\(p\), this gives \(b_F(n)=1\), contrary to the absence of near-power
 seam cuts.  Thus \(\alpha=(N/p)\).
 Its inventory has ordinary degree one, so \(G_\zeta=G_\alpha\)
 forces \(\zeta=\alpha\).  Hence \(\eta'=F\), and the conclusion follows.
@@ -1468,14 +1556,26 @@ If \(\eta'=\eta^*\), replace \(\gamma\) by \(\gamma^*\).
 Literal reversal preserves \(G\) and commutes with near-powers.
 \end{proof}
 
+For a commutative unital ring \(A\) and \(F\in\Lambda_\Z\), write \(F_A\)
+for the coefficientwise image of \(F\) in \(A[h_1,h_2,\ldots]\).
+
 \begin{corollary}\label{cor:modular-budget}
-Under a budget \(H\) in \cref{prop:budget}, ordinary inventory coefficients
-through \(H(n)\) modulo any integer \(q\ge3\) determine the complete inventory.
+Let \(H\) satisfy \cref{prop:budget}, and let \(A\) be a commutative
+unital ring with \(2\cdot1_A\ne0\).  For compositions \(\beta,\gamma\)
+of weight \(n\),
+\begin{equation}\label{eq:ring-recognition}
+(G_\beta)_A^{[\le H(n)]}=(G_\gamma)_A^{[\le H(n)]}
+\quad\Longleftrightarrow\quad G_\beta=G_\gamma\text{ over }\Z.
+\end{equation}
+In particular, ordinary coefficients through \(H(n)\) modulo any integer
+\(q\ge3\) determine the complete integral inventory.
 \end{corollary}
 \begin{proof}
-A nonzero discrepancy of magnitude one or two is nonzero modulo \(q\).
-Apply the exact integer alternative.  No labeled factorial is inverted
-modulo \(q\).
+If the integral inventories differ, \cref{prop:budget} supplies a
+coefficient difference in \(\{-2,-1,1,2\}\) within the budget.
+Since \(1_A\) and \(2\cdot1_A\) are nonzero, that difference survives
+in \(A\).  The converse follows by base change.  Neither two nor any
+labeled factorial is inverted.
 \end{proof}
 
 \section{Arithmetic bounds and sharp cumulative depth}\label{sec:depth}
@@ -1568,9 +1668,8 @@ about attaining a recognition bound at a particular weight.
 Set \(B(1)=1\) and \(B(2)=B(3)=B(4)=2\).
 For \(n\ge5\), define
 \begin{equation}\label{eq:arithmetic-bound}
-B(n)=\min\left\{n,\
-\max\left(\{3\}\cup
-\{4+T_e(d/e):e\mid d\mid n,\ e\ge4,\ n/d\ge3\}\right)\right\}.
+B(n)=\max\left(\{3\}\cup
+\{4+T_e(d/e):e\mid d\mid n,\ e\ge4,\ n/d\ge3\}\right).
 \end{equation}
 An empty set of divisor candidates contributes nothing to the maximum.
 \end{definition}
@@ -1588,13 +1687,16 @@ and obeys \cref{lem:ratios}.  Thus \(L\le T_e(d/e)\), and the required
 \(L+4\) blocks are covered by \eqref{eq:arithmetic-bound}.
 The starting four-block test is the case \(L=0\).  The \(e=3\) case is
 immediate; the low-order tests and the elementary weights at most four
-are explicitly covered.  No coarsening uses more than \(n\) blocks, so the
-outer minimum by \(n\) is harmless.
+are explicitly covered.  For a divisor candidate put \(D=d/e\).
+Since \(n\ge12D\) and \(T_e(D)\le\Omega(D)\le D-1\),
+\[
+4+T_e(D)\le D+3\le12D\le n.
+\]
+The default value three is also at most \(n\), so \(B(n)\le n\).
 
 If \(m\mid n\), every divisor candidate \(e\mid d\mid m\) is also a candidate
-for \(n\).  Both entries in the outer minimum are nondecreasing under
-this passage, and the small-weight normalizations preserve monotonicity.
-Finally, \(T_e(d/e)\le\Omega(d/e)\), so
+for \(n\).  The default value and the small-weight normalizations preserve
+monotonicity.  Finally, \(T_e(d/e)\le\Omega(d/e)\), so
 \eqref{eq:coarse-local-budget} gives the coarse upper bound.
 Apply \cref{prop:budget,cor:modular-budget}.
 \end{proof}
@@ -1607,8 +1709,17 @@ B(2^a)&=4+\left\lfloor\frac{2(a-4)}3\right\rfloor
 B(3^a)&=a+1&&(a\ge2),\\
 B(p^a)&=a+2&&(p\ge5\text{ prime},\ a\ge1).
 \end{align*}
-For powers of two, \(e\) and \(n/d\) each consume at least two prime
-factors; the remaining ratio count obeys the nonadjacent-two restriction.
+For \(n=2^a\) with \(a\ge4\), a candidate with \(e=4\) has
+\(d/e\le2^{a-4}\), giving ratio count at most
+\(\lfloor2(a-4)/3\rfloor\), attained by \(d=2^{a-2}\).
+If \(e\ge8\), a candidate exists only when \(a\ge5\), and
+\(d/e\le2^{a-5}\).  Its ratio count is at most
+\[
+\left\lfloor\frac{2(a-5)+1}{3}\right\rfloor
+\le\left\lfloor\frac{2(a-4)}3\right\rfloor.
+\]
+This proves the power-of-two formula, including \(a=4\), where only
+\(e=4\) is possible.
 For powers of three, \(e\) consumes at least two factors and \(n/d\)
 at least one.  For \(p\ge5\), each
 consumes one.  These formulas concern sufficient arithmetic cutoffs,
@@ -1648,9 +1759,9 @@ n\ge30\cdot6^j.
 \end{equation}
 These inequalities include \(L=0\), where the first threshold is twelve.
 They imply \(4+T_e(d/e)\le U(n)\) for every divisor candidate.
-The default value three is also at most \(U(n)\) for \(n\ge5\), and the
-outer minimum in \eqref{eq:arithmetic-bound} can only lower the result.
-Hence \(B(n)\le U(n)\).  For \(2\le n\le4\), both values equal two.
+The default value three is also at most \(U(n)\) for \(n\ge5\).
+Taking the maximum in \eqref{eq:arithmetic-bound} gives \(B(n)\le U(n)\).
+For \(2\le n\le4\), both values equal two.
 
 For the logarithmic estimate, the same thresholds give
 \[
@@ -1661,7 +1772,7 @@ For the logarithmic estimate, the same thresholds give
 \end{cases}
 \]
 The default value three satisfies \(6^3/n^2\le216/25<9\) for \(n\ge5\).
-Taking the maximum over the candidates, then the outer minimum, proves
+Taking the maximum over the candidates and the default value proves
 \(6^{B(n)}\le9n^2\).  The prescribed values at \(n\le4\) satisfy the
 same inequality.  Taking logarithms gives the asserted bound, with
 equality at \(n=2\), proving optimality of the uniform additive constant.
@@ -1713,28 +1824,37 @@ If moreover \(\OA_s(R,S)\) holds and \(G_R-G_S\) first differs in degree
 witness at \(\sort(\lambda\cup\{2w,3w\})\).
 \end{theorem}
 \begin{proof}
-Each lifted factor consists of the six old cells
-\(R,S,R,S,R,S\).  Its available cell boundaries are \(\{2,3\}\) for \(R'\)
-and \(\{3,4\}\) for \(S'\).  In a near-concatenation of an odd number of alternating lifted factors,
-boundaries between lifted factors are absent.  Reflection through the
-midpoint exchanges the two available boundary patterns: reflection
-preserves the parity of the lifted-factor index and exchanges local
-boundaries two and four.
+Fix an odd number \(J\) of alternating lifted factors and put \(K=6J\).
+Both words have the same \(K\) old cells \(R,S,R,S,\ldots,R,S\).
+Within each lifted factor the available cell boundaries are
+\(\{2,3\}\) for \(R'\) and \(\{3,4\}\) for \(S'\); boundaries between
+lifted factors are absent.  Reflection of the old-cell boundary indices
+by \(i\mapsto K-i\) preserves the parity of the lifted-factor index,
+since \(J\) is odd, and exchanges local boundaries two and four.
+It therefore maps the available boundary set of one word to that of
+the other.  No internal \(R\)- or \(S\)-composition is reversed.
 
-Group coarsenings by the old cell-boundary cuts retained.  Once these
-cuts are chosen, every segment is an alternating near-concatenation of old cells,
-and its internal coarsening inventory is an independent factor.
-If only common odd boundaries are retained, the same retained subset
-occurs on both sides and gives literally the same product.
-If only even boundaries are retained, every segment has an even number
-of cells.  Reflection reverses the order of the segments and preserves
-the alternating word in each such segment.
+Group coarsenings by their retained old-cell boundaries.  Every segment
+is an alternating near-concatenation of old cells, and its coarsening
+inventory is an independent factor.  The segment \((i,j]\), consisting
+of cells \(i+1,\ldots,j\), is paired under reflection with
+\((K-j,K-i]\), read in increasing cell order in the other word.
+Since \(K\) is even, their first-cell indices have the same parity when
+\(j-i\) is even and opposite parity when \(j-i\) is odd.  Thus paired
+even-cell segments are literally equal alternating words, whereas
+paired odd-cell segments are \(\Alt_k(R,S)\) and \(\Alt_k(S,R)\).
 
-If both parities occur, at least two cuts are retained, giving at least
-three nonempty segments.  Reflection preserves each even-cell segment and
-exchanges the two orientations of each odd-cell segment.  The hypothesis
-\eqref{eq:OA} applies to every odd segment, whatever its length.  In the
-telescoping identity for the corresponding segment inventories \(P_i,Q_i\),
+If only common odd boundaries are retained, including the empty retained
+set, use the identity matching: the same subset occurs on both sides
+and gives the same product.  If only even boundaries are retained,
+use the reflection matching.  Every segment then has even cell length,
+so the products again agree.
+
+If both parities occur, use reflection.  At least two cuts are retained,
+giving at least three nonempty segments.  The hypothesis \eqref{eq:OA}
+controls every paired odd segment, whatever its length.  Reorder the
+commuting segment factors according to the matching.  In the telescoping
+identity for their inventories \(P_i,Q_i\),
 \[
 \prod_{i=1}^tP_i-\prod_{i=1}^tQ_i
 =\sum_{j=1}^t(P_j-Q_j)
@@ -1776,12 +1896,18 @@ For \(r=j+1\), these attain \eqref{eq:even-threshold}.
 
 For the odd family, start with \(R_0=(1,1,3)\) and \(S_0=(1,2,2)\).
 Their difference is \(h_1^2h_3-h_1h_2^2\).
-They have identical two-block data.  In a near-concatenation of an odd number of
-equal-weight alternating cells, reflection preserves the parity of the
-cell index.  A two-block count therefore reduces to the sum of the
-reflected cut bits within a single root, which is equal for these seeds;
-seams are absent on both sides.  Thus \(\OA_3(R_0,S_0)\) holds for every
-odd length.  Iterating \eqref{eq:OA-lift} supplies \(\OA_{3+2r}\) for
+Their cut indicators \(b_R,b_S\) satisfy
+\[
+b_R(x)+b_R(5-x)=b_S(x)+b_S(5-x)=1\qquad(1\le x<5).
+\]
+In an alternating near-word of odd length \(J\), a nonseam position
+\(5i+x\), with \(0\le i<J\) and \(1\le x<5\), reflects to
+\(5J-(5i+x)=5(J-1-i)+(5-x)\).  Since \(J-1-i\equiv i\pmod2\),
+the reflected positions lie in cells of the same root type within each
+word.  Their cut-bit sum is one in both words; at every seam both cut
+indicators vanish.  Thus all two-block data agree, as do the one-block
+terms, proving \(\OA_3(R_0,S_0)\) for every odd length.
+Iterating \eqref{eq:OA-lift} supplies \(\OA_{3+2r}\) for
 each pair after \(r\) lifts.  The exact-degree clause of \cref{thm:lift}
 therefore gives weight \(5\cdot6^r\) and first discrepancy \(2r+3\),
 again with a unit witness.  For \(r=j+1\), these attain
@@ -1791,11 +1917,21 @@ The initial witnesses are \((1,1)\) and \((3,1,1)\), respectively.  At every
 lift append the parts \(2w,3w\).  These give pairs at each transition with
 no lower-degree discrepancy and a discrepancy of \(+1\) at the transition.
 Combining with the upper bounds proves \eqref{eq:frontier}, including
-\(N=1\) and the elementary initial intervals.  Unit witnesses remain nonzero
-modulo every \(q\ge3\), proving the modular sharpness statement as well.
+\(N=1\) and the elementary initial intervals.
 The comparison in \cref{prop:logarithmic-cutoff} now also gives
 \(B(n)\le C(n)\) for \(n\ge2\).
+For an unequal pair of weight \(n\le N\) and \(q\ge3\),
+\[
+\dep(\beta,\gamma)\le\dep_q(\beta,\gamma)
+\le B(n)\le C(n)\le C(N).
+\]
+Taking maxima proves \eqref{eq:modular-frontier}; for \(N=1\), both maxima are zero.
 \end{proof}
+
+The first even lift is
+\((1,3,1,1,3,3)\), \((1,4,1,2,1,3)\), of weight twelve.
+Its coefficient difference at \((6,4,1,1)\) is \(+1\), and all
+lower-degree coefficients agree.
 
 \begin{remark}\label{rem:exact-scope}
 The exact theorem concerns \(C(N)\), not \(D_{=}(n)\) at every weight.
@@ -1925,6 +2061,14 @@ words.  The division by \(n\) in \eqref{eq:inner-recovery} is over \(\Q\);
 no such division is asserted over an arbitrary coefficient ring.  The
 integral derivative identities themselves need no division.
 
+For a ring \(A\) as in \cref{cor:modular-budget}, \eqref{eq:two-factor-cancel}
+also holds when its three inventory equalities are tested over \(A\).
+Indeed, recognition first recovers integral equality of the product
+inventories, and \cref{thm:recovery} recovers the factor inventories.
+Recognition applies to each factor as well, so the converse follows
+from \eqref{eq:congruence} and base change.  No invertibility of
+\(n\cdot1_A\) is required.
+
 \subsection{Checking a short certificate}
 Let \(t_1,\ldots,t_s\) be the distinct part values of a partition
 \(\lambda\vdash n\), with multiplicities \(\nu_1,\ldots,\nu_s\),
@@ -1964,8 +2108,8 @@ At each stage the two compositions have the same weight.
 \begin{enumerate}
 \item If their cut words are equal or reflected, accept and record that
 literal operation.
-\item For both orientations of the second word, test divisors \(p\) of the
-current weight for a literal common inner factor: both words must be
+\item For both orientations of the second word, test divisors \(p\) with
+\(1<p<\text{current weight}\) for a literal common inner factor: both words must be
 \(p\)-periodic off \(p\Z\) and agree there.
 \item If neither orientation has a common factor of weight \(p>1\), reject.
 Otherwise choose the largest available \(p\), remove that common factor,
@@ -1984,10 +2128,16 @@ operations.  At recursive weights \(n_i\), one has \(n_{i+1}\le n_i/2\) and
 \[
 O\left(\sum_i n_i\sigma_0(n_i)\right)=O(n\sigma_0(n)).
 \]
-This is an arithmetic-operation bound in the expanded cut-array model.
-It is not a polynomial bound in the binary encoding length of large
-composition parts.  Certificate checking via \eqref{eq:subset-dp} uses
-ordinary counts, either integrally or directly modulo three.
+The divisors of the original weight can be generated by trial division
+through \(\lfloor\sqrt n\rfloor\), then filtered at each recursive weight.
+With unit-cost array access, division, and remainder on \(O(\log n)\)-bit
+indices, this additional work is within the stated bound.
+The bound covers decision and, on acceptance, reconstruction of a
+factor-reversal witness in the expanded cut-array model.  It does not
+bound construction of a short distinguishing coefficient on rejection,
+nor is it polynomial in the binary encoding length of large composition
+parts.  Once a coefficient certificate is supplied, \eqref{eq:subset-dp}
+checks its ordinary counts, either integrally or directly modulo three.
 
 \subsection{The characteristic-two boundary}\label{subsec:parity}
 
@@ -2039,15 +2189,28 @@ nevertheless distinguished modulo two at degree four.  It says nothing
 by itself about equality of \emph{full} inventories modulo two.
 
 \begin{corollary}\label{cor:odd-characteristic}
-For an odd prime \(q\), two individual ribbon Schur functions become equal
-over \(\mathbb F_q\) if and only if they were equal over \(\Z\).
+Let \(H,A\) be as in \cref{cor:modular-budget}, and let \(\beta,\gamma\)
+have weight \(n\).  If \(r_\beta\ne r_\gamma\), their difference has
+an \(h\)-coefficient in \(\{-2,-1,1,2\}\) of ordinary degree at most \(H(n)\).
+Consequently,
+\begin{equation}\label{eq:signed-ring-recognition}
+(r_\beta)_A^{[\le H(n)]}=(r_\gamma)_A^{[\le H(n)]}
+\quad\Longleftrightarrow\quad r_\beta=r_\gamma\text{ over }\Z.
+\end{equation}
+This applies in particular to \(H=B\).  Reduction over any odd-prime
+field creates no new equalities between individual ribbon Schur functions.
 \end{corollary}
 \begin{proof}
-The coefficient of \(h_n\) in \eqref{eq:ribbon-expansion} first forces the
-same length parity, because \(1\ne-1\) in odd characteristic.  Ribbon
-equality then gives \(G_\beta\equiv G_\gamma\pmod q\).  Apply
-\cref{thm:main-recognition}.  This is not an assertion about arbitrary
-linear combinations of ribbons.
+If the composition lengths have different parity, the coefficient of
+\(h_n\) differs by \(\pm2\), so one block suffices.  If their parities
+agree, \eqref{eq:ribbon-expansion} changes each unsigned coefficient
+difference only by a sign, and \cref{prop:budget} supplies the assertion.
+The resulting nonzero coefficient survives in \(A\), proving the forward
+implication; the converse follows by base change.
+
+For the final assertion, equality of full images forces equal weights:
+each ribbon function is homogeneous and its one-block coefficient is
+\(\pm1\).  Apply the displayed equivalence with \(A=\mathbb F_q\).
 \end{proof}
 
 \section{Concluding remarks}\label{sec:closing}
@@ -2069,8 +2232,12 @@ weights, but not at every individual weight.
 \begin{question}\label{q:full-parity}
 Does equality of full coarsening inventories modulo two imply equality
 over the integers?  If so, what block depth suffices for parity recognition?
-The weight-seventeen example is distinguished in degree four and therefore
-does not settle this question.
+By \cref{thm:main-recognition}, the positive gcd of the coefficients
+of a nonzero equal-weight difference \(G_\beta-G_\gamma\) is one or two.
+Thus the first question asks whether every such difference is primitive,
+meaning that this gcd is one.  This does not require an individual
+coefficient to be a unit.  The weight-seventeen example has a unit
+difference in degree four, hence gcd one, and does not settle the question.
 \end{question}
 
 \appendix
@@ -2140,7 +2307,7 @@ is the pair of ones, so \cref{lem:labels} gives ordinary discrepancy
 \noindent\textbf{Data availability.} No datasets were generated or analyzed.
 
 \smallskip
-\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification are available at \url{https://github.com/johnnyshields/papers}.
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification are available at \url{https://github.com/johnnyshields/math}.
 
 \smallskip
 \noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6 Astra, GPT-6.1 Sol) and Anthropic's Claude (Opus 5.5, Sonnet 5.5) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.

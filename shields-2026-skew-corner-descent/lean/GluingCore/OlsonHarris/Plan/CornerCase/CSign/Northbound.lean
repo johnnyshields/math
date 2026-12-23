@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/CornerCase/CSign/Northbound.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.Bookkeeping
 import GluingCore.OlsonHarris.Plan.CornerCase.CSign.Height
@@ -6,7 +6,7 @@ import GluingCore.OlsonHarris.Plan.CornerCase.CSign.Height
 /-!
 # The northbound count as a count of cells
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the northbound count `ξ` of thesis Lemmas 5.5.10 and 5.5.11
 (`OlsonHarris2024HopfApplications`), for a legal mark of case (c).
 

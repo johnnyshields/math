@@ -1,0 +1,7 @@
+import SkewRibbonRecognition.Cofaces.CfKDerivativeLanding
+
+#print axioms SkewRibbonRecognition.cofaceGK_derivative_det
+#print axioms SkewRibbonRecognition.cfK_derivative_relation
+#print axioms SkewRibbonRecognition.cfK_derivative
+#print axioms SkewRibbonRecognition.cfK_ratio_derivative
+#print axioms SkewRibbonRecognition.landingF₁_inl_ordinary_derivative

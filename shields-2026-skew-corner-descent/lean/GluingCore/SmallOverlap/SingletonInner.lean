@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/SingletonInner.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/SingletonInner.lean`. -/
 import GluingCore.SmallOverlap.FirstBlock
 
 /-!
 # The singleton inner and its legal mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`), the singleton construction: the inner is read from bit words, its
 two end copies are the extreme cells, and the marks are maximal and separated, their complements
 are connected skew, and their marked hats are empty.

@@ -65,7 +65,7 @@ theorem MD_N0_N1_pos (ha : 0 < a) : 0 < SymMat.MD (Nmat a 0) (Nmat a 1) := by
   exact div_pos (by linarith [a_trigamma_gt_one ha]) (mul_pos (pow_pos ha 2) hg)
 
 theorem βcoef_two (a : ℝ) : βcoef a 2 = a / (a + 1) := by
-  unfold βcoef; rw [if_neg (by omega)]
+  unfold βcoef; rw [ite_eq_right (by omega)]
   push_cast
   rw [show (2 : ℝ) * a + 2 - 2 = 2 * a from by ring, show a + 2 - 1 = a + 1 from by ring]
   exact mul_div_mul_left a (a + 1) two_ne_zero

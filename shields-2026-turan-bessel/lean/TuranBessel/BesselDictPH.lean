@@ -290,13 +290,13 @@ theorem hasDerivAt_besselUfun_order (hν : -1 < ν) :
   have hshift : HasDerivAt (fun t : ℝ => t + 1) 1 ν := (hasDerivAt_id ν).add_const 1
   have hE : HasDerivAt (fun t : ℝ => ZEulerSeries (t + 1) ((x / 2) ^ 2))
       (ZParamEulerSeries (ν + 1) ((x / 2) ^ 2)) ν := by
-    simpa using (hasDerivAt_ZEulerSeries_param ha ((x / 2) ^ 2)).comp ν hshift
+    simpa [Function.comp_def] using (hasDerivAt_ZEulerSeries_param ha ((x / 2) ^ 2)).comp ν hshift
   have hZp : HasDerivAt (fun t : ℝ => Zfun (t + 1) ((x / 2) ^ 2))
       (ZParamSeries (ν + 1) ((x / 2) ^ 2)) ν := by
     have h : HasDerivAt (fun y : ℝ => Zfun y ((x / 2) ^ 2))
         (ZParamSeries (ν + 1) ((x / 2) ^ 2)) (ν + 1) :=
       hasDerivAt_Zfun_param ha ((x / 2) ^ 2)
-    simpa using h.comp ν hshift
+    simpa [Function.comp_def] using h.comp ν hshift
   have hq : HasDerivAt
       (fun t : ℝ => ZEulerSeries (t + 1) ((x / 2) ^ 2) / Zfun (t + 1) ((x / 2) ^ 2))
       ((ZParamEulerSeries (ν + 1) ((x / 2) ^ 2) * Zfun (ν + 1) ((x / 2) ^ 2)

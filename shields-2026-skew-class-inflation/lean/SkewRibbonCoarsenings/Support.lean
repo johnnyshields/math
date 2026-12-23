@@ -10,7 +10,7 @@ import SkewRibbonCoarsenings.Setting
 /-!
 # Support separation
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:balance`, subsection
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:balance`, subsection
 `subsec:support` (`thm:support`, `rem:positive-equilibrium`).
 
 * `positive_equilibrium` is `rem:positive-equilibrium`: for disjoint-support skew-ternary

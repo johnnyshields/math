@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/InnerFactor/Assemble.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/InnerFactor/Assemble.lean`. -/
 import GluingCore.Aligned.InnerFactor.Core
 
 /-!
 # The inner factor of a divisible chart: assembly
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`prop:gluing-divisible`).
 
 `perData_of_charts` reads the repetition of `D ∘_ω E` off the two windows of the coarse chart

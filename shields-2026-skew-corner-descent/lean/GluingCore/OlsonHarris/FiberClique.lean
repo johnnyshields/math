@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/OlsonHarris/FiberClique.lean`. -/
+`skew-gluing/lean/SkewGluing/OlsonHarris/FiberClique.lean`. -/
 import GluingCore.Composition
 import GluingCore.CellSchur
 
 /-!
 # Each fiber is a clique
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`, and the paragraph on the fiber `𝓕(ω, Q)`): two distinct members
 of a fiber `𝓕(ω, Q)` have a common final factor.
 

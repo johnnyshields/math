@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/Rot3.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/Rot3.lean`. -/
 import GluingCore.Aligned.CaseD.Rot2
 
 /-!
 # Aligned marks, case (d): the nested count for a lower mark of case (c)
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, `eq:gluing-nested-count`, case (c) "by rotation").
 
 For `μ` of case (c), `C ∘_μ V` is the rotation of `C* ∘_{μ*} V*` with `μ*` the lower mark of

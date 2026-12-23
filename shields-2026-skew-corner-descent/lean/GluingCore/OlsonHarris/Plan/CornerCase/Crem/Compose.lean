@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Crem/Compose.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Crem/Compose.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.Crem.Data
 
 /-!
 # The cells of a case-(c) composite, diagonal by diagonal
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`) and «Diagonal geometry»
 (`lem:gluing-local` (3)), for a legal mark of case (c) and an arbitrary nonempty skew outer `X`
 (connected or not).

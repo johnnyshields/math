@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/InnerFactor/AgreeD.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/InnerFactor/AgreeD.lean`. -/
 import GluingCore.Aligned.InnerFactor.Agree
 
 /-!
 # Repetition of the outer, case (d)
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`prop:gluing-divisible`), via `eq:gluing-mixed-profile`.
 
 For a legal case-(d) mark the private residue `w` of the class `J` reads the height `M_J` of the

@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/Involution.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/Involution.lean
 import GluingCore.OlsonHarris.Plan.Defs
 
 /-!
 # The involution and the derivations `p_n^⊥`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the identity `ω(f[p_k]) = (-1)^{m(k-1)} ω(f)[p_k]` used in
 thesis Thm. 5.4.9 (`OlsonHarris2024HopfApplications`), in the form
 `p_n^⊥ (ι f) = (-1)^{n-1} ι (p_n^⊥ f)` for `n ≥ 1`.

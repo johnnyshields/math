@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/DriftClass.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/DriftClass.lean`. -/
 import GluingCore.SmallOverlap.Drift
 
 /-!
 # The drift of a private class
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`), the case of two case-(d) roots: "Only one bit varies within a
 private block, giving two consecutive possible integer drifts `d, d + 1`.  The first `p / g`
 blocks begin and end at height one.  Their drifts sum to zero and cannot have opposite strict

@@ -1,4 +1,4 @@
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/AntitransposeMixed.lean
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/AntitransposeMixed.lean
 import SkewGluing.Antitranspose
 import SkewGluing.Coding
 import SkewGluing.OrdinaryFold.Antitranspose
@@ -6,7 +6,7 @@ import SkewGluing.OrdinaryFold.Antitranspose
 /-!
 # Antitransposition of a mixed composite keeps the outer
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`eq:gluing-offsets`), and the "by antitransposition, with the same outer" step to case (c) of
 `lem:gluing-coding` (`eq:gluing-interface`).
 

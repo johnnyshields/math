@@ -16,7 +16,7 @@ import SkewGluing.Profile
 
 /-!
 # Skew Schur functions of connected diagrams, from their profiles
-TODO-COPIED from `skew-factor-gluing/lean/SkewGluing/SchurFunction.lean`.
+TODO-COPIED from `skew-gluing/lean/SkewGluing/SchurFunction.lean`.
 
 Supports `shields-2026-skew-corner-descent.tex`, «Corner cofactors and common cores»
 (`sec:corner`, `eq:jt`, `lem:cofactor`).

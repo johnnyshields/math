@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/OrdinaryFold/Generic.lean`. -/
+`skew-gluing/lean/SkewGluing/OrdinaryFold/Generic.lean`. -/
 import GluingCore.OrdinaryFold.Mark
 import GluingCore.OrdinaryDrift.Words
 
 /-!
 # The inner of the fold, from the generic words
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Two ordinary roots»
+Formalizes `shields-2026-skew-gluing.tex`, «Two ordinary roots»
 (`prop:gluing-ordinary-fold`),
 the construction of the inner `G` as the diagram whose boundary words are the generic `g`-periodic
 words of `lem:gluing-periods` (ii) with the exceptional bits of `eq:gluing-caps` imposed at the

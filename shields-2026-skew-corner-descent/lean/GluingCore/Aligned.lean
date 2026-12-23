@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned.lean`. -/
 import GluingCore.Aligned.Statement
 import GluingCore.Invariance
 import GluingCore.Aligned.CaseD
@@ -9,7 +9,7 @@ import GluingCore.Aligned.MixedEta
 /-!
 # Aligned marks: reassociation through a chart
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, `eq:gluing-reassociation`, `eq:gluing-walk-signs`,
 `eq:gluing-nested-count`, `eq:gluing-gauge`).
 

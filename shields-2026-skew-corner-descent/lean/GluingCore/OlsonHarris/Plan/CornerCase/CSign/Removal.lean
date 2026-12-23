@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/CornerCase/CSign/Removal.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.CSign.Counts
 
 /-!
 # The northbound count after removing a ribbon
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the identity `ξ(D) - ξ(D \ A)` = number of northbound boxes of
 the ribbon `A` in the proof of thesis Lemma 5.5.11 (`OlsonHarris2024HopfApplications`), for a
 legal mark of case (c).

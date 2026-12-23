@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Cited.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Cited.lean
 import GluingCore.CellSchur
 import GluingCore.Composition
 
 /-!
 # The composition theorem of Olson-Harris, as a proposition
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`, and the paragraph on the fiber `𝓕(ω, Q)`): the forward
 composition theorem of Olson-Harris, Thm. 5.3.9 of `OlsonHarris2024HopfApplications`, which the
 paper cites as the symmetric-function input.

@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Local/ComposeRotate.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Local/ComposeRotate.lean
 import GluingCore.Local.ComposeD
 
 /-!
 # Rotation of a composite
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (2),
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (2),
 case (c) "by rotation").
 
 For a case-(c) mark `ω`, the rotation of `D ∘_ω E` is `D* ∘_{ω*} E*`, where `ω*` has case (d).

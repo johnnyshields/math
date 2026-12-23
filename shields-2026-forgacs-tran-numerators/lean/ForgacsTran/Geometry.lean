@@ -217,7 +217,7 @@ theorem exists_linearFactor_within {f : ℝ → ℂ} {a : ℝ} {f' : ℂ}
       refine ((hasDerivWithinAt_iff_tendsto_slope' (by simp)).mp hf').congr' ?_
       filter_upwards [self_mem_nhdsWithin] with x hx
       have hx' : ¬ (x = a) := ne_of_gt hx
-      simp only [if_neg hx', slope_def_module, Complex.real_smul,
+      simp only [ite_eq_right hx', slope_def_module, Complex.real_smul,
         Complex.ofReal_inv, Complex.ofReal_sub, div_eq_inv_mul]
     have hIoi : ContinuousWithinAt
         (fun x => if x = a then f' else (f x - f a) / ((x : ℂ) - (a : ℂ)))
@@ -230,7 +230,7 @@ theorem exists_linearFactor_within {f : ℝ → ℂ} {a : ℝ} {f' : ℂ}
     · simp [hx]
     · have hne : ((x : ℂ) - (a : ℂ)) ≠ 0 := by
         simpa [sub_eq_zero, Complex.ofReal_inj] using hx
-      simp only [if_neg hx]
+      simp only [ite_eq_right hx]
       field_simp
 
 /-- **The linear factor of a differentiable germ.**  `f x - f a = (x - a) h x` with
@@ -250,7 +250,7 @@ theorem exists_linearFactor {f : ℝ → ℂ} {a : ℝ} {f' : ℂ} (hf : HasDeri
       refine (hasDerivAt_iff_tendsto_slope.mp hf).congr' ?_
       filter_upwards [self_mem_nhdsWithin] with x hx
       have hx' : ¬ (x = a) := hx
-      simp only [if_neg hx', slope_def_module, Complex.real_smul,
+      simp only [ite_eq_right hx', slope_def_module, Complex.real_smul,
         Complex.ofReal_inv, Complex.ofReal_sub, div_eq_inv_mul]
     rw [ContinuousWithinAt, hval]
     exact hlim
@@ -259,7 +259,7 @@ theorem exists_linearFactor {f : ℝ → ℂ} {a : ℝ} {f' : ℂ} (hf : HasDeri
     · simp [hx]
     · have hne : ((x : ℂ) - (a : ℂ)) ≠ 0 := by
         simpa [sub_eq_zero, Complex.ofReal_inj] using hx
-      simp only [if_neg hx]
+      simp only [ite_eq_right hx]
       field_simp
 
 /-! ### Endpoint separation

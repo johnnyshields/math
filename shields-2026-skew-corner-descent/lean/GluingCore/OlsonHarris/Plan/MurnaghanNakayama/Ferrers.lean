@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/MurnaghanNakayama/Ferrers.lean
 import GluingCore.OlsonHarris.Plan.MurnaghanNakayama.RightMul
 
 /-!
 # Multiplication by a power sum on a Schur function of a Ferrers shape
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): thesis §5.1.3 (`OlsonHarris2024HopfApplications`), Thm. 5.1.13
 for one power sum.
 

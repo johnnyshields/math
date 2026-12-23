@@ -200,7 +200,7 @@ theorem hasDerivWithinAt_ftPrincipal_ftTauArcAt_pi {n : ℕ} {a : Fin n → ℝ}
   have hpi : π / ((1 : ℕ) : ℝ) = π := pi_div_natCast_one
   set τ : ℝ → ℝ := ftTauArcAt a 1 (n - 1) x₁ L with hτdef
   have hτπ : τ π = L := by
-    rw [hτdef, ftTauArcAt, if_neg (by rw [hpi]; exact lt_irrefl π)]
+    rw [hτdef, ftTauArcAt, ite_eq_right (by rw [hpi]; exact lt_irrefl π)]
   -- the rotation alone
   have hrot : HasDerivAt (fun θ : ℝ => ((L : ℝ) : ℂ) * Complex.exp ((θ : ℂ) * Complex.I))
       (((L : ℝ) : ℂ) * (Complex.exp ((π : ℂ) * Complex.I) * (1 * Complex.I))) π :=

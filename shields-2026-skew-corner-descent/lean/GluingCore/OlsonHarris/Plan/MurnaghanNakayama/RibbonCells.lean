@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/MurnaghanNakayama/RibbonCells.lean
 import GluingCore.OlsonHarris.Plan.Defs
 import GluingCore.CellSchurTableau
@@ -6,7 +6,7 @@ import GluingCore.CellSchurTableau
 /-!
 # Ribbons among skew diagrams: a recognition criterion
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the vocabulary of thesis §5.1.3
 (`OlsonHarris2024HopfApplications`) on which the Murnaghan–Nakayama rule is read.
 

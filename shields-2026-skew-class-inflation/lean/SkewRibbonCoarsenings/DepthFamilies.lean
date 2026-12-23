@@ -10,7 +10,7 @@ import SkewRibbonCoarsenings.LogarithmicCutoff
 /-!
 # The threshold families and the lower bound of the exact cumulative depth
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:depth` (`thm:main-depth`, lower
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:depth` (`thm:main-depth`, lower
 bound; `eq:even-threshold`, `eq:odd-threshold`, `eq:frontier`,).
 
 The even family starts at `R₀ = (1,1)`, `S₀ = (2)` and the odd family at `R₀ = (1,1,3)`,

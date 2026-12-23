@@ -1,0 +1,5 @@
+import SkewRibbonRecognition.Cofaces.OrdinaryPairTarget
+
+#print axioms SkewRibbonRecognition.exists_properCol_rotate
+#print axioms SkewRibbonRecognition.ordinary_active_target_mem
+#print axioms SkewRibbonRecognition.ordinary_active_rotated_column

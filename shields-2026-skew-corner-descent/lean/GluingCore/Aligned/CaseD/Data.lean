@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/Data.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/Data.lean`. -/
 import GluingCore.Aligned.CaseD.Rows
 
 /-!
 # Aligned marks, case (d): the data of the lower mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, `eq:gluing-walk-signs`).
 
 `alD_Data V a θ` collects what the construction of the lower mark `μ` on `V`

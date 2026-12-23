@@ -1,0 +1,504 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage[nameinlink,capitalize]{cleveref}
+\hypersetup{pdftitle={A common-factor proof of ribbon Schur equivalence},
+ pdfauthor={Johnny Shields},pdfkeywords={ribbon Schur function, skew-equivalence, composition of compositions, factor reversal, coarsening, Jacobi--Trudi identity, associative Yang--Baxter equation}}
+\pdfinfo{/ORCID (https://orcid.org/0009-0004-3882-4571)}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\title[A common-factor proof of ribbon Schur equivalence]
+{A common-factor proof\\of ribbon Schur equivalence}
+\author{Johnny Shields}
+\date{December 3, 2026}
+\thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
+\hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
+\hspace*{\parindent}This work is archived at \href{https://doi.org/10.5281/zenodo.24838091}{doi:10.5281/zenodo.24838091}.}
+\subjclass[2020]{Primary 05E05; Secondary 05A17}
+\keywords{ribbon Schur function, skew-equivalence, composition of compositions, factor reversal, coarsening, Jacobi--Trudi identity, associative Yang--Baxter equation}
+\begin{document}
+\begin{abstract}
+We give an alternative proof of Billera, Thomas and van Willigenburg's classification of ribbon Schur equivalence.  For two connected ribbons with equal Schur functions that are neither translates nor rotations of one another, a polarized associative Yang--Baxter identity gives periodicity of the cut word away from a subgroup of positions.  Whole-ribbon coarsening coefficients extend the periodicity.  After at most one rotation, this gives a common inner factor and two outer ribbons with equal Schur functions, each of the three factors having weight at least three and strictly less than the original weight.  A separate divisor-lattice argument proves uniqueness of the canonical factorization.  Independent reversals of its factors exhaust the ribbon class, giving exactly \(2^r\) distinct members up to translation, where \(r\) is the number of factors that differ from their reversals.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+Billera, Thomas and van Willigenburg characterized equality of ribbon Schur functions by independent reversals of composition factors \cite[Theorems~3.6 and~4.1]{Billera2006DecomposableCompositions}.  We give a proof that starts with two ribbons having the same Schur function and finds a common factor in the ribbons themselves.  The information available for this purpose is unordered: the coefficient of a complete homogeneous monomial counts, up to sign, the ways of merging consecutive rows to obtain a given multiset of lengths.
+
+A ribbon is a connected skew Young diagram containing no \(2\times2\) square.  Up to translation it is specified by its composition of row lengths, read from bottom to top.  Rotation through \(180^\circ\) reverses the composition; write \(\alpha^*\) for the reversal.  In a product \(\delta\circ\epsilon\), each cell of the outer ribbon \(\delta\) is replaced by a copy of the inner ribbon \(\epsilon\).  Within each part of \(\delta\) the meeting parts of successive copies merge; between successive parts of \(\delta\) the lists of parts are concatenated.  A binary factorization is trivial if one factor is the unit \((1)\), both factors are rows, or both are columns.  A canonical list has no unit factors, each factor admits only trivial factorizations, and no two adjacent factors compose trivially \cite[Def.~3.5]{Billera2006DecomposableCompositions}.  We use the empty list for the unit.
+
+\begin{theorem}[Ribbon Schur equivalence]\label{thm:main}
+Two connected ribbons have the same Schur function if and only if their canonical lists have the same length and corresponding factors are equal or reversals of one another.  If the list for one ribbon has \(r\) factors different from their reversals, its class among ribbons up to translation has exactly \(2^r\) members.
+\end{theorem}
+
+The two-part coarsening counts determine how many cuts occur in each pair of reflected positions.  This does not say which cuts recur inside successive copies of a single ribbon.  Comparing the given ribbon with both readings of its mate yields a polarized associative Yang--Baxter identity.  Its constant and linear terms give a periodic word of cuts with a subgroup of positions still omitted.  To decide which of the omitted positions belong inside a block, we compare the counts for placing the same multiset of parts in two intervals.  Neither interval is assumed to be an independently specified ribbon with a known Schur function: both counts enter a single coefficient of the original whole.
+
+Billera, Thomas and van Willigenburg first show that a ribbon not
+determined up to reversal by its coarsening inventory admits a
+nontrivial factorization \cite[Thm.~4.10]{Billera2006DecomposableCompositions}.
+They then transfer a given factorization to a Schur mate, preserving the
+Schur functions of the corresponding factors \cite[Thm.~4.5]{Billera2006DecomposableCompositions}.
+A sibling preprint \cite{Shields2026SkewRibbonCoarsenings} instead uses
+short coarsenings to recover a common inner directly from the given
+pair.  It also shows that the full integral inventory is determined
+by coefficients modulo three on partitions whose number of parts is
+bounded logarithmically in the ribbon weight.  Here we also recover
+the inner directly, but derive initial periodicity from the polarized
+Yang--Baxter identity rather than from short-coarsening tests.  We use
+the unsigned substitution law from \cite{Shields2026SkewRibbonCoarsenings},
+not its recognition theorem.
+
+\Cref{sec:cuts} gives the forward implication.
+For Schur-equal ribbons not related by translation or rotation,
+\Cref{sec:two-readings,sec:excursions} establish the initial periodicity
+and recover a common inner and two outers with equal Schur functions.
+All three factors have weight at least three.  \Cref{sec:outer-descent}
+passes to those smaller outers,
+and \Cref{sec:canonical} proves canonical uniqueness and completes the
+proof of \Cref{thm:main}.  As an application, for any fixed
+number of copies, repetition with the meeting rows merged gives a
+bijection between the Schur class of a ribbon and that of its repetition
+(\Cref{cor:near-power-class}).
+
+\section{Cuts, coarsenings and substitution}\label{sec:cuts}
+For a composition \(F\) of weight \(N\) (the sum of its positive parts), let \(C_F\subseteq\{1,\ldots,N-1\}\) be its proper partial sums, or cuts.  In the path of cells from southwest to northeast, cut \(i\) means that step \(i\), following the \(i\)th cell, goes north rather than east.  Deleting cuts gives the ordered coarsenings of \(F\).  If \(M\) is a multiset of positive integers of total \(N\), let \(U_F(M)\) count its distinct orders for which all proper partial sums lie in \(C_F\).  Write \(h_j\) for the complete homogeneous generators, \(h_0=1\), \(h_j=0\) for \(j<0\), and \(h_M=\prod_{j\in M}h_j\), with multiplicity.
+
+If \(0=s_0<s_1<\cdots<s_k<s_{k+1}=N\) lists the ends and cuts, the ribbon Jacobi--Trudi determinant for \(s_F\) has entries \(h_{s_i-s_j}\), with rows \(1\le i\le k+1\) and columns \(0\le j\le k\).  Indeed, order both row and column indices from bottom to top: successive rows of cells overlap in one column, so the positive indices are sums of consecutive row lengths and the adjacent superdiagonal consists of units.  Expand along the first column.  The term ending at \(s_i\) has sign \((-1)^{i-1}\), a triangular block with unit diagonal of size \(i-1\), and the Jacobi--Trudi determinant starting at \(s_i\).  Iteration chooses exactly the retained cuts.  Consequently, with \(|M|\) the number of parts,
+\begin{equation}\label{eq:inventory}
+ s_F=\sum_M(-1)^{k+1-|M|}U_F(M)h_M,
+ \qquad G_F=\sum_M U_F(M)h_M.
+\end{equation}
+The greatest number of factors in any monomial on either side is \(k+1\), attained by retaining every cut.  The \(h_j\) are algebraically independent, so equality of Schur functions is equivalent to equality of the unsigned inventories \(G_F\).  Reversing all orders proves \(G_{F^*}=G_F\).
+
+Write \(\cdot\) for concatenation and \(\odot\) for concatenation with
+the meeting parts merged.  For \(j\ge1\), let \(\epsilon^{\odot j}\) be
+the near-concatenation of \(j\) copies of \(\epsilon\).  For
+\(\delta=(\delta_1,\ldots,\delta_s)\), this gives
+\(\delta\circ\epsilon=\epsilon^{\odot\delta_1}\cdot\cdots\cdot\epsilon^{\odot\delta_s}\).
+\begin{lemma}\label{lem:cut-product}
+For \(d=|\epsilon|\),
+\begin{equation}\label{eq:cut-product}
+ C_{\delta\circ\epsilon}=dC_\delta\ \cup\!\bigcup_{0\le j<|\delta|}(jd+C_\epsilon).
+\end{equation}
+Consequently \(\circ\) is associative and \((\delta\circ\epsilon)^*=\delta^*\circ\epsilon^*\).  A divisor \(d\mid N\) is an inner weight of \(F\) precisely when its cuts are constant on each nonzero residue class modulo \(d\).  At this weight both factors are unique.
+\end{lemma}
+\begin{proof}
+Copies join at positions \(jd\), with \(0<j<|\delta|\).  The join at \(jd\) is a cut exactly when \(j\in C_\delta\), and the joins leave all internal steps unchanged.  This gives \eqref{eq:cut-product}.  With three factors each step is internal to an innermost copy, between such copies inside a middle block, or between middle blocks, regardless of bracketing.  Reflection reverses the copies and the joins, giving the stated product, in the same factor order.  For the inverse assertion read the cuts in \((0,d)\) for the inner and the bits at \(jd\), \(0<jd<N\), for the outer; \eqref{eq:cut-product} reconstructs precisely the specified word.
+For the cut formula and the periodicity criterion, compare
+\cite[Prop.~3.2 and Lem.~4.15]{Billera2006DecomposableCompositions}.
+\end{proof}
+
+\begin{proposition}\label{prop:substitution}
+Define the ring endomorphism \(\Psi_\epsilon\) of \(\Z[h_1,h_2,\ldots]\) by \(\Psi_\epsilon(h_j)=G_{\epsilon^{\odot j}}\).  Then
+\[
+ G_{\delta\circ\epsilon}=\Psi_\epsilon(G_\delta),\qquad
+ \Psi_{\delta\circ\epsilon}=\Psi_\epsilon\Psi_\delta,\qquad
+ \Psi_{\epsilon^*}=\Psi_\epsilon.
+\]
+In particular, reversing individual factors in a product does not change its ribbon Schur function.
+\end{proposition}
+\begin{proof}
+Group the coarsenings by the cuts they retain at joins between copies, as in the unsigned substitution formula \cite[Prop.~2.4]{Shields2026SkewRibbonCoarsenings}.  Dividing these cut positions by \(|\epsilon|\) gives an ordered coarsening \(\rho\) of \(\delta\).  In its \(i\)th interval the remaining choices are precisely the coarsenings of \(\epsilon^{\odot\rho_i}\): no cut at an intervening join is retained.  Choices in distinct intervals are independent, giving \(\prod_i\Psi_\epsilon(h_{\rho_i})\).  Summing proves the first identity.  The cut formula gives \((\delta\circ\epsilon)^{\odot j}=\delta^{\odot j}\circ\epsilon\), proving the second identity on generators.  Reversal commutes with each near-power and preserves its inventory, proving the third.  Apply the composed endomorphisms to \(h_1\) and use \eqref{eq:inventory}.
+\end{proof}
+
+\section{Two readings of an equal pair}\label{sec:two-readings}
+Let \(F,H\) be ribbons of weight \(N\) with \(s_F=s_H\) and \(H\notin\{F,F^*\}\).  Denote their cut bits by \(c_i,d_i\), setting both to zero at \(0,N\).  The count for \(\{i,N-i\}\) gives \(c_i+c_{N-i}=d_i+d_{N-i}\); at the midpoint the multiset has one order and gives \(c_i=d_i\) directly.  On the cycle \(\Z/N\Z\) put
+\[
+ a_i=c_i-d_i,\qquad b_i=c_i-d_{N-i}.
+\]
+They are odd, nonzero, and have disjoint supports: if the bits of a reflected pair differ, the mate either keeps the pair or interchanges it.  Neither contrast is supported at a fixed point of reflection.  We first prove the following partial description of the cut word.
+
+\begin{proposition}\label{prop:private-period}
+After at most one rotation of \(H\), put \(A=\supp a\) (the \emph{switches}), \(p=\gcd(N,A)\).  Then \(N/p\ge3\), and off \(p\Z\) the function \(b\) agrees with a nonzero odd function \(B\) on \(\Z/p\Z\), normalized by \(B(0)=0\).  Its least period \(\ell\) divides \(p\) and is at least three.  The two cut words agree off \(p\Z\).  Off \(\ell\Z\) this common word is \(p\)-periodic and satisfies \(c_i-c_{N-i}=B(i)\); at \(i\in\ell\Z\setminus p\Z\) it satisfies \(c_i=c_{N-i}\).
+\end{proposition}
+The assertion leaves the bits at multiples of \(\ell\) out of the periodicity conclusion.  In particular it does not give a factor of weight \(p\).
+The comparison of the two readings starts from equality of products
+of boundary series, one product for each ribbon, including the
+terminal coefficient.
+
+\subsection{The proper inverse at the fixed unit}
+All series in \(z\) in this section are taken modulo \(z^{N+1}\).  Identify a series with its coefficient column in the basis \(e_0,\ldots,e_N\), let \(T\) be multiplication by \(z\), and write \(M_g=\sum_j g_jT^j\) for multiplication by \(g\).  Put \(h=e_0+\sum_{j=1}^{N-1}h_je_j\) and \(\mathcal H=h+h_Ne_N\).  The distinction keeps the free terminal generator of the whole separate from the proper inverse.  Use the same indeterminates for every ribbon and every matrix entry; derivatives below fix \(h_0=1\).
+
+For a ribbon \(U\), let \(I=C_U\), let \(E\) restrict coordinates to \(I\) in increasing order, and put
+\begin{equation}\label{eq:proper}
+ K=EM_hE^{\mathsf t},\qquad P_U=-E^{\mathsf t}K^{-1}E,\qquad
+ R_U=e_0+P_Uh,\qquad Q_U=M_{R_U}^{-1}P_U M_{R_U}.
+\end{equation}
+Both proper index sets are exactly \(I\); \(K\) is unit lower triangular, even the identity at the origin \(h_1=\cdots=h_{N-1}=0\).  We work over \(\Q(h_1,\ldots,h_{N-1})\), adjoining \(h_N\) only for the bordered determinant.  An empty index set gives \(P_U=0\).  Thus \(R_U\) has constant coefficient one, vanishes off \(\{0\}\cup I\), and is the unique such vector for which \((M_hR_U)|_I=0\).  Write \(L_U=R_{U^*}\).
+
+Let \(u=(h_i)_{i\in I}\) be a column and \(v=(h_{N-j})_{j\in I}\) a row.  Moving column zero of the full Jacobi--Trudi matrix past the proper columns gives the bordered matrix with blocks \(K,u;v,h_N\).  Its determinant, since \(\det K=1\), is
+\[
+ \chi_U=(-1)^{|I|}s_U=h_N-vK^{-1}u.
+\]
+In particular \([z^N]\mathcal H R_U=\chi_U\), whereas \([z^N]R_U=0\).  The vector with the terminal output removed is \(\mathcal H R_U-\chi_Uz^N\), not \(\mathcal H R_U\).  With proper entries taken in reflected order, \(R_U|_I=-K^{-1}u\) and the reflected proper entries of \(L_U\) are \(-vK^{-1}\), by transposition of the reflected block.  For \(1\le t\le N\), differentiating the border expression gives
+\begin{equation}\label{eq:border-gradient}
+ \partial_{h_t}\chi_U=[z^{N-t}]R_UL_U.
+\end{equation}
+Indeed the four terms are \(\mathbf1_{t=N}\), \(-(\partial_t v)K^{-1}u\), \(-vK^{-1}(\partial_t u)\), and \(vK^{-1}(\partial_t K)K^{-1}u\), where \((\partial_t K)_{ij}=\mathbf1_{i-j=t}\).  These are exactly the products with neither, one, or both indices proper.  To obtain the missing coefficient at degree \(N\), use the original border itself:
+\begin{equation}\label{eq:terminal}
+ [z^N]\mathcal H R_UL_U=h_N-2vK^{-1}u+vK^{-1}K K^{-1}u=\chi_U.
+\end{equation}
+The middle matrix in the last term includes every actual unit on the diagonal.  By \eqref{eq:inventory} both parents have the same number of cuts, hence the same \(\chi\).  Equation \eqref{eq:border-gradient} gives equal products below degree \(N\); in \eqref{eq:terminal} the remaining coefficient has multiplier \(h_0=1\).  It follows that
+\begin{equation}\label{eq:product}
+ W=R_FL_F=R_HL_H\pmod{z^{N+1}}.
+\end{equation}
+
+For \(1\le t<N\), write \(\partial_t=\partial_{h_t}\).  Direct inversion and multiplication in \eqref{eq:proper} give
+\begin{align}
+ \partial_t P_U&=P_UT^tP_U, &P_UM_hP_U&=-P_U,\notag\\
+ \partial_t R_U&=P_UT^tR_U, &R_U^{-1}\partial_t R_U&=Q_Ue_t,\notag\\
+ \partial_t Q_U&=Q_UT^tQ_U+[Q_U,M_{Q_Ue_t}],
+ &Q_UM_hQ_U&=-Q_U. \label{eq:riccati}
+\end{align}
+Here \([X,Y]=XY-YX\).  For the middle line differentiate \(e_0+P_Uh\) and use \(T^te_0=e_t\).  In the last line differentiate both multipliers of \(P_U\): \(\partial_t M_{R_U}=M_{R_U}M_{Q_Ue_t}\).  Each ribbon thus uses its own multiplier, even though their paired products agree.  Moreover \(P_UM_hR_U=0\) by the proper equations, giving \(Q_Uh=0\).  Column \(N\) and row zero of \(Q_U\) vanish because \(P_Ue_N=0\), \(M_{R_U}e_N=e_N\), and row zero of \(P_U\) vanishes.
+
+\subsection{Polarization and reflection}
+Let \(J_{ij}=\mathbf1_{i+j=N}\) and \(H_W=JM_W\), a symmetric invertible matrix.  Write \(D_a=Q_H-Q_F\), \(D_b=Q_{H^*}-Q_F\), and denote their normalized differences by \(X=D_a H_W^{-1}\), \(Y=D_b H_W^{-1}\).  For a matrix \(X\) write \(X(u,v)=\sum_{i,j=0}^N X_{ij}u^iv^j\).
+
+\begin{lemma}\label{lem:polarized-readings}
+The matrices \(X,Y\) are skew-symmetric with zero row and column zero.  They satisfy the polarized associative Yang--Baxter identity
+\begin{equation}\label{eq:ayb}
+ \sum_{\mathrm{cyc}(u,v,w)}X(u,v)\bigl(Y(v,w)+Y(w,u)\bigr)=0
+ \quad\bmod (u^{N+1},v^{N+1},w^{N+1}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Logarithmic differentiation of \eqref{eq:product} and \eqref{eq:riccati} give equality of the columns indexed by \(1,\ldots,N-1\) in
+\begin{equation}\label{eq:class-sum}
+ Q_F+Q_{F^*}=Q_H+Q_{H^*}=:2S.
+\end{equation}
+Column \(N\) vanishes, and column zero follows because each matrix annihilates \(h\) with \(h_0=1\).  For \(Z^\dagger=JZ^{\mathsf t}J\), every multiplication matrix is \(\dagger\)-fixed, and the reflected inverse is \(P_{U^*}=P_U^\dagger\).  Since \(W=R_UR_{U^*}\) for either parent, \eqref{eq:proper} gives
+\[
+ Q_{U^*}=M_W^{-1}Q_U^\dagger M_W=H_W^{-1}Q_U^{\mathsf t}H_W.
+\]
+For either difference \(D\) the difference of its reflected terms is \(-D\) by \eqref{eq:class-sum}.  Thus \((DH_W^{-1})^{\mathsf t}=-DH_W^{-1}\); its row zero, hence column zero, vanishes.
+
+For matrices \(A_1,A_2\) and \(t=0,\ldots,N\), put
+\[
+ \mathcal B_t(A_1,A_2)=A_1T^tA_2+A_2T^tA_1
+ +[A_1,M_{A_2e_t}]+[A_2,M_{A_1e_t}].
+\]
+Write \(\Gamma_U=(Q_{U^*}-Q_U)/2\) for \(U=F,H\).  The two readings have matrices \(S\mp\Gamma_U\).  For \(1\le t<N\), their half sum and half difference in \eqref{eq:riccati} give
+\[
+ 2\partial_t S=\mathcal B_t(S,S)+\mathcal B_t(\Gamma_U,\Gamma_U),
+ \qquad \partial_t\Gamma_U=\mathcal B_t(S,\Gamma_U).
+\]
+Since \(D_a=\Gamma_F-\Gamma_H\), \(D_b=\Gamma_F+\Gamma_H\), subtraction and bilinearity give
+\begin{equation}\label{eq:inclusive}
+ \mathcal B_t(D_a,D_b)=0\quad(0\le t\le N),\qquad
+ \partial_t D=\mathcal B_t(S,D)\quad(1\le t<N)
+\end{equation}
+for \(D=D_a,D_b\), apart from the two endpoint cases of the first equality, which we now check.  For \(t=N\), \(D e_N=T^N D=0\).  For \(t=0\), average \(Q_UM_hQ_U=-Q_U\) over the two readings of each parent.  This gives \(SM_hS+\Gamma_U M_h\Gamma_U=-S\); subtracting and polarizing yields \(D_a M_hD_b+D_b M_hD_a=0\).  The latter is \(\sum_{t=0}^{N-1}h_t\mathcal B_t(D_a,D_b)\), because the summed commutators vanish by \(D_a h=D_b h=0\).  All proper terms are zero, leaving the required \(t=0\) term without a derivative in \(h_0\).
+
+To read the tensor identity from \eqref{eq:inclusive}, set \(q=H_We_t\).  The matrix \(H_W T^t\) has entry \(q_{r+s}\) at \((r,s)\), with out-of-range entries zero.  Also \(H_W M_f H_W^{-1}=M_f^{\mathsf t}\).  Thus \(\mathcal B_t(D_a,D_b)H_W^{-1}\) is linear in \(q\): its terms are
+\[
+ X(q_{r+s})_{rs}Y + X M_{Yq}^{\mathsf t}-M_{Yq}X
+ \quad\text{and the same terms with \(X,Y\) exchanged.}
+\]
+All \(N+1\) columns \(H_We_t\) form a basis, so evaluate this linear expression at \(q=e_k\).  In entry \((i,j)\) the three displayed terms become
+\[
+ \sum_{r+s=k}X_{ir}Y_{sj}
+ +\sum_{r=0}^{j} X_{i,j-r}Y_{rk}-\sum_{r=0}^{i} X_{i-r,j}Y_{rk}.
+\]
+By skew symmetry these are the coefficients of \(u^iv^jw^k\) in \(X(w,u)Y(v,w)\), \(X(u,v)Y(v,w)\), and \(X(u,v)Y(w,u)\), respectively.  Exchanging the matrices gives the other three products.  This proves \eqref{eq:ayb} throughout the indicated truncation.
+\end{proof}
+
+\subsection{The constant and linear equations}
+At the origin of the proper generators, \(R_U=1\), \(Q_U=-\operatorname{diag}(\mathbf1_{C_U})\), and \(H_W=J\).  Hence the constant matrices of \(X,Y\) are supported on \(i+j=N\), with entries \(a_i,b_i\), respectively.  At exponents \(i+j+k=2N\), the coefficient in \eqref{eq:ayb} is \(-\sum_{\mathrm{cyc}} a_i(b_j+b_k)\): in a product the two unshared variables select their anti-diagonal entries, the second with its sign reversed.  Reflecting all three indices gives the same relation for sum \(N\); triples containing zero follow from disjointness and oddness.  Thus
+\begin{equation}\label{eq:cyclic}
+ \sum_{\mathrm{cyc}(i,j,k)} a_i(b_j+b_k)=0
+ \qquad(i+j+k=0\text{ in }\Z/N\Z).
+\end{equation}
+
+On \(0<i<N\) put \(v_i=1-c_i-c_{N-i}\).  It is palindromic, zero on either support, and takes values \(\pm1\) on their common zero set.  At the origin the interior diagonal entries of \(S\) are \((v_i-1)/2\); both endpoint entries are zero.  For \(f=a,b\) and \(1\le t<N\) define
+\begin{equation}\label{eq:linear-slice}
+ L_f(t,i)=(v_i-v_t)f_{i-t}+(v_{i-t}-v_t)f_i+f_t(v_i-v_{i-t})
+ \qquad(t<i<N),
+\end{equation}
+setting it to zero for other \(i\).  The actual derivative of \(D_fH_W^{-1}\) at the origin has entries \(L_f(t,i)/2\) on \(i+j=N+t\), and is zero elsewhere.  Indeed, \(\partial_t W/W=2Se_t\); differentiating the product with \(H_W^{-1}=M_W^{-1}J\) and using \eqref{eq:inclusive} gives
+\[
+ \partial_t(D_fH_W^{-1})=
+ \bigl(ST^tD_f+D_fT^tS+[S,M_{D_fe_t}]
+       -M_{Se_t}D_f-D_fM_{Se_t}\bigr)H_W^{-1}.
+\]
+At the origin, writing \(s_i=S_{ii}\), the shift entry before reflection is \((s_i-s_t)f_{i-t}+(s_{i-t}-s_t)f_i+f_t(s_i-s_{i-t})\).  It vanishes at \(i=t\) by cancellation and at \(i=N\) by \(f_{N-t}=-f_t\), \(s_{N-t}=s_t\); elsewhere it gives \eqref{eq:linear-slice}.  This calculation differentiates all occurrences of the same generator together.  In particular the first-order entries are not free perturbations of the two cut words.
+
+For \(i+j+k=2N+t\), the coefficient of \(u^iv^jw^k\) in
+\(\partial_t(X(u,v)Y(v,w))\) at the origin is
+\[
+ -\tfrac12\bigl(L_a(t,i)b_k+a_i L_b(t,k)\bigr).
+\]
+The exponents of \(u,w\) fix the unshared indices of the two matrices;
+skew symmetry supplies the minus sign at the \(w\) end.  Summing the
+cyclic terms and their exchanges in \eqref{eq:ayb} gives
+\begin{equation}\label{eq:linear}
+ \sum_{\mathrm{cyc}(i,j,k)}\bigl[L_a(t,i)(b_j+b_k)+L_b(t,i)(a_j+a_k)\bigr]=0,
+ \qquad i+j+k=2N+t,\quad 1\le i,j,k\le N.
+\end{equation}
+
+\subsection{The subgroup generated by the switches}
+\begin{lemma}\label{lem:subgroup}
+Let \(a,b\) be nonzero odd functions on a finite abelian group \(G\), with values in a field of characteristic different from two.  If their supports are disjoint and \eqref{eq:cyclic} holds for every zero-sum triple in \(G\), at least one support generates a proper subgroup.
+\end{lemma}
+\begin{proof}
+Write \(A=\supp a\), \(B_0=\supp b\).  At \((x,y,-x-y)\), \(x\in A\), \(y\in B_0\), the equation becomes
+\[
+ a(x)b(y)=a(x)b(x+y)+a(x+y)b(y).
+\]
+Exactly one term on the right is nonzero.  Thus \(x+y\) stays in the level of \(x\) for \(a\), or in the level of \(y\) for \(b\).  For any nonzero level \(U\) of \(a\), this implies
+\begin{equation}\label{eq:level}
+ U+B_0\subseteq U\cup B_0,\qquad (U+U)\cap B_0=\varnothing:
+\end{equation}
+if \(u+u'=y\in B_0\), then \(u-y=-u'\) is in neither allowed level for \(u,-y\).  Oddness and characteristic different from two distinguish the levels of \(u'\) and \(-u'\).
+
+For \(y\in B_0\) set \(V_y=U\cap(U-y)\), \(Z_y=U\setminus V_y\).  When both are nonempty, we claim
+\begin{equation}\label{eq:stab-split}
+ H=\Stab(V_y)<G,\qquad V_y=U\setminus H,\quad Z_y=U\cap H,\quad y\in H,
+\end{equation}
+where the stabilizer consists of translations preserving the set.  For \(v\in V_y\), \(z\in Z_y\), the element \(v+z+y\) belongs to both \(U+U\) and \(U+B_0\) (use \(v+y\in U\), \(z+y\in B_0\)).  Hence it belongs to \(U\) by \eqref{eq:level}.  Subtract \(y\): now \(v+z\) also belongs to both sums, hence to \(U\).  Thus \(V_y+Z_y\subseteq V_y\), so \(Z_y\subseteq H\) by finiteness.  Since \(V_{-y}=V_y+y\), the opposite partition also has two nonempty parts and its stabilizer is the same \(H\).  The argument just given yields \(Z_{-y}\subseteq H\).  The union of cosets \(V_y\) misses \(H\), since it misses the nonempty \(Z_y\subset H\).  Therefore \(H\) is proper and \(V_y=U\setminus H\subseteq V_{-y}\); equal cardinalities give \(V_y=V_y+y\), proving \eqref{eq:stab-split}.
+
+Suppose both supports generate \(G\).  For each level \(U\) we construct a nonempty subset \(V\subseteq U\) with \(H_U=\Stab(V)<G\), \(U\not\subseteq H_U\), and
+\begin{equation}\label{eq:forced-level}
+ U+y\subseteq b^{-1}(b(y))\qquad(y\in B_0\setminus H_U).
+\end{equation}
+If no partition has two nonempty parts, take \(V=U\).  Then \(U\) is disjoint from its stabilizer (it misses zero), and outside that stabilizer \(V_y\) must be empty, proving the assertion.  Otherwise choose a split \(y\) maximizing \(|\Stab(V_y)|\) and take \(V=V_y\), \(H_U=H\) as in \eqref{eq:stab-split}.  For \(z\in B_0\setminus H\), the coset \(z+H\) misses \(U\): it is outside \(H\) and cannot meet the union of cosets \(V\), which misses \(z\).  In particular all of \(U\cap H\) lies in \(Z_z\).  The union of cosets \(V+z\) cannot meet \(H\) either, since it lies in \(U\cup B_0\), which misses zero.  Consequently \(V_z=V\cap(V-z)\).  If nonempty, it is stabilized by \(H\); this partition is split since \(Z_z\ne\varnothing\).  Its stabilizer also contains \(z\) by \eqref{eq:stab-split}, contradicting maximality.  Thus \(V_z=\varnothing\), and the level alternative proves \eqref{eq:forced-level}.
+
+Interchange \(a,b\) to obtain for each nonzero level \(U'\) of \(b\) a proper \(K_{U'}\), stabilizing a nonempty subset of \(U'\), with \(U'\not\subseteq K_{U'}\) and the opposite conclusion to \eqref{eq:forced-level}.  For every \(U,U'\), either \(U\subseteq K_{U'}\) or \(U'\subseteq H_U\); otherwise the sum of two witnesses would have to belong to both levels.  Choose a subgroup of largest order among all these stabilizers, say \(H_U\) by symmetry.  If \(U\subseteq K_{U'}\), then \(V\subseteq K_{U'}\) and \(H_U\subseteq K_{U'}\) (subtract a point of \(V\) from its translate).  By maximality the subgroups are equal, contrary to \(U\not\subseteq H_U\).  Thus all levels of \(b\) lie in \(H_U\), a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{prop:private-period}]
+Turning \(H\) exchanges \(a,b\).  Choose the larger of their support gcds for the direct reading, so \(p=\gcd(N,A)\) is at least \(\gcd(N,\supp b)\).  By \Cref{lem:subgroup}, \(p>1\).  The subgroup of order \(m=N/p\) contains a nonzero odd support, so \(m\ge3\).  If \(\supp b\subseteq p\Z\), both gcds would be \(p\); restricting to that subgroup would give two generating supports there, contrary to the same lemma.  For \(d\in A\) and \(s\notin p\Z\), the cyclic equation reduces to \(a_d(b_s-b_{s+d})=0\).  Such shifts generate \(p\Z/N\Z\).  Hence \(b\) descends off the zero residue to the stated \(B\), with no constraint on \(b\) itself at multiples of \(p\).  Extend by \(B(0)=0\).  The least period \(\ell\mid p\) is at least three, since an odd function of period one or two is zero.
+
+It remains to determine \(v\) where both contrasts vanish.  For any positive integer \(d\), set \(\Delta_d v(s)=v_{s+d}-v_s\) when \(0<s<s+d<N\).  For the transport identity take \(d\in A\), \(0<d<N\).  Take \(t>0\) off \(p\Z\) with \(b_t\ne0\), and take \(s,s+t\) off \(p\Z\) with \(b_s=0\) and \(0<s<s+t+d<N\).  Then \eqref{eq:linear} implies
+\begin{equation}\label{eq:transport}
+ b_t\Delta_d v(s+t)=(b_t-b_{s+t})\Delta_d v(s).
+\end{equation}
+In fact use indices \(i=N-d,\ j=s+t+d,\ k=N-s\), which all exceed \(t\) and are strictly below \(N\).  Only \(a_i\) is nonzero.  All three \(L_a\) vanish: at \(j,k\) both the unshifted and shifted indices miss \(p\Z\); at \(i\), \(v_{i-t}=v_t=0\) because \(b_{i-t}=-b_t\ne0\).  Also \(a_t=0\).  Divide by \(a_i\); what remains is \(L_b(t,j)+L_b(t,k)=0\).  Here \(b_{j-t}=b_k=0\), \(b_{k-t}=-b_j=-b_{s+t}\).  Substitution of \eqref{eq:linear-slice} and reflection of \(v\) give \eqref{eq:transport}.
+
+Fix \(1\le r<p\) with \(B(r)=0\), \(\ell\nmid r\).  Since translation by \(r\) does not preserve \(B\), choose \(0<t<p\) with \(B(t)\ne0\), \(B(r+t)\ne B(t)\).  Indeed, given a witness with \(B(t)=0\), replace it by \(-r-t\) modulo \(p\), using oddness.  Neither \(t\) nor \(r+t\) is zero modulo \(p\), since \(B(r)=0\).  Write \(d=kp\in A\) and \(s=r+jp\) for \(0\le j\le m-2-k\).  We claim
+\begin{equation}\label{eq:edge-difference}
+ \Delta_d v(s+p)=\Delta_d v(s).
+\end{equation}
+If \(B(r+t)\ne0\), the left side of \eqref{eq:transport} is zero because \(v\) vanishes at both positions of that support.  Thus \(\Delta_d v(s)=0\).  To get the other difference without extending the interval, use \(s'=N-d-p-s=(p-r)+(m-2-k-j)p\), \(t'=p-t\).  Their residues have the opposite \(B\)-values and satisfy the same strict inequalities: \(s+t+d<N\) and \(s'+t'+d<N\) since both residue sums are at most \(2p-2\).  Therefore \(\Delta_d v(s')=0\), which by reflection gives \(\Delta_d v(s+p)=0\).
+
+If \(B(r+t)=0\), equation \eqref{eq:transport} equates the two differences it contains.  When \(r+t<p\), apply it to \((s+p,t)\) and \((s,t+p)\); the right endpoints fit since \(s+p+t+d<N\).  The differences at \(s+p\) and \(s\) both equal the one at \(s+p+t\).  When \(r+t>p\), the reflected pair \((s',t')\) has residue sum \(2p-r-t<p\).  The just-proved equality there gives \eqref{eq:edge-difference} by reflection.  Equality \(r+t=p\) was excluded.
+
+Commuting differences in \eqref{eq:edge-difference} gives \(u_{j+k}=u_j\) for \(u_j=\Delta_p v(r+jp)\), \(0\le j\le m-2\), whenever both indices occur and \(kp\in A\).  These are all edges of the Cayley graph of \(\Z/m\Z\) with generators \(A/p\) after deleting vertex \(m-1\): the complementary generator covers a wrapped edge in the opposite direction.  The graph is connected by the definition of \(p\).  It is vertex-transitive and has a vertex whose deletion preserves connectedness (a leaf of a spanning tree).  Thus deletion of \(m-1\) preserves connectedness and all \(u_j\) agree.  The \(m\ge3\) values of \(v\) on the progression form an arithmetic progression in \(\{-1,1\}\); it must be constant.
+
+On the remaining residues off \(\ell\Z\), \(B\ne0\) already forces \(v=0\).  Since \(a=0\) off \(p\Z\), the cut bits there agree in both ribbons and \(b_i=c_i-c_{N-i}\), so \(2c_i=1+b_i-v_i\).  This proves the required periodicity.  On \(\ell\Z\setminus p\Z\) one has \(B(i)=B(0)=0\), proving the last reflection equality.
+\end{proof}
+
+\section{Recovering a common inner factor}\label{sec:excursions}
+\begin{theorem}[Common inner factor]\label{thm:common-inner}
+Let \(F,H\) be connected ribbons with equal Schur functions, neither a translate nor a rotation of one another.  Then there exist \(H'\in\{H,H^*\}\) and connected ribbons \(\delta,\zeta,\epsilon\), each of weight at least three and strictly less than \(|F|\), such that
+\[
+ F=\delta\circ\epsilon,\qquad H'=\zeta\circ\epsilon,\qquad s_\delta=s_\zeta.
+\]
+\end{theorem}
+Keep the orientation of \Cref{prop:private-period}, writing \(H\) for
+the aligned mate.  To extend the periodic word, compare a cut bit with
+its translate by an actual switch.  The difference of a whole-ribbon
+coefficient factors into the switch contrast, this cut difference, and
+a difference of placement counts for the same multiset.  A nonzero
+count difference at either complementary length forces the cut bits
+to agree.
+
+At a divisor \(T\) with \(\ell\mid T\mid p\), call an index \emph{private} if it is off \(T\Z\).  Whenever the common private word has been shown \(p\)-periodic, let \(P\) be its least period among multiples of \(T\): take the translation stabilizer within \(T\Z/N\Z\) of the word with the multiples of \(T\) omitted.  Then \(T\mid P\mid p\).  At present we know this for \(T=\ell\) only.
+
+\subsection{A coefficient of the original ribbon}
+A multiset \(M\) of positive integers is \emph{primitive modulo \(T\)} if its total is a multiple of \(T\) and no proper nonempty submultiset has total divisible by \(T\).  We use only multisets of at least two parts.  For such an \(M\) of total \(y\), take a multiple \(w\) of \(T\) with \([w,w+y]\subseteq[0,N]\).  Let \(D_M(w)\) count the distinct orders of \(M\) for which every proper partial sum, shifted by \(w\), is a cut in the common word off \(T\Z\).  No cut is required at either endpoint.  Every order leaves the grid \(T\Z\) at its first part and returns only at its last.
+
+\begin{lemma}\label{lem:excursion-coefficient}
+Suppose the common word off \(T\Z\) has period \(P\), with
+\(\ell\mid T\mid P\mid p\).  Fix any actual switch \(E\in A\),
+\(0<E<N\).  The contrast \(a\) is odd by \Cref{sec:two-readings}, so
+\(a_{N-E}=-a_E\).  Let \(E+x+y=N\) with \(x,y>0\) multiples of \(T\)
+but not of \(P\).  For every \(T\)-primitive \(M\) of total \(y\),
+\begin{multline}\label{eq:excursion}
+ U_F(M\uplus\{E,x\})-U_H(M\uplus\{E,x\})\\
+ =a_E(c_{E+x}-c_x)\bigl(D_M(x)-D_M(0)\bigr).
+\end{multline}
+The same formula holds with \(x,y\) exchanged and a primitive multiset of total \(x\).
+\end{lemma}
+\begin{proof}
+In an order of the whole multiset, take the segment from the first part of \(M\) to the last.  Between these two parts no partial sum lies on \(T\Z\), even if one or both of \(E,x\) have been inserted: the partial selection of \(M\) is proper and nonempty.  The coarse parts \(E,x\) can be identified by size alone: both are divisible by \(T\), no part of \(M\) is, and only \(E\) is divisible by \(P\).
+
+If both coarse parts are internal to the segment, every bit sampled is shared.  If only \(E\) is internal, the sole coarse boundary is \(x\) or \(N-x\), again shared since it is off \(p\Z\).  If only \(x\) is internal, pair the placement of \(E\) first with its placement last, keeping the entire intervening sequence fixed.  Its internal bits are unchanged by the shift \(E\), a multiple of \(P\).  The coarse contrasts at \(E\) and \(N-E\) have opposite signs, so these orders cancel in the difference, for every interior placement of \(x\).
+
+If neither is internal, order the three blocks \(E,x,M\).  With \(E\) in the middle both boundaries miss \(p\Z\).  The orders \(ExM\), \(xME\), \(EMx\), and \(MxE\) contribute, respectively,
+\[
+ a_E c_{E+x}D_M(x),\quad -a_E c_xD_M(x),\quad
+ a_E c_{E+y}D_M(0),\quad -a_E c_yD_M(0).
+\]
+Here the start of \(M\) may move by \(E\) because its proper partial sums are private.  The four indicated cut positions belong to \(\ell\Z\setminus p\Z\); reflection gives \(c_{E+y}=c_x\) and \(c_y=c_{E+x}\).  This gives \eqref{eq:excursion}.  All groupings were of distinct orders, without labeling equal parts of \(M\).  The only switch positions that any of these orders can sample are \(E\) and \(N-E\).  For \(x=y\) the factor \(c_{E+x}-c_x\) already vanishes by reflection.
+\end{proof}
+
+\subsection{Two complementary lengths}
+For \(T,P\) as above denote by \(\mathcal D(T,P)\) the following assertion.  If \(x\ne y\) are positive multiples of \(T\), \(P\nmid x\), and \(x+y\le N\) is a multiple of \(P\), then one of the following holds:
+\begin{itemize}
+\item some \(T\)-primitive multiset \(M\) of total \(y\) has \(D_M(x)\ne D_M(0)\);
+\item some \(T\)-primitive multiset \(M\) of total \(x\) has \(D_M(y)\ne D_M(0)\).
+\end{itemize}
+The two tests compare actual intervals in \([0,x+y]\); a periodic word does not license wrapping a coarsening past the end of a ribbon.
+
+\begin{lemma}\label{lem:complementary-lengths}
+At \(T=\ell\), with \(P\) the least compatible period, \(\mathcal D(T,P)\) holds.  If it holds at \((T,P)\) and the common word off \(P\Z\) is \(p\)-periodic, then it holds at \((P,Q)\), where \(Q\) is the least period of that word among multiples of \(P\).
+\end{lemma}
+\begin{proof}
+Take \(T=\ell\) and suppose both tests fail.  Compare the intervals of length \(y\) by writing \(C_i=c_i\), \(K_i=c_{x+i}\), \(e_i=C_i-K_i\) for \(0<i<y\) off \(\ell\Z\).  Since \(P\mid x+y\) and \(P\mid N\), periodicity and reflection on private sites give
+\[
+ K_{y-i}=c_{N-i}=C_i-B(i),\qquad C_{y-i}=K_i-B(i).
+\]
+For the second equality reflect \(x+i\) and reduce by period \(P\), using \(B(x+i)=B(i)\).  Thus \(e_{y-i}=-e_i\), and \(e_iB(i)=0\), since a nonzero reflected difference determines both bits.  The same facts hold for the length \(x\) comparison with shift \(y\).
+
+For positive \(i+j+k=y\) all off \(\ell\Z\), the triple is primitive modulo \(\ell\): a pair sum is congruent to the negative of the third part.  The difference of its two response counts is zero.  Multiply by the product of the factorials of the part multiplicities to sum over all six labeled orders.  With first part \(i\) and last part \(k\) the summand is
+\[
+ C_i C_{y-k}-K_i K_{y-k}=C_i K_k-K_i C_k-e_i B(k).
+\]
+The first two terms cancel after summation, even for repeated parts.  Hence
+\begin{equation}\label{eq:cubic}
+ \sum_{\mathrm{cyc}(i,j,k)}e_i\bigl(B(j)+B(k)\bigr)=0.
+\end{equation}
+Reflecting all three indices gives the same equation for sum \(2y\).  Thus it holds on all zero-sum triples of private positions in \(\Z/y\Z\).
+
+On each private residue \(r\bmod\ell\), \(e_i\) is constant.  It is already zero if \(B(r)\ne0\).  Otherwise choose \(s\bmod\ell\) with \(B(s)\ne B(r+s)\), possible since \(r\) is not a period.  Neither \(s\) nor \(-r-s\) is zero modulo \(\ell\), by oddness and \(B(r)=0\).  For fixed \(i\equiv r\), sum \eqref{eq:cubic} over \(j\equiv s\) on the \(y\)-cycle, taking \(k=-i-j\).  The first cyclic term sums to \((y/\ell)e_i(B(s)-B(r+s))\), with nonzero multiplier.  In both other terms the \(B\)-coefficients are constant, while the indices for \(e_j\) and \(e_k\) run once over their respective classes.  Their sums are independent of the representative \(i\), proving the claim.  Interchanging \(x,y\) proves it also for the length \(x\) comparison.
+
+On a private residue class of the block of length \(x+y\), the cyclic difference under shift \(+x\) is therefore a constant on the first \(y/\ell\) points and a constant on the remaining \(x/\ell\): at \(y+i\) the wrapped difference is \(c_i-c_{y+i}\).  Its sum is zero since this shift permutes the residue class.  Both constants lie in \(\{-1,0,1\}\); two unequal positive multiplicities can cancel only if both constants are zero.  Since \(P\mid x+y\), a shifted index and its representative in the block have the same residue modulo \(P\), hence the same bit.  The block contains every residue modulo \(P\), so translation by \(x\) preserves the private word.  Translation by \(P\) also preserves it, hence so does the shift by \(\gcd(x,P)\), an integer combination of the two shifts.  This period is a multiple of \(T\) strictly smaller than \(P\) because \(P\nmid x\), contradicting the choice of \(P\).
+
+For the induction step take now \(x,y\) for \(\mathcal D(P,Q)\).  On the private word off \(P\Z\) in the block of length \(x+y\), shift \(x\) changes some bit: the block contains a full \(Q\)-period and \(Q\nmid x\).  Since \(P\mid x\), the changed bit must be in \(T\Z\setminus P\Z\).  Neither dividing boundary can be such a position.  If it lies at \(y+i\) its cyclic difference is \(c_i-c_{y+i}\).  Thus, interchanging \(x,y\) if necessary, there is an actual \(0<u<y\) on that residue set with \(c_{x+u}\ne c_u\).  Put \(u'=y-u\).  These two positions are positive multiples of \(T\) but not of \(P\).  They satisfy
+\[
+ c_{x+u'}=c_u,\qquad c_{u'}=c_{x+u}.
+\]
+Indeed reflect about \(N\) at the corresponding positions in \(\ell\Z\setminus p\Z\) and reduce by the period \(Q\) off \(P\Z\), using \(Q\mid N,x+y\).  Hence the two changes are opposite and \(u\ne u'\).  Apply \(\mathcal D(T,P)\) to \(u,u'\), whose sum \(y\) is divisible by \(P\).  After interchanging their names if needed, it gives a \(T\)-primitive multiset \(L\) of total \(u'\) with \(D_L(u)\ne D_L(0)\).
+
+Adjoin the single part \(u\) to \(L\).  Among its proper nonempty submultisets only \(\{u\}\) and \(L\) have totals even divisible by \(T\), and neither total is divisible by \(P\).  The new multiset is therefore primitive modulo \(P\); its added part equals no part of \(L\).  If \(u\) lies strictly inside an order, all proper partial sums are off \(T\Z\) and every sampled bit is unchanged by shift \(x\).  With \(u\) first, the changed boundary multiplies \(D_L(u)\); with \(u\) last, the opposite change multiplies \(D_L(0)\).  Both uses of \(D_L\) are unchanged by \(+x\) on their internal sites.  The new response at \(x\) minus that at zero is exactly
+\[
+ (c_{x+u}-c_u)\bigl(D_L(u)-D_L(0)\bigr)\ne0.
+\]
+It distinguishes one of the two actual placements required at the new level.
+For the corresponding deletion rule on labeled orders, see
+\cite[deletion rule for a singleton and its complement]{Shields2026SkewRibbonCoarsenings}.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:common-inner}]
+Begin at \(T=\ell\), where \Cref{prop:private-period,lem:complementary-lengths} give the common \(p\)-periodic private word and \(\mathcal D(T,P)\).  If \(P>T\), take every \(E\in A\) and every positive \(x\in T\Z\setminus P\Z\) with \(E+x<N\).  Set \(y=N-E-x\).  If \(x=y\), reflection gives \(c_{E+x}=c_{N-x}=c_x\).  Otherwise \(\mathcal D(T,P)\) supplies a distinguishing multiset of total \(y\) or one of total \(x\).  In the first case \eqref{eq:excursion}, equality of the original inventories, and \(a_E\ne0\) imply \(c_{E+x}=c_x\).  In the second case exchange \(x,y\) in that equation: the cut difference changes sign by reflection, giving the same conclusion.
+
+For each residue modulo \(p\) in \(T\Z\setminus P\Z\), these equalities cover the graph of all translations by members of \(A\).  If a positive shift \(E\) wraps around \(N\), traverse the edge backwards by the positive shift \(N-E\in A\).  No endpoint is zero on this residue.  The graph on the \(N/p\) representatives is connected because \(A/p\) generates \(\Z/(N/p)\Z\).  Hence the common bits on these new residues too are \(p\)-periodic.  In particular we have proved periodicity off \(P\Z\) before using the induction step of \Cref{lem:complementary-lengths}.  Replace \(T\) by \(P\) and take the new least compatible period.  Each continuation strictly increases a divisor of \(p\); at latest at \(T=p\) the least compatible period equals \(T\).  This argument uses the actual switches, not an assumption that the gcd itself is a switch.
+
+At the stopping value the word off \(T\Z\) is common and \(T\)-periodic.  Let \(\epsilon\) be the ribbon whose cuts are the actual cuts in \((0,T)\).  Take as the cuts of \(\delta\), respectively \(\zeta\), the indices \(j\) where the actual step at \(jT\) in the respective ribbon is north.  Within each copy all the steps including the first and last internal steps have been recovered.  Joining the last cell to the next first cell by the specified east or north step reconstructs the given occupied path, by \Cref{lem:cut-product}.  These are disjoint copies joined by an edge, with no overlap.  The inner weight is \(T\ge\ell\ge3\); the outer weight is \(N/T\ge N/p\ge3\), so both weights are strictly smaller than \(N\).
+
+Finally, apply to the original unsigned inventory the specialization
+\[
+ \pi_T(h_j)=\begin{cases} h_{j/T},& T\mid j,\\ 0,&T\nmid j.\end{cases}
+\]
+An ordered coarsening survives exactly when every part is divisible by \(T\), or equivalently when every retained cut is at a multiple of \(T\).  Dividing the part lengths by \(T\) gives every ordered coarsening of the actual outer exactly once.  Thus \(\pi_T(G_F)=G_\delta\) and \(\pi_T(G_H)=G_\zeta\); the outer inventories and therefore their Schur functions agree.  Only the initial orientation choice acted on a ribbon.
+\end{proof}
+
+In \Cref{thm:common-inner}, the inner and either outer have weight at
+least three, so the original weight is at least nine.  The bound is
+attained by the pair \((1,2)\circ(1,2)=(1,2,1,3,2)\) and
+\((2,1)\circ(1,2)=(1,3,2,1,2)\) \cite[Ex.~4.2]{Billera2006DecomposableCompositions}.
+The two ribbons are distinct and not whole reversals.  Their outer
+factors are reversals, so their Schur functions agree by
+\Cref{prop:substitution}.
+
+\section{Descent on outer ribbons}\label{sec:outer-descent}
+\begin{proposition}\label{prop:paired-lists}
+Two ribbon inventories are equal if and only if the ribbons have ordered product presentations whose corresponding factors are equal or reversed.  Equal inventories also give equal substitution maps.
+\end{proposition}
+\begin{proof}
+The forward substitution of \Cref{prop:substitution} proves sufficiency.  For necessity induct strongly on the common weight \(N\).  Identical or reversed ribbons have a one-factor witness (or the empty list for the unit); their maps agree by the same proposition.  Otherwise \Cref{thm:common-inner} gives \(F=\delta\circ\epsilon\) and \(H'=\zeta\circ\epsilon\) with equal inventories on the outers.  Apply induction to the actual pair \(\delta,\zeta\), of weight \(N/|\epsilon|<N\), and append \(\epsilon\) to both lists.  If \(H'=H^*\), reverse each factor on its side in place: \Cref{lem:cut-product} reverses neither their order nor the correspondence.  Finally \(\Psi_F=\Psi_\epsilon\Psi_\delta=\Psi_\epsilon\Psi_\zeta=\Psi_{H'}=\Psi_H\).  This proves both assertions without specifying a canonical inner in the induction.
+\end{proof}
+
+\section{Canonical lists and class size}\label{sec:canonical}
+\begin{theorem}\label{thm:canonical-list}
+Every ribbon up to translation has exactly one canonical list of factors.
+\end{theorem}
+\begin{proof}
+Call \(d\mid N\) admissible for a cut word \(c\) if the bits are constant on each nonzero residue class modulo \(d\).  Both \(1\) and \(N\) are admissible.  By \Cref{lem:cut-product} each admissible weight gives a unique inner.  For admissible \(d\mid e\) that inner of weight \(e\) has the inner of weight \(d\) as a suffix: the intervening factor, of weight \(e/d\), has bits \(c_{dj}\) for \(0<dj<e\).  Indeed the bits off \(d\Z\) repeat from \((0,d)\).  Thus every chain from \(1\) to \(N\) gives one factorization without units, read from the top interval to the bottom.  Conversely its suffix weights recover this chain.  Inserting a divisor splits the corresponding factor, and every split into nonunit factors inserts a divisor, by associativity and the cut formula.
+
+The admissible divisors are closed under gcd and lcm.  For admissible \(d,e\), put \(g=\gcd(d,e)\), \(L=\operatorname{lcm}(d,e)\).  A nonzero residue class modulo \(g\) contains no multiple of either \(d\) or \(e\), so translation by \(d\) and by \(e\) preserves its bits.  These translations generate translation by \(g\).  On any nonzero residue modulo \(L\) at least one residue modulo \(d,e\) is nonzero and constant bits there suffice.  This gives both closures.  The resulting finite lattice is distributive, since meet and join take coordinatewise minimum and maximum of prime exponents.
+
+If \(d,e\) are incomparable, the single factor across \([g,L]\) is a row or a column.  To see this, its steps have bits \(c_{gj}\) for \(0<j<L/g\).  Let \(a=d/g\), \(b=e/g\), coprime integers greater than one.  These positions have residue pairs \((j\bmod a,j\bmod b)\) other than \((0,0)\), each once.  Every row with nonzero first coordinate is constant by admissibility of \(d\); every column with nonzero second coordinate is constant by admissibility of \(e\).  Fix nonzero coordinates \(r,s\).  Each point of a nonzero row reaches \((r,s)\) along that row and column \(s\).  Each point in row zero first reaches row \(r\) along its nonzero column.  Hence all these bits agree.
+
+Saturated chains in any interval of the lattice are connected by changes across diamonds.  Induct on the size of the interval.  Two different chains with the same penultimate element can be joined below it.  For distinct penultimate elements \(u,v\) below the top \(w\), one has \(u\vee v=w\); both cover \(t=u\wedge v\).  Indeed if \(t<x<u\), then \(x\not\le v\), hence \(x\vee v=w\) since \(v\) is covered by \(w\).  Distributivity yields \(u=u\wedge(x\vee v)=x\vee t=x\), a contradiction.  Interchange \(u,v\) for the other cover.  Choose a saturated chain up to \(t\).  By induction below \(u\) and \(v\) each given chain can be moved to the extension of this chosen chain through its penultimate element, and one diamond change joins those extensions.  The singleton interval needs no change.
+
+Normalize a saturated chain by merging maximal adjacent runs of row factors and maximal adjacent runs of column factors.  At nonunit weights a row can split only into rows and a column only into columns, by \eqref{eq:cut-product}.  Other saturated factors admit no nonunit split.  The normalized list is consequently canonical.  A diamond change replaces two factors by two others whose total product is the same row or column across \([t,w]\), by the residue-pair argument.  Both pairs have its type, so merging gives exactly the same list even if the run extends beyond this interval.  All saturated chains therefore give one list.  Conversely a canonical list refines to a saturated chain by splitting its factors: any extra split must be of a row or a column into factors of its own type.  Normalization recovers the original list, proving uniqueness.  At \(N=1\) the singleton chain has no intervals and gives the stated empty list.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:main}]
+For equal functions take the paired lists of \Cref{prop:paired-lists}, remove units, and split corresponding factors in parallel whenever one admits a nontrivial split.  On a reversed mate use the reversed factors in the same order, by \Cref{lem:cut-product}.  This terminates: each nonunit factor has weight at least two and their product is the fixed weight, while a split increases their number.  Merge adjacent rows and adjacent columns in parallel.  Reversal preserves these types, and the merged factors admit only trivial splits, so both lists are canonical and termwise equal or reversed.  By \Cref{thm:canonical-list} these are the unique canonical lists.  Conversely any independent reversals of a canonical list still form a canonical list: reversing back any nontrivial split would give one of the original factor, and no new trivial adjacency is introduced.  The functions agree by \Cref{prop:substitution}.  Each of the \(r\) nonpalindromic factors has two distinct choices; two different lists cannot produce the same composition by uniqueness.  They therefore give \(2^r\) distinct translation classes.  Reversal of the whole ribbon is among the choices, not a further identification.
+\end{proof}
+
+\begin{corollary}\label{cor:near-power-class}
+Let \(\beta\) be a ribbon and \(m\ge1\).  The map \(\gamma\mapsto\gamma^{\odot m}\) is a bijection from the ribbon Schur class of \(\beta\) to that of \(\beta^{\odot m}\), with both classes taken up to translation.
+\end{corollary}
+\begin{proof}
+For \(m=1\) the map is the identity, and for \(\beta=(1)\) both classes are singletons by \Cref{thm:main}.  Otherwise \(\beta^{\odot m}=(m)\circ\beta\).  Its canonical list is obtained by placing the row \((m)\) before the canonical list of \(\beta\) and merging it with the first factor if that factor is also a row.  The added or merged row is fixed by reversal, so \Cref{thm:main} gives exactly the near-powers of the mates of \(\beta\).  The cuts strictly between \(0\) and \(|\beta|\) recover each mate from its near-power, by \Cref{lem:cut-product}.
+\end{proof}
+For a direct proof of the near-power class formula by descent, see \cite[Cor.~6.4]{Shields2026SkewRibbonCoarsenings}.
+
+\section{Concluding remarks}\label{sec:concluding}
+Billera, Thomas and van Willigenburg first factor one ribbon and then
+transfer the factorization to its mate.  Here the polarized associative
+Yang--Baxter identity \eqref{eq:ayb} compares both orientations before a
+factorization is chosen.  For Schur-equal ribbons not related by
+translation or rotation, the identity gives partial periodicity; the
+coarsening counts then locate the joins on the given ribbons.  This
+yields a common proper inner factor after at most one rotation, with
+successive copies meeting along an edge without overlap
+(\Cref{thm:common-inner}).  The same joins also determine the descent.
+Keeping only coarsenings whose retained cuts lie at those joins and
+rescaling their part lengths recovers the two outer inventories from
+the equal whole inventories.  The outer ribbons need not coincide;
+their Schur functions agree.
+
+\begin{question}\label{q:connected-skew-equivalence}
+Can the polarized associative Yang--Baxter identity be used to prove the classification of connected skew Schur equivalence conjectured by McNamara and van Willigenburg \cite[Conjecture~5.7]{McNamara2009Classification}?  For a nonrotation pair, can coefficients of the whole Schur function force a proper composition on one of the original diagrams, without a prescribed cut or overlap?  Descent would still require recovering compatible overlaps and attachments on the mate and proving equality of the smaller outer Schur functions.
+\end{question}
+
+\section*{Declarations}
+{\footnotesize
+\noindent\textbf{Funding.} This research received no external funding.
+
+\smallskip
+\noindent\textbf{Competing interests.} The author has no relevant interests to disclose.
+
+\smallskip
+\noindent\textbf{Data availability.} No datasets were generated or analyzed.
+
+\smallskip
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/math}.
+
+\smallskip
+\noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra) and Anthropic's Claude (Opus 5.5, Sonnet 5.5) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
+
+\begin{thebibliography}{9}
+\bibitem{Billera2006DecomposableCompositions}
+L.~J. Billera, H.~Thomas and S.~van Willigenburg,
+\emph{Decomposable compositions, symmetric quasisymmetric functions and equality of ribbon Schur functions},
+Adv. Math. \textbf{204} (2006), 204--240,
+DOI: \href{https://doi.org/10.1016/j.aim.2005.05.014}{10.1016/\allowbreak j.aim.2005.05.014}.
+
+\bibitem{McNamara2009Classification}
+P.~R.~W. McNamara and S.~van Willigenburg,
+\emph{Towards a combinatorial classification of skew Schur functions},
+Trans. Amer. Math. Soc. \textbf{361} (2009), 4437--4470,
+DOI: \href{https://doi.org/10.1090/S0002-9947-09-04683-2}{10.1090/\allowbreak S0002-9947-09-04683-2}.
+
+\bibitem{Shields2026SkewRibbonCoarsenings}
+J.~Shields, \emph{Short coarsenings determine ribbon Schur equivalence}, preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.23644543}{10.5281/\allowbreak zenodo.\allowbreak 23644543}.
+\end{thebibliography}
+\end{document}

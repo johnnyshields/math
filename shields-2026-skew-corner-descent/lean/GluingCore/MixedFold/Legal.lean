@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedFold/Legal.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedFold/Legal.lean`. -/
 import GluingCore.MixedFold.Rows
 
 /-!
 # A case-(d) mark from diagonal data
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph» (the legality
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph» (the legality
 conditions I–IV) and «Diagonal geometry» (`lem:gluing-local`), in the converse direction: a mark is
 legal as soon as the diagonals of the inner satisfy the conditions that `lem:gluing-local` extracts
 from a legal mark.

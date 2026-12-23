@@ -68,7 +68,7 @@ theorem isUnit_mk_ftDenom (Q : Polynomial 𝕜) {r : ℕ} (hr : 1 ≤ r) (hQ0 : 
     IsUnit (PowerSeries.mk (ftDenom Q r)) := by
   refine PowerSeries.isUnit_iff_constantCoeff.2 ?_
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_mk, ftDenom,
-    if_neg (by omega : (0 : ℕ) ≠ r), add_zero]
+    ite_eq_right (by omega : (0 : ℕ) ≠ r), add_zero]
   exact (Polynomial.isUnit_C).2 (isUnit_iff_ne_zero.2 hQ0)
 
 /-- The `sec:reduction` recurrence has exactly one solution for each right-hand side. -/

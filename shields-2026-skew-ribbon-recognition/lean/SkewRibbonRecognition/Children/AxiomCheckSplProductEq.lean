@@ -1,0 +1,6 @@
+import SkewRibbonRecognition.Children.SplProductEq
+
+#print axioms SkewRibbonRecognition.coeff_mul_tprod_top
+#print axioms SkewRibbonRecognition.product_eq
+#print axioms SkewRibbonRecognition.product_dichotomy
+#print axioms SkewRibbonRecognition.sum_poly_eq

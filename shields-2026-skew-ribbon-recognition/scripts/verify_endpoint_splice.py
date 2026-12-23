@@ -16,13 +16,22 @@ E = V o_mu J:
   |E| >= 3|J| - 2A + v, |E| - (|J| + A) >= 2r + A - v + 2b > 0 for every connected coarse V of
   span M >= 3 with 2 <= rank V <= M - 1; hence both splices have strictly fewer cells than E.
 
-The equalities s_S = s_T and kappa_B = kappa_D of the lemma rest on the physical endpoint identity of
-the whole parents and are not checked here (see the coverage table).
+Exact symbolic coefficient checks also cover the discarded-tail calculation,
+the returned monomial terms, and the boundary term between the two truncations.
+Complete mark coframes are compared with their signed cofactors on connected flags
+through span four; their exact zero sets give support equivalence whenever the
+supplied row-value equation makes the cofactors equal.  The equalities s_S = s_T
+and kappa_B = kappa_D still rest on the supplied whole-parent comparison and are
+not instantiated by these checks (see the coverage table).
 
 Exhaustive over every connected J of at most CELLS cells with a legal case (a) mark of contacts
 s = v, t = 0, every such V of at most COARSE_CELLS cells, and every legal ordinary or empty mark of
 E of width w < v.
 """
+from itertools import combinations
+
+import sympy as sp
+
 from _gluing_common import compose, content, is_connected_skew, legal, span
 from check_two_copy_flags import betas, diagrams, marks, phases
 
@@ -50,7 +59,98 @@ def splice(AX, AY, ZX, ZY, c):
     return X, Y
 
 
+def check_tail_coefficients():
+    """Exact tail and returned-monomial signs of ph:endpoint-splice."""
+    count = 0
+    for N, delta in ((3, 1), (4, 2)):
+        K = N + delta
+        H = list(sp.symbols(f'h0:{K + 3}'))
+        G = list(sp.symbols(f'g0:{K + 3}'))
+        C = list(sp.symbols(f'c0:{K + 3}'))
+
+        def coeff(series, k):
+            return series[k] if 0 <= k < len(series) else sp.S.Zero
+
+        def conv(left, right, k):
+            return sum(coeff(left, j) * coeff(right, k - j)
+                       for j in range(k + 1)) if k >= 0 else sp.S.Zero
+
+        HG = [conv(H, G, k) for k in range(K + 3)]
+        HC = [conv(H, C, k) for k in range(K + 3)]
+        P, Pstar = HG[:N], HC[:N]
+        Glo, Clo = G[:delta + 1], C[:delta + 1]
+        cross = conv(P, C, K) - conv(G, Pstar, K)
+        tail_cross = conv(HC, Glo, K) - conv(HG, Clo, K)
+        assert sp.expand(cross - tail_cross) == 0
+        for t in range(K + 3):
+            for tstar in range(K + 3):
+                returned_cross = cross - coeff(P, K - tstar) + coeff(Pstar, K - t)
+                scalar = conv(HG, Clo, K) - conv(HC, Glo, K)
+                if tstar > delta:
+                    scalar += coeff(HG, K - tstar)
+                if t > delta:
+                    scalar -= coeff(HC, K - t)
+                assert sp.expand(returned_cross + scalar) == 0
+                count += 1
+        low_closed = conv(HG, Clo, K) - conv(HC, Glo, K)
+        low_open = conv(HG, C[:delta], K) - conv(HC, G[:delta], K)
+        boundary = C[delta] * HG[N] - G[delta] * HC[N]
+        assert sp.expand(low_closed - low_open - boundary) == 0
+        assert sp.expand(boundary) != 0
+    return count
+
+
+def check_absent_slot_cofactors():
+    """Complete coframe support, conditional on the endpoint cofactor equality."""
+    letters = sp.symbols('h0:5')
+
+    def h(index):
+        return letters[index] if index >= 0 else sp.S.Zero
+
+    readings = equal_pairs = mismatched_ports = 0
+    for v in range(1, 5):
+        for size in range(1, v + 1):
+            for xs in combinations(range(1, v), size - 1):
+                X = (v,) + tuple(reversed(xs))
+                for ys in combinations(range(1, v), size - 1):
+                    Y = tuple(reversed(ys)) + (0,)
+                    if not (all(x > y for x, y in zip(X, Y)) and
+                            all(X[j + 1] >= Y[j] for j in range(size - 1))):
+                        continue
+                    source = sp.Matrix([[h(x - y) for y in Y] for x in X])
+                    corner = source.cofactor(0, size - 1)
+                    assert sp.expand(corner) != 0
+                    right, left = {0: sp.S.One}, {0: sp.S.One}
+                    if size > 1:
+                        inverse = source[1:, :-1].inv()
+                        right_values = -inverse * sp.Matrix([h(x) for x in X[1:]])
+                        left_values = -sp.Matrix([[h(v - y) for y in Y[:-1]]]) * inverse
+                        right.update(zip(Y[:-1], right_values))
+                        left.update((v - x, left_values[j]) for j, x in enumerate(X[1:]))
+                    for w in range(v):
+                        delta = v - w
+                        row_cofactor = source.cofactor(X.index(w), size - 1) if w in X else sp.S.Zero
+                        col_cofactor = source.cofactor(0, Y.index(delta)) if delta in Y else sp.S.Zero
+                        assert sp.cancel(left.get(delta, 0) * corner - row_cofactor) == 0
+                        assert sp.cancel(right.get(delta, 0) * corner - col_cofactor) == 0
+                        assert (sp.expand(row_cofactor) != 0) == (w in X)
+                        assert (sp.expand(col_cofactor) != 0) == (delta in Y)
+                        same = sp.expand(row_cofactor - col_cofactor) == 0
+                        if same:
+                            assert (w in X) == (delta in Y)
+                            equal_pairs += 1
+                        if (w in X) != (delta in Y):
+                            assert not same
+                            mismatched_ports += 1
+                        readings += 1
+    assert equal_pairs > 0 and mismatched_ports > 0
+    return readings, equal_pairs, mismatched_ports
+
+
 def main():
+    print('exact returned-tail coefficient identities:', check_tail_coefficients())
+    print('exact mark support readings (total, equal cofactors, unequal ports):',
+          check_absent_slot_cofactors())
     coarse = [V for V in diagrams(COARSE_CELLS) if span(V) >= 3]
     nonliteral = []
     for V in coarse:

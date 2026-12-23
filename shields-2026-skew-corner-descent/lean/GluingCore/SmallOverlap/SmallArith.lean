@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/SmallArith.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/SmallArith.lean`. -/
 import GluingCore.SmallOverlap.RotateRoot
 import GluingCore.SmallOverlap.SmallCases
 
 /-!
 # The arithmetic of a width-one root and a second root
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`): "now `N - 1` is divisible by `g`, the other width is `1 + b g`".
 
 For a diagram `F` with a proper root of period `p` and width one and a proper root of period `Q`,

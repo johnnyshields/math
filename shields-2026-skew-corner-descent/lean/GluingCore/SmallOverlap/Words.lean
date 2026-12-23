@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/Words.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/Words.lean`. -/
 import GluingCore.Coding
 import GluingCore.EqualPeriods
 import GluingCore.CommonFactorGraph
@@ -8,7 +8,7 @@ import GluingCore.MarkTransfer
 /-!
 # Boundary words of the roots of a diagram
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`): the bookkeeping shared by the constructions.
 
 A *proper root* of period `p` of a diagram `F` is a chart `χ` with `χ.IsProperLegal`,

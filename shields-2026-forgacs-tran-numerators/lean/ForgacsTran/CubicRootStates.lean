@@ -643,9 +643,9 @@ theorem ftTauArc_pi_ne_cubicArcTau_pi :
     ftTauArc ![1, 1, 1] 1 2 1 π ≠ cubicArcTau π := by
   have hcast : π / ((1 : ℕ) : ℝ) = π := pi_div_natCast_one
   have h1 : ftTauArc ![1, 1, 1] 1 2 1 π = 0 := by
-    rw [ftTauArc, if_neg (by rw [hcast]; exact lt_irrefl π)]
+    rw [ftTauArc, ite_eq_right (by rw [hcast]; exact lt_irrefl π)]
   have h2 : cubicArcTau π = 1 / 2 := by
-    rw [cubicArcTau, ftTauArcAt, if_neg (by rw [hcast]; exact lt_irrefl π)]
+    rw [cubicArcTau, ftTauArcAt, ite_eq_right (by rw [hcast]; exact lt_irrefl π)]
   rw [h1, h2]
   norm_num
 

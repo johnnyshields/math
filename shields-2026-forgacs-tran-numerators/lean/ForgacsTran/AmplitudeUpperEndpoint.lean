@@ -66,7 +66,7 @@ theorem ftAmp_origin_ne_zero {n r : ℕ} {a : Fin n → ℝ} {c : ℝ} {B : Poly
     ftAmp (ftRootPoly c a) B r zv 0 ≠ 0 := by
   have hcoeff : (ftDen (ftRootPoly c a) r zv).coeff 1 = (ftRootPoly c a).coeff 1 := by
     rw [ftDen, coeff_add, coeff_C_mul, coeff_X_pow]
-    rw [if_neg (by omega : ¬ (1 = r))]
+    rw [ite_eq_right (by omega : ¬ (1 = r))]
     ring
   have hne : (ftRootPoly c a).coeff 1 ≠ 0 := ftRootPoly_coeff_one_ne_zero hn hc ha
   rw [ftAmp, ftCofactor, eval_zero_divByMonic_X, hcoeff]

@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.NestedLabels
 /-!
 # Subset sums of a layered list on a divisibility grid
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:detector` (`thm:nested`): the
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:detector` (`thm:nested`): the
 "lowest neutral layer" argument showing that the only proper nonempty subset sums of a layered
 labeled list on a grid are those of the distinguished label and of its complement.
 

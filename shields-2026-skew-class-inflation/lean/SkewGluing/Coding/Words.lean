@@ -1,11 +1,11 @@
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/Coding/Words.lean
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/Coding/Words.lean
 import SkewGluing.Local
 import SkewGluing.PeriodWords
 
 /-!
 # Boundary words of a composite, read on diagonal classes
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`).
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`).
 
 The parent boundary words are `A_k = ℓ_{k-1} - ℓ_k` and `B_k = h_{k-1} - h_k` on the
 southwest-normalized contents `0, …, N - 1`, that is `wordA F k = bitA F (minContent F + k)`.  The

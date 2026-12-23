@@ -6,7 +6,7 @@ import SkewGluing.IntegralSchur
 Supports `shields-2026-skew-corner-descent.tex`, «Corner cofactors and common cores»
 (`sec:corner`, `lem:cofactor`).
 TODO-COPIED: the row-induction argument is adapted from
-`skew-factor-gluing/lean/SkewGluing/Irreducibility.lean`.
+`skew-gluing/lean/SkewGluing/Irreducibility.lean`.
 -/
 
 namespace SkewGluing

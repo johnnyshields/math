@@ -128,7 +128,7 @@ theorem phaseFold_eq_of_mem_strip {k : ℤ} {x : ℝ}
       rw [show x - (k : ℝ) * π = x + ((-m : ℤ) : ℝ) * (2 * π) by rw [hkm]; push_cast; ring]
       exact this
     unfold phaseFold stripSign stripOffset
-    rw [if_pos ⟨m, hm⟩, if_pos ⟨m, hm⟩, ← hcos, Real.arccos_cos hy0 hyπ]
+    rw [ite_eq_left ⟨m, hm⟩, ite_eq_left ⟨m, hm⟩, ← hcos, Real.arccos_cos hy0 hyπ]
     ring
   · have hnot : ¬ Even k := by rw [Int.not_even_iff_odd]; exact hk
     obtain ⟨m, hm⟩ := hk
@@ -142,7 +142,7 @@ theorem phaseFold_eq_of_mem_strip {k : ℤ} {x : ℝ}
         rw [hkm]; push_cast; ring]
       exact this
     unfold phaseFold stripSign stripOffset
-    rw [if_neg hnot, if_neg hnot, ← hcos, Real.arccos_cos hy0 hyπ, hy]
+    rw [ite_eq_right hnot, ite_eq_right hnot, ← hcos, Real.arccos_cos hy0 hyπ, hy]
     ring
 
 /-- The increment of the folded phase across a strip. -/
@@ -195,21 +195,21 @@ theorem eVariationOn_add_phaseFold_le_of_stripPartition
       rw [Set.inter_self] at h
       rw [h]
       unfold stripSign
-      rw [if_pos hk, one_mul]
+      rw [ite_eq_left hk, one_mul]
     · have h := AntitoneOn.eVariationOn_eq (hanti i hi hk) (hlm i) (hrm i)
       rw [Set.inter_self] at h
       rw [h]
       unfold stripSign
-      rw [if_neg hk]
+      rw [ite_eq_right hk]
       congr 1
       ring
   have hnn : ∀ i, i < n → 0 ≤ stripSign (k i) * (φ (u (i + 1)) - φ (u i)) := by
     intro i hi
     by_cases hk : Even (k i)
     · have := (hmono i hi hk) (hlm i) (hrm i) (hle i)
-      unfold stripSign; rw [if_pos hk]; linarith
+      unfold stripSign; rw [ite_eq_left hk]; linarith
     · have := (hanti i hi hk) (hlm i) (hrm i) (hle i)
-      unfold stripSign; rw [if_neg hk]; linarith
+      unfold stripSign; rw [ite_eq_right hk]; linarith
   have hsum : eVariationOn φ (Icc (u 0) (u n))
       = ENNReal.ofReal (∑ i ∈ range n, stripSign (k i) * (φ (u (i + 1)) - φ (u i))) := by
     rw [← eVariationOn.sum' φ hu,

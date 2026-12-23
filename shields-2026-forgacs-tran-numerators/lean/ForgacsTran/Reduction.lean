@@ -233,17 +233,17 @@ theorem ftDenom_natDegree_le_one (Q : Polynomial 𝕜) (r i : ℕ) :
     (ftDenom Q r i).natDegree ≤ (if i = r then 1 else 0) := by
   unfold ftDenom
   by_cases h : i = r
-  · simp only [if_pos h]
+  · simp only [ite_eq_left h]
     refine le_trans (natDegree_add_le _ _) ?_
     simp [natDegree_C, natDegree_X]
-  · simp [if_neg h, natDegree_C]
+  · simp [ite_eq_right h, natDegree_C]
 
 /-- Paper `sec:reduction` (supporting) — the diagonal `d_0 = C(Q(0))` when
 `r ≥ 1`. -/
 theorem ftDenom_zero (Q : Polynomial 𝕜) {r : ℕ} (hr : 1 ≤ r) :
     ftDenom Q r 0 = C (Q.coeff 0) := by
   unfold ftDenom
-  rw [if_neg (by omega : ¬ (0 : ℕ) = r), add_zero]
+  rw [ite_eq_right (by omega : ¬ (0 : ℕ) = r), add_zero]
 
 /-- **Paper `sec:reduction`, `lem:eventual-degree` (upper bound).**  If a
 `z`-polynomial sequence `F` satisfies the denominator recurrence
@@ -280,7 +280,7 @@ theorem eventual_natDegree_le (Q : Polynomial 𝕜) {r : ℕ} (hr : 1 ≤ r)
           ≤ (ftDenom Q r (j + 1)).natDegree + (F (M - (j + 1))).natDegree := natDegree_mul_le
       have hden := ftDenom_natDegree_le_one Q r (j + 1)
       by_cases hjr : j + 1 = r
-      · rw [if_pos hjr] at hden
+      · rw [ite_eq_left hjr] at hden
         have hrM : r ≤ M := by omega
         have hdiv : 1 + (M - r) / r = M / r := by
           have hh := Nat.add_div_right (M - r) (show 0 < r by omega)
@@ -291,7 +291,7 @@ theorem eventual_natDegree_le (Q : Polynomial 𝕜) {r : ℕ} (hr : 1 ≤ r)
             ≤ 1 + (M - (j + 1)) / r := le_trans hmulle (Nat.add_le_add hden hIH)
           _ = 1 + (M - r) / r := by rw [hMi]
           _ = M / r := hdiv
-      · rw [if_neg hjr] at hden
+      · rw [ite_eq_right hjr] at hden
         have h0 : (ftDenom Q r (j + 1)).natDegree = 0 := Nat.le_zero.mp hden
         have hle : (M - (j + 1)) / r ≤ M / r := Nat.div_le_div_right (by omega)
         calc (ftDenom Q r (j + 1) * F (M - (j + 1))).natDegree

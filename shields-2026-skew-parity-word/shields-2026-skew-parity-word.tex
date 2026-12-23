@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage[nameinlink,capitalize]{cleveref}
+\hypersetup{pdftitle={A parity-word criterion for equality of skew Schur functions},
+  pdfauthor={Johnny Shields},
+  pdfkeywords={skew Schur functions, parity words, linear extensions, interval ideals,
+  Jacobi--Trudi determinant, exterior powers, particle histories}}
+\pdfinfo{/ORCID (https://orcid.org/0009-0004-3882-4571)}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\title[A parity-word criterion for equality of skew Schur functions]
+{A parity-word criterion\\
+for equality of skew Schur functions}
+\author{Johnny Shields}
+\date{December 5, 2026}
+\thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
+\hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
+\hspace*{\parindent}This work is archived at \href{https://doi.org/10.5281/zenodo.24857708}{doi:10.5281/zenodo.24857708}.}
+\subjclass[2020]{Primary 05E05; Secondary 05A19}
+\keywords{skew Schur functions, parity words, linear extensions, interval ideals,
+Jacobi--Trudi determinant, exterior powers, particle histories}
+
+\begin{document}
+\begin{abstract}
+The boundaries of a skew diagram specify a target for particles that start in even-numbered slots and hop one slot to the right into vacancies; a parity word records, in chronological order, whether each hop starts from an even- or odd-numbered slot.  Two skew diagrams in the same finite boundary frame with the same row count (including empty rows) have equal skew Schur functions if and only if every parity word is produced by the same number of histories for both diagrams.  For connected diagrams in unpadded frames, either equality forces the spans and row counts to agree.  In positive area, the last departure from an odd slot gives an equivalent test by signed sums of skew Schur functions of area one less, indexed by the number of later hops.  The signed sums can agree even when no summand on one side equals any summand on the other.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+The Jacobi--Trudi determinant tests equality of skew Schur functions.  Its entries depend on differences between two lists of boundary positions, so both lists can be read on the same line.  At a cut just after position \(j\), the number of row starts seen minus the number of row ends seen is the number of rows crossing the cut.  This number is nonnegative at every cut and returns to zero at the end.
+
+Fix \(I=\{0,\ldots,N\}\), \(N\ge0\).  A weak flag pair consists of the row ends \(X=\{x_1<\cdots<x_r\}\subseteq I\) and row starts \(Y=\{y_1<\cdots<y_r\}\subseteq I\), with \(x_i\ge y_i\) for \(1\le i\le r\).  The native row count \(r\) includes empty rows.  In the complete symmetric functions \(h_d\) write
+\[
+ s_{X,Y}=\det(h_{x_i-y_j})_{i,j=1}^r,\qquad h_0=1,\quad h_d=0\quad(d<0).
+\]
+Reversing the lists and adding the row index gives outer and inner partitions, so \(s_{X,Y}\) is their ordinary skew Schur function by Jacobi--Trudi \cite[Ch.~I, Eq.~(5.4)]{Macdonald1995SymmetricFunctions}.  Conversely, subtract row indices from partition parts, reverse both lists and translate them together.  For a nonempty connected diagram, its \emph{unpadded frame} uses only the occupied rows and takes \(y_1=0\), \(N=x_r\).
+
+The number of rows crossing a cut can also be read as the number of particles that must cross it from left to right.  Give each position \(j\) two slots, \(2j\) and \(2j+1\).  Start with one particle per position in its first slot.  In the destination, occupy the first slot at each row end and the second slot wherever there is no row start.  The initial set \(G\) and destination \(B\) are thus
+\begin{equation}\label{eq:target}
+ G=\{2i:i\in I\},\qquad B=\{2x:x\in X\}\cup\{2j+1:j\in I\setminus Y\}.
+\end{equation}
+Relative to one particle per position, an end adds one and a start subtracts one.  Through position \(j\), the destination has exactly as many fewer particles as there are rows crossing the cut.  In particular, when the initial and final particles are matched in order, no particle has to move left.
+
+A history from \(G\) to \(B\) consists of hops one slot to the right into vacancies.  Each particle's odd-numbered hops leave even slots and record \(O\); its even-numbered hops leave odd slots and record \(E\).  The parity-word character \(C_B(w)\) counts histories with chronological word \(w\), which omits particle identities.
+
+\begin{theorem}[Parity-word criterion]\label{thm:parity}
+For flag pairs \((X,Y)\) and \((X',Y')\) in a common finite frame with the same native row count and respective targets \(B\) and \(B'\),
+\[
+ s_{X,Y}=s_{X',Y'}\quad\Longleftrightarrow\quad C_B(w)=C_{B'}(w)
+ \quad\text{for every word }w\text{ on }\{O,E\}.
+\]
+For two nonempty connected diagrams in their respective unpadded frames, the same equivalence holds without assuming common parameters: either equality forces the spans and row counts to agree.
+\end{theorem}
+
+The same parity-restricted hops occur in Scott's path formula for
+block-Toeplitz minors \cite{Scott2007ChessTableaux}.  For the initial
+configuration \(G\), specializing these minors to Jacobi--Trudi determinants
+shows that equal word counts imply equal skew Schur functions.  The proof
+here works directly in the finite frame.
+
+The two kinds of hops act on an exterior power without cancellation.  For a product of the two shears, the target wedge coordinate is a signed, scaled specialization of the skew determinant.  Conversely, brackets of the hop operators recover the determinant with independent complete generators.  For diagrams of positive area in a common frame with the same row count, cutting histories at the last even move gives an equivalent test for skew Schur equality.  For each possible number of later hops, the test compares signed sums of skew Schur functions of area one less.  Even when all the smaller diagrams are connected, the sums can agree without any term on one side equaling a term on the other.
+
+\Cref{sec:intervals} identifies the histories with linear extensions of an interval ideal.  \Cref{sec:equivalence} proves the criterion, and \cref{sec:reduction} gives the last-even reduction in word counts and in ordinary skew Schur functions.  \Cref{sec:batches} removes whole layers, recovers unordered run sizes and compares sums over maximizing deletions.
+
+\section{Finite histories and interval ideals}\label{sec:intervals}
+The weak inequalities on the flags are equivalent to nonnegativity of the height
+\[
+ H(j)=|Y\cap[0,j]|-|X\cap[0,j]|\qquad(0\le j\le N).
+\]
+We have \(H(N)=0\).  The occupied area of the diagram is
+\(n=\sum_{i=1}^r(x_i-y_i)=\sum_{j=0}^{N-1}H(j)\).  The determinant of a zero-row pair is one.  No connectivity or positivity of the area is required here.
+
+List the particles of \(B\) as \(b_0<\cdots<b_N\).  Exactly \(j+1-H(j)\) lie in the slots through \(2j+1\), so the height inequalities say precisely that \(b_i\ge2i\).  Let \(d_i=b_i-2i\).  Then \(d_N\le1\) and \(d_{i+1}\ge d_i-1\), whence \(d_i\le N+1-i\).  The set
+\[
+ \mathcal I_B=\{[i,i+j-1]:i\in I,\ 1\le j\le d_i\}
+\]
+is a lower ideal of the nonempty intervals of \(I\) ordered by inclusion.  Indeed both immediate subintervals of an interval of length \(j>1\) occur, by the bounds on \(d_i,d_{i+1}\).  Knowing the intervals with their starts recovers the list \((d_i)\), the target and both flags.  It does not follow that knowing the parity words recovers the starts.
+
+\begin{proposition}\label{prop:extensions}
+Linear extensions of \(\mathcal I_B\) are in bijection with the histories from \(G\) to \(B\); an interval contributes the parity of its length.  Every subideal gives a weak flag pair in the same frame.
+\end{proposition}
+\begin{proof}
+Associate \([i,i+j-1]\) to the \(j\)-th hop of the particle starting at \(2i\).  The particles retain their order.  The particle must first make its own \(j-1\) preceding hops.  Its destination \(2i+j\) is then free precisely when the next particle, if present, lies strictly to its right.  For \(j=1\) that particle starts farther right; for \(j>1\) it must have made at least \(j-1\) hops.  These two requirements are the two immediate subintervals of \([i,i+j-1]\).  The rightmost particle has at most its first hop.  Thus adjoining a minimal untaken interval to a subideal is precisely a permitted next hop toward \(B\), and the correspondence is reversible.
+
+A subideal reached in this way has increasing particle positions at least \(2i\).  Splitting its occupied slots by \eqref{eq:target} gives flags of equal size since there are \(N+1\) particles; the preceding slot-count formula gives a nonnegative height.  No translation or trimming of these flags is involved.
+\end{proof}
+
+For current particle positions \(c_0<\cdots<c_N\), an \(O\) hop departs an even slot and leaves \(\sum_i\lfloor c_i/2\rfloor\) unchanged; an \(E\) hop departs an odd slot and increases that sum by one.  The net change is \(n\) by \eqref{eq:target}.  The final number of odd occupied slots is the number of \(O\) hops minus the number of \(E\) hops.  Consequently every complete history has bidegree
+\begin{equation}\label{eq:bidegree}
+ |w|_E=n,\qquad |w|_O-|w|_E=N+1-r.
+\end{equation}
+Every ideal admits a linear extension, the empty ideal admitting the empty history.  In a common frame equality of characters therefore determines the row count.  For ordinary equality this need not hold: at \(N=2\), the pairs \((\{1\},\{0\})\) and \((\{1,2\},\{0,2\})\) both give \(h_1\) but have different bidegrees.  Extending only the ambient frame while leaving both flags fixed likewise changes \eqref{eq:bidegree} without changing the determinant.
+
+A half-turn of the diagram sends \((X,Y)\) to \((N-Y,N-X)\).  On slots this is reflection \(s\mapsto2N+1-s\) followed by taking the complement, which fixes \(G\).  A hop \(s\to s+1\) becomes the hop of the reflected hole from \(2N-s\) to \(2N+1-s\).  The departure slots \(s\) and \(2N-s\) have the same parity.  For an interval \([i,j]\), the old departure slot is \(i+j\).  Before the hop there are \(i+1\) particles and hence \(j\) holes to the left of its destination.  That hole becomes particle \(N-j\) in the reflected complement and its hop starts at \(2N-i-j\); the associated interval is \([N-j,N-i]\).  In particular a half-turn preserves the chronological word, not its reversal.
+
+\section{Equality of the word counts and the determinant}\label{sec:equivalence}
+\begin{proof}[Proof of \cref{thm:parity}]
+Put \(R=\mathbb Q[z]/(z^{N+1})\).  In the two streams of \(R^2\) write \(U_j=z^j(1,0)\), \(V_j=z^j(0,1)\); order these basis vectors over \(\mathbb Q\) by physical slot as \(V_0,U_0,\ldots,V_N,U_N\).  The operators
+\[
+ e(U,V)=(V,0),\qquad f(U,V)=(0,zU)
+\]
+act by derivations on \(W=\bigwedge^{N+1}_{\mathbb Q}R^2\); write \(D_e,D_f\) for those derivations.  On a sorted wedge a derivation moves one particle: a repeated basis vector gives zero and an adjacent hop to an empty slot has sign plus.  The truncation gives \(f(U_N)=0\), so no particle crosses the terminal slot.  The ground wedge is \(v_G=V_0\wedge\cdots\wedge V_N\).  Let \([B]\) denote the coordinate functional indexed by \(B\) in the sorted wedge basis.  Applying \(D_e,D_f\) to \(v_G\) in the order prescribed by \(O,E\) in \(w\) gives \(C_B(w)\) at \([B]\).
+
+Let \(g\) be a product of elementary shears \(\exp(\tau e)\), \(\exp(\tau f)\) on the one-particle space; its action on \(W\) is the corresponding product of \(\exp(\tau D_e),\exp(\tau D_f)\).  This follows by applying each shear to every factor of a wedge, or by expanding its exponential using the derivation rule.  Write \((u,v)=g(0,1)\) for the two resulting truncated series.  Since \(g\) commutes with multiplication by \(z\), the image of the ground wedge has column vectors \(z^j(u,v)\), \(0\le j\le N\).  When \(u(0)v(0)\ne0\), change columns by the matrix of multiplication by \(u^{-1}\) on \(R\).  This matrix is triangular with determinant \(u(0)^{-(N+1)}\); the new columns are \(z^j(1,K)\), where \(K=v/u\).  Their selected odd rows \(2t+1\), \(t\notin Y\), are identity rows with ones in columns \(t\).  Expanding on them leaves rows \(X\) and columns \(Y\).  Thus, writing \(g v_G\) for the induced wedge action,
+\begin{equation}\label{eq:minor}
+ [B]g v_G=\epsilon(B)u(0)^{N+1}\det(K_{x-y})_{x\in X,y\in Y},\qquad K_d=[z^d]K,
+\end{equation}
+where negative subscripts give zero.  Explicitly, if \(p_B(s)=|\{b\in B:b<s\}|\), then \(\epsilon(B)=(-1)^{\sum_{t\notin Y}(p_B(2t+1)+t)}\).  This sign is fixed by the target.  In particular, neither the diagonal coefficient \(K_0\) nor the genuine last coefficient \(K_N\) has been removed.
+
+Suppose first that the ordinary polynomials agree.  Divide every row of the minor by \(K_0\).  The determinant in \eqref{eq:minor} is \(K_0^r s_{X,Y}(K_1/K_0,\ldots,K_N/K_0)\); hence the two coordinates agree up to the fixed sign ratio for all such products with \(u(0)v(0)\ne0\).  To handle a prescribed product, first apply an extra independent \(e\)-shear to the ground.  The open condition holds generically: with the prescribed parameters zero the constant terms are the extra parameter and one.  The original wedge coordinates are polynomials in all parameters, so their signed equality extends to the whole parameter space.  Set the extra parameter to zero.  For a given word use a separate parameter for each letter, the first letter acting first.  The coefficient of the product of all parameters is exactly the chronological derivation word.  This gives the same sign ratio for every pair of corresponding counts.  Each target admits at least one history and the counts are nonnegative, so the sign ratio is plus.
+
+Conversely suppose the counts agree for all words.  The functionals \([B]\) and \([B']\) agree on the span of all derivation words on \(v_G\), including the empty word.  To recover the independent variables, write \(E_{ab}\) for the matrix units in the two stream coordinates.  Then \(e=E_{12}\), \(f=zE_{21}\), and
+\[
+ [e,f]=z\operatorname{diag}(1,-1),\qquad [[e,f],z^jE_{21}]=-2z^{j+1}E_{21}.
+\]
+Starting at \(f\) gives every \(z^jE_{21}\), \(1\le j\le N\).  The map to exterior derivations preserves brackets, so the word span is stable under their derivations.  It remains so after extending scalars to \(\mathbb Q(h_1,\ldots,h_N)\).  In particular one may first apply \(\exp(e)\), then \(\exp(\sum_{j=1}^N h_jz^jE_{21})\), with their induced actions on the wedge: these exponentials are finite, since each nonzero derivation term moves a particle to a higher slot.  The resulting columns are
+\[
+ z^i\Bigl(1,1+\sum_{j=1}^Nh_jz^j\Bigr),\qquad 0\le i\le N.
+\]
+The column expansion giving \eqref{eq:minor} now evaluates the two equal coordinates as \(\epsilon(B)s_{X,Y}\) and \(\epsilon(B')s_{X',Y'}\).  Both skew Schur functions are positive on a sufficiently large alphabet of ones: in the tableau expansion \cite[Ch.~I, Eq.~(5.12)]{Macdonald1995SymmetricFunctions}, filling each row with its row number gives a semistandard tableau.  For the empty diagram the value is one.  Thus their ordinary polynomials agree.  When \(N=0\) the sum in the second exponential is empty and the argument is unchanged.
+
+Finally, take a nonempty connected diagram in its unpadded frame.  For the row and extreme-generator facts about the ordinary determinant, compare Reiner, Shaw, and van Willigenburg \cite[Prop.~6.2 and the complementary-minor argument in the proof of Cor.~6.3]{Reiner2007Coincidences}.  All sorted gaps \(x_i-y_i\) are positive.  Among permutation matchings of two strictly increasing lists the sorted matching uniquely minimizes the sum of squared gaps, by strict rearrangement.  Any other nonzero determinant term yielding the same monomial would have the same multiset of positive gaps and hence the same sum of squares.  The sorted monomial therefore survives and has degree \(r\) when each positive \(h_j\) is given degree one.  No term has larger degree.  Also the unique gap \(N\) lies at row \(x_r=N\), column \(y_1=0\).  In its complementary minor the sorted gaps are \(x_i-y_{i+1}\) for \(i<r\).  They are nonnegative: in the reversed partition lists the right end of the lower row reaches the first occupied column of the row above it, exactly \(x_i\ge y_{i+1}\).  Strict rearrangement in this minor again prevents cancellation of the sorted term, whether or not some gaps are zero; for \(r=1\) the minor is one.  Thus \(h_N\) occurs and no higher generator fits the frame.  The largest index and the maximum degree in positive generators recover \(N\) and \(r\), respectively.
+
+The word counts also recover both parameters.  Since \(y_1=0\), \(x_r=N\), and \(x_i\ge y_{i+1}\) for \(i<r\), the nonempty row intervals \([y_i,x_i)\) cover \([0,N)\).  Thus \(H(j)>0\) for \(0\le j<N\), and at most \(j\) particles of the target lie through slot \(2j+1\).  In particular \(b_j\ge 2j+2\) for \(j<N\).  Also \(y_r<x_r=N\), so the terminal slot is occupied and \(b_N=2N+1\).  Every particle therefore has a first hop in the ideal.  By \cref{prop:extensions} all \(N+1\) singleton intervals can be taken first, and no particle can make another O hop without an intervening E.  Hence the largest number \(a\) of initial O's in a supported word is \(N+1\).  For any supported complete word \(w\), \eqref{eq:bidegree} now gives \(r=a-(|w|_O-|w|_E)\).  Either equality thus supplies the common frame and row count required above.
+\end{proof}
+
+\section{Cutting at the last even letter}\label{sec:reduction}
+For a weak state \(D\) in the original frame, write \(C_D\) for its character, \(s_D\) for its ordinary skew Schur function, and \(\epsilon(D)\) for the sign of its target in \eqref{eq:minor}.  The same notation applies whether \(D\) is specified by its flags or by its interval ideal (\cref{prop:extensions}).
+
+Let \(T\) be the set of maximal intervals of odd length in \(\mathcal I_B\); maximality is taken in the whole ideal, not merely among intervals of the indicated parity.
+
+\begin{proposition}[Last-even reduction]\label{prop:last-even}
+For a source of occupied area \(n>0\), every \(k\ge0\) and every word \(v\),
+\begin{equation}\label{eq:last-even}
+ C_B(vEO^k)=k!\sum_{\substack{S\subseteq T\\ |S|=k}}
+ \ \sum_{\substack{J\text{ even, maximal}\\\text{in }\mathcal I_B\setminus S}}
+ C_{\mathcal I_B\setminus(S\cup\{J\})}(v).
+\end{equation}
+Each summand comes from a weak state of area \(n-1\) and native row count \(r+k-1\) in the original ambient frame \(I\).  For positive-area sources of common \(N,r\), equality of the sums for all \(k,v\) is equivalent to ordinary equality.
+\end{proposition}
+\begin{proof}
+Read the suffix backwards.  Removing a maximal odd interval cannot expose another odd interval: every immediate upper cover of an interval has the opposite parity.  Thus the first \(k\) removals specify a subset \(S\) of the original maximal odd intervals, in any of its \(k!\) orders.  The next removal chooses exactly one maximal even interval in the remaining ideal.  Conversely each such choice after any history with word \(v\) in the residual ideal gives, by adjoining the removed elements in reverse order, a full history with the specified suffix.  This proves \eqref{eq:last-even}, also for \(k=0\) or an empty sum.  Removing one E lowers the area by one, while removing \(k\) letters O and one E lowers \(|w|_O-|w|_E\) by \(k-1\); \eqref{eq:bidegree} gives the claimed native row count.
+
+Every word contributing to a positive-area source contains an E, so has exactly one decomposition at its last E as \(vEO^k\).  Equality of all the sums is therefore equality of the complete characters, and \cref{thm:parity} gives both implications.  At area zero there is no last E; the original criterion applies directly.
+\end{proof}
+
+In ordinary skew Schur functions the same comparison of sums carries signs.  Write \(\mathcal V=I\setminus(X\cup Y)\).  A reverse odd hop from \(2t+1\) to \(2t\) is possible exactly at a vacancy \(t\in\mathcal V\): it fills both flags at \(t\) and leaves the height unchanged.  Filling \(S\subseteq\mathcal V\) gives \(X_S=X\cup S,\ Y_S=Y\cup S\), independently of the order of the fills.  The subsequent reverse even hop from \(2j+2\) to \(2j+1\) has precisely the conditions
+\[
+ 0\le j<N,\qquad j\in Y_S,\qquad j+1\in X_S,\qquad H(j)>0.
+\]
+Indeed the two membership tests give an occupied departure slot and a free destination.  The residual flags \(D_{j,S}=(X_S\setminus\{j+1\},\,Y_S\setminus\{j\})\) lower \(H(j)\) by one and leave all other heights unchanged.  Positivity at \(j\) before the hop is necessary and sufficient for the residual to remain weak, hence reachable from \(G\).  In particular a missing required flag can be supplied only at an original vacancy, and a locally possible slot move at height zero does not enter the sum.
+
+For an occupied odd slot \(2t+1\), its zero-based position in \(B\) counts the ends through \(t\) and the odd slots before \(t\).  Since \(t\notin Y\), this gives \(p_B(2t+1)=t-H(t)\).  The Laplace sign of \eqref{eq:minor} is therefore
+\begin{equation}\label{eq:height-sign}
+ \epsilon(B)=(-1)^{\sum_{t\in I\setminus Y}H(t)}.
+\end{equation}
+A vacancy fill at \(t\) removes its summand from the exponent.  At the reverse even hop \(j\) newly enters the complement of \(Y_S\), with height \(H(j)-1\); all other heights stay fixed.  Thus the sign of \(D_{j,S}\) relative to the source is \((-1)^{H(j)-1+\sum_{t\in S}H(t)}\).
+
+\begin{proposition}\label{prop:signed-last-even}
+For \(0\le k\le N+1-r\) put
+\begin{equation}\label{eq:signed-last-even}
+ L_k(B)=
+ \sum_{\substack{S\subseteq\mathcal V\\ |S|=k}}
+ \ \sum_{\substack{0\le j<N,\ H(j)>0\\ j\in Y_S,\ j+1\in X_S}}
+ (-1)^{H(j)-1+\sum_{t\in S}H(t)}\,s_{D_{j,S}} .
+\end{equation}
+For positive-area sources of common \(N,r\), ordinary equality is equivalent to \(L_k(B)=L_k(B')\) for every such \(k\).
+\end{proposition}
+\begin{proof}
+At fixed frame and native row count, for any finite linear combination of weak states \(D\) with rational coefficients \(a_D\), the proof of \cref{thm:parity} gives
+\[
+ \sum_D a_D C_D(w)=0\ \text{for all }w
+ \quad\Longleftrightarrow\quad
+ \sum_D a_D\epsilon(D)s_D=0 .
+\]
+Indeed, on the left the linear combination of coordinate functionals vanishes on the entire word span.  Evaluating it on the columns with kernel \(1+\sum_{i=1}^N h_i z^i\) obtained by the bracket argument gives the right side by \eqref{eq:minor}.  Conversely, on the generic open set \(u(0)v(0)\ne0\), substitute \(h_i\mapsto K_i/K_0\).  If the common native row count is \(q\), the multiplier in \eqref{eq:minor} is \(u(0)^{N+1}K_0^q\) for every summand, so the coordinate combination vanishes there.  Polynomial continuation and extraction of the chronological coefficient give the left side.  No sign is removed from any individual summand.
+
+At a fixed \(k\) all residuals in \eqref{eq:signed-last-even} have native row count \(r+k-1\).  Apply the equivalence to the difference of the two residual sums, weighting each side by its own source sign.  By \eqref{eq:height-sign} the polynomial equality is precisely equality of \(L_k\); by \eqref{eq:last-even}, after multiplying by \(k!\), the word equality reads
+\[
+ \epsilon(B) C_B(vEO^k)=\epsilon(B') C_{B'}(vEO^k)\qquad\text{for every }v .
+\]
+Ordinary equality of the sources gives equal characters and equal source signs by the forward shear argument in \cref{sec:equivalence}.  Conversely, equality for every \(k\) gives the signed word equality on every complete history: each has a last E, and no more than \(|\mathcal V|\le N+1-r\) odd removals can follow it in the chronological word.  Since each source has a history and counts are nonnegative, the source signs must agree.  The unsigned characters now agree, so \cref{thm:parity} gives ordinary equality.
+\end{proof}
+
+The smaller diagrams in \eqref{eq:signed-last-even} can be disconnected.  They come from moves of a history, not necessarily from deleting a cell in place.  Both reductions retain repeated outcomes; neither pairs the individual summands.
+
+Consider the two eight-cell diagrams \(F,Z\) with \(N=7\) and flags
+\[
+ Y=(0,2,4,6),\qquad X_F=(3,4,6,7),\qquad X_Z=(2,5,6,7).
+\]
+Put \(L=h_1h_4-h_5\), \(M_1=h_1h_2-h_3\).  Expansion of the two ordinary determinants on their last column gives
+\begin{align*}
+ s_F&=(h_3h_2-h_1h_4)M_1-h_3L+h_1(h_1h_6-h_7),\\
+ s_Z&=(h_2h_3-h_5)M_1-h_1h_2L+h_1(h_1h_6-h_7).
+\end{align*}
+Their difference is \(-LM_1+M_1L=0\).  For \(k=0\) the possible last-even cuts satisfy \(j\in Y\), \(j+1\in X\), and \(H(j)>0\), where \(H(j)\) denotes the height of the corresponding diagram.  The membership tests give \(j=2,6\) on \(F\) and \(j=4,6\) on \(Z\); the heights at the two cuts in each list are \(2,1\), respectively.  All four predecessors are therefore reachable.  Removing \(j+1\) from \(X\) and \(j\) from \(Y\) gives their flags below, with \(h_{abc}=h_a h_b h_c\) and analogous notation for two factors.
+\begin{equation}\label{eq:four-residuals}
+\begin{array}{c|c|c|c|l}
+ &j&X_{\rm res}&Y_{\rm res}&s_{\rm res}\\\hline
+ F&2&(4,6,7)&(0,4,6)& P=h_{124}-h_{16}-h_{34}+h_7\\
+ F&6&(3,4,6)&(0,2,4)& Q=-h_{124}+h_{16}+h_{223}-h_{34}\\
+ Z&4&(2,6,7)&(0,2,6)& R=h_{124}-h_{16}-h_{25}+h_7\\
+ Z&6&(2,5,6)&(0,2,4)& S=-h_{124}+h_{16}+h_{223}-h_{25}
+\end{array}
+\end{equation}
+For example, the first determinant expands along its first row as
+\(h_4(h_1h_2-h_3)-(h_1h_6-h_7)\); the other rows of \eqref{eq:four-residuals} follow by the same three-row expansion.  All four diagrams have area seven.  All sorted gaps are positive and adjacent rows overlap (\(x_i\ge y_{i+1}\)), so each is connected.  The terms containing \(h_7\) distinguish \(P\) from \(S\) and \(Q\) from \(R\); the remaining cross comparisons give
+\[
+ P-R=Q-S=h_2h_5-h_3h_4\ne0 .
+\]
+The residual signs from \eqref{eq:height-sign} are \(+,-,+,-\) in table order.  Thus \(P-Q=R-S\) is the equality of the full signed sums at \(k=0\), after canceling the common source sign.  It involves no conditioning on a prefix.
+
+Just before the last hop of any history ending in E, physical slot \(8=2\cdot4\) is occupied on \(F\) and vacant on \(Z\), by the four residual row flags.  Take a history to either predecessor of \(F\) and append its final hop.  The resulting word has positive multiplicity on \(F\), and by \cref{thm:parity} the same multiplicity on \(Z\).  Requiring slot 8 to be occupied at that cut keeps every such history on \(F\) and none on \(Z\).
+
+\section{Run sizes and maximizing deletions}\label{sec:batches}
+Write \(A_j=\{i:d_i\ge j\}\) for the starts of intervals of length \(j\).  Greedily take the longest possible prefix of O's, then the longest possible block of E's, and continue alternating.  Once lengths below \(j\) have been exhausted, every length-\(j\) element is available.  A larger element of its parity needs an untaken opposite-parity predecessor.  Thus each maximal block takes exactly one entire layer, in any of its \(|A_j|!\) orders, and leaves a unique subideal.  These maxima can be taken over the support of \(C_B\): every admissible prefix extends to a full history.
+
+For \(0\le k\le N\), let \(\gamma_k\) be the word of these full layers of lengths \(1,\ldots,k\).  Put \(e_i=(d_i-k)_+\) for \(0\le i\le N-k\), where \(a_+=\max(a,0)\).  In the shortened frame \([0,N-k]\), write \(B^{(k)}\) for the target with particles \(2i+e_i\).  Let \(\sigma_k\) act on words by interchanging O and E for odd \(k\) and fixing them for even \(k\).
+
+\begin{proposition}\label{prop:rank-cut}
+The target \(B^{(k)}\) is a weak state and for every word \(w\),
+\begin{equation}\label{eq:rank-cut}
+ C_B(\gamma_k w)=\left(\prod_{a=1}^k |A_a|!\right) C_{B^{(k)}}(\sigma_k w).
+\end{equation}
+Ordinarily equal sources of common \(N,r\) give ordinarily equal states at each cut \(k\).  Passing from \(k\) to \(k+1\) strictly decreases the occupied area whenever the state at \(k<N\) has positive area.
+\end{proposition}
+\begin{proof}
+After the full layers, shorten each remaining interval by \([i,j]\mapsto[i,j-k]\).  This preserves containment in both directions and subtracts \(k\) from each length.  The image consists of all intervals of lengths \(1,\ldots,e_i\) at each start \(i\); none starts beyond \(N-k\) since \(d_i\le N+1-i\).  The inequalities \(e_{i+1}\ge e_i-1\) and \(e_{N-k}\le1\) give distinct increasing particle positions within the shortened frame, all at least \(2i\).  This proves weakness.  Shortening sends a residual extension with word \(w\) to one with word \(\sigma_k w\).  Each ordering of the forced layers leaves the same remaining ideal, and these orders supply the factorials in \eqref{eq:rank-cut}.
+
+Equal source characters have the same greedy word and layer sizes, hence the same character after shortening.  The new native row count is \(N-k+1-(|u|_O-|u|_E)\) for any feasible new word \(u=\sigma_k w\), by \eqref{eq:bidegree}.  It agrees on both sides without trimming either state, and \cref{thm:parity} gives their ordinary equality.
+
+The new area is \(\sum_i\lfloor e_i/2\rfloor\), the number of even-length intervals.  If this is positive, the last index \(i\) with \(e_i\ge2\) precedes the terminal index, and \(e_{i+1}\le1\) forces \(e_i=2\).  The next cut reduces this contribution from one to zero and increases none.  The dropped terminal entry had area contribution zero.  Thus the decrease is strict even if the next area is zero.  At \(k=N\) the actual frame is \([0,0]\), possibly with one singleton interval or with the empty ideal; the latter has the single empty history.
+\end{proof}
+
+The cut in \eqref{eq:rank-cut} gives one lower weak diagram, in contrast to the sum in \eqref{eq:last-even}.  This does not assert that the diagram is connected or that a decomposition of it lifts to a decomposition of the source.
+
+After exhausting lengths below \(j\), take only \(k\le |A_j|\) moves of length \(j\), then maximize the following block of the opposite parity.  Draw a graph on \(A_j\) with an edge \(i\,{\text{---}}\,(i+1)\) for each \(i\in A_{j+1}\).  Its components are paths, including isolated vertices; denote their sizes in decreasing order by \(l_1,\ldots,l_s\).  The available moves in the next block correspond exactly to edges whose endpoints were chosen.  Any longer interval of that parity requires a move of length \(j+2\), which neither block contains.  For \(k=0\) the maximum next block is zero; for \(k>0\) it is
+\begin{equation}\label{eq:runs}
+ k-\min\{t:l_1+\cdots+l_t\ge k\}.
+\end{equation}
+The \(k\) chosen vertices induce a forest.  Its edge count is \(k\) minus the number of components.  The chosen vertices must meet at least the indicated number of paths, and taking the largest paths in full, with one contiguous final segment, attains the bound.  Subtracting the maximum from \(k\) in \eqref{eq:runs} gives a step function whose successive plateaus have widths \(l_1,\ldots,l_s\).  This recovers the unordered path sizes at every level.  If the largest path has unique size \(L\ge2\), choosing \(L\) vertices and obtaining \(L-1\) edges selects that actual path in the given ideal.  Its starting coordinate is not part of the measured maximum.
+
+Fix \(a\in\{O,E\}\) for the first reverse block and let \(b\) be the other letter.  Let \(T_a\) be the set of initially maximal intervals labeled \(a\).  After removing \(S\subseteq T_a\) in any order, a \(b\)-interval is available precisely if every immediate upper cover was removed.  Write \(t_b\) for the number initially maximal; for \(i\in T_a\), let \(w_i\) count the \(b\)-intervals whose entire cover set is \(\{i\}\).  Join two members of \(T_a\) if they form the entire cover set of a \(b\)-interval.  These covers have equal lengths and consecutive starts and their intersection is the interval they cover.  Thus one edge counts one interval.  A cover not in \(T_a\) remains a blocker.  With \(e(S)\) the number of induced edges, the available number is exactly
+\[
+ M(S)=t_b+\sum_{i\in S}w_i+e(S).
+\]
+No further \(b\)-interval becomes available during a block of \(b\)-deletions.  Let \(m(k)=\max_{|S|=k}M(S)\) for \(0\le k\le |T_a|\).  This is the largest \(m\) with some complete word ending in \(b^m a^k\).  For a maximizing \(S\), let \(D_S\) be the residual ideal after deleting \(S\) and all \(M(S)\) available intervals.  Reading the two blocks in reverse gives, for every \(v\),
+\begin{equation}\label{eq:max-sum}
+ C_B(vb^{m(k)}a^k)=k!\,m(k)!\!\sum_{\substack{|S|=k\\ M(S)=m(k)}} C_{D_S}(v).
+\end{equation}
+Both factorials count orders of incomparable removals, including the case of an empty block.  If two original characters agree and each has a unique maximizer, the residual characters agree individually.  A fixed suffix changes the common row count by the number of odd deletions minus the number of even deletions, so \cref{thm:parity} applies to these residuals with their original padding.  With several maximizing sets \eqref{eq:max-sum} compares the whole sums.
+
+
+For the equal-character pair in \eqref{eq:four-residuals}, \eqref{eq:target} gives length-three starts \(A_3=\{0,1,2,4\}\) on \(F\) and \(\{0,2,3,4\}\) on \(Z\): the unique four-vertex path in the length-two layer occupies starts \(0\) through \(3\) on \(F\) and \(2\) through \(5\) on \(Z\).  The words recover the unordered run sizes, not their positions.  At the last even letter they recover the signed sum of smaller skew Schur functions without requiring any individual summands to match.
+
+\section*{Declarations}
+{\footnotesize
+\noindent\textbf{Funding.} This research received no external funding.
+
+\smallskip
+\noindent\textbf{Competing interests.} The author has no relevant interests to disclose.
+
+\smallskip
+\noindent\textbf{Data availability.} No datasets were generated or analyzed.
+
+\smallskip
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.
+
+\smallskip
+\noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra) and Anthropic's Claude (Sonnet 5.5) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
+
+\begin{thebibliography}{9}
+\bibitem{Macdonald1995SymmetricFunctions}
+I.~G.~Macdonald, \emph{Symmetric Functions and Hall Polynomials}, second edition,
+Oxford University Press, Oxford, 1995,
+DOI: \href{https://doi.org/10.1093/oso/9780198534891.001.0001}{10.1093/\allowbreak oso/9780198534891.001.0001}.
+
+\bibitem{Reiner2007Coincidences}
+V.~Reiner, K.~M.~Shaw, and S.~van Willigenburg,
+\emph{Coincidences among skew Schur functions},
+Adv. Math. \textbf{216} (2007), no.~1, 118--152,
+DOI: \href{https://doi.org/10.1016/j.aim.2007.05.006}{10.1016/\allowbreak j.aim.2007.05.006}.
+
+\bibitem{Scott2007ChessTableaux}
+J.~Scott,
+\emph{Block-Toeplitz determinants, chess tableaux, and the type \(\hat{A_1}\)
+Geiss-Leclerc-Schr\"oer \(\phi\)-map},
+arXiv preprint (2007),
+DOI: \href{https://doi.org/10.48550/arXiv.0707.3046}{10.48550/\allowbreak arXiv.0707.3046}.
+\end{thebibliography}
+\end{document}

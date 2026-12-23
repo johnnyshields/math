@@ -1,4 +1,4 @@
--- [TODO-COPIED] from skew-factor-gluing/lean/SkewGluing/Invariance.lean
+-- [TODO-COPIED] from skew-gluing/lean/SkewGluing/Invariance.lean
 import SkewBase.Copied.Composition
 
 /-!

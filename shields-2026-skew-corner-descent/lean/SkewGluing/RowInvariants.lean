@@ -20,7 +20,7 @@ import SkewGluing.SchurFunction
 
 /-!
 # Row lengths and overlaps of a skew Schur function
-TODO-COPIED from `skew-factor-gluing/lean/SkewGluing/RowInvariants.lean`.
+TODO-COPIED from `skew-gluing/lean/SkewGluing/RowInvariants.lean`.
 
 Supports the Jacobi--Trudi and cofactor arguments in `shields-2026-skew-corner-descent.tex`,
 «Corner cofactors and common cores» (`sec:corner`, `eq:jt`, `lem:cofactor`).

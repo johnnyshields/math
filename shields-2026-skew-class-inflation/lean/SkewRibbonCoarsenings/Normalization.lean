@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.TriangleIdentity
 /-!
 # Normalization
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:balance` (`prop:normalization`,
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:balance` (`prop:normalization`,
 `eq:gcd-normalization`, `eq:w`, `eq:basic-periods`, `eq:mask`, `eq:mask-odd`).
 
 `normalization` is `prop:normalization`: from equal two-block inventories and `eq:FE`, for

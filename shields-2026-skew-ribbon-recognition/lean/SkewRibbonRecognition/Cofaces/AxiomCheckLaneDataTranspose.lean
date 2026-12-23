@@ -1,0 +1,12 @@
+import SkewRibbonRecognition.Cofaces.OrdinaryMarkSolveStar
+import SkewRibbonRecognition.Cofaces.TransposeChild
+
+#print axioms SkewRibbonRecognition.cofaceG_low_eq_adj
+#print axioms SkewRibbonRecognition.mark_solve_lists
+#print axioms SkewRibbonRecognition.ordinary_mark_solve
+#print axioms SkewRibbonRecognition.ordinary_clock
+#print axioms SkewRibbonRecognition.keyedAdj_rotate
+#print axioms SkewRibbonRecognition.ordinary_mark_solve_star
+#print axioms SkewRibbonRecognition.coeff_rightCoframe_properCol
+#print axioms SkewRibbonRecognition.coeff_numerator_cofaceP
+#print axioms SkewRibbonRecognition.transpose_child

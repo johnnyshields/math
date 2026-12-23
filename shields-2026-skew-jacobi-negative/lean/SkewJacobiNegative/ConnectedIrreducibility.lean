@@ -9,8 +9,8 @@ import Mathlib.Algebra.MvPolynomial.Nilpotent
 /-!
 # Connected Schur irreducibility
 
-The actual beta-diagram induction implementing the corrected
-Barekat--Reiner--van Willigenburg argument consumed in `sec:boundary`.
+The beta-diagram induction implementing the corrected proof of Barekat, Reiner, and
+van Willigenburg, used in `shields-2026-skew-cofactor-independence.tex#sec:boundary`.
 Condensation is applied to the original matrix; the two irreducible factors
 are its actual first-row and last-row deletions.  The corner coefficient
 uses weakly feasible overlaps rather than a positive-diagonal surrogate.

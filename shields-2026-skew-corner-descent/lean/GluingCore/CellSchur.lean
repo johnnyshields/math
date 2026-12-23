@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/CellSchur.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/CellSchur.lean
 import Mathlib.Data.Int.Notation
 import Mathlib.Data.Nat.Notation
 import Mathlib.Data.Rat.Init
@@ -15,7 +15,7 @@ import GluingCore.SchurBridge
 /-!
 # The skew Schur function of a cell diagram
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
+Formalizes `shields-2026-skew-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
 the paragraph on profiles: the function of a skew diagram is the product of the nonconstant
 functions of its connected components, so every diagram with the same function as a connected
 diagram is connected, and Schur-equal connected diagrams have the same span; and

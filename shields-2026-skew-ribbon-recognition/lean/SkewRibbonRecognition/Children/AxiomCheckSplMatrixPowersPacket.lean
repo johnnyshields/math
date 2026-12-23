@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.SplMatrixPowersPacket
+
+#print axioms SkewRibbonRecognition.matrixPowers_landing_neutral

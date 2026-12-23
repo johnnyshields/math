@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/MarkFacts/Positivity.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/MarkFacts/Positivity.lean
 import GluingCore.CellSchurTableau
 import GluingCore.OlsonHarris.Plan.MarkFacts.Translate
 
 /-!
 # Positivity of the skew Schur function of a skew diagram
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
+Formalizes `shields-2026-skew-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
 the paragraph on profiles: the function `s_X` of a skew diagram `X` is the generating function
 of semistandard tableaux of the shape `X`, so at the all-ones alphabet in enough variables it
 is a positive number.  Consequently `s_X ≠ 0`, and `s_X + s_{X'} ≠ 0` for skew `X`, `X'`.

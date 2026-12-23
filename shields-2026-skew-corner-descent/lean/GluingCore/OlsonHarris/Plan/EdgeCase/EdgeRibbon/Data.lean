@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/EdgeCase/EdgeRibbon/Data.lean
 import GluingCore.OlsonHarris.Plan.EdgeCase.EdgeRibbon.Model
 import GluingCore.Local.Final
@@ -6,7 +6,7 @@ import GluingCore.Local.Final
 /-!
 # The border model of the composite of a legal mark of case (a)
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `eq:gluing-bits`, `lem:gluing-local`): the hypotheses of
 `BorderModel` for the composite `D ∘_ω E` of a connected outer diagram `D` and a legal mark `ω` of
 case (a), nonempty or empty.  The phase `t` is the phase of the upper middle tail

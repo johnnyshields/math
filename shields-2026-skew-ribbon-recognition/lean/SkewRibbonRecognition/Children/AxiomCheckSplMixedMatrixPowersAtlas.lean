@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Children.SplMixedMatrixPowersAtlas
+
+#print axioms SkewRibbonRecognition.mixedMatrixPowersPrivate_of_atlas
+#print axioms SkewRibbonRecognition.mixedMatrixPowersPrivateM

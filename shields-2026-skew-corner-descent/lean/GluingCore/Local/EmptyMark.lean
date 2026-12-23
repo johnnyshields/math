@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Local/EmptyMark.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Local/EmptyMark.lean
 import GluingCore.Local.Windows
 
 /-!
 # The empty mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3),
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3),
 "the empty-width versions use the singleton extreme diagonals and the same copy calculation").
 
 For the empty mark `W₋ = ∅`, `v = v_H`, case (a), the composite `D ∘_ω E` is the union of the

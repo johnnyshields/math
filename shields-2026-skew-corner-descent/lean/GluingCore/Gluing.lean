@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Gluing.lean`. -/
+`skew-gluing/lean/SkewGluing/Gluing.lean`. -/
 import GluingCore.Gluing.Edges
 import GluingCore.Gluing.Roots
 import GluingCore.Gluing.Fibers
@@ -8,7 +8,7 @@ import GluingCore.NecessityReduction.Statements
 /-!
 # Local common-factor gluing
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Local common-factor gluing» (`thm:gluing`) and
+Formalizes `shields-2026-skew-gluing.tex`, «Local common-factor gluing» (`thm:gluing`) and
 «Completion of the gluing proof».
 
 * `Chart.IsProperLegal.exists_covering_chart`: the case analysis of the proof.  Two proper charts

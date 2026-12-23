@@ -1,0 +1,176 @@
+/-
+Copyright (c) 2026 Johnny Shields. All rights reserved.
+Released under the MIT license as described in the file LICENSE.txt.
+Authors: Johnny Shields
+-/
+-- TODO-COPIED: skew-restoration-clock/lean/SkewRestorationClock/Domino/HorizonAssemblyWide.lean (closure of the clock's thm_pitch)
+import SkewRestorationClock.Domino.HorizonAssembly
+import SkewRestorationClock.Domino.LiftHorizonS
+
+/-!
+# The six-term identity from the level skew through an arbitrary signed degree
+
+Formalizes `shields-2026-skew-restoration-clock.tex`, «Signed levels on the two actual copies»
+(`lem:lift-horizon`, `eq:triple`): the readings of `HorizonAssembly` with the skew hypothesis
+`LevelSkewTo N` (any bound `N`) and levels `τ + b, τ + h ≤ N` in place of `v ≤ p`.
+
+* `coeff_feedback_PW`, `coeff_feedback_QW`, `ysym_sum_of_mixErrW`.
+
+Sorry-free.
+-/
+
+namespace SkewRestorationClock.Domino
+
+open SkewGluing SkewRestorationClock.Words SkewRestorationClock.Operators PowerSeries Finset Matrix
+
+variable {p : ℕ}
+
+theorem coeff_feedback_PW (hp : 0 < p) {P Q : Matrix (Fin p) (Fin p) LambdaField⟦X⟧} {h b w : ℕ} {N : ℤ}
+    (hP : ∀ v : ℤ, v < -(h : ℤ) → ∀ c, sLevel P v c = 0)
+    (hQ : ∀ v : ℤ, v < -(b : ℤ) → ∀ c, sLevel Q v c = 0) (hsP : LevelSkewTo N p w P)
+    (τ : ℤ) (a b' l n : ℕ) (hn : (n : ℤ) = a + b' + τ)
+    (hl : (a : ℤ) + b' + l ≡ (w : ℤ) - τ [ZMOD p]) (hτ : τ + b ≤ N) :
+    coeff n (cycApply P (X ^ a * cycApply Q (X ^ b'))) =
+      - ∑ v ∈ Icc (-(h : ℤ)) (τ + b), sLevel P v l * sLevel Q (τ - v) b' := by
+  rw [coeff_cycApply_series hp P a n (cycApply Q (X ^ b'))]
+  set F : ℤ → LambdaField := fun v => sLevel P v l * sLevel Q (τ - v) b' with hF
+  have key : ∀ m ∈ range (n + p),
+      coeff m (cycApply Q (X ^ b')) * sLevel P ((n : ℤ) - ((a + m : ℕ) : ℤ)) (a + m) =
+        - F ((n : ℤ) - a - m) := by
+    intro m _
+    rw [coeff_cycApply_monomial hp]
+    simp only [hF]
+    have e : τ - ((n : ℤ) - a - m) = (m : ℤ) - b' := by omega
+    rw [e]
+    by_cases hz : sLevel Q ((m : ℤ) - b') b' = 0
+    · rw [hz]; ring
+    · have hge : -(b : ℤ) ≤ (m : ℤ) - b' := by
+        by_contra hlt; push_neg at hlt; exact hz (hQ _ hlt _)
+      have hl' : ((a + m : ℕ) : ℤ) + l ≡ (w : ℤ) - ((n : ℤ) - ((a + m : ℕ) : ℤ)) [ZMOD p] := by
+        have h1 := Int.modEq_iff_dvd.mp hl
+        apply Int.modEq_iff_dvd.mpr
+        have e2 : ((w : ℤ) - ((n : ℤ) - ((a + m : ℕ) : ℤ))) - (((a + m : ℕ) : ℤ) + l) =
+            ((w : ℤ) - τ) - ((a : ℤ) + b' + l) := by push_cast; omega
+        rw [e2]; exact h1
+      rw [hsP _ _ _ (by push_cast; omega) hl']
+      have e3 : (n : ℤ) - ((a + m : ℕ) : ℤ) = -(m : ℤ) + n - a := by push_cast; ring
+      rw [e3]
+      ring
+  rw [Finset.sum_congr rfl key, Finset.sum_neg_distrib]
+  congr 1
+  refine sum_range_comp_eq_sum_Icc F (n + p) (fun m => (n : ℤ) - a - m) ?_ _ _ ?_ ?_
+  · intro x y hxy; simp only at hxy; omega
+  · intro u hu
+    constructor
+    · by_contra hlt
+      push_neg at hlt
+      exact hu (by simp only [hF]; rw [hP u hlt l, zero_mul])
+    · by_contra hlt
+      push_neg at hlt
+      exact hu (by simp only [hF]; rw [hQ (τ - u) (by omega) b', mul_zero])
+  · intro u hu
+    have h1 : u ≤ n - a := by
+      by_contra hlt
+      push_neg at hlt
+      exact hu (by
+        simp only [hF]
+        rw [sLevel_eq_zero_of_lt Q (τ - u) b' (by omega), mul_zero])
+    have h2 : -(a : ℤ) - p < u := by
+      by_contra hlt
+      push_neg at hlt
+      have hlp := Nat.mod_lt l hp
+      exact hu (by
+        simp only [hF]
+        rw [sLevel_eq_zero_of_lt_mod P u l (by omega), zero_mul])
+    refine ⟨((n : ℤ) - a - u).toNat, ?_, ?_⟩
+    · rw [Finset.mem_range]; omega
+    · show (n : ℤ) - a - ((((n : ℤ) - a - u).toNat : ℕ) : ℤ) = u
+      omega
+
+theorem coeff_feedback_QW (hp : 0 < p) {P Q : Matrix (Fin p) (Fin p) LambdaField⟦X⟧} {h b w : ℕ} {N : ℤ}
+    (hP : ∀ v : ℤ, v < -(h : ℤ) → ∀ c, sLevel P v c = 0)
+    (hQ : ∀ v : ℤ, v < -(b : ℤ) → ∀ c, sLevel Q v c = 0) (hsQ : LevelSkewTo N p w Q)
+    (τ : ℤ) (a b' l n : ℕ) (hn : (n : ℤ) = a + b' + τ)
+    (hl : (a : ℤ) + b' + l ≡ (w : ℤ) - τ [ZMOD p]) (hτ : τ + h ≤ N) :
+    coeff n (cycApply Q (X ^ a * cycApply P (X ^ b'))) =
+      - ∑ v ∈ Icc (-(h : ℤ)) (τ + b), sLevel P v b' * sLevel Q (τ - v) l := by
+  rw [coeff_cycApply_series hp Q a n (cycApply P (X ^ b'))]
+  set F : ℤ → LambdaField := fun v => sLevel P v b' * sLevel Q (τ - v) l with hF
+  have key : ∀ m ∈ range (n + p),
+      coeff m (cycApply P (X ^ b')) * sLevel Q ((n : ℤ) - ((a + m : ℕ) : ℤ)) (a + m) =
+        - F ((m : ℤ) - b') := by
+    intro m _
+    rw [coeff_cycApply_monomial hp]
+    simp only [hF]
+    have e : τ - ((m : ℤ) - b') = (n : ℤ) - ((a + m : ℕ) : ℤ) := by push_cast; omega
+    rw [e]
+    by_cases hz : sLevel P ((m : ℤ) - b') b' = 0
+    · rw [hz]; ring
+    · have hge : -(h : ℤ) ≤ (m : ℤ) - b' := by
+        by_contra hlt; push_neg at hlt; exact hz (hP _ hlt _)
+      have hl' : ((a + m : ℕ) : ℤ) + l ≡ (w : ℤ) - ((n : ℤ) - ((a + m : ℕ) : ℤ)) [ZMOD p] := by
+        have h1 := Int.modEq_iff_dvd.mp hl
+        apply Int.modEq_iff_dvd.mpr
+        have e2 : ((w : ℤ) - ((n : ℤ) - ((a + m : ℕ) : ℤ))) - (((a + m : ℕ) : ℤ) + l) =
+            ((w : ℤ) - τ) - ((a : ℤ) + b' + l) := by push_cast; omega
+        rw [e2]; exact h1
+      rw [hsQ _ _ _ (by push_cast; omega) hl']
+      ring
+  rw [Finset.sum_congr rfl key, Finset.sum_neg_distrib]
+  congr 1
+  refine sum_range_comp_eq_sum_Icc F (n + p) (fun m => (m : ℤ) - b') ?_ _ _ ?_ ?_
+  · intro x y hxy; simp only at hxy; omega
+  · intro u hu
+    constructor
+    · by_contra hlt
+      push_neg at hlt
+      exact hu (by simp only [hF]; rw [hP u hlt b', zero_mul])
+    · by_contra hlt
+      push_neg at hlt
+      exact hu (by simp only [hF]; rw [hQ (τ - u) (by omega) l, mul_zero])
+  · intro u hu
+    have h1 : -(b' : ℤ) ≤ u := by
+      by_contra hlt
+      push_neg at hlt
+      exact hu (by
+        simp only [hF]
+        rw [sLevel_eq_zero_of_lt P u b' (by omega), zero_mul])
+    have h2 : u < a + τ + p := by
+      by_contra hlt
+      push_neg at hlt
+      have hlp := Nat.mod_lt l hp
+      exact hu (by
+        simp only [hF]
+        rw [sLevel_eq_zero_of_lt_mod Q (τ - u) l (by omega), mul_zero])
+    refine ⟨(u + b').toNat, ?_, ?_⟩
+    · rw [Finset.mem_range]; omega
+    · show (((u + b').toNat : ℕ) : ℤ) - b' = u
+      omega
+
+/-- **The six-term identity** (`eq:triple`): the coefficient of degree `i + j + τ` of the mixed
+error of `P, Q` on `z^i, z^j` vanishes exactly as `Σ_v 𝒴(P_v, Q_{τ - v}) = 0` at `i, j, l` for
+`i + j + l ≡ w - τ (mod p)`. -/
+theorem ysym_sum_of_mixErrW (hp : 0 < p) {P Q : Matrix (Fin p) (Fin p) LambdaField⟦X⟧}
+    {h b w : ℕ} {N : ℤ}
+    (hP : ∀ v : ℤ, v < -(h : ℤ) → ∀ c, sLevel P v c = 0)
+    (hQ : ∀ v : ℤ, v < -(b : ℤ) → ∀ c, sLevel Q v c = 0)
+    (hsP : LevelSkewTo N p w P) (hsQ : LevelSkewTo N p w Q)
+    (τ : ℤ) (a b' l n : ℕ) (hn : (n : ℤ) = a + b' + τ)
+    (hl : (a : ℤ) + b' + l ≡ (w : ℤ) - τ [ZMOD p]) (hτb : τ + b ≤ N) (hτh : τ + h ≤ N)
+    (hmix : coeff n (mixErrA P Q (X ^ a) (X ^ b')) = 0) :
+    ∑ v ∈ Icc (-(h : ℤ)) (τ + b),
+      ysym (sLevel P v) (sLevel Q (τ - v)) a b' l = 0 := by
+  have hn' : (n : ℤ) = b' + a + τ := by omega
+  have hl' : (b' : ℤ) + a + l ≡ (w : ℤ) - τ [ZMOD p] := by rwa [add_comm (b' : ℤ) a]
+  unfold mixErrA at hmix
+  simp only [map_sub, map_add, cycApply_arg_add] at hmix
+  rw [coeff_prod_levels hp hP hQ τ a b' n hn, coeff_prod_levels hp hP hQ τ b' a n hn',
+    coeff_feedback_PW hp hP hQ hsP τ a b' l n hn hl hτb,
+    coeff_feedback_PW hp hP hQ hsP τ b' a l n hn' hl' hτb,
+    coeff_feedback_QW hp hP hQ hsQ τ a b' l n hn hl hτh,
+    coeff_feedback_QW hp hP hQ hsQ τ b' a l n hn' hl' hτh] at hmix
+  simp only [ysym, mul_add, Finset.sum_add_distrib]
+  linear_combination hmix
+
+
+end SkewRestorationClock.Domino

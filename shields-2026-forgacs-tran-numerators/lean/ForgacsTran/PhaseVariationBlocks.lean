@@ -85,7 +85,7 @@ noncomputable def finExt {k : ℕ} (J : Fin k → Set ℝ) : ℕ → Set ℝ :=
   fun n => if h : n < k then J ⟨n, h⟩ else ∅
 
 theorem finExt_coe {k : ℕ} (J : Fin k → Set ℝ) (i : Fin k) : finExt J (i : ℕ) = J i := by
-  simp only [finExt, dif_pos i.isLt, Fin.eta]
+  simp only [finExt, dite_eq_left i.isLt, Fin.eta]
 
 theorem sum_eVariationOn_finExt {k : ℕ} (f : ℝ → ℝ) (J : Fin k → Set ℝ) :
     ∑ n ∈ Finset.range k, eVariationOn f (finExt J n) = ∑ i, eVariationOn f (J i) := by
@@ -100,7 +100,7 @@ noncomputable def finExtFun {k : ℕ} (ψ : Fin k → ℝ → ℝ) : ℕ → ℝ
 
 theorem finExtFun_coe {k : ℕ} (ψ : Fin k → ℝ → ℝ) (i : Fin k) :
     finExtFun ψ (i : ℕ) = ψ i := by
-  simp only [finExtFun, dif_pos i.isLt, Fin.eta]
+  simp only [finExtFun, dite_eq_left i.isLt, Fin.eta]
 
 theorem sum_eVariationOn_finExtFun {k : ℕ} (ψ : Fin k → ℝ → ℝ) (J : Fin k → Set ℝ) :
     ∑ n ∈ Finset.range k, eVariationOn (finExtFun ψ n) (finExt J n)
@@ -129,15 +129,15 @@ theorem linear_phase_variation_components_fin {k : ℕ} {ψ₀ : ℝ → ℝ} {J
   set ψ' : ℂ → ℕ → ℝ → ℝ := fun β n => if h : n < k then ψ β ⟨n, h⟩ else 0 with hψ'def
   have hJ'eq : ∀ i : Fin k, J' (i : ℕ) = J i := fun i => finExt_coe J i
   have hψ'eq : ∀ (β : ℂ) (i : Fin k), ψ' β (i : ℕ) = ψ β i := by
-    intro β i; simp only [hψ'def, dif_pos i.isLt, Fin.eta]
+    intro β i; simp only [hψ'def, dite_eq_left i.isLt, Fin.eta]
   have hmemrange : ∀ n ∈ Finset.range k, n < k := fun n hn => Finset.mem_range.1 hn
   have key := linear_phase_variation_components (ψ₀ := ψ₀) (J := J') (ψ := ψ')
     (κ₀ := κ₀) (Kγ := Kγ) (B := B) (s := s) (Finset.range k) hκ₀ hKγ
     (fun n hn => by
-      simp only [hJ'def, finExt, dif_pos (hmemrange n hn)]
+      simp only [hJ'def, finExt, dite_eq_left (hmemrange n hn)]
       exact hJ _)
     (fun i hi j hj hij => by
-      simp only [hJ'def, finExt, dif_pos (hmemrange i hi), dif_pos (hmemrange j hj)]
+      simp only [hJ'def, finExt, dite_eq_left (hmemrange i hi), dite_eq_left (hmemrange j hj)]
       exact hord _ _ (by exact hij))
     h0
     (fun β hβ => by
@@ -219,12 +219,12 @@ theorem sum_eVariationOn_branch_le {γ dγ d2γ : ℝ → ℂ} {U : Set ℝ} {a 
   have hordN : ∀ i ∈ Finset.range k, ∀ j ∈ Finset.range k, i < j →
       ∀ x ∈ finExt J i, ∀ y ∈ finExt J j, x ≤ y := by
     intro i hi j hj hij x hx y hy
-    simp only [finExt, dif_pos (Finset.mem_range.1 hi)] at hx
-    simp only [finExt, dif_pos (Finset.mem_range.1 hj)] at hy
+    simp only [finExt, dite_eq_left (Finset.mem_range.1 hi)] at hx
+    simp only [finExt, dite_eq_left (Finset.mem_range.1 hj)] at hy
     exact le_trans hx.2 (le_trans (hord _ _ (by exact hij)) hy.1)
   have hJN : ∀ i ∈ Finset.range k, finExt J i ⊆ Icc a b := by
     intro i hi
-    simp only [finExt, dif_pos (Finset.mem_range.1 hi)]
+    simp only [finExt, dite_eq_left (Finset.mem_range.1 hi)]
     exact hJ _
   have hKπ : ENNReal.ofReal Kγ + ENNReal.ofReal π = ENNReal.ofReal (Kγ + π) :=
     (ENNReal.ofReal_add hKγ Real.pi_pos.le).symm
@@ -240,7 +240,7 @@ theorem sum_eVariationOn_branch_le {γ dγ d2γ : ℝ → ℂ} {U : Set ℝ} {a 
       hm hne S₁ S₂ hS₁ hS₂ (Finset.range k) ?_ hordN) (le_trans hKvar le_self_add)
     intro i hi
     have hik : i < k := Finset.mem_range.1 hi
-    simp only [finExt, finExtFun, dif_pos hik]
+    simp only [finExt, finExtFun, dite_eq_left hik]
     exact hside ⟨i, hik⟩
 
 /-- **One derivative, one increment.**  Two branches of the argument of the same

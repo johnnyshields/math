@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/AntiEdge.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/AntiEdge.lean
 import GluingCore.OlsonHarris.Plan.EdgeCase.AntiHat
 import GluingCore.OlsonHarris.Plan.EdgeCase.Involution
 import GluingCore.OlsonHarris.Plan.EdgeCase.Reduction
@@ -6,7 +6,7 @@ import GluingCore.OlsonHarris.Plan.EdgeCase.Reduction
 /-!
 # The edge equations for case (b) from case (a)
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `eq:gluing-gauge`): thesis Thm. 5.4.9
 (`OlsonHarris2024HopfApplications`), for a legal mark of case (b).
 

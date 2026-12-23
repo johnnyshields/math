@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedFold/Extra.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedFold/Extra.lean`. -/
 import GluingCore.MixedPairs
 
 /-!
 # Private heights and the first interface relation of a case-(d) chart
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Pairs involving mixed charts»
+Formalizes `shields-2026-skew-gluing.tex`, «Pairs involving mixed charts»
 (`prop:gluing-mixed-fold`), the inputs read from `eq:gluing-mixed-profile` and
 `eq:gluing-interface`.
 

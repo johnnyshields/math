@@ -1858,10 +1858,6 @@ open ForgacsTran
 #guard_msgs in
 #print axioms ftPhaseWeight_zero
 
-/-- info: 'ForgacsTran.sin_two_pi_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms sin_two_pi_sub
-
 
 -- `thm:FT-geometry`, the Prop. 1 chain.  `ftProp1_nonstrict_insufficient` records that the
 -- nonstrict hypothesis does not suffice, so it is a deliverable rather than a helper.

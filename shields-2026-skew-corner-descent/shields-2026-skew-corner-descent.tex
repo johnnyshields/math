@@ -8,7 +8,7 @@
 
 \hypersetup{
   pdftitle={Corner descent and repeated inners in skew Schur compositions},
-  pdfauthor={John Shields},
+  pdfauthor={Johnny Shields},
   pdfkeywords={skew Schur function, marked composition, Jacobi--Trudi determinant, corner cofactor, composition period, repeated inner, skew-equivalence}
 }
 \pdfinfo{/ORCID (https://orcid.org/0009-0004-3882-4571)}
@@ -24,7 +24,7 @@
 \newtheorem{question}[theorem]{Question}
 
 \title[Corner descent and repeated inners in skew Schur compositions]{Corner descent and repeated inners\\in skew Schur compositions}
-\author{John Shields}
+\author{Johnny Shields}
 \date{October 9, 2026}
 \thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
 \hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
@@ -54,7 +54,7 @@ If \(F=D\circ_\omega E\) has period \(p\), and \(D_1,\ldots,D_t\) are the connec
  \kappa(s_F)=Z_\omega(D)\prod_{i=1}^t s_{D_i\circ_\omega E},
  \qquad \operatorname{sp} Z_\omega(D)<p.
 \end{equation}
-Here \(\operatorname{sp}\) is the largest index of a complete symmetric function occurring in a polynomial.  Each child has span \(pN_{D_i}+w\), where \(w\) is the overlap width.  \Cref{thm:transport} gives the exact I--IV normalization, including all four attachment types and the empty-overlap readings.  Connected-skew irreducibility separates these child factors from the lower-span normalizers.  Together with the same-parent gluing results of \cite{Shields2026Gluing}, this proves \Cref{thm:descent}: a least-span unequal source-minimal period comparison has a discrete interior in its larger-period outer.  This is a reduction, not period invariance.
+Here \(\operatorname{sp}\) is the largest index of a complete symmetric function occurring in a polynomial.  Each child has span \(pN_{D_i}+w\), where \(w\) is the overlap width.  \Cref{thm:transport} gives the exact I--IV normalization, including all four attachment types and the empty-overlap readings.  Connected-skew irreducibility separates these child factors from the lower-span normalizers.  Together with the same-parent gluing results of \cite{Shields2026SkewGluing}, this proves \Cref{thm:descent}: a least-span unequal source-minimal period comparison has a discrete interior in its larger-period outer.  This is a reduction, not period invariance.
 
 The quantitative determinant result concerns connected \(U\) with equal complete end windows \(W\), matching ordinary private cuts, and actual connected overlap and edge chains.  Suppose
 \[
@@ -179,7 +179,7 @@ Finite end caps and complete hatted overlaps need not agree.  Their separate bou
 
 \subsection{Composition conventions}
 
-Use the marked composition of \cite[Def.~3.11]{McNamara2009Classification}, in the cell coordinates of \cite{Shields2026Gluing}.  A marked inner \(\omega\) consists of a connected diagram \(E\), congruent connected end subdiagrams \(W_-,W_+=W_-+v\), and their attachments.  The first contains the southwest cell and the second the northeast cell.  Normalize the southwest cell to \((0,0)\), and put
+Use the marked composition of \cite[Def.~3.11]{McNamara2009Classification}, in the cell coordinates of \cite{Shields2026SkewGluing}.  A marked inner \(\omega\) consists of a connected diagram \(E\), congruent connected end subdiagrams \(W_-,W_+=W_-+v\), and their attachments.  The first contains the southwest cell and the second the northeast cell.  Normalize the southwest cell to \((0,0)\), and put
 \begin{equation}\label{eq:mark-data}
  O=E\setminus(W_-\cup W_+),\qquad w=N_W,\qquad
  p=v_2-v_1=N_E-w.
@@ -220,7 +220,7 @@ All composition charts in \Cref{sec:transport,sec:periods} use legal marks.  A c
 
 \subsection{The row amalgamation}
 
-The local geometry lemma in \cite{Shields2026Gluing} gives three properties of a nonempty legal mark:
+The local geometry lemma in \cite{Shields2026SkewGluing} gives three properties of a nonempty legal mark:
 \begin{equation}\label{eq:local-properties}
  \begin{gathered}
  W_-=E\cap(E-v),\qquad
@@ -398,7 +398,7 @@ For a proper chart of a connected parent \(F\), define its score by
 \end{equation}
 A \emph{source-minimal} chart has lexicographically least score among all proper charts of \(F\).  There are finitely many scores, since \(2p\le N_F\), and the period is determined by the score.
 
-We use the following same-parent results from \cite{Shields2026Gluing}.  Two proper charts of one literal diagram with coprime periods have line inners.  If neither period divides the other and their greatest common divisor exceeds one, there is a proper legal chart at that divisor.  If a smaller supplied period divides a larger one, the larger inner itself has a composition with the smaller marked inner.  Aligned reassociation lifts this inner composition through every connected outer, possibly antitransposing that outer in the empty-edge convention.  These statements concern two charts of the same diagram.  They will not be applied directly to two different Schur-equal parents.
+We use the following same-parent results from \cite{Shields2026SkewGluing}.  Two proper charts of one literal diagram with coprime periods have line inners.  If neither period divides the other and their greatest common divisor exceeds one, there is a proper legal chart at that divisor.  If a smaller supplied period divides a larger one, the larger inner itself has a composition with the smaller marked inner.  Aligned reassociation lifts this inner composition through every connected outer, possibly antitransposing that outer in the empty-edge convention.  These statements concern two charts of the same diagram.  They will not be applied directly to two different Schur-equal parents.
 
 \begin{lemma}\label{lem:outer-independent}
 Suppose \(D\circ_\omega E\) is source-minimal, \(E\) is not a line, and its period is \(p\).  Then for every connected \(V\) with \(|V|\ge2\), the chart \(V\circ_\omega E\) is source-minimal and \(p\) divides every proper root period of this parent.
@@ -428,7 +428,7 @@ For a row profile \((r_1,\ldots,r_n;g_1,\ldots,g_{n-1})\), where \(g_i\) is adja
 Suppose there exist connected Schur-equal diagrams having source-minimal proper charts of distinct periods.  Among such pairs choose one of least parent span, and order its periods as \(p<q\).  The outer diagram in its period-\(q\) chart has a discrete interior.
 \end{theorem}
 \begin{proof}
-First exclude a class containing a line-inner chart.  Full-class line transport in \cite{Shields2026Gluing} makes its line fiber the whole class.  Source-minimal fiber domination in the same reference implies that the fiber of every source-minimal chart in that class is also the whole class.  Each parent therefore carries a chart of the other's source-minimal period.  Since the parent span is the same, comparison of the scores in both directions makes them equal, and hence makes the periods equal.  A failure cannot be in such a class.
+First exclude a class containing a line-inner chart.  Full-class line transport in \cite{Shields2026SkewGluing} makes its line fiber the whole class.  Source-minimal fiber domination in the same reference implies that the fiber of every source-minimal chart in that class is also the whole class.  Each parent therefore carries a chart of the other's source-minimal period.  Since the parent span is the same, comparison of the scores in both directions makes them equal, and hence makes the periods equal.  A failure cannot be in such a class.
 
 Write a least-span failure as
 \begin{equation*}
@@ -1068,7 +1068,7 @@ Corner transport reads child functions and multiplicities without identifying th
 \noindent\textbf{Data availability.} No datasets were generated or analyzed.
 
 \smallskip
-\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/papers}.
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/math}.
 
 \smallskip
 \noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6 Astra, GPT-6.1 Sol, GPT-5.6 Sol, GPT-6 Luna) and Anthropic's Claude (Opus 5.5, Opus 5, Sonnet 5.5) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
@@ -1105,7 +1105,7 @@ V.~Reiner, K.~M.~Shaw, and S.~van Willigenburg,
 Adv. Math. \textbf{216} (2007), no.~1, 118--152,
 DOI: \href{https://doi.org/10.1016/j.aim.2007.05.006}{10.1016/\allowbreak j.aim.2007.05.006}.
 
-\bibitem{Shields2026Gluing}
+\bibitem{Shields2026SkewGluing}
 J.~Shields,
 \emph{Local common-factor gluing and reduction of composition necessity for skew Schur functions},
 preprint, 2026,

@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/Kernel/Ribbons.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/Kernel/Ribbons.lean
 import GluingCore.OlsonHarris.Plan.Defs
 
 /-!
 # Removal of left and right ribbons
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): thesis §5.2 (`OlsonHarris2024HopfApplications`), the
 combinatorial part: a downset or an upset of a skew diagram leaves a skew diagram, and the
 removal of a downset and of an upset commute.

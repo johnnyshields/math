@@ -6,6 +6,7 @@ python3 verify_composition.py
 python3 check_chart_witnesses.py
 python3 check_class_quotient.py
 python3 check_local_gluing.py
+python3 check_ribbon_fiber_classes.py
 python3 check_marked_core.py
 python3 check_package_census.py
 python3 check_ribbon_classification_fiber.py
@@ -102,6 +103,8 @@ python3 check_contact_currents.py
 python3 check_contact_signs.py
 python3 check_cramer_signs.py
 python3 check_cap_modification.py
+python3 check_alternative_mixed10.py
+python3 check_alternative_mixed01.py
 python3 check_column_extension.py
 python3 check_directional_contact.py
 python3 check_ordinary_references.py

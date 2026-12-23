@@ -85,7 +85,7 @@ theorem exists_denomConv_recurrence (Q : Polynomial 𝕜) {r : ℕ} (hr : 1 ≤ 
   obtain ⟨u, hu'⟩ := hu
   have hd0 : PowerSeries.constantCoeff D = (u : Polynomial 𝕜) := by
     rw [hD, ← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_mk,
-      ftDenom, if_neg (by omega : (0 : ℕ) ≠ r), add_zero, hu']
+      ftDenom, ite_eq_right (by omega : (0 : ℕ) ≠ r), add_zero, hu']
   set Dinv := PowerSeries.invOfUnit D u with hDinv
   have hDD : D * Dinv = 1 := PowerSeries.mul_invOfUnit D u hd0
   set Fs : PowerSeries (Polynomial 𝕜) := PowerSeries.mk (fun M => C (b M)) * Dinv with hFs
@@ -270,8 +270,8 @@ theorem laurentCanon_C_mul_X_pow (Q : Polynomial 𝕜) {r : ℕ} (hr : 1 ≤ r)
     intro β
     rw [Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
     by_cases hβ : β = E
-    · rw [if_pos hβ, mul_one]; exact hdeg
-    · rw [if_neg hβ, mul_zero, Polynomial.degree_zero]; exact WithBot.bot_lt_coe _
+    · rw [ite_eq_left hβ, mul_one]; exact hdeg
+    · rw [ite_eq_right hβ, mul_zero, Polynomial.degree_zero]; exact WithBot.bot_lt_coe _
   have hQpow : (Q ^ E).coeff 0 = (Q.coeff 0) ^ E := by
     rw [Polynomial.coeff_zero_eq_eval_zero, Polynomial.eval_pow,
       ← Polynomial.coeff_zero_eq_eval_zero]
@@ -324,13 +324,13 @@ theorem reduced_degree_bound_attained (Q : Polynomial 𝕜) {r : ℕ} (hr : 1 �
     · intro β
       rw [Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
       by_cases hβ : β = E
-      · rw [if_pos hβ, mul_one]; exact hone
-      · rw [if_neg hβ, mul_zero, Polynomial.degree_zero]; exact WithBot.bot_lt_coe _
+      · rw [ite_eq_left hβ, mul_one]; exact hone
+      · rw [ite_eq_right hβ, mul_zero, Polynomial.degree_zero]; exact WithBot.bot_lt_coe _
     · intro β
       rw [Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
       by_cases hβ : β = E
-      · rw [if_pos hβ, mul_one, Polynomial.natDegree_one]
-      · rw [if_neg hβ, mul_zero, Polynomial.natDegree_zero]
+      · rw [ite_eq_left hβ, mul_one, Polynomial.natDegree_one]
+      · rw [ite_eq_right hβ, mul_zero, Polynomial.natDegree_zero]
     · refine le_trans Polynomial.natDegree_mul_le ?_
       rw [Polynomial.natDegree_C, Polynomial.natDegree_X_pow, zero_add]
     · exact (laurentCanon_C_mul_X_pow Q hr hQ0 E ha0 hone).1
@@ -346,7 +346,7 @@ theorem reduced_degree_bound_attained (Q : Polynomial 𝕜) {r : ℕ} (hr : 1 �
       Polynomial.natDegree_eq_of_degree_eq_some hdegA
     have ha0 : (1 + X ^ p : Polynomial 𝕜).coeff 0 ≠ 0 := by
       rw [Polynomial.coeff_add, Polynomial.coeff_one_zero, Polynomial.coeff_X_pow,
-        if_neg (by omega : ¬ (0 = p))]
+        ite_eq_right (by omega : ¬ (0 = p))]
       norm_num
     have hdeglt : (1 + X ^ p : Polynomial 𝕜).degree
         < ((max Q.natDegree r : ℕ) : WithBot ℕ) := by
@@ -357,13 +357,13 @@ theorem reduced_degree_bound_attained (Q : Polynomial 𝕜) {r : ℕ} (hr : 1 �
     · intro β
       rw [Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
       by_cases hβ : β = E
-      · rw [if_pos hβ, mul_one]; exact hdeglt
-      · rw [if_neg hβ, mul_zero, Polynomial.degree_zero]; exact WithBot.bot_lt_coe _
+      · rw [ite_eq_left hβ, mul_one]; exact hdeglt
+      · rw [ite_eq_right hβ, mul_zero, Polynomial.degree_zero]; exact WithBot.bot_lt_coe _
     · intro β
       rw [Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
       by_cases hβ : β = E
-      · rw [if_pos hβ, mul_one, hnatA]
-      · rw [if_neg hβ, mul_zero, Polynomial.natDegree_zero]; omega
+      · rw [ite_eq_left hβ, mul_one, hnatA]
+      · rw [ite_eq_right hβ, mul_zero, Polynomial.natDegree_zero]; omega
     · refine le_trans Polynomial.natDegree_mul_le ?_
       rw [Polynomial.natDegree_C, Polynomial.natDegree_X_pow, zero_add]
     · exact (laurentCanon_C_mul_X_pow Q hr hQ0 E ha0 hdeglt).1
@@ -429,7 +429,7 @@ theorem canonical_division_threshold_sharp (Q : Polynomial 𝕜) {r q E : ℕ}
       · intro i hi hi0
         rw [← C_pow, show (X : (𝕜[T;T⁻¹])[X]) ^ i * C (g ^ (E - 1 - i))
             = C (g ^ (E - 1 - i)) * X ^ i by ring, Polynomial.coeff_C_mul,
-          Polynomial.coeff_X_pow, if_neg (Ne.symm hi0), mul_zero]
+          Polynomial.coeff_X_pow, ite_eq_right (Ne.symm hi0), mul_zero]
       · intro h
         exact absurd (Finset.mem_range.2 hE) h
     have hgpow : g ^ (E - 1)

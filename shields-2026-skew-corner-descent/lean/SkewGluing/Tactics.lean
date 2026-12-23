@@ -28,9 +28,9 @@ import Mathlib.Tactic.Zify
 
 /-!
 # The Mathlib tactics used throughout the development
-TODO-COPIED from `skew-factor-gluing/lean/SkewGluing/Tactics.lean`.
+TODO-COPIED from `skew-gluing/lean/SkewGluing/Tactics.lean`.
 
-Formalizes `shields-2026-skew-factor-gluing.tex`; this module carries no mathematical content.
+Formalizes `shields-2026-skew-gluing.tex`; this module carries no mathematical content.
 
 Importing it makes the Mathlib tactics that the proofs of the whole development rely on
 (`ring`, `linarith`, `nlinarith`, `positivity`, `norm_num`, `abel`, `fin_cases`, `interval_cases`,

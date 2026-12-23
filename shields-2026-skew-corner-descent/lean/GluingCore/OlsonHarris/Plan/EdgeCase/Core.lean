@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/Core.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/Core.lean
 import GluingCore.OlsonHarris.Plan.EdgeCase.Geometry
 import GluingCore.OlsonHarris.Plan.EdgeCase.Kill
 import GluingCore.OlsonHarris.Plan.MurnaghanNakayama
@@ -6,7 +6,7 @@ import GluingCore.OlsonHarris.Plan.MurnaghanNakayama
 /-!
 # The left edge equation for a connected outer diagram, case (a)
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): thesis Lemma 5.4.6 and Lemma 5.4.7
 (`OlsonHarris2024HopfApplications`), for a connected outer diagram and a legal mark of case (a).
 

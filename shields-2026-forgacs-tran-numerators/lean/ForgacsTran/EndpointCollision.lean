@@ -935,7 +935,7 @@ theorem clearance_ge_relative_gap_of_r_general {n : ℕ} {a : Fin n → ℝ} {t 
   -- the two retained factors of the product
   have hPle : w i₁ * w j ≤ ∏ k ∈ Finset.univ.erase i₀, w k := by
     have hrest : (1 : ℝ) ≤ ∏ k ∈ (Finset.univ.erase i₀) \ ({i₁, j} : Finset (Fin n)), w k := by
-      refine Finset.one_le_prod fun k hk => ?_
+      refine Finset.one_le_prod₀ fun k hk => ?_
       exact le_of_lt (hw1gt k (Finset.mem_erase.1 (Finset.mem_sdiff.1 hk).1).1)
     have hsd := Finset.prod_sdiff (f := w) hpair
     rw [Finset.prod_pair h1j] at hsd

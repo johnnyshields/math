@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/EdgeCase/EsDiff/LocalEmpty.lean
 import GluingCore.EqualPeriods
 import GluingCore.OlsonHarris.Plan.EdgeCase.EsDiff.Local
@@ -6,7 +6,7 @@ import GluingCore.OlsonHarris.Plan.EdgeCase.EsDiff.Local
 /-!
 # The pieces of one copy of `E`, for the empty mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): thesis Lemma 5.4.3
 (`OlsonHarris2024HopfApplications`) for `W = ∅`.
 

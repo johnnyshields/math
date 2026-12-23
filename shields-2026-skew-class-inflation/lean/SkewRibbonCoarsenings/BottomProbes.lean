@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.FourStart
 /-!
 # Bottom probes
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:detector`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:detector`
 (`lem:bottom`, `eq:bottom-probes`, `eq:shifted-reflection`).
 
 `probeF` is `f_y(x) = 𝓑_e(x + y) - 𝓑_e(x)` and `probeH` is `H_y(r, s, z)` of `eq:deltaH`

@@ -12,7 +12,7 @@ import SkewRibbonCoarsenings.ArithmeticBound
 /-!
 # The local alternative: the interface between detection and recognition
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, sections `sec:realization` and `sec:recognition`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, sections `sec:realization` and `sec:recognition`
 (`prop:local-alternative`, `eq:common-factor`, `eq:coarse-local-budget`).
 
 `LocalAlternative H` is the exact content of `prop:local-alternative` for a budget function

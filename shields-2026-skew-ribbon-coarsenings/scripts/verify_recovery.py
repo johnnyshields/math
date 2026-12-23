@@ -2,9 +2,10 @@ r"""Paper section `sec:recovery` (Composition coordinates and effective certific
 
 Targets: `prop:coordinates` (`eq:coordinates`), `prop:depth-cancel`
 (`eq:leading-substitution`), `thm:recovery` (`eq:outer-recovery`,
-`eq:inner-derivative`, `eq:inner-recovery`, `eq:two-factor-cancel`), the Euler identity
+`eq:inner-derivative`, `eq:inner-recovery`, `eq:two-factor-cancel`, and its transfer to
+coefficient rings), the Euler identity
 and the arithmetic of the subset DP (`eq:subset-dp`), `prop:parity`
-(`subsec:parity`), `cor:odd-characteristic`.
+(`subsec:parity`), `cor:odd-characteristic` (`eq:signed-ring-recognition`).
 
 Inventories come from the (closed blocks, open block) DP of `_ribbon_common.py`, so
 products of weights up to about twenty are expanded exactly.  Every identity is an
@@ -16,6 +17,7 @@ import itertools
 import random
 from collections import Counter
 from fractions import Fraction
+from math import gcd as gcd_
 
 from _ribbon_common import (Omega, circ, compositions, concat, cuts, from_cuts, h,
                             indicator, inventory_dp, multiplicity, near_power, odot,
@@ -164,6 +166,46 @@ def check_depth_cancel():
           f"inventories and random integer combinations, weight 2..7) against inner weights 2..4: "
           f"the leading-degree part transforms by h_j -> h_(pj); first degree and the gcd of the "
           f"coefficients are preserved")
+
+
+def check_two_factor_cancel_rings():
+    """eq:two-factor-cancel over a coefficient ring A = Z/c in which the inner weight n is not
+    invertible (c = 4, 6, 8, 9, 10, 12 against n = 4, 6): the three inventory equalities
+    (product, outer, inner) tested over A on the budget B of the product weight.  Recognition
+    first recovers integral equality of the product inventories (cor:modular-budget, with
+    eq:ring-recognition), and then thm:recovery recovers the factors; no rational recovery
+    operator is applied to a ring-valued polynomial.  Both implications are asserted."""
+    from verify_depth import B_of
+
+    def red(F, c, H):
+        return tuple(sorted((lam, v % c) for lam, v in F.items() if len(lam) <= H and v % c))
+
+    tot = nonid = 0
+    for (m, n) in ((2, 4), (3, 4), (1, 4), (2, 6), (1, 6)):
+        A, B = list(compositions(m)), list(compositions(n))
+        H = B_of(m * n)
+        prods = {(a, b): circ(a, b) for a in A for b in B}
+        for c in (4, 6, 8, 9, 10, 12):
+            if gcd_(n, c) == 1:                         # keep only c in which n is not invertible
+                continue
+            img = {k: (red(gp(v), c, H)) for k, v in prods.items()}
+            outer = {a: red(gp(a), c, B_of(m)) for a in A}
+            inner = {b: red(gp(b), c, B_of(n)) for b in B}
+            for (a1, b1), (a2, b2) in itertools.product(prods, prods):
+                prod_eq = img[(a1, b1)] == img[(a2, b2)]
+                same_int = gp(prods[(a1, b1)]) == gp(prods[(a2, b2)])
+                assert prod_eq == same_int, (m, n, c, a1, b1, a2, b2)    # eq:ring-recognition
+                factors = (gp(a1) == gp(a2)) and (gp(b1) == gp(b2))
+                assert same_int == factors, (m, n, a1, b1, a2, b2)          # eq:two-factor-cancel
+                if prod_eq:                                                  # three equalities over A
+                    assert outer[a1] == outer[a2] and inner[b1] == inner[b2]
+                tot += 1
+                nonid += not same_int
+    print(f"PASS  thm:recovery (ring transfer of eq:two-factor-cancel): {tot} ordered pairs of "
+          f"products at (m, n) in (2,4), (3,4), (1,4), (2,6), (1,6) over Z/c, c in 4, 6, 8, 9, 10, "
+          f"12 with gcd(n, c) > 1 (the inner weight not invertible), {nonid} of them unequal; equality of the budget-"
+          f"truncated product images over Z/c holds exactly when the integral product, and hence "
+          f"both factor inventories, agree")
 
 
 # --------------------------------------------------------------- thm:recovery
@@ -352,30 +394,54 @@ def check_parity():
 
 # ----------------------------------------------------- cor:odd-characteristic
 def check_odd_characteristic(nmax=11):
+    """cor:odd-characteristic (eq:signed-ring-recognition) over Z/c for c = 3..12 (composite
+    c included): equality of the images of two ribbon Schur functions through the budget B(n)
+    holds exactly when they are equal over Z.  The proof's two cases are asserted separately:
+    opposite length parity gives an h_n coefficient difference of +-2 (one block), and equal
+    parity gives the unsigned coefficient difference up to sign within the budget.  The signed
+    frontier is not asserted to equal the unsigned one (rem:exact-scope)."""
     from collections import defaultdict
-    from _ribbon_common import inventory_dp
-    tot = 0
+    from verify_depth import B_of
+    tot = one_block = same_par = 0
     for n in range(1, nmax + 1):
         comps = list(compositions(n))
         invs = {a: inventory_dp(a) for a in comps}
         # ribbon function r_beta = (-1)^l A(G_beta), A(h_j) = -h_j: monomial of degree d gets
         # (-1)^(l + d); as a dictionary of integer h-coefficients
         rib = {a: {lam: (-1) ** (len(a) + len(lam)) * c for lam, c in invs[a].items()} for a in comps}
-        for q in (3, 5, 7):
+        H = B_of(n)
+        for a in comps:
+            assert rib[a][(n,)] == (-1) ** (len(a) + 1)            # one-block coefficient is +-1
+        for a, b in itertools.combinations(comps, 2):
+            if rib[a] == rib[b]:
+                continue
+            ra, rb = rib[a], rib[b]
+            diff = {lam: ra.get(lam, 0) - rb.get(lam, 0) for lam in set(ra) | set(rb)}
+            if (len(a) - len(b)) % 2:                                # opposite parity
+                assert abs(diff[(n,)]) == 2
+                one_block += 1
+            else:                                                    # equal parity: unsigned, up to sign
+                assert any(abs(v) in (1, 2) and len(l) <= H for l, v in diff.items() if v), (a, b)
+                same_par += 1
+            assert any(abs(v) in (1, 2) and len(l) <= H for l, v in diff.items() if v), (a, b)
+        for c in range(3, 13):
             def red(r):
-                return tuple(sorted((lam, c % q) for lam, c in r.items() if c % q))
+                return tuple(sorted((lam, v % c) for lam, v in r.items()
+                                    if len(lam) <= H and v % c))
             cls = defaultdict(set)
             for a in comps:
                 cls[red(rib[a])].add(a)
             by_int = defaultdict(set)
             for a in comps:
                 by_int[tuple(sorted(rib[a].items()))].add(a)
-            # equal mod q <=> equal over Z
-            assert sorted(map(sorted, cls.values())) == sorted(map(sorted, by_int.values())), (n, q)
+            # equal mod c through the budget <=> equal over Z
+            assert sorted(map(sorted, cls.values())) == sorted(map(sorted, by_int.values())), (n, c)
             tot += 1
-    print(f"PASS  cor:odd-characteristic: for q in {{3,5,7}} and every weight 1..{nmax}, two ribbon "
-          f"Schur functions agree over F_q exactly when they agree over Z ({tot} (weight, q) "
-          f"partitions of all compositions compared)")
+    print(f"PASS  cor:odd-characteristic (eq:signed-ring-recognition): for every c in 3..12 and "
+          f"every weight 1..{nmax}, ribbon Schur functions agree through degree B(n) over Z/c "
+          f"exactly when they agree over Z ({tot} (weight, c) partitions); {one_block} unequal "
+          f"pairs of opposite length parity each differ by +-2 at h_n, {same_par} of equal parity "
+          f"carry a coefficient difference of +-1 or +-2 within B(n)")
     # the proof's first step: the h_n coefficient is (-1)^(l + 1), distinguishing length parity
     for n in range(1, 9):
         for a in compositions(n):
@@ -389,6 +455,7 @@ def main():
     check_coordinates()
     check_depth_cancel()
     check_recovery()
+    check_two_factor_cancel_rings()
     check_subset_dp()
     check_parity()
     check_odd_characteristic()

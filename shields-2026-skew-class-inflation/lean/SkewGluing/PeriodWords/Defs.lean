@@ -1,4 +1,4 @@
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/PeriodWords/Defs.lean
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/PeriodWords/Defs.lean
 import Mathlib.Algebra.GroupWithZero.Divisibility
 import Mathlib.Algebra.Ring.Divisibility.Basic
 import Mathlib.Data.Int.Interval
@@ -10,7 +10,7 @@ import SkewGluing.Tactics
 /-!
 # Period constraints on words and their period graph
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-periods`).
 
 A word of length `L` is a function `ℤ → α`, read on the positions `1, …, L`.  It has period `p`

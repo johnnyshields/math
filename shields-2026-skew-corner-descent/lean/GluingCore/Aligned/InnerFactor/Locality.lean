@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/InnerFactor/Locality.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/InnerFactor/Locality.lean`. -/
 import GluingCore.Local
 
 /-!
 # Locality of composition
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`prop:gluing-divisible`), via `eq:gluing-offsets` and the two windows of `lem:gluing-local` (3).
 
 The cells of `D ∘_ω E` on the contents up to `c₀ + (K + 1) q - 1` depend only on the cells of

@@ -84,11 +84,9 @@ theorem aint2_eq (m : ℕ) (hm : 2 ≤ m) (w : ℕ → ℝ) {u v : ℝ} (hu : 0 
     (fun k => 2 * k) (fun k => 2 * (m - k)) _ (2 * m) hu hv
     (fun k hk => by
       obtain ⟨hk1, hk2⟩ := Finset.mem_Icc.mp hk
-      dsimp only
       omega)
     (fun k hk => by
       obtain ⟨hk1, hk2⟩ := Finset.mem_Icc.mp hk
-      dsimp only
       exact_mod_cast congrArg (fun n : ℕ => (n : ℝ))
         (choose_mul_factorial_residue (by norm_num) hm hk1 hk2))
 

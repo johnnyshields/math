@@ -81,8 +81,8 @@ concludes in. -/
 theorem stripSign_eq_zpow (k : ℤ) : stripSign k = (-1 : ℝ) ^ k := by
   unfold stripSign
   rcases Int.even_or_odd k with hk | hk
-  · rw [if_pos hk, hk.neg_one_zpow]
-  · rw [if_neg (by rw [Int.not_even_iff_odd]; exact hk), hk.neg_one_zpow]
+  · rw [ite_eq_left hk, hk.neg_one_zpow]
+  · rw [ite_eq_right (by rw [Int.not_even_iff_odd]; exact hk), hk.neg_one_zpow]
 
 /-- Paper `eq:principal-decomposition`, solved for the remainder.  `ftRemainder` is defined
 as the norm of the gap between the normalized coefficient `τ^{M+1}P_m(z(θ))` and the

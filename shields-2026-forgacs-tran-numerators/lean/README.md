@@ -1,7 +1,7 @@
 # Lean 4 formalization — Fixed numerators in the Forgács–Tran family: bounded defect and angular zero discrepancy
 
 Formalizes the core of `shields-2026-forgacs-tran-numerators.tex` against
-Mathlib (`leanprover/lean4:v4.33.0-rc1`, namespace `ForgacsTran`).  `lake build`
+Mathlib (`leanprover/lean4:v4.34.1`, namespace `ForgacsTran`).  `lake build`
 is green with **no `sorry`** and **no project axiom**: every result below rests
 on Lean's own `[propext, Classical.choice, Quot.sound]` and nothing else.
 

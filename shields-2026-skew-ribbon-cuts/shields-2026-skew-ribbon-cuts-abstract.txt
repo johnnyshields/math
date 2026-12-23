@@ -1,0 +1,21 @@
+Title
+-----
+Gap positions in coarsenings of Schur-equivalent ribbons
+
+Keywords
+--------
+ribbon Schur function
+coarsening
+marked gap
+skew-equivalence
+common inner factor
+composition of compositions
+factor reversal
+
+Abstract (Plain)
+----------------
+Two Schur-equivalent ribbons have equally many coarsenings with each multiset of gap lengths. We determine the finest partitions of gap starts for which these counts still agree after marking one gap and recording its length and start class. We require the partitions to respect restriction to subintervals at equal offsets. A single bijection preserves the length and start class of every gap simultaneously. For unit gaps the classes are residues modulo the weight of the greatest common inner factor in the given readings. Unless the ribbons are translates or half-turns, exchanges of coarsened prefixes and insertions into marked gaps recover a proper nonunit common inner factor after turning one ribbon if necessary. This gives a geometric proof of the Billera–Thomas–van Willigenburg classification. Canonical factor reversals lift to commuting involutions on coarsenings preserving the classes for each pair.
+
+Abstract (Rich Text)
+--------------------
+Two Schur-equivalent ribbons have equally many coarsenings with each multiset of gap lengths. We determine the finest partitions of gap starts for which these counts still agree after marking one gap and recording its length and start class. We require the partitions to respect restriction to subintervals at equal offsets. A single bijection preserves the length and start class of every gap simultaneously. For unit gaps the classes are residues modulo the weight of the greatest common inner factor in the given readings. Unless the ribbons are translates or half-turns, exchanges of coarsened prefixes and insertions into marked gaps recover a proper nonunit common inner factor after turning one ribbon if necessary. This gives a geometric proof of the Billera–Thomas–van Willigenburg classification. Canonical factor reversals lift to commuting involutions on coarsenings preserving the classes for each pair.

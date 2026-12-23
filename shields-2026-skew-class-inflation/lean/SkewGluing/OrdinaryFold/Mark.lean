@@ -1,11 +1,11 @@
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/OrdinaryFold/Mark.lean
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/OrdinaryFold/Mark.lean
 import SkewGluing.OrdinaryFold.Interval
 import SkewGluing.Local
 
 /-!
 # A legal ordinary mark from slot data
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Two ordinary roots»
+Formalizes `shields-2026-skew-gluing.tex`, «Two ordinary roots»
 (`prop:gluing-ordinary-fold`),
 the paragraph that defines the marks on the inner `G` of the fold: on the lower marked residues
 `r ≥ σ` the southeast cell of the diagonal is removed, on the upper relative residues `r < τ` the

@@ -10,8 +10,9 @@ import Shields.LinearAlgebra.Matrix.DesnanotJacobi
 /-!
 # Private corner coefficients
 
-Actual complementary determinants for `lem:polynomial-readings` and the
-induction in `sec:boundary`.  Complementary diagonal indices may be zero;
+Actual complementary determinants for
+`shields-2026-skew-cofactor-independence.tex#lem:polynomial-readings` and the induction in
+`shields-2026-skew-cofactor-independence.tex#sec:boundary`.  Complementary diagonal indices may be zero;
 nonvanishing uses the strict-Monge theorem with its weak feasibility condition.
 -/
 
@@ -169,7 +170,8 @@ noncomputable def cornerBoard (D : BetaDiagram (n + 1)) :
     Matrix (Fin n) (Fin n) CompleteRing :=
   betaBoard (fun i => D.row i.succ) (fun j => D.col j.castSucc)
 
-/-- Its unsigned polynomial is the manuscript's `Q` in `eq:corner-coefficient`. -/
+/-- Its unsigned polynomial is `Q` in
+`shields-2026-skew-cofactor-independence.tex#eq:corner-coefficient`. -/
 noncomputable def cornerPolynomial (D : BetaDiagram (n + 1)) : CompleteRing :=
   D.cornerBoard.det
 

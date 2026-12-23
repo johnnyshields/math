@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Crem/Pieces.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Crem/Pieces.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.Crem.Compose
 
 /-!
 # The hatted shapes of a case-(c) mark on the diagonals of `E`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): thesis §5.3.1 and §5.5
 (`OlsonHarris2024HopfApplications`).
 

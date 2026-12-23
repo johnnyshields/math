@@ -1,0 +1,21 @@
+Title
+-----
+The restoration step for marked compositions of skew Schur mates
+
+Keywords
+--------
+skew Schur function
+marked composition
+skew diagram
+Schur equivalence
+Jacobi–Trudi determinant
+ribbon
+symmetric function
+
+Abstract (Plain)
+----------------
+A marked composition of a connected skew diagram singles out an inner factor, whereas equality of two skew Schur functions does not specify a seam on either diagram. We prove that every connected mate of a diagram with a proper marked composition admits a proper composition in the fiber of any prescribed source minimum, assuming terminal rigidity and invariance of rooted keys at strictly smaller occupied area. The construction recovers the fixed entries of both boundary words on the given mate, including its extreme copies and mixed attachments. The first chart can have a different period; comparison of the two rooted diagrams recovers the prescribed fiber. This establishes the restoration step of the area induction without assuming that a class with no given composition has a rooted member.
+
+Abstract (Rich Text)
+--------------------
+A marked composition of a connected skew diagram singles out an inner factor, whereas equality of two skew Schur functions does not specify a seam on either diagram. We prove that every connected mate of a diagram with a proper marked composition admits a proper composition in the fiber of any prescribed source minimum, assuming terminal rigidity and invariance of rooted keys at strictly smaller occupied area. The construction recovers the fixed entries of both boundary words on the given mate, including its extreme copies and mixed attachments. The first chart can have a different period; comparison of the two rooted diagrams recovers the prescribed fiber. This establishes the restoration step of the area induction without assuming that a class with no given composition has a rooted member.

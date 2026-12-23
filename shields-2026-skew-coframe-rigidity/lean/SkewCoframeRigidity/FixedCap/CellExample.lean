@@ -8,7 +8,7 @@ import SkewCoframeRigidity.SpliceExample
 /-!
 # The same-cell cap: flags and hypotheses
 
-Formalizes `shields-2026-skew-coframe-rigidity.tex`, «Rigidity with the same literal cap»
+Formalizes `shields-2026-skew-coframe-rigidity.tex`, «Cap rigidity and coframe comparison»
 (`sec:fixed-caps`, `ex:same-cell-cap`, `fig:cell-splice`).  The one-cell cap and the equal-function
 hooks `(2,1)` and `(2,2)/(1)` are connected and normalized, and the `00`-splices have exactly the
 full lists `(4,1)/(1,0)` and `(4,2)/(2,0)` of the example.  Sorry-free.

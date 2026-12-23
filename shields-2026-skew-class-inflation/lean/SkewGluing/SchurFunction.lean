@@ -1,4 +1,4 @@
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/SchurFunction.lean
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/SchurFunction.lean
 import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.Data.Int.Notation
 import Mathlib.Data.Nat.Notation
@@ -13,7 +13,7 @@ import SkewGluing.Profile
 /-!
 # Skew Schur functions of connected diagrams, from their profiles
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
+Formalizes `shields-2026-skew-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
 the paragraph on profiles and Jacobi--Trudi, and «Source-minimal fibers»
 (`sec:minimal-fibers`), the hook-class computation and the involution `ι` in «Component keys».
 

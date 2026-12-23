@@ -1,0 +1,6 @@
+import SkewRibbonRecognition.Children.SplMatchedNormalized
+
+#print axioms SkewRibbonRecognition.sw_eq_of_matchedUpper
+#print axioms SkewRibbonRecognition.not_matchedUpper_of_sw_ne
+#print axioms SkewRibbonRecognition.activationStatement_of_matched_normalized
+#print axioms SkewRibbonRecognition.recognition_combined_curLN

@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/GcdWords.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/GcdWords.lean`. -/
 import GluingCore.SmallOverlap.Periodic
 
 /-!
 # Words with two periods: the period `g = gcd p Q` off the holes of the singleton chart
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`), the use of `lem:gluing-periods` on the boundary words of a diagram
 with a singleton root of period `p` and a root of period `Q`.
 

@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.SkewTernary
 /-!
 # Color graphs of an inseparable sum of two disjoint-support skew-ternary matrices
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:balance`, subsection
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:balance`, subsection
 `subsec:support` (`eq:matrix-triangle`, `lem:color`).
 
 `MatrixTriangle U V` is `eq:matrix-triangle`; `IsColorPair U V` bundles the standing assumptions

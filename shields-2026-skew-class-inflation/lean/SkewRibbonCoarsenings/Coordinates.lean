@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.DepthCancel
 /-!
 # Composition coordinates
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:recovery`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:recovery`
 (`prop:coordinates`, `eq:coordinates`).
 
 `Theta p E` is the ring endomorphism `Θ_ε` of `Λ_ℤ`, `h_r ↦ G_{ε^{⊙(r/p)}}` if `p ∣ r` and

@@ -12,8 +12,9 @@ Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:depth`
 (`def:arithmetic-bound`, `eq:arithmetic-bound`, `prop:refined-budget`).
 
 `arithBound n` is the budget `B(n)`: `B(1) = 1`, `B(2) = B(3) = B(4) = 2`, and for `n ≥ 5` the
-minimum of `n` and the maximum of `3` and the numbers `4 + T_e(d/e)` over divisor pairs
-`e ∣ d ∣ n` with `e ≥ 4` and `n/d ≥ 3`.  The arithmetic content of `prop:refined-budget` is
+maximum of `3` and the numbers `4 + T_e(d/e)` over divisor pairs
+`e ∣ d ∣ n` with `e ≥ 4` and `n/d ≥ 3` (with no outer cap by `n`; `arithBound_le_self` shows
+`B(n) ≤ n`).  The arithmetic content of `prop:refined-budget` is
 proved: monotonicity under divisibility, `B(n) ≤ Ω(n) + 2`, and the closed formulas for
 `B(2^a)`, `B(3^a)`, `B(p^a)`.  Sorry-free.
 -/
@@ -50,7 +51,7 @@ def arithBoundMax (n : ℕ) : ℕ := (insert 3 (arithCandidates n)).sup id
 /-- `def:arithmetic-bound`: the arithmetic budget `B(n)` of `eq:arithmetic-bound`, with
 `B(1) = 1` and `B(2) = B(3) = B(4) = 2`. -/
 def arithBound (n : ℕ) : ℕ :=
-  if n = 1 then 1 else if n ≤ 4 then 2 else min n (arithBoundMax n)
+  if n = 1 then 1 else if n ≤ 4 then 2 else arithBoundMax n
 
 /-- `def:arithmetic-bound`: `B(1) = 1`. -/
 lemma arithBound_one : arithBound 1 = 1 := by simp [arithBound]
@@ -61,9 +62,8 @@ lemma arithBound_of_two_le_le_four {n : ℕ} (h2 : 2 ≤ n) (h4 : n ≤ 4) : ari
   rw [if_neg (by omega)]
   exact if_pos h4
 
-/-- `eq:arithmetic-bound` for `n ≥ 5`. -/
-lemma arithBound_of_five_le {n : ℕ} (h : 5 ≤ n) :
-    arithBound n = min n (arithBoundMax n) := by
+/-- `eq:arithmetic-bound` for `n ≥ 5`: `B(n)` is the uncapped maximum. -/
+lemma arithBound_eq_max_of_five_le {n : ℕ} (h : 5 ≤ n) : arithBound n = arithBoundMax n := by
   unfold arithBound
   rw [if_neg (by omega)]
   exact if_neg (by omega)
@@ -82,6 +82,53 @@ lemma arithBoundMax_le {n c : ℕ} (h3 : 3 ≤ c) (h : ∀ x ∈ arithCandidates
   rcases Finset.mem_insert.1 hx with rfl | hx
   · exact h3
   · exact h x hx
+
+/-- `Ω(D) ≤ D`. -/
+private lemma cardFactors_le_self (D : ℕ) : ArithmeticFunction.cardFactors D ≤ D := by
+  induction D using Nat.strong_induction_on with
+  | _ D ih =>
+    rcases Nat.lt_or_ge D 2 with h | h
+    · interval_cases D <;> simp
+    · have hp := Nat.minFac_prime (show D ≠ 1 by omega)
+      have hdvd := Nat.minFac_dvd D
+      obtain ⟨m, hm⟩ := hdvd
+      have hm0 : m ≠ 0 := by rintro rfl; omega
+      have hp2 := hp.two_le
+      have hmlt : m < D := by
+        have : D = D.minFac * m := hm
+        nlinarith [Nat.pos_of_ne_zero hm0]
+      have := ih m hmlt
+      have hc : ArithmeticFunction.cardFactors D = 1 + ArithmeticFunction.cardFactors m := by
+        rw [hm, ArithmeticFunction.cardFactors_mul hp.ne_zero hm0,
+          ArithmeticFunction.cardFactors_apply_prime hp]
+      omega
+
+/-- Each candidate of `eq:arithmetic-bound` is at most `n` (the cap is inactive,
+`prop:refined-budget`): `4 + T_e(D) ≤ D + 4 ≤ 12 D ≤ n`. -/
+lemma candidate_le_self {n e d : ℕ} (hn : n ≠ 0) (hed : e ∣ d) (hdn : d ∣ n) (he : 4 ≤ e)
+    (h3 : 3 ≤ n / d) : 4 + arithT e (d / e) ≤ n := by
+  have hd0 : d ≠ 0 := ne_zero_of_dvd_ne_zero hn hdn
+  have hD : 1 ≤ d / e := Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero hd0) hed) (by omega)
+  have hT := (arithT_le_Omega (e := e) (by omega : d / e ≠ 0)).trans (cardFactors_le_self _)
+  have hd : d = e * (d / e) := (Nat.mul_div_cancel' hed).symm
+  have hn' : n = (n / d) * d := (Nat.div_mul_cancel hdn).symm
+  have h1 : 4 * (d / e) ≤ d := (Nat.mul_le_mul_right _ he).trans hd.ge
+  have h2 : 3 * d ≤ n := by rw [hn']; exact Nat.mul_le_mul_right _ h3
+  omega
+
+/-- An outer cap by `n` on `eq:arithmetic-bound` is inactive: for `n ≥ 5`,
+`max ({3} ∪ candidates) ≤ n`. -/
+lemma arithBoundMax_le_self {n : ℕ} (hn : 5 ≤ n) : arithBoundMax n ≤ n := by
+  refine arithBoundMax_le (by omega) ?_
+  intro x hx
+  obtain ⟨_, e, d, h1, h2, h4, h5, rfl⟩ := mem_arithCandidates.1 hx
+  exact candidate_le_self (by omega) h1 h2 h4 h5
+
+/-- `eq:arithmetic-bound` with the (inactive) cap by `n`. -/
+lemma arithBound_of_five_le {n : ℕ} (h : 5 ≤ n) :
+    arithBound n = min n (arithBoundMax n) := by
+  rw [arithBound_eq_max_of_five_le h]
+  exact (min_eq_right (arithBoundMax_le_self h)).symm
 
 /-- Upper bounds on `B(n)` from bounds on every divisor candidate. -/
 lemma arithBound_le_of_cands {n c : ℕ} (hn : 5 ≤ n) (h3 : 3 ≤ c)
@@ -180,6 +227,16 @@ theorem arithBound_le_Omega_add_two {n : ℕ} (hn : 1 ≤ n) :
     refine arithBound_le_of_cands (by omega) (by omega) ?_
     intro e d h1 h2 h4' h5
     exact candidate_le_Omega (by omega) h1 h2 h4' h5
+
+/-- `prop:refined-budget` (`B(n) ≤ n`), for `n ≥ 1`; the uncapped formula of
+`def:arithmetic-bound` already satisfies it. -/
+theorem arithBound_le_self {n : ℕ} (hn : 1 ≤ n) : arithBound n ≤ n := by
+  by_cases h1 : n = 1
+  · subst h1; simp [arithBound_one]
+  by_cases h4 : n ≤ 4
+  · rw [arithBound_of_two_le_le_four (by omega) h4]; omega
+  · rw [arithBound_eq_max_of_five_le (by omega)]
+    exact arithBoundMax_le_self (by omega)
 
 /-! ### Closed formulas -/
 

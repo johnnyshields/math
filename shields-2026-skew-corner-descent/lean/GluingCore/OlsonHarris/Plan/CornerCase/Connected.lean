@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Connected.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Connected.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.Combinatorics
 import GluingCore.OlsonHarris.Plan.CornerCase.Disconnected
 import GluingCore.OlsonHarris.Plan.CornerCase.HatMark
@@ -9,7 +9,7 @@ import GluingCore.OlsonHarris.Plan.MarkFacts
 /-!
 # The corner equations for a connected outer
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): thesis Lemma 5.5.12, for a legal mark of
 case (c) and a connected outer, from the combinatorial inputs of
 `GluingCore.OlsonHarris.Plan.CornerCase.Combinatorics` and Murnaghan–Nakayama in the derivation

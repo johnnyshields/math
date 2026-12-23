@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/Rot2.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/Rot2.lean`. -/
 import GluingCore.Aligned.CaseD.Rot1
 
 /-!
 # Aligned marks, case (d): the profile of a rotated diagram
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, case (c) "by rotation").
 
 Rotating a connected diagram `D` reverses its profile:

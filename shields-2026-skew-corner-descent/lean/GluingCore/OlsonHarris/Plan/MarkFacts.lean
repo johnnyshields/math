@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/MarkFacts.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/MarkFacts.lean
 import GluingCore.OlsonHarris.Plan.Defs
 import GluingCore.Mark
 import GluingCore.Local.Final
@@ -10,7 +10,7 @@ import GluingCore.OlsonHarris.Plan.MurnaghanNakayama
 /-!
 # Facts about the modified composition that concern only the mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `lem:gluing-local`): statements about the hat shapes and the
 placement formula that the assembly of the Olson-Harris composition theorem needs.
 

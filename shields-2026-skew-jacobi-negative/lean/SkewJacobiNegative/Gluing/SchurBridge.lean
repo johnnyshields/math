@@ -15,7 +15,7 @@ import SkewJacobiNegative.Gluing.SchurFunction
 /-!
 # The bridge from profile Jacobi--Trudi determinants to tableau skew Schur polynomials
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
+Formalizes `shields-2026-skew-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
 the paragraph on profiles: the skew Schur function of a connected diagram is
 `det (h_{ξ_i - ζ_j})`, Jacobi--Trudi being a theorem.
 

@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/PeriodWords.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/PeriodWords.lean
 import GluingCore.PeriodWords.Cases
 import GluingCore.PeriodWords.Residues
 
 /-!
 # Period words
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-periods`).
 
 A word on the positions `1, …, L` is a function `ℤ → α`.  `PeriodExcept L p S f` says it has period

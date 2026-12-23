@@ -1,4 +1,4 @@
--- [TODO-COPIED] from skew-factor-gluing/lean/SkewGluing/Invariance.lean
+-- [TODO-COPIED] from skew-gluing/lean/SkewGluing/Invariance.lean
 import SkewBase.Copied.Composition
 
 /-!
@@ -14,7 +14,7 @@ Sorry-free.
 namespace SkewGluing
 
 /-- Translating by `w` and then by `-w` is the identity.
-[TODO-COPIED] from skew-factor-gluing/lean/SkewGluing/CellProfile.lean -/
+[TODO-COPIED] from skew-gluing/lean/SkewGluing/CellProfile.lean -/
 theorem translate_neg_translate_cancel (w : ℤ × ℤ) (D : Diagram) :
     translate (-w) (translate w D) = D := by
   rw [translate_translate, neg_add_cancel, translate_zero]

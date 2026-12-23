@@ -1,10 +1,10 @@
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/Coding/Periodic.lean
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/Coding/Periodic.lean
 import SkewGluing.Coding.Mixed
 
 /-!
 # The parent boundary words are periodic off the holes
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
 `eq:gluing-holes`).
 
 For a legal mark with a nonempty copy and a connected outer `D`, the boundary words of

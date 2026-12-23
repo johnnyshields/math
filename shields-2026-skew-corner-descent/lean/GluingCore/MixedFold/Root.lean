@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedFold/Root.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedFold/Root.lean`. -/
 import GluingCore.MarkTransfer
 import GluingCore.MixedFold.Glue
 
 /-!
 # The period-`g` root as a chart
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Pairs involving mixed charts»
+Formalizes `shields-2026-skew-gluing.tex`, «Pairs involving mixed charts»
 (`prop:gluing-mixed-fold`: "the composition is literally the parent").
 
 `MixFoldFold.exists_chart` assembles the proof: from the word data `MixFoldFold` of a connected skew

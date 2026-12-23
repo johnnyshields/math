@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/FWords.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/FWords.lean
 import GluingCore.Coding
 
 /-!
 # Two further bits of the northwest word of a case-(d) composite
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
 `eq:gluing-caps`) as used in thesis Lemma 5.5.7 (`OlsonHarris2024HopfApplications`).
 
 The merged coding module reads the class steps of the first rows of a case-(d) composite at the

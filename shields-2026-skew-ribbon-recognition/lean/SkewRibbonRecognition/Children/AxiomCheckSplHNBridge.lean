@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Children.SplHNBridge
+
+#print axioms SkewRibbonRecognition.Comparison.coframeOf_hN_map
+#print axioms SkewRibbonRecognition.Comparison.leftCoframeOf_hN_map

@@ -235,7 +235,7 @@ theorem laurentWeight_C {K : Type*} [Field K] (Q : Polynomial K) {r : ℕ} (hr :
     intro β
     rcases eq_or_ne β 0 with rfl | hβ
     · simpa using hproper
-    · rw [Polynomial.coeff_C, if_neg hβ, Polynomial.degree_zero]
+    · rw [Polynomial.coeff_C, ite_eq_right hβ, Polynomial.degree_zero]
       exact WithBot.bot_lt_coe _
   have hfac : curveEval Q r (Polynomial.C p) = T 0 * toLaurent p := by
     rw [curveEval_C, LaurentPolynomial.T_zero, one_mul]
@@ -315,7 +315,7 @@ theorem onset_not_uniform_in_natDegree_laurentWeight {𝕜 : Type*} [Field 𝕜]
   · intro β
     rcases eq_or_ne β 0 with rfl | hβ
     · simpa using hpdeg
-    · rw [Polynomial.coeff_C, if_neg hβ, Polynomial.degree_zero]
+    · rw [Polynomial.coeff_C, ite_eq_right hβ, Polynomial.degree_zero]
       exact WithBot.bot_lt_coe _
   · rw [hw, natDegree_lateWeightPoly]
   · intro m

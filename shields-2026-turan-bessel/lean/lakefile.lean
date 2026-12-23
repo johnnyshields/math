@@ -11,8 +11,7 @@ package «turan-bessel» where
   ]
   lintDriver := "batteries/runLinter"
 
-require mathlib from git "https://github.com/leanprover-community/mathlib4" @
-  "07de3072413e608bacca32c543e792a37815be64"
+require mathlib from git "https://github.com/leanprover-community/mathlib4" @ "v4.34.1"
 
 -- Declarations copied from unmerged Mathlib pull requests, shared across the
 -- papers in this repository.  Each file names its source PR and that PR's

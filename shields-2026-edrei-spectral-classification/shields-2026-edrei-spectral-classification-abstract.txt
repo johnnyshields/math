@@ -1,0 +1,21 @@
+Title
+-----
+Exterior spectral classification for Schoenberg–Edrei Toeplitz pencils
+
+Keywords
+--------
+Pólya-frequency sequences
+total positivity
+Toeplitz determinants
+exterior powers
+Schur functions
+logarithmic potentials
+Pick functions
+
+Abstract (Plain)
+----------------
+We classify the parameter zeros of exterior Toeplitz pencils over normalized Schoenberg–Edrei functions at every fixed exterior rank. A hook-Schur criterion decides the rectangular Toeplitz minors, with Δ_{n,k} > 0 precisely when γ > 0, or k ≤ a, or n ≤ b, where a and b count the positive numerator and denominator parameters; survival at rank k and degree n is positivity of both Δ_{n,k} and Δ_{k,n}. Every nonrational symbol therefore supports the full odd exterior hierarchy, whereas a rational symbol supports a hook-truncated one, with explicit endpoint multiplicities, reduced Sturm arrays, a collapsed or empty terminal rank, and identical vanishing beyond the hook. At even rank a surviving determinant is strictly positive on (0,1), leaving no parameter zero there. At every odd rank of a nonrational symbol the normalized staircase polynomials form a strict Sturm array with simple zeros in (0,1), realized as the generalized eigenvalues of an oscillatory exterior transfer block. Their empirical zero measures converge to Riesz measures of exterior inverse-root envelopes, and the switching loci |t_k(z)| = |t_{k+1}(z)| are real, carrying all of the mass once min(a,b) ≥ k. Whenever also k < R = max(a,b) and the finite rank-selected gaps are nondegenerate, the rank-k locus meets (0,1) in a single nondegenerate compact interval, rational symbols included. On the generic bi-infinite stratum that band has positive analytic density, and both ends carry inverse-square-root singularities and rank-selected sinc lattices. Exact Edrei duality reflects finite spectra, limiting measures and band endpoints under p ↦ 1−p. For real meromorphic f with f(0) = 1, the Pick condition on −zf'/f forces the normalized Schoenberg–Edrei factorization, so the inverse geometry used here is available for no larger such family.
+
+Abstract (Rich Text)
+--------------------
+We classify the parameter zeros of exterior Toeplitz pencils over normalized Schoenberg–Edrei functions at every fixed exterior rank. A hook-Schur criterion decides the rectangular Toeplitz minors, with \(\Delta_{n,k}>0\) precisely when \(\gamma>0\), or \(k\le a\), or \(n\le b\), where \(a\) and \(b\) count the positive numerator and denominator parameters; survival at rank \(k\) and degree \(n\) is positivity of both \(\Delta_{n,k}\) and \(\Delta_{k,n}\). Every nonrational symbol therefore supports the full odd exterior hierarchy, whereas a rational symbol supports a hook-truncated one, with explicit endpoint multiplicities, reduced Sturm arrays, a collapsed or empty terminal rank, and identical vanishing beyond the hook. At even rank a surviving determinant is strictly positive on \((0,1)\), leaving no parameter zero there. At every odd rank of a nonrational symbol the normalized staircase polynomials form a strict Sturm array with simple zeros in \((0,1)\), realized as the generalized eigenvalues of an oscillatory exterior transfer block. Their empirical zero measures converge to Riesz measures of exterior inverse-root envelopes, and the switching loci \(|t_k(z)|=|t_{k+1}(z)|\) are real, carrying all of the mass once \(\min(a,b)\ge k\). Whenever also \(k<R=\max(a,b)\) and the finite rank-selected gaps are nondegenerate, the rank-\(k\) locus meets \((0,1)\) in a single nondegenerate compact interval, rational symbols included. On the generic bi-infinite stratum that band has positive analytic density, and both ends carry inverse-square-root singularities and rank-selected sinc lattices. Exact Edrei duality reflects finite spectra, limiting measures and band endpoints under \(p\mapsto1-p\). For real meromorphic \(f\) with \(f(0)=1\), the Pick condition on \(-zf'/f\) forces the normalized Schoenberg–Edrei factorization, so the inverse geometry used here is available for no larger such family.

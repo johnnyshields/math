@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/OrdinaryFold/Scalar.lean`. -/
+`skew-gluing/lean/SkewGluing/OrdinaryFold/Scalar.lean`. -/
 import Mathlib.Data.Int.Notation
 import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.Common
@@ -9,7 +9,7 @@ import GluingCore.Tactics
 /-!
 # Scalar arithmetic of the slots of the fold
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Two ordinary roots»
+Formalizes `shields-2026-skew-gluing.tex`, «Two ordinary roots»
 (`prop:gluing-ordinary-fold`),
 the choice of the slots `τ`, `σ` and of the attachment case of the folded mark.
 

@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/MurnaghanNakayama/LeftDeriv.lean
 import GluingCore.OlsonHarris.Plan.MurnaghanNakayama.Young
 
 /-!
 # The derivation form of the Murnaghan–Nakayama rule, for skew shapes of Young diagrams
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): thesis Cor. 5.1.15 (`OlsonHarris2024HopfApplications`),
 the left derivation form for `X = λ / μ`.
 

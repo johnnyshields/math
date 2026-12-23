@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Local/ComposeOrd.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Local/ComposeOrd.lean
 import GluingCore.Local.ComposeRows
 
 /-!
 # Ordinary composites are connected skew
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3):
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3):
 `D ∘_ω E` is a connected skew diagram, for a connected outer and a legal ordinary mark, together
 with the formula `eq:gluing-ordinary-endpoints` for its diagonals).
 

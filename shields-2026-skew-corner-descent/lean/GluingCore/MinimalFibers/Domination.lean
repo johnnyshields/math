@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MinimalFibers/Domination.lean`. -/
+`skew-gluing/lean/SkewGluing/MinimalFibers/Domination.lean`. -/
 import GluingCore.MinimalFibers.Score
 import GluingCore.Score
 
 /-!
 # Source-minimal domination
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Minimizing a chart»
+Formalizes `shields-2026-skew-gluing.tex`, «Minimizing a chart»
 (`thm:source-minimal-domination`) and `lem:rotation-components`.
 
 * `Chart.IsSourceMinimal.fiber_subset`: for a source-minimal chart `χ` of `F` and any proper

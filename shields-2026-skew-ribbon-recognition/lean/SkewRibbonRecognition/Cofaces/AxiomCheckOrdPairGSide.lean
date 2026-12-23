@@ -1,0 +1,6 @@
+import SkewRibbonRecognition.Cofaces.OrdinaryPairGSide
+
+#print axioms SkewRibbonRecognition.terminal_delta_pos
+#print axioms SkewRibbonRecognition.landingF₁_inr_zero_of_mem
+#print axioms SkewRibbonRecognition.ordinary_active_G_target
+#print axioms SkewRibbonRecognition.emptyConj_of_ordinaryPairRat

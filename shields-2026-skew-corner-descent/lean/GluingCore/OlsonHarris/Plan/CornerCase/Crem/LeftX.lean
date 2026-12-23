@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Crem/LeftX.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Crem/LeftX.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.Crem.RightX
 import GluingCore.OlsonHarris.Plan.CornerCase.Bookkeeping
 import GluingCore.OlsonHarris.Plan.CornerCase.NoRightRibbons
@@ -7,7 +7,7 @@ import GluingCore.OlsonHarris.Plan.CornerCase.OuterWindows
 /-!
 # The outer after removing a ribbon removable on the left
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the outer `D \ A` of thesis Lemma 5.5.8
 (`OlsonHarris2024HopfApplications`) for a ribbon `A` of size `m` removable on the left from a
 connected skew `D`.

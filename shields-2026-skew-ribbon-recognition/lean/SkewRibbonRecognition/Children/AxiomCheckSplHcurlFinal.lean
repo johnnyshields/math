@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.SplHcurlFinal
+
+#print axioms SkewRibbonRecognition.Comparison.hcurl_final

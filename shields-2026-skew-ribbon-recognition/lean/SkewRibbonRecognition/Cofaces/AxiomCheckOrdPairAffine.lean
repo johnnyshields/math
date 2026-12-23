@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Cofaces.OrdinaryPairAffine
+
+#print axioms SkewRibbonRecognition.ordinary_PG_affine
+#print axioms SkewRibbonRecognition.ordinary_PG_two_points

@@ -162,13 +162,12 @@ theorem gmw_symm (hm : 2 ≤ m) (w : ℕ → ℝ)
     simp only [Finset.mem_Icc]; omega
   · intro a ha
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp ha
-    dsimp only; omega
+    omega
   · intro a ha
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp ha
-    dsimp only; omega
+    omega
   · intro a ha
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp ha
-    dsimp only
     have hback : m - (m - a) = a := by omega
     have hchoose : Nat.choose (3 * m - 2) (3 * (m - a) - 1)
         = Nat.choose (3 * m - 2) (3 * a - 1) := by

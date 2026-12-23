@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/CornerCase/Combinatorics.lean
 import GluingCore.Local
 import GluingCore.OlsonHarris.Plan.MarkFacts.HatMark
@@ -10,7 +10,7 @@ import GluingCore.OlsonHarris.Plan.CornerCase.Crem
 /-!
 # The combinatorial inputs of the corner case
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): thesis §5.5
 (`OlsonHarris2024HopfApplications`), Lemmas 5.5.2–5.5.11, for a legal mark `ω` of case (c)
 (`W → O ↑ W`) and a connected outer `D`, in the form consumed by the Leibniz and Murnaghan–

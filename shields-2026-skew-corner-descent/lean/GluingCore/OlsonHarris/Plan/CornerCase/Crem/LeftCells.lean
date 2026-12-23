@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/CornerCase/Crem/LeftCells.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.Crem.RightCells
 import GluingCore.OlsonHarris.Plan.CornerCase.Crem.ArithLeft
@@ -7,7 +7,7 @@ import GluingCore.OlsonHarris.Plan.CornerCase.Crem.LeftPieces
 /-!
 # The cell identity for a ribbon removable on the left
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): thesis Lemma 5.5.8
 (`OlsonHarris2024HopfApplications`) for a ribbon `A = leftStrip D j₀ m` removable on the left
 from the connected skew `D`, and a legal mark of case (c).

@@ -258,18 +258,18 @@ theorem exists_ftPhaseSupply_of_dominance
   have hemono : ∀ i j, i < j → j < J → e i ≤ e j := by
     intro i j hij hjJ
     have hiJ : i < J := lt_trans hij hjJ
-    simp only [he, dif_pos hiJ, dif_pos hjJ]
+    simp only [he, dite_eq_left hiJ, dite_eq_left hjJ]
     exact le_of_lt ((S.orderEmbOfFin hJ.symm).strictMono (by exact hij))
   have hemem : ∀ i, i < J → e i ∈ S := by
     intro i hi
-    simp only [he, dif_pos hi]
+    simp only [he, dite_eq_left hi]
     exact S.orderEmbOfFin_mem hJ.symm _
   have hesurj : ∀ θ ∈ S, ∃ i, i < J ∧ e i = θ := by
     intro θ hθ
     have : θ ∈ Set.range (S.orderEmbOfFin hJ.symm) := by
       rw [S.range_orderEmbOfFin hJ.symm]; exact hθ
     obtain ⟨i, hi⟩ := this
-    exact ⟨i, i.isLt, by simp only [he, dif_pos i.isLt]; rw [← hi]⟩
+    exact ⟨i, i.isLt, by simp only [he, dite_eq_left i.isLt]; rw [← hi]⟩
   -- `eq:amplitude-window-negligible` for the ENLARGED (common-radius) family
   have hdel : ∀ M : ℕ, deletedLength σ S (fun _ => N) M
       = 2 * ftWindowRadius Q B r z τ ε σ M * J := by

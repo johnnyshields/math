@@ -1,0 +1,540 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage[nameinlink,capitalize]{cleveref}
+
+\hypersetup{
+  pdftitle={An area induction for the combinatorial classification of skew Schur functions},
+  pdfauthor={Johnny Shields},
+  pdfkeywords={skew Schur function, skew-equivalence, McNamara--van Willigenburg conjecture, marked composition, terminal rigidity, composition period, corner cofactor}
+}
+\pdfinfo{
+  /ORCID (https://orcid.org/0009-0004-3882-4571)
+}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\title[An area induction for skew Schur classification]
+{An area induction for the combinatorial\\
+classification of skew Schur functions}
+
+\author{Johnny Shields}
+\date{November 28, 2026}
+\thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
+\hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
+\hspace*{\parindent}This work is archived at \href{https://doi.org/10.5281/zenodo.24630720}{doi:10.5281/zenodo.24630720}.}
+
+\subjclass[2020]{Primary 05E05; Secondary 05A17}
+\keywords{skew Schur function, skew-equivalence, McNamara--van Willigenburg conjecture, marked composition, terminal rigidity, composition period, corner cofactor}
+
+\begin{document}
+
+\begin{abstract}
+We reduce the necessity direction of McNamara and van Willigenburg's conjecture on equality of connected skew Schur functions to two assertions about the existence of compositions.  At each area, a class with more than one rotation orbit must contain a diagram with a proper legal composition, and every Schur mate of a diagram with such a composition must itself admit one.  For two Schur-equal diagrams already known to have proper compositions, the induction hypothesis at smaller areas identifies the marked inner and outer Schur function of their minimal compositions, up to transported rotation and the ordinary change of gauge.  The two existence assertions suffice for common left-associated presentations with independently reversible factors, and both are necessary.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+A skew diagram and its rotation through \(180^\circ\) have the same skew Schur function, but rotation of the whole diagram does not explain all such equalities.  McNamara and van Willigenburg introduced a composition \(D\circ_\omega E\) in which the cells of the outer diagram \(D\) specify how to join copies of the marked inner diagram \(E\) \cite[Def.~3.11]{McNamara2009Classification}.  They conjectured that two connected skew diagrams have equal skew Schur functions exactly when they have a common left-associated composition presentation up to reversal of factors \cite[Conjecture~5.7]{McNamara2009Classification}.
+
+In such a presentation each new inner is attached to the entire preceding composition.  Reversing this factor rotates the whole inner \(E\) and transports its end marks and their attachments; the first factor may also be rotated.  Thus a previously obtained reversal of an outer may be used inside a legal composition.  Replacing a factor by an arbitrary diagram with the same Schur function is not an elementary move.  With just one factor, the only choices are the diagram and its rotation, up to translation.
+
+For ribbons the classification is the theorem of Billera, Thomas and van Willigenburg \cite{Billera2006DecomposableCompositions}.  Reiner, Shaw and van Willigenburg gave composition constructions and necessary conditions for general skew diagrams \cite{Reiner2007Coincidences}, and Jin and Li classified the thickened ribbons with a single maximal \(2\times m\) or \(m\times 2\) block \cite{Jin2024ThickenedRibbon}.  Olson-Harris proved sufficiency under Hypotheses I--IV of McNamara and van Willigenburg \cite[Thms.~5.3.9 and~5.3.10]{OlsonHarris2024HopfApplications}.  Necessity asks for a presentation starting only from equality of the two functions.
+
+A \emph{chart} of \(F\) presents it as \(D\circ_\omega E\); it is \emph{legal} when the mark satisfies Hypotheses I--IV, and \emph{proper} when \(D\) and \(E\) are connected with at least two cells each.  A diagram is \emph{rooted} if it has a proper legal chart and \emph{chartless} otherwise.  Write \([F]\) for its connected Schur class up to translation and \(F^*\) for its rotation.  By \cite{Shields2026SkewGluing}, necessity is equivalent to the conjunction of two assertions: a chartless \(F\) has \([F]=\{F,F^*\}\) (\emph{terminal rigidity}), and rooted Schur mates have the same marked inner and outer Schur function in their source-minimal charts, up to transported rotation and ordinary gauge (\emph{rooted-key invariance}).  Let \(J(n)\) assert both through area \(n\) (\Cref{def:joint-package}).
+
+\begin{theorem}\label{thm:main}
+Suppose that for every \(n\ge1\) at which \(J(n-1)\) holds, the following hold for connected Schur classes of area \(n\).
+\begin{enumerate}
+\item[(i)] \emph{Restoration.}  If one member of a class is rooted, then every member is rooted.
+\item[(ii)] \emph{Existence.}  A class containing two diagrams that are not rotations of each other contains a rooted member.
+\end{enumerate}
+Then two connected skew diagrams have equal skew Schur functions if and only if they admit a common legal left-associated composition presentation with connected factors, whose corresponding factors and marks agree up to transported rotation.
+\end{theorem}
+
+Together, restoration and existence are terminal rigidity at area \(n\) (\Cref{lem:area-terminal}).  Both are necessary for the classification (\Cref{rem:converse}).  A computer-assisted census verifies them through area \(35\) (\Cref{rem:census}), but neither is proved here in general, and the induction does not use the census.
+
+Rooted-key invariance at area \(n\), in contrast, follows from \(J(n-1)\) alone.  A class with a proper row- or column-inner chart is covered by \Cref{lem:line-class-key}.  Otherwise compare two source-minimal charts, taking the larger period first if they differ.  The Jacobi--Trudi corner cofactor distinguishes three types of interior in the first outer (\Cref{lem:corner-trichotomy}).  An empty interior gives a ribbon outer, to which ribbon recognition applies (\Cref{lem:ribbon-leaf}).  A component with at least two cells gives proper charts of smaller area on both sides (\Cref{prop:nonsingleton-key}).  An isolated cell, by contrast, contributes just the inner Schur function, not a proper chart.  When all interior cells are isolated and at least one is present, \Cref{prop:discrete-strict} excludes unequal periods; at equal periods \Cref{lem:r5-finish} identifies the marked inners by comparing smaller probes.
+
+\Cref{sec:joint-induction} distinguishes transport between two rooted diagrams from transport to a diagram not yet known to be rooted.  \Cref{sec:restoration-existence} formulates the two current-area hypotheses.  \Cref{sec:key-assembly} proves rooted-key invariance, and \Cref{sec:assembly} passes from the area induction to common presentations.
+
+\section{The joint induction}\label{sec:joint-induction}
+
+Diagrams are nonempty edge-connected skew Young diagrams up to translation.  Write \(|F|\) for the number of cells and \(N_F\) for the number of occupied content diagonals (the cell \((i,j)\) has content \(j-i\) in English coordinates).  A line is one row or one column.  In a chart \(F=D\circ_\omega E\), the mark records the southwest and northeast copies of the overlap and how the intervening middle attaches to each.  The mark is ordinary if these attachments are both horizontal or both vertical, and mixed otherwise.  The width \(w\) is the number of content diagonals occupied by one copy of the overlap; an empty overlap has width zero and is read as an ordinary edge mark.  The period is \(p=N_E-w>w\).  A \emph{source-minimal} chart minimizes \((w,N_E)\) lexicographically among proper legal charts of \(F\) itself, not over all of \([F]\).
+
+In the common-factor graph on \([F]\), an edge joins diagrams with proper legal charts through the same marked inner, up to transported rotation, and with equal outer Schur functions.  Local gluing makes each connected component a clique \cite{Shields2026SkewGluing}.  An edge requires charts on both diagrams; equality of the functions alone does not supply them.
+
+Let \(\iota\) be the involution exchanging the complete and elementary symmetric functions.  For a prescribed source-minimal chart \(\chi=(D,E,\omega)\), put
+\[
+ K(\chi)=[(\omega,s_D)],\qquad
+ \mathcal F_\chi=\mathcal F(\omega,s_D)
+ =\{A\circ_\omega E,\ A\circ_{\omega^*}E^*:s_A=s_D,
+                   \ A\text{ connected},\ |A|\ge2\}.
+\]
+The key brackets identify translations, transported rotation, and legal ordinary gauge, with
+\[
+ (\omega_a,Q)\sim(\omega_b,\iota Q).
+\]
+Changing between two legal ordinary readings leaves \(E\) fixed and antitransposes the outer (transposes and rotates it), accounting for \(\iota Q\) in the key \cite{Shields2026SkewGluing}.  The component-key criterion \cite{Shields2026SkewGluing} makes \(K(F)=K(\chi)\) well defined, and source-minimal domination \cite{Shields2026SkewGluing} identifies \(\mathcal F_\chi\) with the common-factor component at \(F\).
+
+\begin{definition}\label{def:joint-package}
+For connected diagrams of area at most \(n\), define:
+\begin{enumerate}
+\item \(\mathrm{TR}_{\le n}\): if \(F\) is chartless, then \([F]=\{F,F^*\}\).
+\item \(\mathrm K_{\le n}\): already rooted Schur mates \(F,H\) satisfy \(K(F)=K(H)\).
+\item \(\mathrm{Restore}_{\le n}\): if one member of a class is rooted, every member is rooted.
+\item \(\mathrm{Exists}_{\le n}\): every class containing a nonrotation pair has a rooted member.
+\end{enumerate}
+Set \(J(n)=\mathrm{TR}_{\le n}\land\mathrm K_{\le n}\).  A subscript \(n\) without the inequality restricts the assertion to area exactly \(n\).  Area is constant on a Schur class, since \(s_F\) is nonzero and homogeneous of degree \(|F|\).  Since connected diagrams are nonempty, \(J(0)\) is vacuous; in an induction step \(n\ge1\).
+\end{definition}
+
+\begin{proposition}\label{prop:joint-equivalences}
+On the area universe in \Cref{def:joint-package}, the rooted-fiber equivalences of \cite{Shields2026SkewPeriodComparison} give
+\[
+ \mathrm{TR}_{\le n}\ \Longleftrightarrow\
+ \mathrm{Restore}_{\le n}\land\mathrm{Exists}_{\le n}.
+\]
+Write \([F]_{\mathrm{rooted}}\) for the rooted members of \([F]\).  With the left sides quantified over every rooted \(F\) in this area range and every source-minimal chart \(\chi\) of \(F\),
+\begin{align*}
+ [F]_{\mathrm{rooted}}=\mathcal F_\chi
+ &\quad\Longleftrightarrow\quad\mathrm K_{\le n},\\
+ [F]=\mathcal F_\chi
+ &\quad\Longleftrightarrow\quad\mathrm{Restore}_{\le n}\land\mathrm K_{\le n}.
+\end{align*}
+\end{proposition}
+\begin{proof}
+Rotation mates are rooted together: rotating a proper legal chart of \(F\) gives one of \(F^*\), and \(F^{**}=F\).  Terminal rigidity therefore forbids a chartless member in a class with a rooted member, and forces a class with a nonrotation pair to contain a rooted member.  Conversely, existence supplies a rooted member of any nonrotation class; restoration makes all its members rooted.  A chartless class consequently consists of one rotation orbit.
+
+For the second pair of equivalences, source-minimal domination identifies the prescribed fiber with the source's common-factor component.  The component-key criterion says that an already rooted mate belongs to that component exactly when its key agrees.  This proves the first identity.  Every member of a proper fiber is rooted, so the full-class identity additionally implies restoration, and restoration suffices to pass from the rooted identity to the full-class identity.
+\end{proof}
+
+\subsection{The two kinds of lower transport}
+
+\begin{lemma}\label{lem:lower-rooted-transport}
+Assume \(J(n-1)\).  If \(X,Y\) are actual rooted Schur mates of area below \(n\), then every prescribed source-minimal fiber at \(X\) contains \(Y\).  If only \(X\) is initially known to be rooted, the same conclusion follows after applying lower restoration to \(Y\).
+\end{lemma}
+\begin{proof}
+In the first case use \(\mathrm K_{\le n-1}\) and \Cref{prop:joint-equivalences}.  In the second, \(\mathrm{TR}_{\le n-1}\) first supplies \(\mathrm{Restore}_{\le n-1}\), by the first equivalence, and then the same rooted argument applies.  Neither application is at area \(n\).
+\end{proof}
+
+In particular, if a corner factor supplies
+\[
+ s_E=s_{V\circ_\eta U},\qquad |V|,|U|\ge2,\qquad |E|<n,
+\]
+then the cofactor gives an equality of functions, not a chart of \(E\).  Lower restoration makes \(E\) rooted, and lower key invariance puts it in the prescribed source-minimal fiber of \(V\circ_\eta U\).  If \(|V|=1\), the displayed chart on the right is not proper and cannot justify either inference.
+
+\begin{lemma}\label{lem:lower-probe-period}
+Assume \(\mathrm K_{\le n-1}\), and let \(F=D\circ_\omega E\) be source-minimal of area \(n\), with nonline inner and period \(p\).  Suppose actual proper legal probes
+\[
+ X=J\circ_\omega E,\qquad Y=B_0\circ_\eta U
+\]
+are connected, have equal functions and area below \(n\), and the second chart has period \(q\).  Then \(p\mid q\), whether or not the constructed chart on \(Y\) is source-minimal.
+\end{lemma}
+\begin{proof}
+The outer-independent minimum lemma \cite{Shields2026SkewCornerDescent} preserves the source minimum at \(X\).  Lower key invariance puts \(Y\) in its period-\(p\) fiber.  The resulting chart on \(Y\) has the minimum score of \(X\), so the minimum at \(Y\) is no larger.  Conversely, the fiber of any source minimum at \(Y\) contains \(X\), giving the reverse inequality.  Thus the transferred period-\(p\) chart is minimal on \(Y\) itself.  It has nonline inner, and \(Y\) also has its constructed proper period-\(q\) chart.  Least-period divisibility on this one diagram \cite{Shields2026SkewGluing} gives \(p\mid q\), as in \cite{Shields2026SkewPeriodComparison}.  Neither restoration nor existence is used.
+\end{proof}
+
+
+\section{Restoration and existence at the current area}\label{sec:restoration-existence}
+
+\emph{Restoration.}  Given a proper legal chart of \(F\) and a specified \(H\in[F]\), one must exhibit a proper legal chart whose composite is \(H\) up to translation.  No mark, period or outer function is prescribed for this chart.  Asking that every such \(H\) belong to the fiber of every source minimum of \(F\) would say more: at area \(n\) that assertion is equivalent to restoration together with rooted-key invariance (\Cref{prop:joint-equivalences}).
+
+\emph{Existence.}  Given \(s_F=s_H\) with \(H\notin\{F,F^*\}\), it suffices to find a proper legal composite with that function.  It need not be \(F\) or \(H\).  Two distinct realizations alone do not require such a witness: the three-cell hook \((2,1)\) and its rotation \((2,2)/(1)\) exhaust their connected Schur class.  Each has span three, whereas a proper chart has span \(pN_D+w\ge4\) \cite{Shields2026SkewGluing}.  The hooks have a one-factor reversal presentation but no proper chart.
+
+\begin{lemma}\label{lem:area-terminal}
+For every \(n\ge1\), \(\mathrm{TR}_n\) holds if and only if \(\mathrm{Restore}_n\) and \(\mathrm{Exists}_n\) hold.  Consequently, under \(J(n-1)\), \(\mathrm{TR}_{\le n}\) is equivalent to \(\mathrm{Restore}_n\land\mathrm{Exists}_n\).
+\end{lemma}
+\begin{proof}
+Each class has a single area, and it is closed under Schur equality and under rotation, since \(s_{F^*}=s_F\).  The first equivalence of \cite{Shields2026SkewPeriodComparison}, applied to each class of area \(n\) as its universe, gives the first assertion class by class.  The second follows because \(J(n-1)\) contains \(\mathrm{TR}_{\le n-1}\).
+\end{proof}
+
+The lower package may supply a chart on a smaller inner, as in \Cref{lem:lower-rooted-transport}.  It cannot be applied to a prescribed mate of area \(n\).  When both diagrams of area \(n\) already have charts, however, \Cref{thm:key-by-topology} compares their keys without assuming restoration or existence there.
+
+\section{Period comparison and rooted keys}\label{sec:key-assembly}
+
+Fix \(n\ge1\).  By \Cref{prop:joint-equivalences}, \(J(n-1)\) is equivalent to restoration, existence, and rooted-key invariance strictly below \(n\).  This is the lower package of \cite{Shields2026SkewPeriodComparison}, \cite{Shields2026SkewRibbonPeriod}, and \cite{Shields2026SkewRibbonRecognition}.
+
+A \emph{comparison at area \(n\)} consists of proper legal source-minimal charts
+\[
+ F=D\circ_\omega E,\qquad H=C\circ_\eta U,\qquad s_F=s_H,\qquad |F|=n,
+\]
+of periods \(p,q\) and widths \(w,u\).  It is \emph{oriented} when \(p\ge q\).  The interior of a diagram \(D\) is \(D^-=\{x\in D:x+(1,1)\in D\}\).  A ribbon has empty interior; a discrete interior has no pair of edge-adjacent cells.  A row gap is the number of columns shared by successive rows minus one.
+
+Write \(P=s_F\) in the complete homogeneous generators \(h_j\).  The largest generator, \(h_{N_F}\), occurs only in the northeast corner of the Jacobi--Trudi matrix.  Deleting its row and column gives the minor \(\kappa(P)=s_{F^-}\), with \(s_\varnothing=1\).  This is the coefficient of \(h_{N_F}\) in \(P\) multiplied by \((-1)^{r(F)-1}\), where the row count \(r(F)\) is itself determined by \(P\) \cite{Shields2026SkewCornerDescent}.  Thus Schur mates have the same corner cofactor.  Write \(\Lambda(P)=\operatorname{sp}\kappa(P)\), where \(\operatorname{sp}\) is the largest generator index occurring in a polynomial, zero for a nonzero constant.
+
+\subsection{The topology of the outer}
+
+\begin{lemma}\label{lem:corner-trichotomy}
+Let \(F=D\circ_\omega E\) be a proper legal chart of period \(p\) and width \(w\), and put \(P=s_F\).  If \(D^-\ne\varnothing\), then \(\Lambda(P)=pm+w\), where \(m\) is the largest span of a component of \(D^-\).  Consequently
+\[
+ D^-=\varnothing\iff p>\Lambda(P),\qquad
+ D^-\text{ nonempty discrete}\iff \tfrac12\Lambda(P)<p\le\Lambda(P),
+\]
+and \(D^-\) has a nonsingleton component if and only if \(p\le\frac12\Lambda(P)\).  In particular, two proper charts of Schur-equal diagrams with a common period have outers of the same one of the three types.
+\end{lemma}
+
+\begin{proof}
+By \cite{Shields2026SkewCornerDescent}, \(\kappa(P)\) is a product of normalization factors and the children \(s_{D_i\circ_\omega E}\), one for each component \(D_i\) of \(D^-\), of span \(pN_{D_i}+w\ge p\).  The normalization factors have span below \(p\) by \cite{Shields2026SkewCornerDescent}.  Span of a product of nonzero polynomials is the maximum of the spans \cite{Shields2026SkewCornerDescent}, with constants of span zero.  Hence \(\Lambda(P)<p\) when \(D^-=\varnothing\), and \(\Lambda(P)=pm+w\ge p\) otherwise.  A connected diagram of span one is a single cell, so \(D^-\) is nonempty discrete exactly when \(m=1\), where \(\Lambda(P)=p+w\) and \(0\le w<p\) give \(\frac12\Lambda(P)<p\le\Lambda(P)\).  If \(m\ge2\), then \(\Lambda(P)\ge2p\).  The three conditions on \(p\) are mutually exclusive, as are the three types, which proves the equivalences.  The last assertion holds because \(\Lambda\) is read from the common function.
+\end{proof}
+
+\subsection{Divisor periods and line inners}
+
+\begin{lemma}\label{lem:aligned-drop}
+Let \(G=A\circ_\kappa X\) be a proper legal chart of period \(P\) and width \(w\).  If \(X=Y\circ_\theta Z\) is a proper legal chart of period \(\delta\), with \(\delta\mid P\) and \(\delta<P\), then \(G\) has a proper legal chart of period \(\delta\).  In particular \((A,X,\kappa)\) is not source-minimal.
+\end{lemma}
+
+\begin{proof}
+The displacement of \(\kappa\) has content \((P/\delta)\delta\).  Aligned reassociation \cite{Shields2026SkewGluing}, applied to \(X=Y\circ_\theta Z\) and the mark \(\kappa\) on \(X\), gives a legal mark \(\mu\) on \(Y\) and \(\gamma\in\{\mathrm{id},\operatorname{AT}\}\) with
+\[
+ G=(\gamma(A)\circ_\mu Y)\circ_\theta Z.
+\]
+The new outer is connected and contains a copy of \(Y\), so it has at least two cells; \(|Z|\ge2\).  Since \(\delta\mid P\), one has \(N_G\bmod\delta=(N_G\bmod P)\bmod\delta\le N_G\bmod P\), and at equal widths the inner span decreases from \(P+w\) to \(\delta+w\).  The score \cite{Shields2026SkewGluing} therefore decreases strictly.
+\end{proof}
+
+\begin{lemma}\label{lem:line-class-key}
+If some member of a connected Schur class has a proper chart with a line inner, then any two rooted members of the class have equal keys.
+\end{lemma}
+
+\begin{proof}
+Let \(K=A\circ_\lambda L\) be such a chart.  If \(K\) is itself a line, its class is \(\{K\}\) and there is nothing to prove.  Otherwise the row and column transport in the proof of \cite{Shields2026SkewGluing} gives every member of the class the same marked line inner and an outer of function \(s_A\), up to the gauge.  The class is therefore the single fiber \(\mathcal F(\lambda,s_A)\), which is a clique of the common-factor graph.  Any two rooted members lie in one component, and \cite{Shields2026SkewGluing} gives equal keys.
+\end{proof}
+
+\subsection{The ribbon and nonsingleton outers}
+
+\begin{lemma}\label{lem:ribbon-leaf}
+Assume \(J(n-1)\).  Let an oriented comparison at area \(n\) lie in a class without proper line-inner charts, and let \(D^-=\varnothing\).  Then \(K(F)=K(H)\).
+\end{lemma}
+
+\begin{proof}
+The outer \(D\) is a ribbon.  The hypotheses of \cite{Shields2026SkewRibbonPeriod} and \cite{Shields2026SkewRibbonRecognition} hold, so \(p=q\) and \(H\in\mathcal F(\omega,s_D)\).  Source-minimal domination \cite{Shields2026SkewGluing} identifies this fiber with the common-factor component of \(F\), and \cite{Shields2026SkewGluing} gives \(K(F)=K(H)\).
+\end{proof}
+
+\begin{proposition}\label{prop:nonsingleton-key}
+Assume \(\mathrm K_{\le n-1}\).  Let an oriented comparison at area \(n\) have nonline inners, and let \(D^-\) have a nonsingleton component \(T\).  Then \(K(F)=K(H)\).
+\end{proposition}
+
+\begin{proof}
+Put \(X=T\circ_\omega E\) and \(f=s_X\).  By \cite{Shields2026SkewCornerDescent}, \(f\) is an irreducible factor of \(\kappa(s_F)\) of span \(L=pN_T+w\).  Since \(T\) contains an edge, \(N_T\ge2\) and \(L\ge2p\ge2q\).  Apply the same theorem to the chart of \(H\), whose corner \(\kappa(s_H)=\kappa(s_F)\) has all its irreducible factors of span at least \(q\) among the children \(s_{C_j\circ_\eta U}\).  Hence \(f=s_{V\circ_\eta U}\) for a component \(V\) of \(C^-\); the scalar is one by primitivity \cite{Shields2026SkewCornerDescent} and positivity.  A one-cell \(V\) would give \(L=q+u<2q\).  So \(Y=V\circ_\eta U\) is a proper chart, and \(X\) is one as well.
+
+By the outer-independent minimum \cite{Shields2026SkewCornerDescent}, both displayed charts of \(X\) and \(Y\) are source-minimal, because \(E,U\) are nonline and \(T,V\) are connected with at least two cells.  Their keys are therefore \([(\omega,s_T)]\) and \([(\eta,s_V)]\).  Equal functions give \(|X|=|Y|\), and \(|X|<n\) by \cite{Shields2026SkewCornerDescent}.  Both are rooted, so \(\mathrm K_{\le n-1}\) gives \([(\omega,s_T)]=[(\eta,s_V)]\).
+
+Thus the marked inner \((U,\eta)\) is \((E,\omega)\) up to translation, transported rotation, and the ordinary gauge.  If \((U,\eta)=(E,\omega)\), then \(F\) and \(H\) are Schur-equal compositions through one marked inner, and fixed-mark faithfulness \cite{Shields2026SkewRibbonPeriod} gives \(s_C=s_D\).  If \((U,\eta)=(E^*,\omega^*)\), apply the same lemma to \(H^*=C^*\circ_\omega E\) and \(F\).  If \(\eta\) is the gauge partner of \(\omega\), then \(H=\operatorname{AT}(C)\circ_\omega E\) by \cite{Shields2026SkewGluing}, and faithfulness gives \(s_C=\iota(s_D)\).  The composite of rotation and gauge is the same calculation.  In every case \([(\eta,s_C)]=[(\omega,s_D)]\), that is, \(K(H)=K(F)\).
+\end{proof}
+
+The marked key determines the period: rotation and the legal gauge preserve it.  Thus \Cref{prop:nonsingleton-key} also gives \(p=q\), without lower restoration.
+
+\subsection{Excluding unequal periods over a discrete outer}
+
+For a comparison with \(p>q\), nonline inners, and \(D^-\) consisting of \(t\ge1\) isolated cells, \cite{Shields2026SkewCornerDescent} supplies an actual component \(V\) of \(C^-\) with
+\[
+ s_E=s_{V\circ_\eta U},\qquad p+w=mq+u,\qquad m=N_V.
+\]
+The case \(m=1\) is the alpha case and \(m\ge2\) the beta case.  When \(q\nmid p\) write \(p=ad\), \(q=bd\), with \(\gcd(a,b)=1\) and \(b\ge2\).
+
+\begin{lemma}\label{lem:ribbon-inner-uniform}
+In this setting suppose \(q\nmid p\), \(m\ge2\), and \(E\) is a ribbon.  Then \(V\) is a ribbon and \(\kappa(s_C)=s_V^t\).  If \(u>0\), every row gap of the supplied outer \(C\) is positive.
+\end{lemma}
+
+\begin{proof}
+For a connected outer \(X=\lambda/\mu\), write \(z(X)\) for its number of zero row gaps.  For \(1\le i<r(X)\), row \(i\) of \(X^-\) has length \(\lambda_{i+1}-1-\mu_i\), the overlap of rows \(i,i+1\) of \(X\) minus one.  Each nonempty such row is one interval and belongs to just one component \(T\) of \(X^-\).  Thus \(z(X)=r(X)-1-\sum_T r(T)\), the exponent of the mark factor in the corner transport formula \cite{Shields2026SkewCornerDescent} for the supplied chart, including the vertical ordinary reading.
+
+Put \(f=s_E\) and \(A_\xi=s_{W_\xi}\) for the end mark \(W_\xi\) of either chart.  A nonempty end mark is connected, so its function is prime of generator span \(N_{W_\xi}\), by \cite{Shields2026SkewCornerDescent}; the empty mark has function \(1\).  The source caps and hatted middle lie in \(E^-=\varnothing\), and the hatted mark is the union of the aligned caps \cite{Shields2026SkewCornerDescent}.  Each singleton of \(D^-\) contributes \(f\), so transport gives
+\[
+ \kappa(s_H)=\kappa(s_F)=A_\omega^{z(D)} f^t,
+ \qquad \operatorname{sp} f=p+w=mq+u.
+\]
+For each component \(C_j\) of \(C^-\), candidate transport gives a prime factor \(s_{C_j\circ_\eta U}\) of span \(qN_{C_j}+u\).  This span cannot equal \(w\) since \(w-u=mq-p\) is not divisible by \(q\).  The only other possible prime factor is \(f\), since \(E\) is connected.  Thus each child has function \(f\), by primitivity and positivity.  The candidate normalizers have span below \(q\), so the multiplicity \(t\) of \(f\) counts the children.  Fixed-mark faithfulness \cite{Shields2026SkewRibbonPeriod} gives \(s_{C_j}=s_V\) for each, whence \(\kappa(s_C)=s_V^t\) by \cite{Shields2026SkewCornerDescent}.  Since \(\kappa(s_{V\circ_\eta U})=\kappa(f)=1\), transport on \(V\circ_\eta U\) leaves no component of \(V^-\), so \(V\) is a ribbon.
+
+Now let \(u>0\).  The prime \(A_\eta\) has span \(u<mq+u\), so it is not associated to \(f\).  Nor does it divide \(A_\omega\): that factor is \(1\) if \(w=0\), and otherwise prime of span \(w\ne u\).  Thus \(A_\eta\) has multiplicity zero in the common corner.  Yet candidate transport includes the factor \(A_\eta^{z(C)}\), with all other exponents nonnegative.  Hence \(z(C)=0\).
+\end{proof}
+
+\begin{proposition}\label{prop:discrete-strict}
+Assume \(J(n-1)\).  In an oriented comparison at area \(n\) in a class without proper line-inner charts, if \(D^-\) is nonempty and discrete, then \(p=q\).
+\end{proposition}
+
+\begin{proof}
+Suppose \(p>q\).  The inners are nonline.  If \(q\mid p\), then \(p\ge2q\), so the alpha case, where \(p<2q\), is excluded.  The child \(V\circ_\eta U\) is proper and source-minimal of area \(|E|<n\) by \cite{Shields2026SkewCornerDescent}.  Lower restoration and lower keys put \(E\) in its prescribed fiber (\Cref{lem:lower-rooted-transport}).  Thus \(E\) itself has a proper legal chart of period \(q\), and \Cref{lem:aligned-drop} contradicts the source minimum of \(F\).  Hence \(q\nmid p\).
+
+Put \(\ell=bp=aq\).  In the one-cell case, \cite{Shields2026SkewPeriodComparison} matches the areas of the source ribbon sections with the lengths of the actual candidate rows as multisets: the paired sizes are \(1+bk_i\) and \(1+ak_i\), with \(k_i\ge1\).  Thus the one-cell clause of \cite{Shields2026SkewPeriodComparison} applies for every attachment type.  Its equal probes have area at most \(n-\ell(K-1)<n\), where \(K=\sum_{i=0}^{t}k_i\ge t+1\); lower keys exclude the strict comparison.
+
+In the beta case \cite{Shields2026SkewPeriodComparison}
+give the inherited component and section sizes \(1+bk_i\) with
+\(k_i\ge1\), so \(K=\sum_{i=0}^t k_i\ge t+1\).  Two empty marks
+would give \(p=mq\).  For an ordinary source against a mixed candidate,
+apply lower restoration and then lower keys, as in
+\Cref{lem:lower-rooted-transport}, to the equal pair \(E,V\circ_\eta U\)
+of area \(|E|<n\).  The proper chart on the right is source-minimal by
+\cite{Shields2026SkewCornerDescent}.
+This lands the actual mixed chart required by the ordinary transfer,
+also for either empty source reading
+\cite{Shields2026SkewPeriodComparison}.
+The mixed annihilator contradicts the response in an active source mode.
+
+Since \(1+bk_i\ge3\), the long high identity applies to the actual
+source sections.  For two ordinary marks with \(u>0\) and ribbon \(E\),
+\Cref{lem:ribbon-inner-uniform} supplies the uniform ribbon inventory
+and excludes a zero row gap of the supplied \(C\) without a lower call.
+The positive-gap row construction of
+\cite{Shields2026SkewPeriodComparison}
+therefore applies.  For two mixed marks the long
+identity, spacing and endpoint ancestry give the partition of
+\cite{Shields2026SkewPeriodComparison}.
+In the uniform case use the same test on \(C\): all gaps positive gives
+the same row construction, while a zero gap gives the actual proper
+equal probes of
+\cite{Shields2026SkewPeriodComparison}.
+These probes have area at most \(n-\ell(K-1)<n\), and their inherited
+charts are source-minimal by
+\cite{Shields2026SkewCornerDescent};
+lower keys would force \(p=q\).
+In the heterogeneous case with nonribbon maximum, the unsimplified
+signed derivative identity and the two corner comparisons exclude the
+pair in both width orders, without landing
+\cite{Shields2026SkewPeriodComparison}.
+\Cref{tab:discrete-strict} lists the nondividing cases.
+
+Suppose finally that \(\omega\) is ordinary and \(\eta\) is empty in the beta case, so \(p+w=mq\).  For \(w\ge q\), or when the narrow square-cap argument below requires literal nesting, use the proper source-minimal child \(V\circ_\eta U\) of area \(|E|<n\).  Lower restoration first gives a proper chart on \(E\), and lower key invariance then puts \(E\) in the child's prescribed fiber (\Cref{lem:lower-rooted-transport}).  Rotate the whole source chart if necessary so that the landed inner is \(U\), and antitranspose the landed outer if changing the empty reading.  This gives \(E=V'\circ_\varnothing U\) in these representatives.  The outer function is \(s_V\) up to the ordinary involution, so \(V'\) is a ribbon whenever \(V\) is: the unit corner detects ribbons, and transposition preserves them.
+
+For \(w\ge q\), \cite{Shields2026SkewPeriodComparison} gives a literal \(b\)-copy empty row or column composition of \(U\) over its first \(d\) diagonals.  If \(d=1\), \(U\) is a line, which is excluded.  Otherwise this chart is proper and its period \(d\) properly divides \(q\), contradicting minimality on \(H\) by \Cref{lem:aligned-drop}.
+
+For \(0<w<q\), write \(w=vd\) since \(w=mq-p\), so \(1\le v\le b-1\).
+By \Cref{tab:discrete-strict} only square source caps with \(V\) ribbon
+and \(U\) nonribbon remain.  In the landed composition
+\(E=V'\circ_\varnothing U\), the outer \(V'\) is therefore a ribbon.
+
+Suppose \(v=b-1\), so \(w=q-d\).  The \(m\) copies of \(U\) in \(E\) occupy
+successive disjoint bands of \(q\) contents.  By
+\cite{Shields2026SkewPeriodComparison},
+\(W_-,W_+\) are the complete end bands of \(E\).  Since \(w<q\), they pull
+back in the extreme copies to the complete windows \([0,w-1]\) and
+\([d,q-1]\) of \(U\).  Their translation \(\tau\) is the source-mark
+displacement minus the displacement between copy origins, so it has content
+\(p-(m-1)q=d\).
+
+The private singleton diagonals \(w,p-1\) of \(E\)
+\cite{Shields2026SkewCornerDescent}
+pull back to \(w,d-1\), respectively.  Let \(B\) be the first \(d\) diagonals
+of \(U\).  The upper cut into \(W_+\) now joins the northeast cell of \(B\)
+to the southwest cell of \(B+\tau\).  The lower cut at \(w\) has the same
+direction since the source mark is ordinary: both steps are east or both
+are north in increasing content \(j-i\).  The full-window boundary lemma
+\cite{Shields2026SkewCornerDescent}
+therefore gives \(U\) as a legal empty row or column composition of \(b\)
+translates of \(B\).  A pair witnessing \(U^-\ne\varnothing\) lies on one
+diagonal, hence in a single translate of \(B\).  Thus \(B\) is nonline,
+and the chart is proper since \(b\ge2\).
+
+For \(1\le v\le b-2\), the square-cap root proposition
+\cite{Shields2026SkewPeriodComparison}
+applies to the landed ribbon outer \(V'\) and gives a proper empty row or
+column composition of \(U\) with a connected nonline inner of span \(d\).
+In both cases the root has period \(d\mid q\) with \(d<q\).
+By \Cref{lem:aligned-drop} it lifts to a proper legal chart of
+\(H=C\circ_\eta U\) of period \(d\).  Since \(\eta\) is empty and
+\(d\mid q\mid N_H\), the chart score drops from \((0,q)\) to \((0,d)\),
+contradicting source minimality.
+\end{proof}
+
+\begin{table}[t]
+\small
+\begin{tabular}{p{0.37\linewidth}|p{0.37\linewidth}|p{0.18\linewidth}}
+Cell (strict, \(q\nmid p\)) & Exclusion & Lower call\\ \hline
+alpha, all marks & \cite{Shields2026SkewPeriodComparison} & keys on probes of area \(\le n-\ell(K-1)\)\\
+beta, mixed source, ordinary or empty candidate & \cite{Shields2026SkewPeriodComparison} & none\\
+beta, ordinary source (including empty), mixed candidate & \cite{Shields2026SkewPeriodComparison} & landing on \(E\), \Cref{lem:lower-rooted-transport}\\
+beta, ordinary/ordinary, \(u>0\), \(E\) nonribbon & \cite{Shields2026SkewPeriodComparison} & keys, \Cref{lem:lower-probe-period}\\
+beta, ordinary/ordinary, \(u>0\), \(E\) ribbon, no zero row gap of \(C\) & \Cref{lem:ribbon-inner-uniform}; \cite{Shields2026SkewPeriodComparison} & landing if needed; keys\\
+beta, ordinary/ordinary, \(u>0\), \(E\) ribbon, zero row gap of \(C\) & excluded by the mark factor in \Cref{lem:ribbon-inner-uniform} & none\\
+beta, ordinary source, empty candidate, \(w\ge q\) & \cite{Shields2026SkewPeriodComparison}; \Cref{lem:aligned-drop} & landing on \(E\)\\
+beta, ordinary/empty, \(0<w<q\), \(V\) nonribbon & \cite{Shields2026SkewPeriodComparison} against \cite{Shields2026SkewPeriodComparison} & none\\
+beta, ordinary/empty, \(0<w<q\), \(V\) and \(U\) ribbons & \cite{Shields2026SkewPeriodComparison}, quotient projection; \cite{Shields2026SkewPeriodComparison} & keys\\
+beta, ordinary/empty, \(0<w<q\), \(V\) ribbon, \(U\) nonribbon, nonsquare caps & \cite{Shields2026SkewPeriodComparison} & none\\
+the same, square caps, \(v=b-1\) & \cite{Shields2026SkewCornerDescent}; \Cref{lem:aligned-drop} & landing on \(E\)\\
+the same, square caps, \(1\le v\le b-2\) & \cite{Shields2026SkewPeriodComparison}; \Cref{lem:aligned-drop} & landing on \(E\)\\
+beta, mixed/mixed, uniform, no zero row gap of \(C\) & \cite{Shields2026SkewPeriodComparison} & landing if needed; keys\\
+beta, mixed/mixed, uniform ribbon candidate interior, zero row gap of \(C\) & \cite{Shields2026SkewPeriodComparison} & keys on smaller probes\\
+beta, mixed/mixed, heterogeneous, nonribbon maximum & \cite{Shields2026SkewPeriodComparison} & none\\
+beta, mixed/mixed, heterogeneous, ribbon maximum & \cite{Shields2026SkewPeriodComparison} & none
+\end{tabular}
+\medskip
+\caption{Strict nondividing comparisons with nonempty discrete interior in the larger-period outer.  Both parent charts are source-minimal, and the class has no proper line-inner chart.  Row gaps are read on the supplied candidate outer.  ``Keys'' means \(\mathrm K_{\le n-1}\) on actual proper Schur-equal probes; landing uses lower restoration and keys at \(|E|<n\).}\label{tab:discrete-strict}
+\end{table}
+
+\subsection{Equal periods over a discrete outer}
+
+\begin{lemma}\label{lem:r5-finish}
+Assume \(\mathrm K_{\le n-1}\).  Let \(F=D\circ_\omega E\) and \(H=C\circ_\eta U\) be proper legal source-minimal charts of Schur mates of area \(n\), with a common period \(p\).  Suppose \(E,U\) are nonline and \(D^-\) is nonempty and discrete.  Then \(U\) is a translate of \(E\) or \(E^*\), and \(K(F)=K(H)\).
+\end{lemma}
+\begin{proof}
+By the discrete-outer comparison \cite{Shields2026SkewMarkedFactor}, the marks have the same type and there are proper legal charts
+\[
+ Y=X\circ_\omega E,\qquad Y'=X'\circ_\eta U,\qquad
+ s_Y=s_{Y'},\qquad |Y|=|Y'|\le n-p<n.
+\]
+For ordinary marks the probe outers are dominoes in the prescribed readings or both the hook \((2,1)\); for mixed marks they are both two-cell rows \cite{Shields2026SkewMarkedFactor}.  Thus each outer is connected and has at least two cells.  The original inner on each side is nonline and its chart is source-minimal, so \cite{Shields2026SkewCornerDescent} makes both displayed probe charts source-minimal.  Lower key invariance gives
+\[
+ [(\omega,s_X)]=K(Y)=K(Y')=[(\eta,s_{X'})].
+\]
+The ordinary gauge leaves the underlying inner diagram unchanged.  Hence \(U\) is a translate of \(E\) or \(E^*\).  Part~(iii) of \cite{Shields2026SkewMarkedFactor} now identifies \((\omega,s_D)\) and \((\eta,s_C)\), with the involution applied to the outer function in the ordinary gauge case.  These are representatives of the parent keys.
+\end{proof}
+
+\begin{remark}\label{rem:rigid-equal-period}
+If every connected diagram with function \(s_E\) is a translate of \(E\) or \(E^*\), \cite{Shields2026SkewMarkedFactor} gives common-fiber membership at equal periods over a nonempty discrete outer, for ordinary and mixed marks alike, without lower key invariance.  In particular the keys of the source-minimal charts agree.  The rigidity hypothesis holds for chartless \(E\) under \(\mathrm{TR}_{\le n-1}\), since \(s_E\) divides the parent corner and \(|E|<n\).  For an ordinary source mark, \cite{Shields2026SkewMarkedFactor} gives the same fiber conclusion without a discrete-outer hypothesis.
+\end{remark}
+
+\subsection{Rooted-key invariance at the current area}
+
+\begin{theorem}\label{thm:key-by-topology}
+For every \(n\ge1\), \(J(n-1)\) implies \(\mathrm K_n\).
+\end{theorem}
+
+\begin{proof}
+Let \(F,H\) be rooted Schur mates of area \(n\), with source-minimal charts.  Key equality is symmetric, so after naming the pair suitably the comparison is oriented.  If some member of the class has a proper line-inner chart, \Cref{lem:line-class-key} applies.  Otherwise both inners are nonline.  If \(D^-=\varnothing\), use \Cref{lem:ribbon-leaf}; if \(D^-\) has a nonsingleton component, use \Cref{prop:nonsingleton-key}.  In the remaining case \(D^-\) is nonempty and discrete by \Cref{lem:corner-trichotomy}.  Then \Cref{prop:discrete-strict} gives \(p=q\), and \(J(n-1)\) gives \(\mathrm K_{\le n-1}\), so \Cref{lem:r5-finish} gives \(K(F)=K(H)\).
+\end{proof}
+
+\section{The area step and the main theorem}\label{sec:assembly}
+
+\begin{theorem}[Conditional area step]\label{thm:conditional-area-step}
+If \(J(n-1)\), \(\mathrm{Restore}_n\), and \(\mathrm{Exists}_n\) hold, then \(J(n)\) holds.
+\end{theorem}
+\begin{proof}
+By \Cref{lem:area-terminal}, the three hypotheses give \(\mathrm{TR}_{\le n}\).  By \Cref{thm:key-by-topology}, \(J(n-1)\) gives \(\mathrm K_n\); adjoining \(\mathrm K_{\le n-1}\) gives \(\mathrm K_{\le n}\).
+\end{proof}
+
+\begin{corollary}\label{cor:conditional-global-necessity}
+Suppose that for every \(n\ge1\) at which \(J(n-1)\) holds, restoration and existence hold at area \(n\).  Then composition-and-reversal necessity holds for connected skew Schur equality.
+\end{corollary}
+\begin{proof}
+Starting at \(J(0)\), \Cref{thm:conditional-area-step} gives terminal rigidity and rooted-key invariance in every connected class.  The connectivity and necessity reductions of \cite{Shields2026SkewGluing} now apply.  Indeed, at a prescribed source minimum \(F=D\circ_\omega E\), \Cref{prop:joint-equivalences} gives \([F]=\mathcal F(\omega,s_D)\).  A mate therefore has the same marked final factor up to rotation and an actual outer prefix with function \(s_D\).  Repeat on the two outer prefixes: their common span is strictly smaller, since \(N_F=pN_D+w>N_D\).  At a chartless prefix terminal rigidity leaves only rotation.  Appending the marked factors in reverse order gives the common left-associated presentation.  This last induction is on span, not area; it does not count distinct reversal choices.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:main}]
+Hypotheses (i) and (ii) are the assumptions of \Cref{cor:conditional-global-necessity}, so every Schur-equal pair of connected diagrams admits the stated common presentation.  Conversely, forward composition and reversal under Hypotheses I--IV \cite[Thms.~5.3.9 and~5.3.10]{OlsonHarris2024HopfApplications} show that two diagrams with such a common presentation have equal skew Schur functions.
+\end{proof}
+
+\begin{remark}\label{rem:converse}
+The hypotheses of \Cref{thm:main} are necessary for its conclusion.  If necessity holds, terminal rigidity holds in every connected class by \cite{Shields2026SkewGluing}.  Hence \Cref{lem:area-terminal} gives restoration and existence at every area.
+\end{remark}
+
+\begin{remark}\label{rem:census}
+For diagrams with at most \(35\) cells, every Schur-equal pair has a common presentation, by a computer-assisted census \cite{Shields2026SkewNecessityCensus}.  The first implication in the proof of \cite{Shields2026SkewGluing}, applied class by class, gives \(J(35)\); in particular \Cref{lem:area-terminal} gives restoration and existence at every area \(n\le35\).  The induction above starts at \(J(0)\) and does not use this computation.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{question}\label{q:restore-exists}
+Do restoration and existence at area \(n\) follow from \(J(n-1)\)?
+\end{question}
+
+A failure of restoration would give a single class with both a rooted and a chartless member.  A failure of existence would give a class with more than one rotation orbit and no rooted member at all.  In neither case would comparing two supplied charts test the obstruction.
+
+\section*{Declarations}
+{\footnotesize
+
+\noindent\textbf{Funding.} This research received no external funding.
+
+\smallskip
+\noindent\textbf{Competing interests.} The author has no relevant interests to disclose.
+
+\smallskip
+\noindent\textbf{Data availability.} No datasets were generated or analyzed.
+
+\smallskip
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/math}.
+
+\smallskip
+\noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6 Astra, GPT-5.6 Sol) and Anthropic's Claude (Opus 5.5, Opus 5) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
+
+\begin{thebibliography}{99}
+
+\bibitem{Billera2006DecomposableCompositions}
+L.~J. Billera, H.~Thomas and S.~van Willigenburg,
+\emph{Decomposable compositions, symmetric quasisymmetric functions and equality of ribbon Schur functions},
+Adv. Math. \textbf{204} (2006), no.~1, 204--240,
+DOI: \href{https://doi.org/10.1016/j.aim.2005.05.014}{10.1016/\allowbreak j.aim.2005.05.014}.
+
+\bibitem{Jin2024ThickenedRibbon}
+E.~Y. Jin and S.~X. Li,
+\emph{Towards equivalent thickened ribbon Schur functions},
+preprint, 2024,
+DOI: \href{https://doi.org/10.48550/arXiv.2403.01843}{10.48550/\allowbreak arXiv.2403.01843}.
+
+\bibitem{McNamara2009Classification}
+P.~R.~W. McNamara and S.~van Willigenburg,
+\emph{Towards a combinatorial classification of skew Schur functions},
+Trans. Amer. Math. Soc. \textbf{361} (2009), no.~8, 4437--4470,
+DOI: \href{https://doi.org/10.1090/S0002-9947-09-04683-2}{10.1090/\allowbreak S0002-9947-09-04683-2}.
+
+\bibitem{OlsonHarris2024HopfApplications}
+N.~Olson-Harris,
+\emph{Some applications of combinatorial Hopf algebras to integro-differential equations and symmetric function identities},
+Ph.D.\ thesis, University of Waterloo, 2024.
+\url{https://hdl.handle.net/10012/20710}.
+
+\bibitem{Reiner2007Coincidences}
+V.~Reiner, K.~M.~Shaw, and S.~van Willigenburg,
+\emph{Coincidences among skew Schur functions},
+Adv. Math. \textbf{216} (2007), no.~1, 118--152,
+DOI: \href{https://doi.org/10.1016/j.aim.2007.05.006}{10.1016/\allowbreak j.aim.2007.05.006}.
+
+\bibitem{Shields2026SkewCornerDescent}
+J.~Shields,
+\emph{Corner descent and repeated inners in skew Schur compositions},
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.23133721}{10.5281/\allowbreak zenodo.23133721}.
+
+\bibitem{Shields2026SkewGluing}
+J.~Shields,
+\emph{Local common-factor gluing and reduction of composition necessity for skew Schur functions},
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.23133702}{10.5281/\allowbreak zenodo.23133702}.
+
+\bibitem{Shields2026SkewMarkedFactor}
+J.~Shields,
+\emph{Factor Schur functions of marked compositions from differential operators},
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.23665183}{10.5281/\allowbreak zenodo.23665183}.
+
+\bibitem{Shields2026SkewNecessityCensus}
+J.~Shields,
+\emph{Skew Schur classes through thirty-five cells and composition necessity},
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.23133770}{10.5281/\allowbreak zenodo.23133770}.
+
+\bibitem{Shields2026SkewPeriodComparison}
+J.~Shields,
+\emph{Primitive period comparison and smaller skew Schur probes},
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.23665232}{10.5281/\allowbreak zenodo.23665232}.
+
+\bibitem{Shields2026SkewRibbonPeriod}
+J.~Shields,
+\emph{Minimal-period rigidity for ribbon-outer skew Schur compositions},
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.23482349}{10.5281/\allowbreak zenodo.23482349}.
+
+\bibitem{Shields2026SkewRibbonRecognition}
+J.~Shields,
+\emph{Recognition of ribbon-outer skew Schur compositions},
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.23644527}{10.5281/\allowbreak zenodo.23644527}.
+
+\end{thebibliography}
+
+\end{document}

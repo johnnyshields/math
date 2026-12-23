@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/Assemble.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/Assemble.lean
 import GluingCore.OlsonHarris.Plan.Defs
 import GluingCore.OlsonHarris.Plan.Kernel
 import GluingCore.OlsonHarris.Plan.MarkFacts
@@ -10,7 +10,7 @@ import GluingCore.Irreducibility
 /-!
 # Assembly of the Olson-Harris composition theorem
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the deduction of Olson-Harris, Thm. 5.3.9
 (`OlsonHarris2024HopfApplications`, Cor. 5.4.11 and Thm. 5.5.14), from the results of the
 `GluingCore.OlsonHarris.Plan` modules.

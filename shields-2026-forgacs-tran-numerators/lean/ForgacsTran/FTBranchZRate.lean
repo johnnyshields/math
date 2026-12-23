@@ -189,10 +189,10 @@ theorem isBigO_ftChordProd_pow {n r ρ : ℕ} {a : Fin n → ℝ} {S : Finset (F
       ≤ A₁ ^ ρ * θ ^ ρ := by
     calc (∏ k ∈ S, Real.sqrt (a k ^ 2 - 2 * a k * T θ * Real.cos θ + T θ ^ 2))
         ≤ ∏ _k ∈ S, A₁ * θ :=
-          Finset.prod_le_prod (fun k _ => Real.sqrt_nonneg _) hin
+          Finset.prod_le_prod₀ (fun k _ => Real.sqrt_nonneg _) hin
       _ = A₁ ^ ρ * θ ^ ρ := by rw [Finset.prod_const, hcard, mul_pow]
   have hCle : (∏ k ∈ Sᶜ, Real.sqrt (a k ^ 2 - 2 * a k * T θ * Real.cos θ + T θ ^ 2)) ≤ B := by
-    exact Finset.prod_le_prod (fun k _ => Real.sqrt_nonneg _) hout
+    exact Finset.prod_le_prod₀ (fun k _ => Real.sqrt_nonneg _) hout
   have hpos : 0 < ftChordProd a (T θ) θ := ftChordProd_pos ha hTpos hθπ
   rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos hpos, abs_of_pos (by positivity)]
   have hnn1 : 0 ≤ ∏ k ∈ S, Real.sqrt (a k ^ 2 - 2 * a k * T θ * Real.cos θ + T θ ^ 2) :=

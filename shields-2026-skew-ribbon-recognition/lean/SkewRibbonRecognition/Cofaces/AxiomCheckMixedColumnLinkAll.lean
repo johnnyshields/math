@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Cofaces.MixedColumnLinkAll
+
+#print axioms SkewRibbonRecognition.mixedColumnLink_of_SW

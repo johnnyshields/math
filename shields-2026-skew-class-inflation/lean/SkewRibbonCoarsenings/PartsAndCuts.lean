@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.Seam
 /-!
 # Compositions as lists of parts, and their cut sets
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:algebra`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:algebra`
 (the operations of the subsections on cuts and on composition as substitution).
 
 A composition is a list of positive parts.  Weight is `List.sum`, length is `List.length`,

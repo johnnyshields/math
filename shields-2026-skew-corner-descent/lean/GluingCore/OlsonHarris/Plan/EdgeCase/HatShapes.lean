@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/HatShapes.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/HatShapes.lean
 import GluingCore.OlsonHarris.Plan.Defs
 
 /-!
 # The hat shapes of a mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`): thesis §5.3.1 and Remark 5.3.7
 (`OlsonHarris2024HopfApplications`).
 

@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedPairs/Words.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedPairs/Words.lean`. -/
 import GluingCore.PeriodWords
 import GluingCore.Diagram
 
 /-!
 # Boundary words: heights along a gcd class
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Pairs involving mixed charts»
+Formalizes `shields-2026-skew-gluing.tex`, «Pairs involving mixed charts»
 (`lem:gluing-collision`).
 
 Word-level lemmas about two bit words `A, B : ℤ → ℤ` on the positions `1, …, N - 1` and their height

@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedFold/Generic.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedFold/Generic.lean`. -/
 import GluingCore.MixedFold.Extra
 import GluingCore.MixedFold.Classes
 
 /-!
 # Two case-(d) charts of one parent: generic bits
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Pairs involving mixed charts»
+Formalizes `shields-2026-skew-gluing.tex`, «Pairs involving mixed charts»
 (`prop:gluing-mixed-fold`, the first paragraph of its proof, with `lem:gluing-collision` and
 `lem:gluing-periods` (ii)).
 

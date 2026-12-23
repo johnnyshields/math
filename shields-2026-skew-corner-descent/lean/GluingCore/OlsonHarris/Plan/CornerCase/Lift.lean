@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Lift.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Lift.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.OuterWindows
 
 /-!
 # The lifts of the ribbons of the outer
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): thesis Lemma 5.5.7 (i)–(ii) and the
 bijection of Lemma 5.5.11 (`OlsonHarris2024HopfApplications`), for a legal mark of case (c).
 

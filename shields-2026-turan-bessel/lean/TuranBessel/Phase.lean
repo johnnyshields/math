@@ -144,7 +144,7 @@ noncomputable def NmatKT (a κ τ : ℝ) (m : ℕ) : SymMat :=
 
 @[simp] theorem ckappa_zero (a κ : ℝ) : ckappa a κ 0 = 0 := by simp [ckappa]
 @[simp] theorem ckappa_one (a κ : ℝ) : ckappa a κ 1 = (κ - 1) / 2 := by
-  simp only [ckappa, if_neg (by omega : ¬(1 = 0)), if_true]
+  simp only [ckappa, ite_eq_right (by omega : ¬(1 = 0)), ite_true]
 
 @[simp] theorem NmatKT_a11 (a κ τ : ℝ) (m : ℕ) : (NmatKT a κ τ m).a11 = αcoef a m := rfl
 @[simp] theorem NmatKT_a12 (a κ τ : ℝ) (m : ℕ) : (NmatKT a κ τ m).a12 = βcoef a m := rfl
@@ -162,7 +162,7 @@ theorem ckappa_sub_ccoef (ha : 0 < a) (κ : ℝ) (m : ℕ) :
   unfold ckappa
   match m with
   | 0 => simp
-  | 1 => simp only [if_neg (by omega : ¬(1 = 0)), if_true, ccoef_one, Nat.cast_one]; ring
+  | 1 => simp only [ite_eq_right (by omega : ¬(1 = 0)), ite_true, ccoef_one, Nat.cast_one]; ring
   | (k + 2) =>
       have hk : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
       set M : ℝ := (k : ℝ) + 2 with hM
@@ -171,14 +171,14 @@ theorem ckappa_sub_ccoef (ha : 0 < a) (κ : ℝ) (m : ℕ) :
         intro h; rw [hM] at hD h; linarith
       have hcc : ccoef a (k + 2) = M * (M - 1) / (2 * (2 * a + 2 * M - 3)) := by
         unfold ccoef
-        rw [if_neg (by omega : ¬(k + 2 ≤ 1))]
+        rw [ite_eq_right (by omega : ¬(k + 2 ≤ 1))]
         push_cast [hM]; ring_nf
       have hsplit : M * (2 * a + M - 2) / (2 * (2 * a + 2 * M - 3))
           + M * (M - 1) / (2 * (2 * a + 2 * M - 3)) = M / 2 := by
         rw [← add_div,
           show M * (2 * a + M - 2) + M * (M - 1) = M * (2 * a + 2 * M - 3) from by ring]
         field_simp
-      rw [if_neg (by omega : ¬(k + 2 = 0)), if_neg (by omega : ¬(k + 2 = 1)), hcc]
+      rw [ite_eq_right (by omega : ¬(k + 2 = 0)), ite_eq_right (by omega : ¬(k + 2 = 1)), hcc]
       push_cast [hM]
       linarith [hsplit]
 

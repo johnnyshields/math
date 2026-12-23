@@ -1,10 +1,10 @@
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/Coding/Empty.lean
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/Coding/Empty.lean
 import SkewGluing.Coding.Caps
 
 /-!
 # The empty mark: boundary words of a composite
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`, the
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`, the
 width-zero statement: "both boundaries have the sole possible exceptional residue zero in the
 horizontal convention", and "empty composition repeats the inner words away from its joining
 steps, which read the two outer bits").

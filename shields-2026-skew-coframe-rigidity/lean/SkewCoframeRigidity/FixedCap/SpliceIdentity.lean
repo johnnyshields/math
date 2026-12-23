@@ -10,7 +10,7 @@ import SkewCoframeRigidity.FixedCap.CapPoly
 /-!
 # The splice identity
 
-Formalizes `shields-2026-skew-coframe-rigidity.tex`, «Rigidity with the same literal cap»
+Formalizes `shields-2026-skew-coframe-rigidity.tex`, «Cap rigidity and coframe comparison»
 (`sec:fixed-caps`, `sc:splice-identity`): for normalized `K` and `B` of spans `a` and `c`,
 `s_{K ◁ B} = κ_K κ_B [z^{c+a}] H C_K G_B`, where `C_K` is the complete left coframe of `K` and
 `G_B` any solution of the proper system of `B`.  The proof eliminates the top row of the splice

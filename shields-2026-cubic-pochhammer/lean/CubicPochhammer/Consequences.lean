@@ -144,7 +144,7 @@ theorem poch_le_factorial_mul_pow (K : ℕ) {μ : ℝ} (hμ : 0 ≤ μ) (hK : μ
 
 /-- `(μ)_k` is nondecreasing in `μ` on `[0,∞)`. -/
 theorem poch_mono {μ ν : ℝ} (hμ : 0 ≤ μ) (hμν : μ ≤ ν) (k : ℕ) : poch μ k ≤ poch ν k :=
-  Finset.prod_le_prod (fun i _ => by linarith [Nat.cast_nonneg (α := ℝ) i])
+  Finset.prod_le_prod₀ (fun i _ => by linarith [Nat.cast_nonneg (α := ℝ) i])
     (fun i _ => by linarith)
 
 
@@ -392,7 +392,7 @@ theorem fser_continuousOn_Ioi {f : ℕ → ℝ} (hf : ∀ n, 0 ≤ f n) {x y : �
 
 /-- A strict product comparison with nonnegative — not necessarily positive —
 left factors: the parameter `μ = 0` of `cor:ordinary` makes the first factor of
-`(μ)_N` vanish, so `Finset.prod_lt_prod_of_nonempty` does not apply. -/
+`(μ)_N` vanish, so `Finset.prod_lt_prod_of_nonempty₀` does not apply. -/
 theorem prod_lt_prod_of_lt (N : ℕ) {F G : ℕ → ℝ} (h0 : ∀ j, 0 ≤ F j) (hlt : ∀ j, F j < G j) :
     ∏ j ∈ Finset.range (N + 1), F j < ∏ j ∈ Finset.range (N + 1), G j := by
   induction N with
@@ -777,9 +777,9 @@ theorem hasDerivAt_aser_zero {n : ℕ} (hn : n ≠ 0) :
 theorem deriv_aser_at_zero (n : ℕ) :
     deriv (fun t : ℝ => aser f t n) 0 = if n = 0 then 0 else f n := by
   rcases eq_or_ne n 0 with rfl | hn
-  · rw [if_pos rfl, aser_fun_eq_zero f (Or.inr rfl)]
+  · rw [ite_eq_left rfl, aser_fun_eq_zero f (Or.inr rfl)]
     simp
-  · rw [if_neg hn]
+  · rw [ite_eq_right hn]
     exact (hasDerivAt_aser_zero f hn).deriv
 
 /-- The degree-`m` coefficient of `(∂_μ F_f)² - F_f ∂_μ² F_f` (`cor:differential`),
@@ -811,7 +811,7 @@ theorem dcoeff_at_zero (m : ℕ) :
   rw [← Finset.sum_subset hsub ?_]
   · refine Finset.sum_congr rfl fun k hk => ?_
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp hk
-    rw [if_neg (by omega : ¬ k = 0), if_neg (by omega : ¬ m - k = 0)]
+    rw [ite_eq_right (by omega : ¬ k = 0), ite_eq_right (by omega : ¬ m - k = 0)]
   · intro k hk hk'
     simp only [Finset.mem_range] at hk
     simp only [Finset.mem_Icc, not_and, not_le] at hk'

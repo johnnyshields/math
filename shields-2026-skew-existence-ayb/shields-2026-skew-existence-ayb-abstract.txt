@@ -1,0 +1,21 @@
+Title
+-----
+Schur equivalence of skew diagrams: classification, structure, and rigidity
+
+Keywords
+--------
+skew Schur function
+skew-equivalence
+composition of skew diagrams
+associative Yang–Baxter equation
+Jacobi–Trudi determinant
+skew Specht module
+descent set
+
+Abstract (Plain)
+----------------
+We prove McNamara and van Willigenburg's classification and class-size conjecture for connected skew diagrams up to translation. Two such diagrams are Schur-equivalent precisely when they admit left-associated factorizations under Hypotheses I–IV with corresponding factors equal up to independent half-turns and marks transported accordingly. For mates outside the half-turn orbit a polarized associative Yang–Baxter identity forces a proper composition. If an irreducible factorization has r asymmetric factors, the class has 2^r members. Matching components gives the classification for arbitrary skew diagrams. At fixed area n, Schur equality is equivalent to isomorphism of skew Specht modules over any field of characteristic zero or greater than n, and to equidistribution of descent sets. It suffices to compare exact counts at the sets of proper partial sums of partitions of n.
+
+Abstract (Rich Text)
+--------------------
+We prove McNamara and van Willigenburg's classification and class-size conjecture for connected skew diagrams up to translation. Two such diagrams are Schur-equivalent precisely when they admit left-associated factorizations under Hypotheses I–IV with corresponding factors equal up to independent half-turns and marks transported accordingly. For mates outside the half-turn orbit a polarized associative Yang–Baxter identity forces a proper composition. If an irreducible factorization has \(r\) asymmetric factors, the class has \(2^r\) members. Matching components gives the classification for arbitrary skew diagrams. At fixed area \(n\), Schur equality is equivalent to isomorphism of skew Specht modules over any field of characteristic zero or greater than \(n\), and to equidistribution of descent sets. It suffices to compare exact counts at the sets of proper partial sums of partitions of \(n\).

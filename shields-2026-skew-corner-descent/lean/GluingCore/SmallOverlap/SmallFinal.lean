@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/SmallFinal.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/SmallFinal.lean`. -/
 import GluingCore.SmallOverlap.SmallRoot
 import GluingCore.SmallOverlap.DDWords
 
 /-!
 # `lem:gluing-small`: a proper root of period `g` and width one
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`).
 
 * `Chart.IsProperRoot.singleton_gperiodic_dd`: the period-`g` coding for two case-(d) roots, by the

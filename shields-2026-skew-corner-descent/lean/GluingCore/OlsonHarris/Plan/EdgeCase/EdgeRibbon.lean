@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/EdgeRibbon.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/EdgeRibbon.lean
 import GluingCore.OlsonHarris.Plan.Defs
 import GluingCore.OlsonHarris.Plan.EdgeCase.TFun
 import GluingCore.OlsonHarris.Plan.EdgeCase.Ribbons
@@ -9,7 +9,7 @@ import GluingCore.OlsonHarris.Plan.EdgeCase.EdgeRibbon.Lift
 /-!
 # The ribbons removable on the left from a composite (ordinary mark of case (a))
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): thesis Thm. 5.4.1 and Lemmas 5.4.2 and
 5.4.5 (`OlsonHarris2024HopfApplications`), in the form `leftRibbons_copies_proof`: the ribbons of
 size `m q` removable on the left from `D ∘_ω E` are exactly the lifts `A ∘ K↑(E)` of the ribbons

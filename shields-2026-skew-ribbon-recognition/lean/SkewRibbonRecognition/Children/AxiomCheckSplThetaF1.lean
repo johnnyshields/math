@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Children.SplThetaF1
+
+#print axioms SkewRibbonRecognition.Comparison.fineMixedF_one_inr
+#print axioms SkewRibbonRecognition.Comparison.partial_fineMixedF_one_inr

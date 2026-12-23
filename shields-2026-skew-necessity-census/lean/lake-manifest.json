@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "«skew-factor-gluing»",
+ "name": "«skew-gluing»",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

@@ -1,0 +1,21 @@
+Title
+-----
+A parity-word criterion for equality of skew Schur functions
+
+Keywords
+--------
+skew Schur functions
+parity words
+linear extensions
+interval ideals
+Jacobi–Trudi determinant
+exterior powers
+particle histories
+
+Abstract (Plain)
+----------------
+The boundaries of a skew diagram specify a target for particles that start in even-numbered slots and hop one slot to the right into vacancies; a parity word records, in chronological order, whether each hop starts from an even- or odd-numbered slot. Two skew diagrams in the same finite boundary frame with the same row count (including empty rows) have equal skew Schur functions if and only if every parity word is produced by the same number of histories for both diagrams. For connected diagrams in unpadded frames, either equality forces the spans and row counts to agree. In positive area, the last departure from an odd slot gives an equivalent test by signed sums of skew Schur functions of area one less, indexed by the number of later hops. The signed sums can agree even when no summand on one side equals any summand on the other.
+
+Abstract (Rich Text)
+--------------------
+The boundaries of a skew diagram specify a target for particles that start in even-numbered slots and hop one slot to the right into vacancies; a parity word records, in chronological order, whether each hop starts from an even- or odd-numbered slot. Two skew diagrams in the same finite boundary frame with the same row count (including empty rows) have equal skew Schur functions if and only if every parity word is produced by the same number of histories for both diagrams. For connected diagrams in unpadded frames, either equality forces the spans and row counts to agree. In positive area, the last departure from an odd slot gives an equivalent test by signed sums of skew Schur functions of area one less, indexed by the number of later hops. The signed sums can agree even when no summand on one side equals any summand on the other.

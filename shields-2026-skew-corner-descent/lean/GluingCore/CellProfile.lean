@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/CellProfile.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/CellProfile.lean
 import Mathlib.Data.Int.Notation
 import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.Abel
@@ -10,7 +10,7 @@ import GluingCore.TransposeSchur
 /-!
 # Cell diagrams and profiles
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
+Formalizes `shields-2026-skew-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
 the paragraph on profiles before `lem:gluing-row-action`: a connected diagram has a profile
 `(r; g)`, its row lengths and adjacent overlaps minus one, top to bottom, and the profile
 determines the diagram up to translation.

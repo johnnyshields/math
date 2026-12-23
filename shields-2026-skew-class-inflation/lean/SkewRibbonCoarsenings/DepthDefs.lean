@@ -10,7 +10,7 @@ import SkewRibbonCoarsenings.LowOrder
 /-!
 # First distinguishing depth and the cumulative optimum
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:depth` (`eq:depth-defs`).
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:depth` (`eq:depth-defs`).
 
 `dep n β γ` is the least number of parts of a partition `λ ⊢ n` with `m_β(λ) ≠ m_γ(λ)`;
 `depthEq n` is the maximum of `dep` over unequal pairs of compositions of weight `n` (an empty

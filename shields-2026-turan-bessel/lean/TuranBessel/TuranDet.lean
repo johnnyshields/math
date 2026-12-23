@@ -80,7 +80,8 @@ theorem summable_norm_lin4 {f₁ f₂ f₃ f₄ : ℕ → ℝ} (c₁ c₂ c₃ c
 
 /-- The antidiagonal form of `convCoeff`, at the level of individual terms. -/
 theorem antidiagonal_eq_convCoeff (a lam : ℝ) (p q : ℕ → ℝ) (m : ℕ) :
-    ∑ kl ∈ Finset.antidiagonal m, (p kl.1 * zterm a lam kl.1) * (q kl.2 * zterm a lam kl.2)
+    ∑ kl ∈ Finset.HasAntidiagonal.antidiagonal m,
+      (p kl.1 * zterm a lam kl.1) * (q kl.2 * zterm a lam kl.2)
       = convCoeff a p q m * lam ^ m := by
   rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, convCoeff, Finset.sum_mul]
   refine Finset.sum_congr rfl fun i hi => ?_

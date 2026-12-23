@@ -3,7 +3,7 @@ Copyright (c) 2026 Johnny Shields. All rights reserved.
 Released under the MIT license as described in the file LICENSE.txt.
 Authors: Johnny Shields
 -/
--- TODO-COPIED: skew-boundary-reconstruction/lean/SkewSchurReconstruction/TableauBridge.lean
+-- TODO-COPIED: skew-boundary-reconstruction/lean/SkewBoundaryReconstruction/TableauBridge.lean
 import SkewCofactorIndependence.Base.CompleteRing
 import Shields.Combinatorics.Young.LGVTableau
 import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs

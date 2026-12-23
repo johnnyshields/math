@@ -1,0 +1,21 @@
+Title
+-----
+Orders of contact in deformations of skew Schur functions
+
+Keywords
+--------
+skew Macdonald function
+order of contact
+skew Hall–Littlewood function
+skew Jack function
+horizontal strip
+ribbon
+skew Schur function
+
+Abstract (Plain)
+----------------
+We compute exact orders of contact for skew Hall–Littlewood functions at zero, skew Macdonald functions at the origin and transversely to the generic diagonal, and skew Jack functions at one. At each precision the arithmetic cost is polynomial in the size of the explicit weighted strip graphs and the dimension of the jet space. For tight connected diagrams, degree bounds in the area certify identities. For each integer n ≥ 1 we construct a four-member ribbon Schur class of separating order n+1 at both origins in each raw convention and after normalization. At either of the other two germs the normalized first jet determines a nonempty connected diagram up to translation and a half-turn. On prime-area ribbons finite contact with a half-turn can be arbitrarily high in both raw Jack conventions simultaneously. For tight connected diagrams this order is bounded cubically in height for Q and in width for P.
+
+Abstract (Rich Text)
+--------------------
+We compute exact orders of contact for skew Hall–Littlewood functions at zero, skew Macdonald functions at the origin and transversely to the generic diagonal, and skew Jack functions at one. At each precision the arithmetic cost is polynomial in the size of the explicit weighted strip graphs and the dimension of the jet space. For tight connected diagrams, degree bounds in the area certify identities. For each integer \(n\ge1\) we construct a four-member ribbon Schur class of separating order \(n+1\) at both origins in each raw convention and after normalization. At either of the other two germs the normalized first jet determines a nonempty connected diagram up to translation and a half-turn. On prime-area ribbons finite contact with a half-turn can be arbitrarily high in both raw Jack conventions simultaneously. For tight connected diagrams this order is bounded cubically in height for \(Q\) and in width for \(P\).

@@ -7,7 +7,7 @@
 \usepackage[nameinlink,capitalize]{cleveref}
 \hypersetup{
  pdftitle={Coframe rigidity and finite stationary separation for skew Schur functions},
- pdfauthor={John Shields},
+ pdfauthor={Johnny Shields},
  pdfkeywords={skew Schur function, Jacobi--Trudi coframe, fixed-cap rigidity, finite stationary identity, unit restoration, boundary reconstruction, determinant}}
 \pdfinfo{/ORCID (https://orcid.org/0009-0004-3882-4571)}
 \numberwithin{equation}{section}
@@ -27,30 +27,30 @@
 
 \title[Coframe rigidity and stationary separation]
 {Coframe rigidity and finite stationary separation\\for skew Schur functions}
-\author{John Shields}
-\date{October 22, 2026}
+\author{Johnny Shields}
+\date{December 7, 2026}
 \thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
-\hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.}
+\hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
+\hspace*{\parindent}This work is archived at \href{https://doi.org/10.5281/zenodo.24630693}{doi:10.5281/zenodo.24630693}.}
 \subjclass[2020]{Primary 05E05; Secondary 15A15}
 \keywords{skew Schur function, Jacobi--Trudi coframe, fixed-cap rigidity,
 finite stationary identity, unit restoration, boundary reconstruction, determinant}
 
 \begin{document}
 \begin{abstract}
-The skew Schur function of a connected diagram, together with the function
-obtained by splicing the same fixed connected cap to it, determines the
-diagram up to translation.  We prove this using complete rational
-Jacobi--Trudi coframes, retaining every unit and inverse pole.  For
-zero-free diagrams and caps, a separate linearized theorem detects every
-nonzero constant-weight combination of vacancy restorations from the two
-observations.  These results imply finite stationary separation: a
-shifted positive-power identity with a fixed rational potential forces
-two equal-function connected diagrams to coincide.  Its precision is
-fixed by the supplied span and includes the terminal coefficient.
-We also treat a whole moving potential by field descent and prove an
-unshifted exclusion for opposite ends of one diagram.  A weak-cap theorem
-recovers absolute flags, including units, from the complete rational
-coframe.
+A connected diagram is determined by its skew Schur function and the
+function obtained by splicing on a fixed literal connected \(00\)-cap.
+At a fixed splice position, two fixed \(11\)-caps with distinct terminals
+determine a connected child from the two splice functions alone.
+Rational Jacobi--Trudi coframes detect constant-weight vacancy restorations for
+zero-free children and caps.  They give finite stationary separation under
+a shifted positive-power identity and exclude a separate unshifted identity
+at opposite ends of one diagram.  The first differing coframe coefficient
+locates a common height-one cut.  At two such cuts, whole equality requires
+both a common proper middle determinant and a common terminal transfer.
+Strict row replacements detect the exact periods preserving determinant
+equality and chronological departure counts.  Erasing coincident row and
+column flags componentwise preserves equality in the original causal alphabet.
 \end{abstract}
 \maketitle
 
@@ -65,10 +65,10 @@ restore that information.
 
 A Jacobi--Trudi coframe records the entire solution of a boundary-column
 system.  Its support remembers the native columns, and its product with
-the complete-generator series remembers the native rows.  Entries of
-index zero belong to both lists and remain in the matrix.  Deleting them
-before solving changes the rational observation, even when a leading
-homogeneous determinant is unchanged.
+the complete-generator series remembers the native rows.  A label common
+to both lists gives an entry \(h_0\).  Removing these entries before
+solving changes the rational observation, even when a leading homogeneous
+determinant is unchanged.
 
 For connected diagrams \(B,K\), the \(00\)-splice
 \(K\mathbin{\triangleleft}B\) joins their full boundary lists at a position
@@ -82,6 +82,12 @@ is injective on connected normalized diagrams for each fixed literal
 connected \(K\).  The same cap must be used on both sides; equality of cap
 functions is not the hypothesis.  \Cref{fig:cell-splice} illustrates the
 operation on the equal hook pair.
+
+A literal \(11\)-splice replaces the child's terminal row by the cap's
+rows and retains all columns of the cap, including a junction column
+when present.  At a fixed child terminal, two fixed caps with distinct
+terminals recover the connected child from the two splice functions
+alone (\Cref{sc:11-two-cap}).
 
 Nonlinear injectivity does not imply injectivity of a linearization.
 For a zero-free diagram, a vacancy is an internal beta position absent
@@ -120,18 +126,30 @@ Connected skew-Schur irreducibility is used in its corrected form due to
 Barekat, Reiner, and van Willigenburg
 \cite{Barekat2009CoincidencesCorrigendum}; overlap and shape invariants are
 from \cite{Reiner2007Coincidences}.  The two-boundary reconstruction results
-of \cite{Shields2026SkewSchur} use first-row deletion and overlap-one row
+of \cite{Shields2026SkewBoundaryReconstruction} use first-row deletion and overlap-one row
 extension.  The present \(00\)-splice instead replaces the top beta when
 the cap is a row, and is not that extension.
 
 \Cref{sec:coframe-coordinates} establishes the full-flag coordinates,
 coframe atlas, defect bounds, and weak-cap reconstruction.
-\Cref{sec:fixed-caps} proves fixed-cap rigidity.
+\Cref{sec:fixed-caps} proves rigidity for both splices, reconstructs a
+diagram from a positive row-cap ratio, and locates the first differing
+coframe coefficient by the last common height-one cut.
 \Cref{sec:unit-restoration} treats complete unit restoration, its
 independent linearized theorem, and the first cell-splice grade.
 \Cref{sec:stationary} matches highest components and proves shifted
 separation and whole-field descent.  \Cref{sec:unshifted} proves the
-opposite-end exclusion.
+opposite-end exclusion.  \Cref{sec:periodic-exchange} separates the middle
+proper determinant from the full terminal transfer, detects the first
+strict row to reject a proposed period, and proves that componentwise
+overlap erasure preserves the causal commutant equality.  Periodic
+refinements also have an equivalent description by chronological departures.
+
+Every numbered theorem, proposition, corollary, lemma, and example of this
+paper is formalized in Lean~4 against Mathlib.  The formalization, with a table
+matching each result to its Lean declarations, is in the repository named in
+the Declarations; each headline result is checked there to depend only on the
+three standard axioms.
 
 \section{Complete coframe coordinates}\label{sec:coframe-coordinates}
 
@@ -140,19 +158,21 @@ opposite-end exclusion.
 A diagram is a finite skew Young diagram in English notation, considered
 up to translation.  Connected means nonempty and edge-connected.
 For \(A=\lambda/\mu\) with \(r\) nonempty rows, its full beta lists are
-\(X_i=\lambda_i+r-i\) and \(Y_i=\mu_i+r-i\), with a common translation
-chosen so that \(Y_r=0\).  Both lists are strictly decreasing.
-The span \(M=X_1\) is the number of occupied content diagonals.
+\(X_i=\lambda_i+r-i\) and \(Y_i=\mu_i+r-i\).  Both lists are strictly
+decreasing.  Unless absolute positions are specified, translate both
+lists so that \(Y_r=0\).  The span is \(M=X_1-Y_r\); for a connected
+diagram it counts the occupied content diagonals.
 The physical function is
 \[
  s_A=\det(h_{X_i-Y_j})_{i,j=1}^r,
  \qquad h_0=1,\quad h_j=0\ (j<0),
 \]
-over \(\Q[h_1,h_2,\ldots]\).  The full flags satisfy
-\(X_i>Y_i\) and \(X_{i+1}\ge Y_i\); these are the nonempty-row and
-adjacent-row connectivity inequalities.  Equal labels in different
-lists are retained.  The boundary height at \(0\le k<M\) is
-\(\#\{y\in Y:y\le k\}-\#\{x\in X:x\le k\}>0\).
+over \(\Q[h_1,h_2,\ldots]\).  The nonempty rows give \(X_i>Y_i\);
+connectedness requires in addition \(X_{i+1}\ge Y_i\).
+Equal labels in different lists are retained.  For normalized flags the
+boundary height at \(0\le k<M\) is
+\(\#\{y\in Y:y\le k\}-\#\{x\in X:x\le k\}\).  It is nonnegative,
+and is positive throughout this range exactly when the diagram is connected.
 A diagram is \emph{zero-free} when \(X\cap Y=\varnothing\).
 A \emph{genuine vacancy} is a position in \(\{1,\ldots,M-1\}\)
 absent from both full lists.  The notation \(A+b\) means insertion
@@ -162,7 +182,7 @@ Write \(A^*\) for its normalized half-turn; its lists are
 one-cell diagram and \(\Row_j\) for the row of length \(j\).
 
 The proper matrix deletes the top row beta \(M\) and the column beta
-zero from the complete matrix.  If the full rank is \(r\), its
+zero from the complete matrix in normalized coordinates.  For \(r\) rows its
 \emph{signed proper corner} is \(\kappa_A=(-1)^{r-1}\det T_A\).
 The determinant of the empty proper matrix is one.  A weak proper
 matrix may split into connected positive-span blocks and one-by-one
@@ -477,28 +497,30 @@ and depends on a fresh border label absent from \(C\).  Integral primitivity
 and the normalization \(g_A(0)=1\) fix the associate.  This proves the claim.
 \end{proof}
 
-\section{Rigidity with the same literal cap}\label{sec:fixed-caps}
+\section{Cap rigidity and coframe comparison}\label{sec:fixed-caps}
 
 For this section use physical letters \(h_0=1\) and independent
 \(h_j\) for \(j>0\).  All statements are identities in the polynomial or
-rational function fields of these letters.  For connected normalized
-diagrams \(B,K\) of spans \(c,a\), respectively, define the actual
-\emph{\(00\)-splice} \(K\mathbin{\triangleleft}B\) by
+rational function fields of these letters.  For a normalized diagram \(B\)
+of top flag \(c\) and a connected normalized diagram \(K\) of span \(a\),
+define the actual \emph{\(00\)-splice} \(K\mathbin{\triangleleft}B\) by
 \begin{equation}\label{sc:splice-flags}
  \begin{split}
  X_{K\triangleleft B}&=(c+X_K)\cup(X_B\setminus\{c\}),\\
  Y_{K\triangleleft B}&=(c+(Y_K\setminus\{0\}))\cup Y_B.
  \end{split}
 \end{equation}
-The row lengths and adjacent connected inequalities of these full
-lists follow from those of \(K\) and \(B\).  Thus this is an actual
-connected skew diagram of span \(c+a\) and area \(|K|+|B|\).
+In the sorted diagonal the lowest cap row replaces the top child row,
+and the remaining cap rows are matched with the proper cap columns.
+Every diagonal difference is positive.  For connected \(B\) the
+adjacent connected inequalities also hold, so the splice is connected
+of span \(c+a\) and area \(|K|+|B|\).
 It is an auxiliary splice; it is not being declared a composition
 chart.
 
-Let \(G_B\) be the complete right coframe of \(B\).  Let \(C_K\) be the
-complete left coframe of \(K\): if \(T_K\) is its proper matrix, its
-coefficients at exponents \(a-u\), for \(u\in X_K\setminus\{a\}\),
+For connected \(B\), let \(G_B\) be its complete right coframe.
+Let \(C_K\) be the complete left coframe of \(K\), with proper matrix
+\(T_K\).  Its coefficients at exponents \(a-u\), \(u\in X_K\setminus\{a\}\),
 are the entries of
 \(-(h_{a-v})_{v\in Y_K\setminus\{0\}}T_K^{-1}\), and its constant
 is one.  A rectangular block expansion gives
@@ -566,14 +588,17 @@ one in the upper pair and at two in the lower pair.}
 \end{figure}
 
 \begin{theorem}[Fixed-cap rigidity]\label{sc:fixed-cap}
-Let \(B,B'\) be connected normalized skew diagrams and \(K\) the same
-fixed literal connected cap.  If
+Let \(B\) be a connected normalized skew diagram, \(B'\) a normalized skew
+diagram, and \(K\) the same fixed literal connected cap.  If
 \[
  s_B=s_{B'},\qquad s_{K\triangleleft B}=s_{K\triangleleft B'},
 \]
 then \(B=B'\) literally.
 \end{theorem}
 \begin{proof}
+The common whole function forces \(B'\) to be connected: otherwise it
+factors into the nonconstant functions of its connected components,
+contrary to the irreducibility for \(B\) in \Cref{sc:row-degree}.
 We use strong induction on the child span \(c\), uniformly over every
 actual connected cap.  The common whole function supplies the common
 span, row count, and signed corner by \Cref{sc:row-degree}.  Put
@@ -595,66 +620,579 @@ If \(R<a\), this already gives \(Q=0\).
 We next identify the proper-corner components in decreasing order of
 their actual positions.  Suppose all higher components have already
 been identified literally.  Let \(P\) be their entire common proper
-matrix, including its cross entries, with largest row \(m_0\), least
-column \(b\), and span \(S=m_0-b\).  For an empty prefix omit the
-corresponding rows and equations.  Let \(t\) be the largest remaining
-proper row on either side.  The lower equations are triangular with
-respect to the prefix, so their full coefficient difference uses raw
-letters only through \(t\).  Subtraction of the complete prefix equations
-gives
+matrix, including its cross entries, with least column \(b\).  For an
+empty prefix omit the corresponding rows and equations.
+If no proper row remains on either side, the proper flags agree.
+Otherwise let \(t\) be the largest remaining proper row.  The lower
+equations are triangular with respect to the prefix, so the lower
+coefficients use raw letters only through \(t\).  Subtracting the
+complete prefix equations gives
 \begin{equation}\label{sc:fcp-prefix-solve}
  Q_{\mathrm{prefix}}
    =-P^{-1}\left(\sum_{j<b}h_{x-j}Q_j\right)_{x\in\operatorname{rows}P}.
 \end{equation}
-If \(L>\max(S,t)\), neither \(P\) nor the lower coefficients depends on
-\(h_L\).  Differentiating a cross entry can only expose \(Q_{x-L}\),
-which is zero by \eqref{sc:fcp-prefix-zero}, because
-\(x-L\le m_0-L<c+a-L\).  Descending the raw ceiling in the entire
-equation therefore earns \(R=\max(S,t)\).  If \(S\ge t\), the zero
-range reaches beyond \(b\), killing the lower part and then the prefix.
-Otherwise \(R=t\ge a\).
+For a raw ceiling \(L>\max(t,a-1)\), differentiate the equation for
+\(P Q_{\mathrm{prefix}}\) obtained by multiplying
+\eqref{sc:fcp-prefix-solve} by \(P\).  The lower coefficients do not
+depend on \(h_L\).  Any differentiated matrix entry in row \(x\),
+whether in \(P\) or across the cut, multiplies \(Q_{x-L}\).  This
+coefficient vanishes by \eqref{sc:fcp-prefix-zero}, since \(x<c+a\).
+Thus \(P\) annihilates the prefix derivative, and its invertibility
+makes that derivative zero.  In characteristic zero vanishing of the
+rational derivative means independence of \(h_L\).  This lowers the
+ceiling to \(\max(t,a-1)\); if \(t<a\), the zero range gives \(Q=0\).
 
-At \(h_t\), all remaining proper matrix entries have index strictly
-below \(t\).  The differentiated crossing entries in
-\eqref{sc:fcp-prefix-solve} again multiply coefficients already in
-the zero range.  The derivative of the first equation in
+Otherwise, differentiate at \(h_t\).  Below the prefix, only the entry
+in column zero of row \(t\) can contain \(h_t\), since all proper columns
+are positive and all remaining rows are at most \(t\).  In the prefix
+equations the differentiated matrix entries again multiply
+\(Q_{x-t}=0\); hence the difference of the derivatives is the difference
+of the two responses to varying just the entries \((t,0)\), with zero
+response where this row is absent.  The derivative of the first equation in
 \eqref{sc:fcp-observations} has no direct term, since \(Q_{c-t}=0\).
-It consequently compares the two complete inverse columns selected
-by the next actual row \(t\).  If this row were absent on one side,
-the other would be a nonzero feasible Jacobi--Trudi coface, which is
-impossible.
-
-Let \(E,E'\) be the next strict proper blocks at \(t\).  A block with
-function one is its actual unit.  In the full triangular inverse
-column every lower suffix determinant cancels as a whole.  The
-remaining connected numerator has flags
+It consequently compares the two cofaces obtained by varying entry
+\((t,0)\) of the whole determinant and dividing by the signed proper
+corner.  On a side with row \(t\), let \(E\) be its next strict block and
+\(p\) the number of rows of \(P\).  The cofactor sign in increasing order
+is \((-1)^{r-p}\), since row \(t\) has index \(r-1-p\) and column zero
+has index \(1\).  Canceling the lower suffix determinant against the
+same factor of the corner gives the normalized response
+\((-1)^{p+1}s_N/(\det P\,s_E)\), with numerator flags
 \begin{equation}\label{sc:fcp-numerator-flags}
  X_N=\{c\}\cup\operatorname{rows}P
              \cup(\operatorname{rows}E\setminus\{t\}),
  \qquad Y_N=\operatorname{cols}P\cup\operatorname{cols}E.
 \end{equation}
-Its positivity and connectedness follow by retaining the original
-prefix interval and the strict component interval.  Its span is
-larger than that of every denominator component.  Unique
-factorization and connected primeness therefore give equal functions
-of \(E,E'\) and equal functions of their whole connected numerators.
-For a unit this identifies the unit literally.  Otherwise equal
-span gives their common least column \(b_0\).
-
-The lists
+Here \(s_E=1\) for a unit.  To see that the numerator is connected, take
+the cap with lists
 \begin{equation}\label{sc:fcp-recursive-cap}
  X_{K_E}=\{c-t\}\cup(\operatorname{rows}P-t),
  \qquad Y_{K_E}=(\operatorname{cols}P-t)\cup\{0\}
 \end{equation}
-form an actual connected cap.  After translation by \(b_0\), the
-numerators in \eqref{sc:fcp-numerator-flags} are literally
-\(K_E\triangleleft E\) and \(K_E\triangleleft E'\).
-The child span is \(t-b_0<c\).  The induction hypothesis identifies
-the two blocks literally, and the common prefix can be extended.
+The proper flags of this cap are those of \(P\) shifted by \(t\),
+all strictly positive and with nonnegative column surplus.
+The added initial column keeps the height positive until the terminal.
+If \(E\) is a unit, the
+normalized numerator is this cap itself.  Otherwise, writing \(b_0\)
+for the least column of \(E\), the numerator after translation by \(b_0\)
+is exactly \(K_E\triangleleft E\), with \(E\) normalized.
+
+The response is therefore nonzero whenever \(t\) occurs.  Both sides
+must contain \(t\), since the two responses agree.  Cancel the common
+factor \((-1)^{p+1}/\det P\).  The remaining ratios are reduced:
+for a nonunit the denominator is prime and its span \(t-b_0\) is smaller
+than the numerator span \(c-b_0\).  Thus either both blocks are the unit
+at \(t\), or both have positive span and their functions and numerator
+functions agree, by primitivity and positivity.  In the latter case
+their spans give the same \(b_0\); the common cap \eqref{sc:fcp-recursive-cap}
+and the induction hypothesis at span \(t-b_0<c\) identify the blocks.
+In either case the common prefix extends.
 Every extension removes a proper block; the process terminates.
 Thus \(Q=0\).  Its support identifies all columns, and the numerator
 test in \eqref{sc:atlas-support} identifies all proper rows.  The
 common top completes the literal equality of \(B\) and \(B'\).
+\end{proof}
+
+\subsection{Two caps at a literal \(11\)-splice}
+
+For a normalized child \(B\) of span \(a\), write \(U_B\) for the physical
+specialization of the right coframe in \eqref{sc:coframe-definition} and
+\(T_B\) for the proper matrix.  The support tests \eqref{sc:atlas-support}
+apply physically: setting \(H_j=\vartheta h_j\) cancels the common factor
+in the solve and scales the numerator without changing its support.
+List all flags in increasing order.
+
+A literal right \(11\)-cap at \(a\) is a pair of fixed absolute flag sets
+\(X_K\subseteq(a,e]\), \(Y_K\subseteq[a,\infty)\), with
+\(\max X_K=e>a\), \(|X_K|=|Y_K|+1\), and nonsingular matrix
+\[
+ T_K=(h_{x-y})_{x\in X_K\setminus\{e\},\,y\in Y_K}.
+\]
+For any child with top row flag \(a\), the literal splice uses
+\begin{equation}\label{sc:11-splice}
+ X_{K\star B}=(X_B\setminus\{a\})\cup X_K,
+ \qquad Y_{K\star B}=Y_B\cup Y_K.
+\end{equation}
+A nonsingular square Jacobi--Trudi matrix has a weak sorted diagonal:
+otherwise the first rows through the first deficiency have too few
+columns of index at most the last such row.  In particular \(Y_K\) lies
+strictly below \(e\).  Each proper cap row is followed by a strictly
+larger row, so pairing the cap columns with the largest cap rows makes
+these diagonal differences positive.  The lowest cap row replaces \(a\)
+and exceeds every child column.  Thus the splice is a skew diagram.
+Up through \(a-1\) its heights are the child's.  From \(a\) through
+\(e-1\) its height is one plus the column surplus of the proper cap,
+which is nonnegative by the weak sorted diagonal.  Consequently the
+splice is connected exactly when the child is connected.
+This is a different operation from the \(00\)-splice in \eqref{sc:splice-flags}.
+
+\begin{lemma}\label{sc:11-observation}
+For a connected normalized \(B\), let \(n=|X_B|-1\), \(k=|Y_K|\),
+and \(s=e-a\).  Define \(W_K\) by putting
+coefficient one at exponent zero and the entries of
+\(-(h_{e-y})_{y\in Y_K}T_K^{-1}\) at exponents \(e-x\) for
+\(x\in X_K\setminus\{e\}\).  Its coefficients depend only on raw indices at
+most \(s\), and
+\begin{equation}\label{sc:11-product}
+ s_{K\star B}=(-1)^{n+k}\det T_B\det T_K
+ [z^e]\mathsf H(z) W_K(z)U_B(z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each noninitial child column at \(y\), add \([U_B]_y\) times that column
+to column zero.  Its entries on the proper child rows vanish.  The
+upper-right block is zero because the indices of those rows are strictly
+less than all cap column indices.  Moving column zero behind the \(n\)
+proper child columns costs \((-1)^n\), leaving \(\det T_B\) times the cap
+determinant with first column \(u_x=[z^x]\mathsf H U_B\).
+Add the proper cap rows to row \(e\) with the
+weights defining \(W_K\); the cap columns then vanish in row \(e\).  Expanding
+the resulting cap determinant in that row contributes \((-1)^k\det T_K\)
+times \([z^e]\mathsf H W_KU_B\).  All indices in the cap solve are at most
+\(e-a\) because the cap columns are at least \(a\) and its largest row is \(e\).
+\end{proof}
+
+\begin{theorem}[Two-cap rigidity]\label{sc:11-two-cap}
+Let \(B,B'\) be skew diagrams with the same top row flag \(a\), with
+\(B\) connected.  Fix two literal right \(11\)-caps \(K_1,K_2\) at \(a\)
+with distinct terminals.  If
+\[
+ s_{K_i\star B}=s_{K_i\star B'}\qquad(i=1,2),
+\]
+then \(B=B'\) literally.
+\end{theorem}
+\begin{proof}
+Translate both children and both caps by the same amount to normalize
+\(B\); the splice flags translate together and the determinants do not
+change.  Order the caps by terminal \(m_1>m_2>a\).  The first splice of
+\(B\) is connected, so equality of its function with that of the first
+splice of \(B'\) forces the latter to be connected by irreducibility.
+Hence \(B'\) is connected as well.  The two splices have the same span
+by \Cref{sc:row-degree}, so their least columns agree, since their
+terminal is \(m_1\).  These are the children's least columns, thus \(B'\)
+is normalized.  The same lemma gives the common splice row count and
+signed proper corner.  Subtracting the fixed number of cap columns gives
+the common child row count; the proper splice matrix is block triangular
+with diagonal blocks \(T_B,T_{K_1}\) (respectively \(T_{B'},T_{K_1}\)).
+Canceling the nonzero cap determinant gives the common child proper
+determinant.  If the children have a single row, the common end flags
+fix it.
+Put \(Q=U_B-U_{B'}\), \(Q_j=[Q]_j\), \(\ell_i=m_i-a\), and \(W_i=W_{K_i}\).
+By \eqref{sc:11-product}, cancel the common nonzero determinants and signs:
+\begin{equation}\label{sc:11-observations}
+ [z^{m_i}]\mathsf H W_i Q=0\qquad(i=1,2).
+\end{equation}
+All coefficients of \(Q\) have exponents less than \(a\) and use raw indices
+at most \(a-1\).  If its raw ceiling is at most \(D\ge \ell_1\), the first
+observation gives
+\begin{equation}\label{sc:11-zero-range}
+ Q_j=0\quad(j<m_1-D).
+\end{equation}
+Indeed, coefficient extraction in \(h_{D+1},\ldots,h_{m_1}\) gives zero
+coefficients of \(W_1Q\) from degree zero through \(m_1-D-1\); remove \(W_1\)
+using its constant coefficient one.
+
+Compare strict proper components from the largest flag positions down.
+Let \(P\) be the common higher block already identified, with flags
+\(X_P,Y_P\) and all crossings retained, and let \(t\) be the largest
+unidentified row on either side.  If none remains, the proper flags agree.
+The lower solve is independent of the higher columns and uses raw
+indices at most \(t\).  If \(P\) is nonempty and \(b=\min Y_P\), the
+difference on its columns is
+\begin{equation}\label{sc:11-prefix-solve}
+ Q_P=-P^{-1}\left(\sum_{j<b}h_{x-j}Q_j\right)_{x\in X_P},
+\end{equation}
+where absent flags are padded by zeros.  Start with a ceiling
+\(D=\max(a-1,\ell_1)\).  If \(D>\max(t,\ell_1)\), differentiate the
+equation for \(P Q_P\) as in the fixed-cap proof.  In row \(x\), both
+entries in \(P\) and crossings into \(P\) can contribute only
+\(Q_{x-D}=0\), by \eqref{sc:11-zero-range} and \(x<m_1\).
+The lower coefficients are independent of \(h_D\), so invertibility of
+\(P\) makes the prefix derivative zero too.  Descend to
+\(\max(t,\ell_1)\).  If \(t\le\ell_1\), the zero range reaches \(a\);
+then \(Q=0\) and \eqref{sc:atlas-support} and the end flags give \(B=B'\).
+Otherwise \(t>\ell_1\) and \(Q_j=0\) for \(j<m_1-t\).
+
+Differentiate the second observation in \(h_t\).  The cap is independent of
+\(h_t\), and the direct term \([z^{m_2-t}]W_2Q\) vanishes because
+\(m_2-t<m_1-t\).  The remaining derivative of \(Q\) can be computed using
+only the right-hand-side changes \(-T_B^{-1}\mathbf e_t\) and
+\(-T_{B'}^{-1}\mathbf e_t\), with a zero vector if the row is absent.  In fact,
+no lower proper matrix entry contains \(h_t\), since its row is at most \(t\)
+and its column positive.  In the prefix equations, derivatives of
+entries in \(P\) and of crossings into \(P\) both multiply
+\(Q_{x-t}=0\) in the difference.  Thus the difference of the derivatives
+of the coframes is the difference of the two responses.  Write \(U_{B,t}\)
+for the polynomial of the right-hand-side vector with constant
+coefficient zero.  Then
+\begin{equation}\label{sc:11-derivative}
+ [z^{m_2}]\mathsf H W_2U_{B,t}
+   =[z^{m_2}]\mathsf H W_2U_{B',t}.
+\end{equation}
+
+On a side with row \(t\), let \(E\) be its strict proper component, with least
+column \(b_0\).  Write \(p=|X_P|\), \(k=|Y_{K_2}|\); empty determinants are
+one.  Perturb only entry \((t,0)\) of the splice determinant.  The coframe
+response in \eqref{sc:11-product} is exactly \(U_{B,t}\).  The cofactor of
+\((t,0)\) has sign \((-1)^{n-p+1}\), since row \(t\) has one-based index
+\(n-p\).  Triangularity factors the unidentified components below \(E\)
+out of its complementary minor.  The other factor has flags
+\begin{equation}\label{sc:11-numerator-flags}
+ X_U=X_{K_2}\cup X_P\cup(X_E\setminus\{t\}),\qquad
+ Y_U=Y_{K_2}\cup Y_P\cup Y_E .
+\end{equation}
+The determinant of the same lower block is a factor of \(\det T_B\), along with
+\(s_E\det P\).  Hence
+\begin{equation}\label{sc:11-normalized-cofactor}
+ [z^{m_2}]\mathsf H W_2U_{B,t}
+ =(-1)^{p+k+1}\frac{s_U}{\det T_{K_2}\det P\,s_E}.
+\end{equation}
+For a genuine unit take \(s_E=1\).  The sign does not depend on the size of
+\(E\) or of the lower suffix.
+
+To see the geometry in \eqref{sc:11-numerator-flags}, form the cap with rows
+\((X_{K_2}\cup X_P)-t\) and columns
+\(\{0\}\cup((Y_{K_2}\cup Y_P)-t)\).  The rows and nonzero columns are strictly
+positive.  The weak prefix matrix \(P\) and the weak cap proper matrix have
+nonnegative column surplus up to their terminals; the new initial column
+therefore gives height at least one until the final cap row.  This is a
+connected literal \(00\)-cap.  For a unit \(E\), it is the normalized
+numerator itself.  For a positive-span \(E\), \eqref{sc:11-numerator-flags}
+is exactly the \(00\)-splice of that cap to the normalized \(E\), as in
+\eqref{sc:splice-flags}.  Thus \(U\) is connected and has span \(m_2-b_0\), strictly
+larger than \(t-b_0\), the span of \(E\).
+
+At least one side contains row \(t\), and its response in
+\eqref{sc:11-normalized-cofactor} is nonzero.  By \eqref{sc:11-derivative},
+both sides contain \(t\).  After canceling the common prefactors, the
+two ratios are reduced: for a nonunit the denominator is a connected
+prime of smaller span than its numerator, and a unit has denominator one.
+Therefore both components are the literal unit at \(t\), or
+\(s_E=s_{E'}\) and \(s_U=s_{U'}\), with associates fixed by primitivity and
+positivity.  Equal positive spans and common terminal \(t\) give the
+same \(b_0\).  The caps are literal and common, since \(P\) and \(K_2\)
+are fixed.  Apply \Cref{sc:fixed-cap} to the normalized components and
+the corresponding numerators to get \(E=E'\) literally.  Extend \(P\).
+Each extension removes an unidentified component and there are
+finitely many, so this identifies the full proper flags.  The common initial
+column zero and terminal row \(a\) give \(B=B'\).
+\end{proof}
+
+A single cap does not suffice, and two caps need not distinguish
+disconnected children.  For one cap, take the two connected children
+with flags \((2,4,5)/(0,1,4)\) and \((2,3,5)/(0,1,3)\), and the cap with
+rows \((6,7)\) and column \(5\).  Expansion on the first two columns
+gives, in both cases, the product
+\((h_2^2-h_1h_3)(h_2h_3-h_1h_4)\) minus the common term
+\(h_2(h_2h_5-h_1h_6)-h_1(h_2h_6-h_1h_7)\).
+For disconnected children, take \((2,3,5)/(0,2,4)\) and
+\((1,3,5)/(0,1,4)\).  With caps of rows \((6,7)\) and \((7,8)\),
+both with column \(5\), the splice matrices are block triangular.
+Each has the lower factor \(h_1h_2-h_3\), and its upper block is
+common for each fixed cap.
+
+\subsection{Reconstruction from a positive row-cap ratio}
+
+For this subsection list the flags in increasing order:
+\(X=(x_1<\cdots<x_r=N)\), \(Y=(0=y_1<\cdots<y_r)\).
+For a nonempty connected diagram \(J\), put \(a_i=x_i-y_i>0\),
+\(e_i=x_i-y_{i+1}\ge0\), and \(\ell_i=x_{i+1}-y_i\), the last two
+for \(i<r\).  In the physical ring \(\mathcal P=\Q[h_1,h_2,\ldots]\)
+write \(A=(h_{x_i-y_j})\) and \(f_c=(h_{x_i+c})_i\) for an integer
+\(c>0\).  The cap \(C_c(J)\) is the determinant of \(A\) with its
+first column replaced by \(f_c\), and \(R_c(J)=C_c(J)/s_J\).
+The cap moves the column flag \(0\) to \(-c\), or, after normalization,
+has flags \(c+X,\ \{0\}\cup(c+(Y\setminus\{0\}))\).
+It is the rotation of \(\Row_c\triangleleft J^*\), by
+\eqref{sc:splice-flags}.  In particular this cap extends an existing
+row; it does not add an overlap-one row.
+
+Give \(h_j\) squared-index cost \(j^2\), and let \(\nu\) be the
+least monomial cost, with \(\nu(0)=+\infty\).  Write
+\(\operatorname{in}_\nu\) for the sum of the terms of least cost.
+Initial forms multiply since the associated graded polynomial ring
+is a domain.  Both operations therefore extend to fractions by
+subtracting costs and dividing initial forms.  The sorted-diagonal
+argument of \Cref{sc:row-degree} applies to any such minor whose
+diagonal indices are nonnegative.  Units have cost zero and a
+monomial equal to the diagonal monomial would have the same cost,
+so no other permutation can cancel it.  In particular, sorting
+the cap columns with \(-c\) first gives
+\[
+ \operatorname{in}_\nu s_J=\prod_i h_{a_i},\qquad
+ \operatorname{in}_\nu R_c(J)=h_{a_1+c}/h_{a_1},\qquad
+ \nu(R_c(J))=c^2+2ca_1.
+\]
+
+\begin{lemma}\label{sc:row-cap-prefix}
+Let \(J_m\) consist of the first \(m\) rows and columns of the
+increasing native lists.  Put \(d_m=\prod_{i\le m}h_{a_i}\) and
+\[
+ K_m(c)=\frac{h_{a_1+c}\prod_{i<m}h_{e_i}h_{\ell_i}}{d_m^2}.
+\]
+For \(1\le m<r\) the exact residual is nonzero and its initial form is
+\begin{equation}\label{sc:row-cap-prefix-initial}
+ \operatorname{in}_\nu\bigl(R_c(J)-R_c(J_m)\bigr)
+     =K_m(c)\frac{h_{e_m}h_{\ell_m}}{h_{a_{m+1}}}.
+\end{equation}
+For \(m=r\) the residual is zero.
+\end{lemma}
+\begin{proof}
+Partition \(A=\left(\begin{smallmatrix}P&B\\ C&H\end{smallmatrix}\right)\)
+at \(P=A_{J_m}\), and write \(f_c=\binom{f}{z}\) in the same blocks.
+Both \(P\) and \(A\) are invertible by their sorted diagonals.  Let
+\(b=\mathbf e_1^{\mathsf T}P^{-1}B\), where \(\mathbf e_1\) is the
+first coordinate vector, and \(w=z-CP^{-1}f\).  Solving both block equations
+and using Cramer's rule for \(R_c\) gives
+\[
+ R_c(J)-R_c(J_m)=-\sum_{i,j>m} b_j D_{ji}w_i,\qquad D=A^{-1}.
+\]
+Indeed the lower-right block of \(D\) is \((H-CP^{-1}B)^{-1}\).
+
+If \(y_j>x_m\), the entire \(j\)-column of \(B\) vanishes.  Otherwise
+the Cramer numerator of \(b_j\) sorts the new first column to the last
+position.  Its diagonal raw indices are \(e_1,\ldots,e_{m-1},x_m-y_j\).
+The numerator of \(w_i\) is the bordered determinant obtained by
+adjoining row \(x_i\) and column \(-c\) to \(P\).  Moving \(-c\) to the
+first position leaves diagonal indices \(a_1+c,\ell_1,\ldots,\ell_{m-1},x_i-y_m\).
+Thus
+\[
+ \operatorname{in}_\nu b_j
+   =(-1)^{m-1}\frac{\prod_{k<m}h_{e_k}}{d_m}\,h_{x_m-y_j},
+ \qquad
+ \operatorname{in}_\nu w_i
+   =(-1)^m\frac{h_{a_1+c}\prod_{k<m}h_{\ell_k}}{d_m}\,h_{x_i-y_m}.
+\]
+The cofactor defining \(D_{ji}\) deletes row \(i\) and column \(j\).
+Between the two positions its sorted diagonal shifts to the overlap
+indices \(e_j,\ldots,e_{i-1}\) when \(i>j\), and to
+\(\ell_i,\ldots,\ell_{j-1}\) when \(i<j\); elsewhere it is unchanged.
+Dividing by the whole initial diagonal gives
+\[
+ \operatorname{in}_\nu D_{ji}=
+ \begin{cases}
+ h_{a_i}^{-1},&i=j,\\[2pt]
+ (-1)^{i+j}\displaystyle\frac{\prod_{k=j}^{i-1}h_{e_k}}
+                                  {\prod_{k=j}^{i}h_{a_k}},&i>j,\\[7pt]
+ (-1)^{i+j}\displaystyle\frac{\prod_{k=i}^{j-1}h_{\ell_k}}
+                                  {\prod_{k=i}^{j}h_{a_k}},&i<j.
+ \end{cases}
+\]
+After subtracting the common cost \(\nu(K_m(c))\), a nonzero summand
+has cost \(F(i,j)=(x_m-y_j)^2+(x_i-y_m)^2+\nu(D_{ji})\).
+The inverse-entry formulas give
+\[
+ \begin{aligned}
+ F(i+1,j)-F(i,j)&=2(y_{i+1}-y_m)(x_{i+1}-x_i)>0 &&(i\ge j),\\
+ F(i,j+1)-F(i,j)&=2(x_{j+1}-x_m)(y_{j+1}-y_j)>0 &&(j\ge i).
+ \end{aligned}
+\]
+The allowed columns \(j\) form an initial interval of the tail
+containing \(m+1\), since \(y_{m+1}\le x_m\).  Hence every
+off-diagonal term lies above an allowed diagonal term.  On the
+diagonal \(F(k,k)=a_m^2+2(x_k-x_m)(y_k-y_m)\) is strictly increasing.
+Only \((m+1,m+1)\) has least cost; its sign is
+\((-1)^{1+(m-1)+m}=1\).  This proves the formula even when \(e_m=0\).
+\end{proof}
+
+\begin{theorem}[Positive row-cap inversion]\label{sc:row-cap-inverse}
+For each fixed integer \(c>0\), the exact ratio \(R_c(J)\) determines
+both normalized flag lists of every nonempty connected diagram \(J\).
+There is no restriction on the row lengths, and the whole \(s_J\)
+need not be supplied separately.
+\end{theorem}
+\begin{proof}
+Read \(a_1=(\nu(R_c(J))-c^2)/(2c)\) and start with flags \((a_1),(0)\).
+Subtract the exact ratio of the recovered prefix.  Stop if the result
+is zero.  Otherwise divide its initial form by the known \(K_m(c)\).
+By \Cref{sc:row-cap-prefix} the quotient is \(h_Eh_F/h_A\) with
+\[
+ E=x_m-y_{m+1},\qquad A=x_{m+1}-y_{m+1},\qquad F=x_{m+1}-y_m,
+ \qquad 0\le E<A<F .
+\]
+The only denominator index is \(A\), and the largest numerator index
+is \(F\), also when \(E=0\) and its factor is the unit.  This returns
+\(x_{m+1}=F+y_m\) and \(y_{m+1}=x_{m+1}-A\).
+The exact stop is reached after \(r\) rows.  The input also gives an
+upper bound on the number of steps: its largest dependent generator
+is \(h_{N+c}\), which occurs only in the forcing \(f_c\), with
+nonzero coefficient \(D_{1r}\) by the sorted cofactor calculation
+above.  Thus \(r\le N\) is bounded in terms of the input.
+\end{proof}
+
+\begin{corollary}\label{sc:row-cap-modular}
+For nonempty connected \(J,J'\) and \(c>0\),
+\(R_c(J)-R_c(J')\in\mathcal P\) if and only if \(J=J'\).
+No \(R_c(J)\) is polynomial.  In particular, for \(s_J=s_{J'}=g\),
+\(g\mid C_c(J)-C_c(J')\) if and only if \(J=J'\).
+The same assertions hold for the opposite end after rotation.
+\end{corollary}
+\begin{proof}
+For the ordinary symmetric weight \(\deg h_j=j\), each ratio is
+homogeneous of weight \(c\).  The squared-index cost of a monomial of
+weight \(c\) is at most \(c^2\), because the sum of the squared
+indices is bounded by the square of their sum.  Each ratio has
+valuation strictly greater than \(c^2\), and so does its difference
+with another such ratio.  A polynomial difference is therefore zero,
+and \Cref{sc:row-cap-inverse} applies.  Dividing a cap difference by
+the common own whole gives the divisibility assertion.
+\end{proof}
+
+\begin{proposition}\label{sc:row-cap-lift}
+Fix \(g=s_J\) of symmetric weight \(n\) for a nonempty connected
+diagram \(J\), and let \(c>0\).  In a homogeneous weight-\(n+c\)
+residue class modulo \(g\) there is at most one representative with
+valuation greater than \(T=\nu(g)+c^2\).  If the residue is that of a
+genuine cap \(C_c(J)\), this representative is \(C_c(J)\) and is
+computable from \(g,c\) and the residue alone.
+\end{proposition}
+\begin{proof}
+A nonzero quotient \(F\) of the difference of two homogeneous
+representatives by \(g\) has weight \(c\).  Then
+\(\nu(gF)\le T\), which proves uniqueness.  The cap has
+\(\nu(C_c(J))=\nu(g)+c^2+2ca_1>T\).
+Given a homogeneous representative \(R\), project onto monomials of
+cost at most \(T\) by \(\pi_{\le T}\) and solve
+\[
+ \sum_{\lambda\vdash c}f_\lambda\,\pi_{\le T}(g h_\lambda)
+     =\pi_{\le T}(R),\qquad h_\lambda=\prod_i h_{\lambda_i}.
+\]
+This finite system has independent columns by the same bound on
+\(\nu(gF)\).  For a genuine residue, the quotient
+\((R-C_c(J))/g\) gives a solution, and \(R-g\sum_\lambda f_\lambda h_\lambda\)
+is the exact cap.  Consistency for an arbitrary residue gives only a
+polynomial representative, not geometric admission as a cap.
+\end{proof}
+
+With the own whole supplied, the physical row-cap equality case is
+already covered by \Cref{sc:fixed-cap}, after rotation.  The ratio
+inverse uses neither that theorem nor an observation with a general
+connected cap.
+
+\subsection{The first differing coframe coefficient}
+
+Write \(U_D\) for the physical right coframe of a connected normalized
+diagram \(D\).
+
+\begin{lemma}\label{sc:shifted-cap-separation}
+Let \(E,E'\) be distinct normalized strict components of proper matrices,
+allowing a one-by-one unit as a component.  For the unit put \(R_s=h_s\).
+Let \(\alpha\) be the smaller of the two first row lengths, zero for
+a unit.  There is a constant \(K\), independent of the integer \(s>0\),
+such that
+\[
+ \nu\bigl(R_s(E)-R_s(E')\bigr)=s^2+2\alpha s+K.
+\]
+If the first row lengths differ, \(K=0\).
+\end{lemma}
+\begin{proof}
+If the first row lengths \(a_1,a'_1\) differ, use length zero for the unit.
+The two initial weights are \(s^2+2a_1s\) and \(s^2+2a'_1s\), also for the
+unit.  The smaller weight is strictly smaller for every \(s>0\), so take
+\(\alpha=\min(a_1,a'_1)\) and \(K=0\).
+
+Otherwise the common first length is positive, as two normalized units
+cannot be distinct.  Both components start in column zero, so the common
+first length gives the same first row.  Let \(P\) be the longest common
+initial list of row-column pairs, of length \(m\ge1\).  Subtract
+\(R_s(P)\) from both ratios.  If a component ends at \(P\) its residual
+is zero.  For every nonzero residual, \eqref{sc:row-cap-prefix-initial}
+gives its initial form as the common factor
+\[
+ h_{a_1+s}\frac{\prod_{i<m}h_{e_i}h_{\ell_i}}{d_m^2}
+\]
+times the next-neighbor factor \(h_eh_\ell/h_a\).  This last factor
+records the next row and column: with \((x_m,y_m)\) known, the indices
+satisfy \(0\le e<a<\ell\), and the next row is \(y_m+\ell\) and the next
+column is \(y_m+\ell-a\).  The index \(a\) is the unique denominator
+index after reduction, \(\ell\) is the larger numerator index, and a
+missing smaller numerator factor means \(e=0\).  Hence distinct next pairs
+give different Laurent monomials.  If the two residuals have the same
+weight, those monomials cannot cancel; if the weights differ, the one of
+lower weight survives.  In either case the weight of the surviving initial
+form is \((s+a_1)^2\) plus a constant independent of \(s\), proving the claim
+with \(\alpha=a_1\).
+\end{proof}
+
+\begin{theorem}[Last common cut]\label{sc:last-common-cut}
+Let \(A,B\) be distinct normalized connected diagrams of the same span \(M\),
+not necessarily coequal.  Let \(k_0\) be their first differing flag position
+and let \(c<k_0\) be the last position before it at which the common height
+is one.  For each board take the first proper column strictly after \(c\),
+assigning \(+\infty\) when none exists.  If \(b\) is the smaller of the two
+positions, then
+\[
+ \ord_z(U_B/U_A-1)=b,\qquad c=b-1.
+\]
+\end{theorem}
+\begin{proof}
+The initial caps coincide, so \(c\ge0\) exists.  After deleting column zero
+and row \(M\), the proper height up to \(M-1\) is the original height minus
+one.  Hence the proper rows and columns through \(c\) are equal in number
+and form a common square matrix.  Its rows see no later column by causality.
+Its normalized coframe coefficients are therefore common.  Between \(c\)
+and the first subsequent column of a given board, the proper height must
+remain zero: a row without a new column would make it negative.  If neither
+board had a subsequent proper column, both proper lists would terminate at
+\(c\) and the full flags would agree.  Thus \(b<+\infty\).  If one board's
+first subsequent column is earlier than the other's, the difference at that
+column is nonzero by \Cref{sc:atlas}.  All coefficients strictly below it
+agree, by the common solve and zero padding.
+
+It remains to consider a common first column \(b\).  Starting there in each
+proper matrix, take the square block up through the first return of the
+proper height to zero.  The block is either a one-by-one unit or a connected
+positive-span block after translating its first column to zero: its proper
+height is positive between the opening and closing seats.  Denote the two
+normalized blocks by \(E,E'\).  They must be distinct.  Indeed, there are no
+flags between \(c\) and \(b\) on either side.  If the blocks agreed, their
+common end would precede the first difference and would give a height-one
+cut strictly after \(c\).
+
+Write the common prefix rows and columns as \(x_1<\cdots<x_v\) and
+\(y_1<\cdots<y_v\).  Use \(y_0=0\) and \(G_j=[U_A]_j=[U_B]_j\) for
+\(j\in\{0,y_1,\ldots,y_v\}\), so \(G_0=1\).  At an absolute row \(x\) of the
+next block, the forcing from these columns is
+\(\sum_{i=0}^v h_{x-y_i}G_{y_i}\).  No column past the block contributes
+to its own rows.  After normalization at \(b\), the forcing vectors for the
+separate \(G_{y_i}\) are the column replacements defining the row-cap ratios of shifts \(b-y_i>0\).
+Solving the block with the negative forcing, and applying Cramer's rule to
+its first column, therefore gives
+\begin{equation}\label{sc:last-cut-difference}
+ [U_A-U_B]_b=-\sum_{i=0}^{v}G_{y_i}
+            \bigl(R_{b-y_i}(E)-R_{b-y_i}(E')\bigr).
+\end{equation}
+This formula includes the crossing entries of the common prefix.  All
+strictly lower coefficients are common.
+
+For \(i>0\), the coframe Cramer numerator for \(G_{y_i}\) replaces \(y_i\)
+by zero in the prefix.  After sorting, its first \(i\) diagonal indices
+are \(x_j-y_{j-1}\), \(1\le j\le i\), and its others are \(x_j-y_j\).
+All are nonnegative because the original proper prefix is weakly feasible.
+The unique least-cost sorted term of \Cref{sc:row-degree} has nonzero
+coefficient, and the denominator is the common prefix determinant.  Comparing
+with \(i-1\) (or \(G_0=1\) at \(i=1\)) gives
+\[
+ \nu(G_{y_i})-\nu(G_{y_{i-1}})
+   =(x_i-y_{i-1})^2-(x_i-y_i)^2.
+\]
+By \Cref{sc:shifted-cap-separation}, the weight change in the whole summand
+of \eqref{sc:last-cut-difference} is therefore
+\[
+ (x_i-y_{i-1})^2-(x_i-y_i)^2
+ +(b-y_i)^2-(b-y_{i-1})^2-2\alpha(y_i-y_{i-1})
+ =2(y_i-y_{i-1})(x_i-b-\alpha)<0.
+\]
+The strict inequality uses \(x_i\le c<b\).  If the prefix is empty there
+is just the summand at zero.  Otherwise the last prefix column gives the
+unique minimum weight.  The sum is nonzero in either case.  Division by
+\(U_A\), whose constant term is one, preserves the first nonzero degree
+of \(U_B-U_A\).
+
+Neither diagram has a column in \((c,b)\), and neither has a row there,
+since the height starts at one and cannot fall below one.  Thus all
+positions in \((c,b)\) agree and have height one.  In particular,
+\(b\le k_0\), and the maximality of \(c\) gives \(c=b-1\).
 \end{proof}
 
 \section{Complete unit restoration}\label{sec:unit-restoration}
@@ -1153,15 +1691,12 @@ of the two actual same-cell splice functions is the polynomial
  B_{\mathrm{cell}}
  =\kappa_*([Hg]_{L+1}-[Hc]_{L+1})=-s_E\delta_1.
 \]
-The product \(\kappa_*\delta_1\) is polynomial.  Since
-\(\gcd(s_E,\kappa_*)=1\), the connected function \(s_E\) divides
-\(B_{\mathrm{cell}}\).  Both splices add one cell without increasing
-the child row count, so \(B_{\mathrm{cell}}\) has positive row degree
-at most that of \(s_E\).  A nonzero quotient would have positive
-weighted degree one and therefore positive ordinary degree,
-contradicting \Cref{sc:row-degree}.  Hence \(B_{\mathrm{cell}}=0\).
-The actual children have equal whole functions and equal same-cell
-splice functions.  \Cref{sc:fixed-cap} identifies them literally.
+By the complete cofactor formulas \(\kappa_*\delta_1\) is polynomial,
+and \(\kappa_*\) remains nonzero at physical normalization.  Specialize
+to \(\vartheta=1\).  Since \(\gcd(s_E,\kappa_*)=1\), the common own
+whole \(s_E\) divides the difference of the two physical same-cell
+splice functions.  The row-cap divisibility criterion
+in \Cref{sc:row-cap-modular} identifies the children literally.
 Thus \(g=c\), \(\partial_y\Delta=0\), and \(\Delta_1=0\) follows from
 \(V=\Delta_1k\).
 \end{proof}
@@ -1662,10 +2197,10 @@ coefficient forces
 Connected primality, primitivity and the row-degree calculation give
 \(e_E=e_F\) and \(\kappa_E=\kappa_F=\kappa\).
 The second equation says that the actual same-cell cap difference is
-\(e_E(g_1-c_1)\).  Since \(\kappa(g_1-c_1)\) is polynomial and
-\((e_E,\kappa)=1\), the connected prime divides this cap difference.
-The positive-degree bound proved above forces it to vanish.
-The actual fixed-cap theorem then gives \(E=F\) literally.
+\(e_E(g_1-c_1)\).  At physical normalization,
+\(\kappa(g_1-c_1)\) is polynomial and \((e_E,\kappa)=1\), so the
+common own whole \(e_E\) divides this cap difference.
+\Cref{sc:row-cap-modular} gives \(E=F\) literally.
 At span zero both components are already units; at span one both are
 cells.  Thus in every case \(a=b\).
 
@@ -1692,22 +2227,624 @@ exclude every exponent \(p\ge2\) on an actual nonself board.
 \end{proof}
 
 
+\section{Periodic refinements of coframe exchange}\label{sec:periodic-exchange}
+
+Fix normalized diagrams \(A,B\) with the same ordinary function \(s\)
+and assume \(A\) connected.  Irreducibility then forces \(B\) to be
+connected as in the proof of \Cref{sc:fixed-cap}.
+By \Cref{sc:row-degree,sc:coequal-data} they have common
+row count \(r\), span \(M\), and signed proper corner
+\(\kappa=[h_M]s\ne0\).  This section compares these two actual sets of
+flags; replacing \(B\) by \(B^*\) gives a separate comparison.  We use
+physical normalization \(h_0=1\).  On the graph \(s=0\), solve for
+\(h_M\); its function field is \(E=\Q(h_1,\ldots,h_{M-1})\).
+Write \(I=\{0,\ldots,M\}\) and work in \(E[z]/(z^{M+1})\), not modulo
+\(z^M\).  For either diagram \(D\), denote its physical right coframe
+by \(U_D\) and set \(V_D=(\sum_{i=0}^M h_i z^i)U_D\) in this ring.
+In the truncated ring their supports are
+\begin{equation}\label{eq:exchange-supports}
+ \operatorname{supp}U_D=Y_D,\qquad
+ \operatorname{supp}V_D=I\setminus X_D.
+\end{equation}
+Indeed the proper solve and \eqref{sc:atlas-support} give the supports
+at the proper indices: also at \(h_0=1\), the \(M-1\) available
+coefficients generate \(E\) by \eqref{sc:atlas-inverse}, hence are
+independent.  Both constants are one; \([U_D]_M=0\) because \(M\notin
+Y_D\), and \([V_D]_M=0\) by the graph equation in \Cref{sc:atlas}.
+
+To compare the two ends, take the signed cofactor at row \(x\in I\),
+column \(y\in I\) of the physical Jacobi--Trudi matrix of \(D\),
+extended by zero at absent flags.  On the graph it is
+\begin{equation}\label{eq:exchange-cofactor}
+ \kappa [U_D]_y[U_{D^*}]_{M-x}.
+\end{equation}
+The proper pivot gives rank \(r-1\); the columns of the adjugate lie in
+the right kernel, normalized at column zero, and its rows in the left
+kernel, normalized at row \(M\).  Transposition and reversal identify
+the latter with the right kernel of \(D^*\), supported on \(M-X_D\).
+The signed cofactor at \((M,0)\) fixes the scalar in
+\eqref{eq:exchange-cofactor}, including for an empty proper matrix.
+
+The two coherent determinants are equal: they are the degree-\(r\)
+homogenizations of \(s\) in the single common diagonal letter
+\(h_0=\vartheta\).  Differentiate these equal polynomials with respect
+to each \(h_i\), \(0\le i\le M\), \emph{before} setting \(h_0=1\) and
+restricting to the graph.  The derivative sums the cofactors over all
+\(x-y=i\); by \eqref{eq:exchange-cofactor}, after division by \(\kappa\)
+it equals \([U_D U_{D^*}]_{M-i}\).  Thus
+\[
+ U_AU_{A^*}=U_BU_{B^*}\pmod{z^{M+1}}.
+\]
+In particular the degree-\(M\) equality comes from differentiating the
+common diagonal, not from truncating a proper solve.  Define the unit
+\(\beta=U_B/U_A\) in the same ring.  Then
+\begin{equation}\label{eq:inclusive-exchange}
+ U_B=\beta U_A,\qquad V_B=\beta V_A,\qquad
+ U_{B^*}=\beta^{-1}U_{A^*}
+\end{equation}
+in \(E[z]/(z^{M+1})\).
+Let \(\Sigma=\{j:1\le j\le M,\ [\beta]_j\ne0\}\).  If \(A=B\),
+\(\Sigma\) is empty and all refinements below agree literally; no gcd
+is assigned.  Conversely, equality of the proper coframes recovers
+both flags by \eqref{sc:atlas-support} and \Cref{sc:coprime}.  Hence
+if \(A\ne B\), then \(q=\min\Sigma=\ord_z(\beta-1)<M\), since a
+difference only at the terminal cannot occur between two coframes
+with terminal zero.
+Assume \(A\ne B\) below, allowing \(B=A^*\) when this is nonliteral.
+
+\begin{corollary}\label{sc:coequal-cut-window}
+In a nonliteral coequal comparison, let \(q=\min\Sigma\).
+The last common height-one cut before the first differing flag is \(q-1\),
+and the first common height-one cut at or after the last differing flag
+is \(M-q\).
+All differing flags lie in \([q,M-q]\), and \(1\le q\) and \(2q\le M\).
+\end{corollary}
+\begin{proof}
+The proper coframe solve uses only \(h_j\) with \(j<M\), so the graph
+substitution for \(h_M\) preserves the physical coframes and the order
+of their quotient minus one.  By \Cref{sc:last-common-cut}, the cut
+before the first difference is therefore \(q-1\).  In the reciprocal comparison
+\(A^*\to B^*\), \eqref{eq:inclusive-exchange} gives the quotient
+\(\beta^{-1}\), and \(\beta^{-1}-1=-(\beta-1)/\beta\) has the same order.
+Thus the cut before the first difference on the turned boards is also
+\(q-1\).  The height at \(k\) on a turned board is the original height at
+\(M-1-k\); reflecting the cut and the flags gives the asserted right cut
+and change interval.  There is a differing flag since the comparison
+is nonliteral, so the interval is nonempty and \(2q\le M\).
+\end{proof}
+
+\subsection{The whole terminal transfer}
+
+\Cref{sc:coequal-cut-window} supplies two height-one cuts surrounding
+every differing flag.  The transfer formula below also applies without
+assuming Schur equality.
+
+\begin{proposition}[Whole terminal transfer]\label{sc:middle-transfer}
+Let \(A\) be connected and normalized with span \(M\), and let \(B\) be
+connected with the same number \(r\) of rows.  Suppose their absolute row
+and column flags agree through \(l\) and strictly after \(u\), where
+\(0\le l\le u<M\), and \(A\) has height one at \(l,u\).
+For \(D\in\{A,B\}\), split its proper flags into the intervals
+\([0,l],(l,u],(u,M]\).  Write its proper matrix, the restriction of column
+zero to the proper rows, and the restriction of row \(M\) to the proper
+columns as
+\[
+ T_D=\begin{pmatrix} T_L&0&0\\ P_D&T_{D,\mathrm{m}}&0\\ R&Q_D&T_R\end{pmatrix},\qquad
+ \begin{pmatrix} f_L\\ f_D\\ f_R\end{pmatrix},\qquad (a,b_D,c).
+\]
+Put \(u_L=-T_L^{-1}f_L\) and define
+\begin{equation}\label{sc:whole-terminal-transfer}
+ \rho_D=(b_D-cT_R^{-1}Q_D)T_{D,\mathrm{m}}^{-1}(f_D+P_Du_L).
+\end{equation}
+Then \(s_A=s_B\) if and only if \(\det T_{A,\mathrm{m}}=\det T_{B,\mathrm{m}}\) and \(\rho_A=\rho_B\).
+Empty blocks contribute the empty products and solves.
+\end{proposition}
+\begin{proof}
+Agreement through \(l\) gives \(B\) least column zero and the same height
+at \(l\).  Agreement after \(u\) gives it top row \(M\) and the same height
+at \(u\): there the height equals the number of rows minus the number
+of columns strictly after \(u\), since each full list has size \(r\).
+The height-one cuts make the proper row and column counts cumulative and
+equal at each cut; the terminal row and zero column have already been
+removed.  Thus all three diagonal blocks are square.  The entries above
+the displayed block diagonal vanish since the corresponding rows precede
+their columns.  The diagonal blocks are nonsingular: their concatenated
+sorted diagonal is that of the weakly feasible proper matrix.  The two
+outside flag lists are common, so \(T_L,R,T_R,f_L,f_R,a,c\) really do coincide.
+There is no such assertion about the three sets of responses
+\(P_D,Q_D,(f_D,b_D)\) involving the middle flags.
+
+The coframe solves on the middle and right are
+\[
+ u_D=-T_{D,\mathrm{m}}^{-1}(f_D+P_Du_L),\qquad
+ u_R=-T_R^{-1}(f_R+Ru_L+Q_Du_D).
+\]
+With coefficient one at column zero, the normalized terminal row value is
+\[
+ h_M+a u_L+b_Du_D+c u_R
+ =h_M+(a-cT_R^{-1}R)u_L-cT_R^{-1}f_R-\rho_D.
+\]
+The left, middle, and right solves together make the normalized column
+combination vanish on all proper rows.  Expanding down that column at
+row \(M\) gives the terminal value times the signed proper corner
+\((-1)^{r-1}\det T_L\,\det T_{D,\mathrm{m}}\,\det T_R\).
+No factor of the proper matrix, forcing, or terminal row on a proper
+column uses \(h_M\), which occurs only
+at \((M,0)\).  Hence whole equality first gives equal signed corners by
+extracting \(h_M\); since the sign and nonzero end factors are common, it
+gives equal middle determinants.  Cancelling the resulting common nonzero
+corner and the terms independent of \(D\) gives \(\rho_A=\rho_B\).
+Conversely the same formula gives whole equality from those two conditions.
+\end{proof}
+
+\begin{example}\label{sc:middle-transfer-foil}
+For span \(33\) take the flags
+\[
+ \begin{array}{c|c|c}
+ &X&Y\\ \hline
+ A&(5,11,31,33)&(0,2,10,28)\\
+ B&(5,13,31,33)&(0,2,12,28).
+ \end{array}
+\]
+The common end flags have height one at cuts \(9\) and \(23\).  In each
+board the successive opening and closing seats give positive height until
+\(33\), so both are actual connected diagrams.  The three proper diagonal
+blocks are \((h_3),(h_1),(h_3)\) on both; the signed corner is
+\(-h_1h_3^2\).  In \(A\), \(h_{23}\) occurs only at \((33,10)\), the fourth
+row and third column in increasing order.  Its coefficient is
+\[
+ -\det\begin{pmatrix}h_5&h_3&0\\ h_{11}&h_9&0\\ h_{31}&h_{29}&h_3\end{pmatrix}
+ =-h_3(h_5h_9-h_3h_{11})\ne0.
+\]
+In \(B\) no row-column difference is \(23\).  Thus the whole functions and
+terminal transfers differ, despite equal middle minors.
+\end{example}
+
+\subsection{The finite causal commutant}
+Let \(S e_y=e_{y+1}\) on the basis indexed by \(I\), with \(S e_M=0\).
+Call a matrix \(L\) causal if \(L_{xy}=0\) for \(x<y\).
+Multiplication by \(\beta\) on coefficient lists is
+\(\beta(S)=\sum_{j=0}^M[\beta]_jS^j\).
+
+\begin{theorem}\label{thm:finite-exchange}
+For each gap \(k\ge0\), join two starts \(y,y+j\) in \([0,M-k]\)
+whenever \(j\in\Sigma\) and both starts fit.  In the generic causal
+matrix \(L\), give \(L_{y+k,y}\) one independent variable per
+connected component of this graph, separately for every \(k\), including
+\(k=0\).  Then
+\begin{equation}\label{eq:exchange-minors}
+ \det L_{X_A,Y_A}=\det L_{X_B,Y_B}.
+\end{equation}
+These component equalities describe exactly the causal matrices with
+constant rational entries that commute identically with \(\beta(S)\)
+over \(E\).
+\end{theorem}
+\begin{proof}
+The coefficient of \(e_{y+k+j}\) in \(LS^je_y=S^jLe_y\) says
+\(L_{y+j+k,y+j}=L_{y+k,y}\).  Outside the common range both terms
+truncate.  Under \(h_i\mapsto t^ih_i\) the graph is preserved by
+weight homogeneity.  In the normalized kernel the coefficient at \(y\)
+scales by \(t^y\), by scaling row \(x\) by \(t^x\) in its defining
+system.  Hence \([\beta]_j\) scales by \(t^j\).
+For a constant matrix commuting identically with \(\beta(S)\),
+comparing powers of the indeterminate \(t\) gives commutation with
+every \(S^j\), \(j\in\Sigma\).  The converse follows by summing, proving
+the commutant assertion.  In particular every entry on a gap \(k>M-q\)
+is independent; at \(k=M-q\) the only tied starts are \(0\) and \(q\),
+since the available starts are \(0,\ldots,q\) and the smallest shift is \(q\).
+
+Let \(f=\det L_{X_A,Y_A}\).  Give all its variables degree one,
+including the gap-zero entries.  Identifying the variables at each
+gap \(k\) with one letter \(h_k\) specializes \(f\) to the coherent
+whole.  By \Cref{sc:row-degree} this is irreducible: its degree-\(r\)
+term in positive letters excludes a factor \(h_0\).  A nontrivial
+factorization of the homogeneous \(f\) would specialize to a
+factorization by nonzero homogeneous factors of positive degrees.
+Thus \(f\) is prime.  Its single gap-\(M\) variable \(L_{M0}\) is
+independent, and its coefficient is a nonzero signed proper pivot,
+since its ordinary specialization is \(\kappa\).  The pivot is
+independent of \(L_{M0}\), so is nonzero in the fraction field of
+the quotient by \(f\).
+
+In that field solve for a vector \(P\) supported on \(Y_A\), with
+\(P_0=1\) and \((LP)_x=0\) for \(x\in X_A\setminus\{M\}\).  The
+proper pivot makes the solve regular, and \(f=0\) supplies the
+remaining equation at \(M\).  Put \(Q=LP/L_{00}\); the denominator
+specializes to one on the ordinary graph.  The available proper
+entries of \(P,Q\) furnish a copy of the native coordinates of
+\(U_A,V_A\) in this field.  Indeed a polynomial relation among
+them would, after clearing just the Cramer denominators and \(L_{00}\),
+restrict to a relation on the ordinary Toeplitz graph with
+\(h_0=1\).  There the denominators specialize to nonzero elements,
+and these entries specialize to the independent coordinates of
+\Cref{sc:atlas}.  Thus no nonzero native polynomial, in particular no
+denominator in the rational expression for \(\beta\), vanishes under
+this substitution.  Only this one source field is embedded.
+
+Let \(b\) denote the resulting unit.  Its supported shifts still
+commute with \(L\), and \eqref{eq:inclusive-exchange} says that
+\(b(S)P\) is supported on \(Y_B\), with constant entry one, while
+\(b(S)Q\) vanishes on \(X_B\), including its terminal.  Since
+\(L b(S)P=L_{00}b(S)Q\), the target minor vanishes in the fraction
+field modulo \(f\).  It is divisible by \(f\), has the same native
+degree, and specializes to the same nonzero coherent determinant.
+The constant quotient is one.
+\end{proof}
+
+The maximality assertion concerns a commutant of constant causal
+matrices.  It does not say that every identification of entries
+preserving the minor equality arises in this way.
+
+\subsection{The periods measured by strict row replacements}
+For \(a,u\ge0\) with \(t=a+u<M\), let \(R_D(a,u)\) be the ordinary
+determinant with the row \(x=M-u\) replaced \emph{in place} by the
+whole row \((h_{a-y})_{y\in Y_D}\).  Set it to zero if \(x\notin X_D\);
+a repeated row also gives zero.  With a new variable \(T\), set
+\[
+ D_t(T)=\sum_{a+u=t}\bigl(R_B(a,u)-R_A(a,u)\bigr)T^a,\qquad
+ g=\gcd\Sigma .
+\]
+For a positive integer \(d\), the complete periodic alphabet has
+independent entries \(h_{k,y\bmod d}\) on the causal gaps
+\((y+k,y)\), including gap zero, with no entries above the diagonal.
+
+\begin{theorem}\label{thm:periodic-gcd}
+The first nonzero row polynomial is \(D_q\).  Over
+\(\Q(h_1,\ldots,h_M)\), the monic gcd of the \(D_t\), \(0\le t<M\),
+is \(T^g-1\).  The two original minors agree identically in the
+complete periodic alphabet of modulus \(d\) if and only if \(d\mid g\).
+\end{theorem}
+\begin{proof}
+On the common graph expand the replacement row against
+\eqref{eq:exchange-cofactor}.  The sum over the native columns is the
+coefficient of the full product defining \(V_D\); thus
+\[
+ R_D(a,u)|_{s=0}=\kappa[V_D]_a[U_{D^*}]_u .
+\]
+By \eqref{eq:inclusive-exchange} this gives
+\begin{equation}\label{eq:strict-exchange-series}
+ \sum_{t=0}^{M-1}D_t(T)|_{s=0}\,z^t
+ =\kappa V_A(Tz)U_{A^*}(z)
+       \left(\frac{\beta(Tz)}{\beta(z)}-1\right)\pmod{z^{M+1}} .
+\end{equation}
+The missing coefficient at \(M\) is zero, not unmeasured: for each \(a\)
+the product \([V_D]_a[U_{D^*}]_{M-a}\) would require both
+\(a\notin X_D\) and \(a\in X_D\).  This uses the actual endpoints on
+both sides and does not set \([\beta]_M\) to zero.
+
+Write \(n=\sum X_A-\sum Y_A\) for the common occupied weight.
+Every nonzero strict replacement has weight \(n-(M-u-a)<n\).
+Solving for \(h_M\) has kernel \((s)\) in the ordinary polynomial ring:
+after inverting \(\kappa\) this is the linear substitution, and \(s\) is
+prime and does not divide \(\kappa\).  Since \(s\) is homogeneous of
+weight \(n\), the restriction is injective at each weight below \(n\).
+
+The first nonzero coefficient on the right of \eqref{eq:strict-exchange-series}
+is \(\kappa[\beta]_q(T^q-1)\) at degree \(q\).  The weight argument
+gives \(D_t=0\) ordinarily for \(t<q\), and \(D_q=c(T^q-1)\) for a
+nonzero ordinary polynomial \(c\): all its interior coefficients and
+the sum of its endpoint coefficients vanish on the graph.  In fact
+\(c=\kappa[\beta]_q\) in the proper letters, since the coefficient of
+\(T^q\) replaces the terminal row and so contains no \(h_M\).
+Every monic divisor of \(T^q-1\) over \(\Q(h_1,\ldots,h_M)\) is already
+over \(\Q\): its rational irreducible factors remain irreducible on
+adjoining independent letters, and \(T^q-1\) is squarefree.  For a
+nonconstant monic divisor \(p(T)\), taking remainders modulo \(p\)
+forms rational linear combinations within the same weight, so \(p\) divides all the ordinary
+\(D_t\) exactly when it divides their restrictions to the graph.
+In \((E[T]/(p))[z]/(z^{M+1})\) the prefactor of
+\eqref{eq:strict-exchange-series} and \(\beta(z)\) are units.  Thus this
+divisibility is equivalent to \(\beta(Tz)=\beta(z)\) in that ring,
+or \(p\mid T^j-1\) for every \(j\in\Sigma\).  The gcd of these binomials
+is \(T^g-1\), by the Euclidean algorithm on their exponents.
+The same remainder argument with \(p=T^d-1\) shows, for any \(d>0\),
+that \(T^d-1\) divides all \(D_t\) if and only if \(d\mid g\).
+
+If \(d\mid g\), every edge of the component graph preserves its
+start residue modulo \(d\).  Tying component variables accordingly in
+\Cref{thm:finite-exchange} proves equality.  Conversely suppose the
+complete periodic minors agree.  Let \(P_i\) project onto contents
+congruent to \(i\bmod d\).  For every \(1\le m\le M\), left-multiply
+the ordinary Toeplitz matrix by \(1+b S^m P_i\), with \(b\) an
+indeterminate.  On gap \(k\) at start \(y\), the added term is
+\(b h_{k-m}\) if \(k\ge m\) and \(y+k-m\equiv i\bmod d\), and is
+zero otherwise.  This is a periodic specialization in the full finite
+frame.  In the coefficient of \(b\), the chosen row \(x=a+m\) is
+replaced in place by the row at \(a\), with \(a\equiv i\bmod d\).
+For \(m=M-t\), equality is therefore the vanishing of the sum of the
+coefficients of \(D_t\) in each residue class.  This says \(T^d-1\)
+divides all \(D_t\), so \(d\mid g\).
+\end{proof}
+
+\begin{corollary}\label{sc:first-rejecting-row}
+Use the strict-row polynomials of \Cref{thm:periodic-gcd} in the specified
+nonliteral comparison.  For a positive integer \(d\nmid g\), put
+\[
+ t_* = \min\{j\in\Sigma:d\nmid j\},\qquad v=t_*\bmod d\in\{1,\ldots,d-1\}.
+\]
+Then \(t_*<M\).  Modulo \(T^d-1\) the ordinary polynomials \(D_t\) vanish for
+\(t<t_*\), and the first nonzero remainder is \(c_d(T^v-1)\) at \(t=t_*\).
+Here \(c_d\in\Q[h_1,\ldots,h_M]\) is nonzero and its restriction to the
+common graph is \(\kappa[\beta]_{t_*}\).
+\end{corollary}
+\begin{proof}
+Work first in \((E[T]/(T^d-1))[z]/(z^{M+1})\).  Write
+\(\beta=\beta^{(d)}+\delta\), where \(\beta^{(d)}\) consists of all terms with
+degree divisible by \(d\), including the constant, and \(\delta\) contains
+the others.  The definition of \(g\) ensures that \(\delta\ne0\).  In this
+ring \(\beta^{(d)}(Tz)=\beta^{(d)}(z)\), so
+\[
+ \frac{\beta(Tz)}{\beta(z)}-1
+ =\frac{\delta(Tz)-\delta(z)}{\beta(z)}.
+\]
+The numerator has no term of degree less than \(t_*\) and its coefficient
+at \(t_*\) is \([\beta]_{t_*}(T^v-1)\).  The inverse of \(\beta(z)\) has
+constant term one, as do the two coframes in the prefactor of
+\eqref{eq:strict-exchange-series}.  The first nonzero coefficient of the
+right-hand side modulo \(T^d-1\) is therefore
+\(\kappa[\beta]_{t_*}(T^v-1)\) at degree \(t_*\).  The left-hand side of
+\eqref{eq:strict-exchange-series} has zero coefficient at degree \(M\),
+so \(t_*<M\).
+
+Taking the ordinary remainder modulo \(T^d-1\) adds coefficients in each
+residue class.  Each sum has the strict-replacement weight \(n-M+t<n\)
+from the proof of \Cref{thm:periodic-gcd}, where \(n=|A|=|B|\).
+Restriction to the graph is injective at that weight.
+
+For \(t<t_*\) this injectivity makes each ordinary remainder coefficient
+zero.  At \(t=t_*\) it does the same for every residue other than \(0\)
+and \(v\).  The sum of the two remaining coefficients is also zero, by
+injectivity applied to their sum, since they restrict to opposite values.
+The ordinary coefficient at \(v\), called \(c_d\), restricts to
+\(\kappa[\beta]_{t_*}\) and hence is nonzero.  This yields the stated ordinary
+remainder.  In particular no assertion that an arbitrary graph coefficient
+is a polynomial is needed.
+\end{proof}
+
+\begin{remark}\label{rem:period-gcd-refinement}
+The first rejection computes an exact gcd refinement.  From any multiple
+\(d_0\) of \(g\), inspect the ordinary remainder of each strict row modulo
+\(T^{d_0}-1\); if they are all zero, \(d_0\mid g\) by
+\Cref{thm:periodic-gcd}, so \(d_0=g\).  Otherwise replace \(d_0\) by
+\(\gcd(d_0,t_*)\) for the first rejecting index.  This is strictly smaller
+because \(d_0\nmid t_*\), and still divisible by \(g\) because both entries
+of the gcd are.  Repeating terminates at \(g\).  In particular \(q=\min\Sigma\)
+is always an available initial multiple.  Neither nontriviality of the final
+grid nor a lower bound on the intermediate gcds relative to a raw roof follows.
+The calculation is a statement about residue-class sums, not about individual
+strict-replacement minors.
+\end{remark}
+
+\subsection{Erasing common flags}
+
+\begin{theorem}\label{sc:componentwise-erasure}
+In a nonliteral connected coequal comparison \(A,B\), let \(\mathcal O\)
+be any set of positions in \(I\).
+For each \(D\in\{A,B\}\), erase \(J_D=X_D\cap Y_D\cap\mathcal O\) from
+both of its own lists, and denote the resulting board by \(D_{\mathcal O}\).
+Each board is connected and normalized and retains its height profile,
+area, and span.  On each component of the gap-zero graph of
+\Cref{thm:finite-exchange}, the four counts of
+\((\mathbf1_{Y_D},1-\mathbf1_{X_D})\) agree between the original boards.
+
+If \(\mathcal O\) is a union of these components, the two boards have
+the same number of erased flags and their erased minors agree in the
+original generic commutant alphabet.  If the erased comparison is also
+nonliteral, its exact inclusive gcd in this orientation is a multiple of \(g\).
+\end{theorem}
+\begin{proof}
+Erasing \(J_D\) reduces both flag counts by \(|J_D|\).  At each position the
+removed increment of \(\mathbf1_{Y_D}-\mathbf1_{X_D}\) is zero.  Neither genuine
+cap can be erased, because \(0\notin X_D\) and \(M\notin Y_D\).  The unchanged
+heights, equal flag counts and unchanged caps therefore give a connected
+normalized board of the same span and area.
+
+For any union \(\mathcal O\) of gap-zero components, identify the
+diagonal variables on \(\mathcal O\) in the generic commutant with one
+variable \(\delta\), leaving all other variables
+independent.  For fixed \(D\), the occurrences of \(\delta\) in the minor are
+exactly the entries at \((j,j)\) for \(j\in J_D\).  They lie in distinct rows
+and distinct columns.  A term of degree \(|J_D|\) must choose every one of
+these entries, and a term of higher degree is impossible.  The coefficient of
+\(\delta^{|J_D|}\) is thus
+\[
+ \varepsilon_D\det L_{X_D\setminus J_D,\,Y_D\setminus J_D},
+ \qquad \varepsilon_D\in\{1,-1\},
+\]
+where \(\varepsilon_D\) is the sign of the complementary minor expansion.
+No diagonal entry of the remaining minor lies in \(\mathcal O\), so its
+variables have not been identified by this specialization.  The complementary
+minor is nonzero: on identifying all variables of each gap with its ordinary
+letter it is the skew Schur function of the connected board just constructed.
+Thus \(|J_D|\) is the actual degree, including when it is zero.  If
+\(\mathcal O\) is empty, this comparison simply leaves the original minors.
+Applying \Cref{thm:finite-exchange} before comparing the two degrees and top
+coefficients gives equal \(|J_D|\) and equality of the complementary minors
+up to the ratio of their signs.  Their ordinary specializations evaluate
+strictly positively at a sufficiently large positive alphabet, so the sign
+ratio is one.
+
+To compare the original counts, fix a gap-zero component \(C\) and
+let \(P_C\) be its diagonal projector.
+Every allowed in-range shift has both endpoints in the same component; if a
+shift is out of range it is zero.  Consequently \(P_CS^j=S^jP_C\) for
+\(j\in\Sigma\).  Left or right multiplication of \(L\) by
+\(1+(u-1)P_C\), with an independent \(u\), leaves the entries constant on
+all required gap components.  In the left product, rows indexed by \(C\) are
+multiplied by \(u\), and in the right product this happens to columns.  The
+common nonzero original minor thus gives, separately,
+\[
+ |X_A\cap C|=|X_B\cap C|,\qquad |Y_A\cap C|=|Y_B\cap C|.
+\]
+The preceding diagonal-degree calculation with \(\mathcal O=C\) gives
+\(|X_A\cap Y_A\cap C|=|X_B\cap Y_B\cap C|\).  If these three counts for a
+board are \(x,y,e\), the counts of \((1,0),(1,1),(0,0),(0,1)\) in the stated
+bit order are \(e,y-e,x-e,|C|-x-y+e\), respectively.
+
+Finally, for a union \(\mathcal O\) of gap-zero components, the erased
+minors agree in the original commutant alphabet.  Every edge respects
+the residue of its start modulo \(g\).
+The complete \(g\)-periodic alphabet is therefore a specialization
+of the original commutant alphabet; its diagonal variables remain independent
+by residue.  The erased minors agree in it.  If the erased flags are distinct,
+\Cref{thm:periodic-gcd} for the erased comparison gives the asserted
+multiple of \(g\).  If they coincide, the minor equality is literal and no
+new gcd is assigned.
+\end{proof}
+
+\begin{remark}\label{rem:residue-erasure}
+For \(d\mid g\), each residue modulo \(d\) is a union of gap-zero components.
+On any selected residue the two original support sets \((Y,[0,M]\setminus X)\)
+become their intersection and union, respectively: only the bit \((1,0)\)
+changes, to \((0,1)\).  The operation preserves ordinary Schur equality of
+the resulting pair but does not say that their new common function equals the
+old one.  It gives a divisibility statement on an exact gcd, not containment
+of the new positive support in the old one.  It need not preserve nonrotation
+or the order of the two readings.  The erasure is of each board's own
+common row-column flags in \(\mathcal O\), not just positions common to all
+four flag lists.
+\end{remark}
+
+\subsection{Chronological departure colors}
+Use the particle model of the parity-word criterion
+\cite{Shields2026SkewParityWord}.  On slots \(0,\ldots,2M+1\) the
+ground occupies \(2j\) for \(j\in I\); the target for \(D\) occupies
+\(2x\) for \(x\in X_D\) and \(2j+1\) for \(j\notin Y_D\).
+Each hop moves one particle one slot right into a vacancy.  For a
+positive integer \(d\), color each hop by its departure slot modulo
+\(2d\), and write \(C_D^{(d)}(w)\) for the number of complete
+histories with chronological word \(w\) of these colors.
+
+\begin{theorem}\label{thm:chronological-periods}
+In the specified nonliteral comparison,
+\[
+ C_A^{(d)}(w)=C_B^{(d)}(w)\ \text{for every finite word }w
+ \quad\Longleftrightarrow\quad d\mid g .
+\]
+More generally, for distinct normalized diagrams of common span and row
+count, at least one connected, equality of all the counts implies equality
+of their skew Schur functions and \(d\mid g\) for the resulting comparison.
+\end{theorem}
+\begin{proof}
+For the two streams of content coordinates use the block order
+(odd slots, even slots), retaining physical order for rows in an
+exterior product.  The ground columns in block notation are
+\(\binom{0}{1}\), with \(1\) the identity matrix on \(I\).
+For columns \(\binom{1}{K}\), expansion on the occupied odd identity
+rows gives the coordinate of the target \(D\) as
+\(\epsilon_D\det K_{X_D,Y_D}\), for the fixed Laplace sign of the
+target.  Reversing both flag lists does not change the minor.
+If \(P,Q\) lie in a unital algebra of causal matrices and \(P\) is
+invertible, then \(\binom{P}{Q}=\binom{1}{QP^{-1}}P\).
+The multiplier on the exterior product is \(\det P\); the inverse belongs
+to the same algebra by Cayley--Hamilton.  Thus equality of the two minors
+on this algebra implies equality of the target coordinates after
+multiplying each by its own sign \(\epsilon_D\).  The conclusion holds for
+singular \(P\) by polynomial continuation from \(P+t\,1\).
+
+The signs agree for flag pairs of equal row count in a common frame
+with equal ordinary functions.  Indeed the uncolored shears have
+off-diagonal blocks \(1\) and \(S\), so their
+products on the ground give blocks in the causal Toeplitz algebra.
+The two minors agree there by coherent homogenization in the common
+row count.  In a product with a separate parameter for every step,
+the coefficient linear in all parameters is the chronological word
+count: each wedge derivation makes a permitted adjacent hop with sign
+plus and gives zero otherwise.  Hence the signed counts agree.
+The parity-word criterion gives equal ordinary parity counts, and a
+linear extension of the target's interval ideal gives a nonzero count
+for at least one word \cite{Shields2026SkewParityWord}.
+This forces \(\epsilon_A=\epsilon_B\).
+
+Suppose \(d\mid g\).  Let \(\mathcal C\) be the algebra of rational causal
+matrices commuting with all \(S^j\), \(j\in\Sigma\).  By
+\Cref{thm:finite-exchange}, the minors agree on \(\mathcal C\).  Let \(P_i\)
+project onto contents congruent to \(i\bmod d\).  A hop from even slot
+\(2j\) with \(j\equiv i\bmod d\) acts from even to odd by \(P_i\);
+the hop from odd slot \(2j+1\) acts from odd to even by \(SP_i\).
+Both blocks lie in \(\mathcal C\), since every supported shift is a multiple of \(d\).
+Products of the corresponding shears on the ground therefore have column
+blocks in \(\mathcal C\).  Extracting the chronological coefficient as above now
+gives equality of the colored counts.
+
+Conversely, sum the common colored counts over refinements of each
+parity word.  The parity-word criterion gives \(s_A=s_B\) even without
+assuming this equality, so the coequal comparison and its sign argument
+apply.  The two target functionals agree on the rational word span
+generated from the ground wedge.  Exterior derivations preserve matrix
+brackets, so this span is stable under the derivations of all Lie brackets
+of the colored hop matrices.
+To identify the needed brackets, put \(\ell_0=2d\), let \(Z\) be the
+one-slot shift killed at the terminal, and let \(\Pi_i\) project onto
+slots of residue \(i\bmod\ell_0\).  Write
+\(J_{i,l}=Z^l\Pi_i\); the generators are \(J_{i,1}\).
+For \(1<l<\ell_0\),
+\([J_{i+l-1,1},J_{i,l-1}]=J_{i,l}\), since the reverse concatenation
+has incompatible phases.  At length \(\ell_0\) the reverse product
+does contribute, giving instead
+\[
+ [J_{i-1,1},J_{i,\ell_0-1}]
+       =J_{i,\ell_0}-J_{i-1,\ell_0}.
+\]
+These differences generate the sums \(\sum_i w_iJ_{i,\ell_0}\)
+with \(\sum_i w_i=0\).  For \(s=i+l\bmod\ell_0\),
+\[
+ \left[\sum_j w_jJ_{j,\ell_0},J_{i,l}\right]
+        =(w_s-w_i)J_{i,l+\ell_0}.
+\]
+Whenever \(s\ne i\), choose \(w_s\ne w_i\) and iterate.  This gives
+every \(J_{i,l}\) of positive length not divisible by \(\ell_0\).
+All products are on the truncated line: a term whose full path does
+not fit is zero, with no wraparound at either end.
+
+In particular, the path from odd slot \(2y+1\) to even slot
+\(2(y+k)\) has length \(2k-1\), \(k\ge1\).  All its phase sums are
+available, independently at every positive gap.  First shear from
+even to odd by an independent phase diagonal \(D_0\); then shear from
+odd to even by \(T_+\) with independent entries for every positive
+gap and departure content phase.  The two one-particle blocks square to
+zero.  At rational parameter values the shears act on the wedge by
+finite exponentials of the corresponding derivations, with rational
+coefficients, and hence preserve the word span.  Their ground columns are
+\[
+ \binom{D_0}{1+T_+D_0}=\binom{1}{D_0^{-1}+T_+}D_0 .
+\]
+Their target coordinates agree by the word-span hypothesis.  Cancel
+the common \(\det D_0\) and the equal Laplace signs.  The diagonal of
+\(D_0^{-1}\) ranges over all nonzero rational phase diagonals, and the
+positive gaps range independently over \(\Q\).  Polynomial identity on
+this grid includes zero diagonal values.
+This recovers equality of the complete periodic minors, including the
+top gap, and \Cref{thm:periodic-gcd} gives \(d\mid g\).
+\end{proof}
+
+For \(d=1\) the two departure residues give the original parity-word
+counts.  Finer colors here distinguish departures at all times by the
+same modulus, not independent tests of occupation at chosen times.
+
 \section{Concluding remarks}\label{sec:conclusion}
 
 One determinant can lose the positions of its boundary data.  A complete
 coframe retains them through native support, numerator zeros, and inverse
-poles.  The same literal cap makes two whole functions sufficient for
-reconstruction, while the separate constant-weight theorem controls the
-first variation left after a zero-free core has been identified.
+poles.  A fixed \(00\)-cap makes two whole functions sufficient for
+reconstruction.  Two fixed \(11\)-caps with distinct terminals suffice
+at a common child terminal, without the child function or its proper
+determinant.  The separate constant-weight theorem detects vacancy
+restorations when the child and cap are zero-free.
 
 Finite stationary separation uses the complete identity at the original
 span, including its terminal coefficient.  The whole-field corollary
 requires raw independence and a homomorphism moving every dependent
 coordinate; it does not permit a moving amplitude to be divided out as a
 constant.  The unshifted theorem requires the two ends of one actual
-board.  None of these results classifies arbitrary rational scalar
-observations or supplies a marked composition chart from factor
-functions.  Such geometric realization is a separate question.
+board.  In a nonliteral coequal comparison, the first differing coframe
+coefficient determines the two height-one cuts.  Equal proper middle
+determinants still require equal terminal transfers.
+Strict row replacements detect the exact period grid,
+and componentwise erasure retains the commutant equality without an area
+decrease.  The measured gcd can be one; these comparisons supply neither
+a nonunit pitch nor a marked composition chart.  Nor do the separation
+results classify arbitrary rational scalar observations.
 
 \section*{Declarations}
 {\footnotesize
@@ -1720,7 +2857,7 @@ functions.  Such geometric realization is a separate question.
 \noindent\textbf{Data availability.} No datasets were generated or analyzed.
 
 \smallskip
-\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/papers}.
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/math}.
 
 \smallskip
 \noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6 Astra, GPT-6.1 Sol) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
@@ -1739,11 +2876,17 @@ V.~Reiner, K.~M.~Shaw, and S.~van Willigenburg,
 Adv. Math. \textbf{216} (2007), no.~1, 118--152,
 DOI: \href{https://doi.org/10.1016/j.aim.2007.05.006}{10.1016/\allowbreak j.aim.2007.05.006}.
 
-\bibitem{Shields2026SkewSchur}
+\bibitem{Shields2026SkewBoundaryReconstruction}
 J.~Shields,
 \emph{Boundary reconstruction and cofactor rigidity for skew Schur functions},
 preprint, September 11, 2026,
 DOI: \href{https://doi.org/10.5281/zenodo.22723463}{10.5281/\allowbreak zenodo.22723463}.
+
+\bibitem{Shields2026SkewParityWord}
+J.~Shields,
+\emph{A parity-word criterion for equality of skew Schur functions},
+preprint, December 5, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.24857708}{10.5281/\allowbreak zenodo.24857708}.
 
 \end{thebibliography}
 \end{document}

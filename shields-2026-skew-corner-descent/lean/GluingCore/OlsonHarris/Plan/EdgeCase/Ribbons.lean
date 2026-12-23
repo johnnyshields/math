@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/Ribbons.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/Ribbons.lean
 import GluingCore.OlsonHarris.Plan.Defs
 
 /-!
 # Ribbons removable on the left from a connected skew diagram
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-bits`, `def:gluing-graph`): the border-strip description underlying thesis
 Lemma 5.2.8 and Lemma 5.4.2 (`OlsonHarris2024HopfApplications`).
 

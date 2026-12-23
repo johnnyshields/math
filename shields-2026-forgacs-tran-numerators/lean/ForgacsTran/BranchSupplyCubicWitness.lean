@@ -739,7 +739,7 @@ private theorem ftTauArcAt_cubic_of_nonpos {x : ℝ} (hx : x ≤ 0) :
     ftTauArcAt ![1, 1, 1] 1 2 1 (1 / 2) x = 1 := by
   have hpi : x < π / ((1 : ℕ) : ℝ) := by
     rw [pi_div_natCast_one]; linarith [Real.pi_pos]
-  rw [ftTauArcAt, if_pos hpi, ftTauLower, if_neg (not_lt.2 hx)]
+  rw [ftTauArcAt, ite_eq_left hpi, ftTauLower, ite_eq_right (not_lt.2 hx)]
 
 /-- **The lower endpoint binder is unsatisfiable, not merely unproved.**  Even with the
 upper endpoint repaired, `ftTauArcAt` is constant below `0` — slope `0` — while the branch

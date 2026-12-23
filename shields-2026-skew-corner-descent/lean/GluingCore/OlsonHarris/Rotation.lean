@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Rotation.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Rotation.lean
 import GluingCore.CellSchur
 import GluingCore.Composition
 import GluingCore.Invariance
@@ -6,7 +6,7 @@ import GluingCore.Invariance
 /-!
 # Composition commutes with rotation
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): the rotation of a composition,
 `(D ∘_ω E)* = D* ∘_{ω*} E*`, which is the passage from the composition statement to the
 reversal statement of the fiber `𝓕(ω, Q)`.

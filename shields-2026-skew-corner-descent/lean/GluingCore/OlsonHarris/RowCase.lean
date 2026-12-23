@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/OlsonHarris/RowCase.lean`. -/
+`skew-gluing/lean/SkewGluing/OlsonHarris/RowCase.lean`. -/
 import GluingCore.RowInner
 import GluingCore.OlsonHarris.Rotation
 
 /-!
 # Composition with a row inner respects Schur-equality
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`), the composition statement of Olson-Harris for the marked
 inners whose underlying diagram is a row, together with `lem:gluing-row-action` and
 `lem:gluing-row-transport`.

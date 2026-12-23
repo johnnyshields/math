@@ -1,0 +1,21 @@
+Title
+-----
+Marked compositions of Schur-equivalent skew diagrams at a given pitch
+
+Keywords
+--------
+skew Schur function
+marked composition
+Schur equivalence
+skew diagram
+Jacobi–Trudi determinant
+ribbon
+cyclic Fourier transform
+
+Abstract (Plain)
+----------------
+If a connected skew diagram admits a proper marked composition under Hypotheses I–IV of McNamara and van Willigenburg, every connected Schur mate admits one at the same pitch. For a source-minimal composition the connected Schur class consists exactly of the compositions with the given marked inner or its transported half-turn and any connected outer with the given outer Schur function. At prime pitch this description requires no minimality. Mixed derivatives of Jacobi–Trudi determinants recover the two varying labeled residue classes of the closed boundary words. Conversely, two such classes suffice to construct a legal mark at any pitch from two to half the diagonal span. The connected composition-and-reversal classification is equivalent to the existence of such a pitch for every connected diagram with a mate outside its rotation orbit.
+
+Abstract (Rich Text)
+--------------------
+If a connected skew diagram admits a proper marked composition under Hypotheses I–IV of McNamara and van Willigenburg, every connected Schur mate admits one at the same pitch. For a source-minimal composition the connected Schur class consists exactly of the compositions with the given marked inner or its transported half-turn and any connected outer with the given outer Schur function. At prime pitch this description requires no minimality. Mixed derivatives of Jacobi–Trudi determinants recover the two varying labeled residue classes of the closed boundary words. Conversely, two such classes suffice to construct a legal mark at any pitch from two to half the diagonal span. The connected composition-and-reversal classification is equivalent to the existence of such a pitch for every connected diagram with a mate outside its rotation orbit.

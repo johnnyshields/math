@@ -11,8 +11,7 @@ package «cubic-pochhammer-turan» where
   ]
   lintDriver := "batteries/runLinter"
 
-require mathlib from git "https://github.com/leanprover-community/mathlib4" @
-  "07de3072413e608bacca32c543e792a37815be64"
+require mathlib from git "https://github.com/leanprover-community/mathlib4" @ "v4.34.1"
 
 @[default_target]
 lean_lib CubicPochhammer where

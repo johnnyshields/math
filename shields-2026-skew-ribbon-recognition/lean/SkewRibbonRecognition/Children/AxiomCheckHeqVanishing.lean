@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.HeqVanishing
+
+#print axioms SkewRibbonRecognition.second_response_zero

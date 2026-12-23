@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.DepthCancel
 /-!
 # Alternating near-concatenations and the all-odd invariant
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:depth`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:depth`
 (`eq:OA`, and the notation of `thm:lift`).
 
 `altCuts w R S j` is the cut set of `Alt_j(R,S) = R ⊙ S ⊙ R ⊙ ⋯ ⊙ S ⊙ R` (`2j+1` factors) for two

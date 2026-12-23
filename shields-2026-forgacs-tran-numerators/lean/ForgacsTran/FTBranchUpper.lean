@@ -469,7 +469,7 @@ theorem abs_ftArccot_sub_inv_le {Y : ℝ} (hY : 0 < Y) :
     rw [ftArccot, ← Real.arctan_inv_of_pos hY]
   rw [he, abs_le]
   refine ⟨by linarith [sub_cube_div_three_le_arctan hx], ?_⟩
-  have h1 : Real.arctan Y⁻¹ ≤ Y⁻¹ := arctan_le_self hx
+  have h1 : Real.arctan Y⁻¹ ≤ Y⁻¹ := Real.arctan_le_self hx
   have h2 : (0 : ℝ) ≤ Y⁻¹ ^ 3 / 3 := by positivity
   linarith
 

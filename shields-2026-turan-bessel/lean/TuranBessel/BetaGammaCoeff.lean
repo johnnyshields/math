@@ -238,7 +238,7 @@ theorem ccoeffSum_eq (ha : 0 < a) (g κ τ : ℝ) (m : ℕ) :
           = κ * ((n : ℝ) + 2) / 2
             - ((n : ℝ) + 2) * (2 * a + (n : ℝ)) / (2 * (2 * a + 2 * (n : ℝ) + 1)) := by
         unfold ckappa
-        rw [if_neg (by omega), if_neg (by omega)]
+        rw [ite_eq_right (by omega), ite_eq_right (by omega)]
         push_cast
         rw [show 2 * a + ((n : ℝ) + 2) - 2 = 2 * a + (n : ℝ) by ring,
           show 2 * a + 2 * ((n : ℝ) + 2) - 3 = 2 * a + 2 * (n : ℝ) + 1 by ring]
@@ -273,7 +273,7 @@ theorem hasDerivAt_gammaSplitInv {y z d : ℝ} (h₁ : 0 < y + d) (h₂ : 0 < z 
   have hG2 : Real.Gamma (z - d) ≠ 0 := (Real.Gamma_pos_of_pos h₂).ne'
   have hu : HasDerivAt (fun e : ℝ => (Real.Gamma (y + e))⁻¹)
       (-realDigamma (y + d) / Real.Gamma (y + d)) d := by
-    simpa using (hasDerivAt_inv_Gamma h₁).comp d ((hasDerivAt_id d).const_add y)
+    simpa [Function.comp_def] using (hasDerivAt_inv_Gamma h₁).comp d ((hasDerivAt_id d).const_add y)
   have hv : HasDerivAt (fun e : ℝ => (Real.Gamma (z - e))⁻¹)
       (realDigamma (z - d) / Real.Gamma (z - d)) d := by
     have hcomp := (hasDerivAt_inv_Gamma h₂).comp d ((hasDerivAt_id d).const_sub z)
@@ -467,7 +467,7 @@ theorem bcoeffSum_eq (ha : 0 < a) (m : ℕ) :
       have han : 0 < a + (n : ℝ) := by linarith
       rw [sum_score_pairWeight ha n]
       unfold βcoef
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
       push_cast
       rw [show 2 * a + ((n : ℝ) + 1) - 2 = 2 * a + (n : ℝ) - 1 by ring,
         show 2 * (a + ((n : ℝ) + 1) - 1) = 2 * (a + (n : ℝ)) by ring]

@@ -9,7 +9,7 @@ import SkewCoframeRigidity.Coframe.Defs
 # Coframe polynomials with prescribed exponents
 
 Formalizes the polynomial shape shared by the complete right coframe `G_B` and the complete left
-coframe `C_K` of `shields-2026-skew-coframe-rigidity.tex` («Rigidity with the same literal cap»,
+coframe `C_K` of `shields-2026-skew-coframe-rigidity.tex` («Cap rigidity and coframe comparison»,
 `sc:splice-identity`): a polynomial `1 + ∑ g_j z^{s_j}`.  The coefficient of a power-series
 product against such a polynomial is computed in terms of the coherent letters.  Sorry-free.
 -/

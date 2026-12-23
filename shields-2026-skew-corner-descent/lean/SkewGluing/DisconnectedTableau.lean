@@ -4,7 +4,7 @@ import SkewGluing.CellTableauBridge
 # Component products and tableau sums
 
 TODO-COPIED: the tableau split and quadrant constructions are adapted from
-`skew-factor-gluing/lean/SkewGluing/CellSchurTableau.lean`.
+`skew-gluing/lean/SkewGluing/CellSchurTableau.lean`.
 Supports `shields-2026-skew-corner-descent.tex`, «Corner cofactors and common cores»
 (`sec:corner`, `eq:corner-factors`, `lem:cofactor`). Sorry-free.
 -/

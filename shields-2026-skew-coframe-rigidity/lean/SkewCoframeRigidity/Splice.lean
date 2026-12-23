@@ -8,7 +8,7 @@ import SkewCofactorIndependence.BetaDiagrams
 /-!
 # The `00`-splice of two connected diagrams
 
-Formalizes `shields-2026-skew-coframe-rigidity.tex`, «Rigidity with the same literal cap»
+Formalizes `shields-2026-skew-coframe-rigidity.tex`, «Cap rigidity and coframe comparison»
 (`sec:fixed-caps`, `sc:splice-flags`).  For normalized `K` and `B` with `B` of span `c`, the
 splice has full lists `(c + X_K) ∪ (X_B \ {c})` and `(c + (Y_K \ {0})) ∪ Y_B`.  It is again a
 connected normalized diagram, of span `span K + span B` and area `|K| + |B|`.  Sorry-free.

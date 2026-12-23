@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/AntiHat.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/AntiHat.lean
 import GluingCore.OlsonHarris.Plan.EdgeCase.AntiCompose
 
 /-!
 # The modified composition under antitransposition
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `eq:gluing-gauge`): thesis Thm. 5.4.9
 (`OlsonHarris2024HopfApplications`).
 

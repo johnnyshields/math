@@ -127,7 +127,7 @@ theorem negDivPow_ftTau_lt_ftBranchZ {n r : ℕ} {a : Fin n → ℝ} {c : ℝ} (
         rcases (abs_nonneg (a k - τ)).lt_or_eq with h | h
         · exact h
         · exact absurd (Finset.prod_eq_zero (Finset.mem_univ k) h.symm) h0
-      exact Finset.prod_lt_prod_of_nonempty (fun k _ => hpos k)
+      exact Finset.prod_lt_prod_of_nonempty₀ (fun k _ => hpos k)
         (fun k _ => abs_sub_lt_sqrt_quad (ha k) hτ hθπ)
         (Finset.univ_nonempty_iff.2 (Fin.pos_iff_nonempty.1 hn))
   rw [hZ, div_lt_div_iff_of_pos_right hτr]

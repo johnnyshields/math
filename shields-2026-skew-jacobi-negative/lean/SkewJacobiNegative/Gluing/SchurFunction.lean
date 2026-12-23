@@ -17,7 +17,7 @@ import SkewJacobiNegative.Gluing.Profile
 /-!
 # Skew Schur functions of connected diagrams, from their profiles
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
+Formalizes `shields-2026-skew-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
 the paragraph on profiles and Jacobi--Trudi, and «Source-minimal fibers»
 (`sec:minimal-fibers`), the hook-class computation and the involution `ι` in «Component keys».
 

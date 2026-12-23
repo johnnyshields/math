@@ -21,7 +21,7 @@ import SkewJacobiNegative.Gluing.SchurFunction
 /-!
 # Row lengths and overlaps are invariants of the skew Schur function
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Local common-factor gluing» (`sec:gluing`,
+Formalizes `shields-2026-skew-gluing.tex`, «Local common-factor gluing» (`sec:gluing`,
 `lem:gluing-row-transport`): the literature input consumed there as the proposition
 `ReinerRowInvariants` (Reiner–Shaw–van Willigenburg, Cor. 8.11, row overlap data of a connected
 diagram).

@@ -345,7 +345,7 @@ theorem ftRef_eq_zero {n : ℕ} {r : ℕ} {i₀ j k : Fin n} (hk₀ : k ≠ i₀
 theorem ftRef_nonneg {n : ℕ} {r : ℕ} {i₀ j k : Fin n} (hk : k ≠ i₀) :
     0 ≤ ftRef r i₀ j k := by
   rcases eq_or_ne k j with rfl | hkj
-  · rw [ftRef, if_neg hk, if_pos rfl]
+  · rw [ftRef, ite_eq_right hk, ite_eq_left rfl]
     linarith [one_le_ftRefTail n r]
   · rw [ftRef_eq_zero hk hkj]
 

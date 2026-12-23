@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/MixedEta/Base.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/MixedEta/Base.lean`. -/
 import GluingCore.Aligned.Statement
 import GluingCore.Aligned.Lattice
 import GluingCore.Invariance
@@ -7,7 +7,7 @@ import GluingCore.Invariance
 /-!
 # The lattice map and reassociation of an ordinary `ω` with a mixed mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, `eq:gluing-reassociation`, `eq:gluing-ordinary-endpoints`).
 
 The lattice map `lat` of an ordinary mark is injective and additive, and private sampling at the

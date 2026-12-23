@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/CSign.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/CSign.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.CSign.Parity
 import GluingCore.OlsonHarris.Plan.CornerCase.CSign.LiftHeight
 import GluingCore.OlsonHarris.Plan.CornerCase.CSign.WindowCount
@@ -6,7 +6,7 @@ import GluingCore.OlsonHarris.Plan.CornerCase.CSign.WindowCount
 /-!
 # The heights of the lifted strips and the sign `σ`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): thesis Lemmas 5.5.10 and 5.5.11
 (`OlsonHarris2024HopfApplications`), the heights of the lifts of the ribbons of the outer to the
 corner composite `D ∘_ω E` of a legal mark of case (c) (`W → O ↑ W`).

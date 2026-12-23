@@ -1432,7 +1432,7 @@ theorem continuousWithinAt_jointT : ContinuousWithinAt jointT (Set.Ici (0 : ℝ)
 theorem jointT_zero_ne : jointT 0 ≠ 0 := by
   have hs3 : (0 : ℝ) < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
   rw [jointT, Real.sinc]
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
   refine mul_ne_zero (mul_ne_zero ?_ ?_) (Complex.exp_ne_zero _)
   · simp
   · norm_num

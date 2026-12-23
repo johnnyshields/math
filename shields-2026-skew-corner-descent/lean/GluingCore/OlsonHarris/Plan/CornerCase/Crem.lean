@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Crem.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/Crem.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.Crem.RightFinal
 import GluingCore.OlsonHarris.Plan.CornerCase.Crem.LeftFinal
 
 /-!
 # The remainder after removing a lifted key ribbon: the proof of `corner_lift_remainder`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): thesis Lemma 5.5.8
 (`OlsonHarris2024HopfApplications`), for a legal mark `ω` of case (c) and a connected outer `D`.
 

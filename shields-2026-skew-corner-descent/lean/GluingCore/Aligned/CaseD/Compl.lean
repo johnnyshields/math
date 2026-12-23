@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/Compl.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/Compl.lean`. -/
 import GluingCore.Aligned.CaseD.Mark1
 
 /-!
 # Aligned marks, case (d): the complements of the lower copy
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, condition III).
 
 With `e_j = M_j - M_{j+a}` monotone in `{-1, 0, 1}` (`eq:gluing-walk-signs`), the diagonals

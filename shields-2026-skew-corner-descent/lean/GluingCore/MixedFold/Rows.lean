@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedFold/Rows.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedFold/Rows.lean`. -/
 import GluingCore.MixedFold.Facts
 
 /-!
 # The cells of a connected skew diagram by diagonals
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (the diagonal criterion after
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (the diagonal criterion after
 `eq:gluing-bits`), in the form used to certify the pieces of a constructed mark.
 
 `mixFold_mem_of_connectedSkew` describes the cells of a connected skew diagram by their diagonal

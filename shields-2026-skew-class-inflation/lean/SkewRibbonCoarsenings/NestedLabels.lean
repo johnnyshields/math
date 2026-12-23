@@ -9,7 +9,7 @@ import Mathlib
 /-!
 # The labeled list of the nested marked identity
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:detector` (`eq:detector-list`,
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:detector` (`eq:detector-list`,
 `eq:layers`).
 
 The labeled list `𝐚 = (a, y_{L-1}, …, y_0, r, s, z)` is the function `detList` on the `L + 4`

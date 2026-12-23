@@ -23,7 +23,7 @@ import SkewJacobiNegative.Gluing.Tactics
 /-!
 # Profiles of connected diagrams and their beta lists
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Local common-factor gluing» (`sec:gluing`,
+Formalizes `shields-2026-skew-gluing.tex`, «Local common-factor gluing» (`sec:gluing`,
 the paragraph on profiles before `lem:gluing-row-action`, and the arithmetic half of
 `lem:gluing-row-action`).
 

@@ -1,0 +1,15 @@
+import SkewRibbonRecognition.Cofaces.OrdinaryLandingRows
+import SkewRibbonRecognition.Cofaces.OrdinaryFold
+
+#print axioms SkewRibbonRecognition.Comparison.coeff_one_ordinaryFP_high_row
+#print axioms SkewRibbonRecognition.Comparison.coeff_one_ordinaryFP_protected_row
+#print axioms SkewRibbonRecognition.landingF₁_high_row_ne_zero
+#print axioms SkewRibbonRecognition.landingF₁_protected_row
+#print axioms SkewRibbonRecognition.outsideConstant_protected_row
+#print axioms SkewRibbonRecognition.rowSucc_mem_betaX
+#print axioms SkewRibbonRecognition.phase_s_notMem_betaX
+#print axioms SkewRibbonRecognition.ordinary_rows_shiftClosed
+#print axioms SkewRibbonRecognition.ordinary_closures_of_zero_matrix_S
+#print axioms SkewRibbonRecognition.ordinary_closures_of_zero_matrix
+#print axioms SkewRibbonRecognition.ordinary_zero_matrix_fold_of_readers_S
+#print axioms SkewRibbonRecognition.ordinary_zero_matrix_fold_of_readers

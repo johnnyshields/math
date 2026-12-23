@@ -62,4 +62,11 @@ import SkewRibbonCoarsenings.Termination
 import SkewRibbonCoarsenings.TriangleIdentity
 import SkewRibbonCoarsenings.Unsigned
 import SkewRibbonCoarsenings.ClassInclusion
+import SkewRibbonCoarsenings.FullParityGcd
+import SkewRibbonCoarsenings.LabeledAlternative
+import SkewRibbonCoarsenings.ModularDepth
+import SkewRibbonCoarsenings.RingRecognition
+import SkewRibbonCoarsenings.RingRecovery
+import SkewRibbonCoarsenings.UnitRefinement
+import SkewRibbonCoarsenings.NestedInvariant
 import SkewRibbonCoarsenings.AxiomCheck

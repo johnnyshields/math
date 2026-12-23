@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/Drift.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/Drift.lean`. -/
 import GluingCore.SmallOverlap.InnerOuter
 
 /-!
 # The private drift of a block
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`), the step "the private interval has common drift zero".
 
 For bit words with a private block of `g - 2` steps that repeats from block to block, the height

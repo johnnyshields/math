@@ -22,7 +22,7 @@ import SkewGluing.Tactics
 
 /-!
 # Profiles of connected diagrams and their beta lists
-TODO-COPIED from `skew-factor-gluing/lean/SkewGluing/Profile.lean`.
+TODO-COPIED from `skew-gluing/lean/SkewGluing/Profile.lean`.
 
 Supports `shields-2026-skew-corner-descent.tex`, «Corner cofactors and common cores»
 (`sec:corner`, `eq:jt`, `eq:minor-shape`).

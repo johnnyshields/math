@@ -1,0 +1,21 @@
+Title
+-----
+Enumeration and asymptotic rigidity of skew Schur equivalence classes
+
+Keywords
+--------
+skew Schur function
+skew-equivalence
+asymptotic enumeration
+composition of skew diagrams
+parallelogram polyomino
+class-size distribution
+generating function
+
+Abstract (Plain)
+----------------
+We count classes of nonempty edge-connected skew diagrams under equality of skew Schur functions, identifying translates but not half-turns. At each span (the number of occupied diagonals), we give an exact recurrence by class size. The singleton count is a central binomial coefficient. For each fixed class size 2^r with r ≥ 1, a periodic rule gives the leading Catalan scale. We refine the recurrence jointly by area and dimensions and separately by the action of transposition. For a uniform diagram of given span or area, the probability of exactly one distinct mate, its half-turn, tends to one. The probability of a mate outside the half-turn orbit has exponential base 1/2 at odd spans and 4^(−2/3) at even spans. We also determine its asymptotic equivalent by area. For uniform classes and uniform diagrams we give the first two corrections to fixed positive moments and estimates uniform over all real moment orders.
+
+Abstract (Rich Text)
+--------------------
+We count classes of nonempty edge-connected skew diagrams under equality of skew Schur functions, identifying translates but not half-turns. At each span (the number of occupied diagonals), we give an exact recurrence by class size. The singleton count is a central binomial coefficient. For each fixed class size \(2^r\) with \(r\ge1\), a periodic rule gives the leading Catalan scale. We refine the recurrence jointly by area and dimensions and separately by the action of transposition. For a uniform diagram of given span or area, the probability of exactly one distinct mate, its half-turn, tends to one. The probability of a mate outside the half-turn orbit has exponential base \(1/2\) at odd spans and \(4^{-2/3}\) at even spans. We also determine its asymptotic equivalent by area. For uniform classes and uniform diagrams we give the first two corrections to fixed positive moments and estimates uniform over all real moment orders.

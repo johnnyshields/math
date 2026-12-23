@@ -1,0 +1,21 @@
+Title
+-----
+Linear-time recognition and indexing of skew Schur equivalence classes
+
+Keywords
+--------
+skew Schur function
+skew-equivalence
+canonical representative
+boundary word
+Gray code
+dynamic algorithm
+uniform sampling
+
+Abstract (Plain)
+----------------
+We decide skew Schur equality in deterministic linear time on a word RAM, counting supplied rows and occupied columns. The algorithm constructs two canonical representatives, one minimizing the trimmed boundary word and the other the partition pair. For a connected diagram, linear preprocessing gives constant-time access to any boundary bit of any indexed member of its class and to the first differing bit of two members. A Gray code enumerates the members by views with constant worst-case delay and minimizes the total number of boundary-bit changes. We sample trimmed diagrams of a class uniformly in expected linear time. For two changing connected boundary words of length at most L, exact equality queries take constant time and valid substitutions take L^(1/2+o(1)) worst-case time.
+
+Abstract (Rich Text)
+--------------------
+We decide skew Schur equality in deterministic linear time on a word RAM, counting supplied rows and occupied columns. The algorithm constructs two canonical representatives, one minimizing the trimmed boundary word and the other the partition pair. For a connected diagram, linear preprocessing gives constant-time access to any boundary bit of any indexed member of its class and to the first differing bit of two members. A Gray code enumerates the members by views with constant worst-case delay and minimizes the total number of boundary-bit changes. We sample trimmed diagrams of a class uniformly in expected linear time. For two changing connected boundary words of length at most \(L\), exact equality queries take constant time and valid substitutions take \(L^{1/2+o(1)}\) worst-case time.

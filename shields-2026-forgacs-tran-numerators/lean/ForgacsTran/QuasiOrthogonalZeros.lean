@@ -369,10 +369,10 @@ theorem exists_repr_of_natDegree_le {p : ℕ → Polynomial ℝ}
     have hsum : ∑ i ∈ Finset.range (d + 1), C (if i = d + 1 then κ else c' i) * p i
         = ∑ i ∈ Finset.range (d + 1), C (c' i) * p i := by
       refine Finset.sum_congr rfl fun i hi => ?_
-      rw [if_neg (by simpa using (Finset.mem_range.1 hi).ne)]
+      rw [ite_eq_right (by simpa using (Finset.mem_range.1 hi).ne)]
     rw [hsum, ← hc']
     dsimp only
-    rw [if_pos rfl, hr']
+    rw [ite_eq_left rfl, hr']
     ring
 
 /-! ### Durán's Lemma 3.1 -/

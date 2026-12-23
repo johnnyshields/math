@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.Nonlinear
 /-!
 # Fixed-inner composition preserves the first ordinary degree
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:recovery`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:recovery`
 (`prop:depth-cancel`, `eq:leading-substitution`).
 
 `ordGE k f` says that every monomial of `f` has ordinary degree at least `k`.  Over any

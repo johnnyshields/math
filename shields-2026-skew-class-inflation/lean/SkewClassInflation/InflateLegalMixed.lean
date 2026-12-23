@@ -1,11 +1,11 @@
--- TODO-COPIED (trimmed): skew-factor-gluing/lean/SkewGluing/MixedFold/Legal.lean with the lemma of MixedFold/Rows.lean
+-- TODO-COPIED (trimmed): skew-gluing/lean/SkewGluing/MixedFold/Legal.lean with the lemma of MixedFold/Rows.lean
 import SkewGluing.Local
 import SkewGluing.MarkLocality
 
 /-!
 # A case-(d) mark from diagonal data
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph» (the legality
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph» (the legality
 conditions I–IV) and «Diagonal geometry» (`lem:gluing-local`), in the converse direction: a mark is
 legal as soon as the diagonals of the inner satisfy the conditions that `lem:gluing-local` extracts
 from a legal mark.

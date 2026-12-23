@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.SplFineSkew
+
+#print axioms SkewRibbonRecognition.fine_skew_of_landing_skew

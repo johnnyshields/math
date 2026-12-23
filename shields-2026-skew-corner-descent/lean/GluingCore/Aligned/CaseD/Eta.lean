@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/Eta.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/Eta.lean`. -/
 import GluingCore.Aligned.Statement
 import GluingCore.Aligned.Lattice
 import GluingCore.Invariance
@@ -7,7 +7,7 @@ import GluingCore.Invariance
 /-!
 # Aligned marks, case (d): the upper mark and the profile of the composite
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, `eq:gluing-mixed-profile`).
 
 Let `ω` be a legal mark of case (d), `V` a connected outer, `U = V ∘_ω E`, and `η` a legal mark

@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Lines/RootData.lean`. -/
+`skew-gluing/lean/SkewGluing/Lines/RootData.lean`. -/
 import GluingCore.Lines.Words
 
 /-!
 # Coprime periods of two roots: the word-level argument
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-lines`), first assertion, as a statement about boundary words only.
 
 `RootData A B N q rowE colE mix` collects what the coding lemma (`lem:gluing-coding`) and the local

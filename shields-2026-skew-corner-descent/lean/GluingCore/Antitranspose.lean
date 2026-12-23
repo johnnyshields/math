@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Antitranspose.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Antitranspose.lean
 import GluingCore.Composition
 
 /-!
 # Antitransposition of cells, diagrams and marked inners
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`eq:gluing-gauge`, and "antitransposition changes the bit pair to `(1 - B, 1 - A)`, giving case
 (b)"), the antitransposition `AT` used by `prop:gluing-ordinary-fold` ("antitranspose the pair if
 necessary") and by `lem:gluing-lines` (the column case).

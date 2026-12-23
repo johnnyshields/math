@@ -10,7 +10,7 @@ import SkewRibbonCoarsenings.TriangleIdentity
 /-!
 # The top step of the nested marked identity
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:detector` (`thm:nested`): the
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:detector` (`thm:nested`): the
 labeled count `K` of the list `𝐚 = (a, y_{L-1}, …, y_0, r, s, z)` is the chain sum of the cut
 weights (`K_detList`); the only proper subset sums on the `d`-grid are those of `{a}` and its
 complement; and, by the antichain contraction, `ΔK = v(a) 𝓙_a(y_{L-1}, …, r, s, z)`

@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/Rows.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/Rows.lean`. -/
 import GluingCore.Aligned.CaseD.Walk
 
 /-!
 # Aligned marks, case (d): diagrams given by their diagonal rows
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`).
 
 `alD_connected_of_rows` is the diagonal criterion in the form used for the lower mark `μ`

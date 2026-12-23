@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/GraphTheory.lean`. -/
+`skew-gluing/lean/SkewGluing/GraphTheory.lean`. -/
 import Mathlib.Combinatorics.SimpleGraph.Clique
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 import Mathlib.Data.Fin.VecNotation
@@ -9,7 +9,7 @@ import GluingCore.Tactics
 /-!
 # Graph theory of the common-factor graph
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Local common-factor gluing» (`thm:gluing`) and
+Formalizes `shields-2026-skew-gluing.tex`, «Local common-factor gluing» (`thm:gluing`) and
 «Source-minimal fibers» (`lem:rotation-components`), «Reduction of composition necessity»
 (`thm:connectivity-reduction`).
 

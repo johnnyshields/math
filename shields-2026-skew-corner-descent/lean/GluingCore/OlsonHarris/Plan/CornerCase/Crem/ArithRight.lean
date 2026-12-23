@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/CornerCase/Crem/ArithRight.lean
 import Mathlib.Basic.Logic.Basic
 import Mathlib.Data.Int.Notation
@@ -7,7 +7,7 @@ import GluingCore.Tactics
 /-!
 # Integer arithmetic of the remainder after removing a lifted right ribbon
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): thesis Lemma 5.5.8
 (`OlsonHarris2024HopfApplications`), the cell identity for a ribbon removable on the right.
 

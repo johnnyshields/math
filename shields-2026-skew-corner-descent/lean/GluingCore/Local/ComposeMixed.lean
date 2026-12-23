@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Local/ComposeMixed.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Local/ComposeMixed.lean
 import GluingCore.Local.ComposeOrd
 
 /-!
 # The supplemental copies of a case-(d) composite
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3),
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local` (3),
 `eq:gluing-offsets` and `eq:gluing-mixed-profile`).
 
 In case (d) a vertical pair of cells of `D` on the same southeast boundary ribbon contributes the

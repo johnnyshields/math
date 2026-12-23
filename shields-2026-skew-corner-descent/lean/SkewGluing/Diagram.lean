@@ -27,7 +27,7 @@ cofactors and common cores» (`sec:corner`). A diagram is a finite set of cells 
 edge-connectedness, diagonal profiles, and affine operations used by the marked-composition
 definitions.
 
-TODO-COPIED: copied from skew-factor-gluing.
+TODO-COPIED: copied from skew-gluing.
 
 Sorry-free.
 -/

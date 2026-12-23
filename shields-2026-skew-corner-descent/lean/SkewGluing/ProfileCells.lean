@@ -19,7 +19,7 @@ Formalizes the profile-cell representation needed for `shields-2026-skew-corner-
 «Corner cofactors and common cores» (`sec:corner`, `eq:jt`, `eq:corner-factors`).
 
 TODO-COPIED: the profile-cell representation and membership characterization are adapted from
-`skew-factor-gluing/lean/SkewGluing/CellProfile.lean`.
+`skew-gluing/lean/SkewGluing/CellProfile.lean`.
 
 This module defines the cell diagram of a profile and proves that each connected skew diagram is
 a translate of one.

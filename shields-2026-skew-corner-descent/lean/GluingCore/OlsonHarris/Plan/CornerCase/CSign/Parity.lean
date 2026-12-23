@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/CSign/Parity.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/CSign/Parity.lean
 import Mathlib.Data.Int.Notation
 import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.Ring
@@ -8,7 +8,7 @@ import GluingCore.Tactics
 /-!
 # The parity bookkeeping of the lifted heights
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`): the congruences between the height of a lifted strip and the
 heights and northbound counts of the outer in thesis Lemma 5.5.11
 (`OlsonHarris2024HopfApplications`), as statements about the first rows `L` and last rows `H` of

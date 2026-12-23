@@ -23,5 +23,5 @@ lean_lib Shields where
   globs := #[.submodules `Shields]
 
 @[default_target]
-lean_lib SkewSchurReconstruction where
-  globs := #[.andSubmodules `SkewSchurReconstruction]
+lean_lib SkewBoundaryReconstruction where
+  globs := #[.andSubmodules `SkewBoundaryReconstruction]

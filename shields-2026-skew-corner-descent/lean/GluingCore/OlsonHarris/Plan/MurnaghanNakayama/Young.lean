@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/MurnaghanNakayama/Young.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/MurnaghanNakayama/Young.lean
 import GluingCore.OlsonHarris.Plan.MurnaghanNakayama.RowMoveDet
 
 /-!
 # Ribbons removable from a skew diagram of Young diagrams
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): thesis §5.1.3 (`OlsonHarris2024HopfApplications`).
 
 For `X = λ / μ` the ribbons `Y` that are downsets of `X` are the differences `ν / μ` of Young

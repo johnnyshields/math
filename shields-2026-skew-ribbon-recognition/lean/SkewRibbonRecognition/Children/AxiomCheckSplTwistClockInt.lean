@@ -1,0 +1,5 @@
+import SkewRibbonRecognition.Children.SplTwistClockInt
+
+#print axioms SkewRibbonRecognition.Comparison.twist_clock_int
+#print axioms SkewRibbonRecognition.Comparison.twistClockSeries_zero_ne
+#print axioms SkewRibbonRecognition.Comparison.q1Entries_of_euler_int

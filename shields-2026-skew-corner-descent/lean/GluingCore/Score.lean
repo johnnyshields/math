@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Score.lean`. -/
+`skew-gluing/lean/SkewGluing/Score.lean`. -/
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Data.Int.Star
 import Mathlib.Data.Nat.Notation
@@ -19,7 +19,7 @@ import GluingCore.Tactics
 /-!
 # The chart score and the arithmetic of source-minimal fibers
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Source-minimal fibers» (`eq:chart-score`,
+Formalizes `shields-2026-skew-gluing.tex`, «Source-minimal fibers» (`eq:chart-score`,
 `thm:source-minimal-domination`, `cor:least-root-period`, `eq:nonminimal-fiber`).
 
 The score of a proper chart of period `p` and width `w = N mod p` at a diagram of span `N` is

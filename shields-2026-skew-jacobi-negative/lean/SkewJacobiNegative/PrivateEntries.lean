@@ -8,8 +8,9 @@ import SkewJacobiNegative.CornerMinors
 /-!
 # Differentiating a private determinant entry
 
-The private-label coefficient calculation in `lem:exterior-gaps` is a
-Laplace expansion followed by differentiation.  The minor and residual
+The private-label coefficient calculation in
+`shields-2026-skew-cofactor-independence.tex#lem:exterior-gaps` is a Laplace expansion
+followed by differentiation.  The minor and residual
 are proved to avoid the generator from their actual matrix entries.
 -/
 

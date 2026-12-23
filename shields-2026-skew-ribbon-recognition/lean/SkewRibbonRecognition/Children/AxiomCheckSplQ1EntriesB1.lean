@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.SplQ1EntriesB1
+
+#print axioms SkewRibbonRecognition.Comparison.q1Entries_of_b1

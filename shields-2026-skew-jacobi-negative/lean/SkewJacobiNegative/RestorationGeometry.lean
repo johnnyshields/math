@@ -8,8 +8,8 @@ import SkewJacobiNegative.BetaEndpointCounts
 /-!
 # Cancellation and restoration of actual beta lists
 
-The geometric producers in `sec:restoration` of
-`shields-2026-skew-cofactor-independence.tex`.
+Cancellation and restoration of common beta entries in
+`shields-2026-skew-cofactor-independence.tex#sec:restoration`.
 -/
 
 namespace SkewJacobiNegative

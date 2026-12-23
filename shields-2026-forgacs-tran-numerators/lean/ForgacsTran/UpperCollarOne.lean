@@ -341,7 +341,7 @@ theorem ft_region_upper_one (B : Polynomial ℂ) (hB : B ≠ 0) (hn2 : 2 ≤ n)
   have hH0 := eval_ftCriticalReduced_ne_zero (Q := ftRootPoly c a) (r := 1) (τ := τ') hEne π
   have hteval : γ π = -((L : ℝ) : ℂ) := by
     have hτπ : τ' π = L := by
-      rw [hτ', ftTauArcAt, if_neg (by rw [hpi]; exact lt_irrefl π)]
+      rw [hτ', ftTauArcAt, ite_eq_right (by rw [hpi]; exact lt_irrefl π)]
     rw [hγ, ftPrincipal, hτπ, show ((π : ℝ) : ℂ) = (π : ℂ) from rfl, Complex.exp_pi_mul_I]
     ring
   have hte : γ π ≠ 0 := by

@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD.lean`. -/
 import GluingCore.Aligned.CaseD.Identity
 
 /-!
 # Aligned marks, case (d)
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, `eq:gluing-reassociation`, `eq:gluing-walk-signs`,
 `eq:gluing-nested-count`).
 

@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.Unsigned
 /-!
 # Near-squaring is not linear on inventories
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:algebra` (`rem:nonlinear`).
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:algebra` (`rem:nonlinear`).
 
 `G_{(1,1,4)} + G_{(1,2,3)} - G_{(1,4,1)} - G_{(2,1,3)} = 0`, whereas the same combination of the
 near-squares has coefficient one at `h₄ h₃² h₂`.  Coefficients are computed through

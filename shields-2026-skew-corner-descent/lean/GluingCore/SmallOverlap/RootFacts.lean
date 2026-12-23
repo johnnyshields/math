@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/RootFacts.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/RootFacts.lean`. -/
 import GluingCore.SmallOverlap.Drift
 import GluingCore.SmallOverlap.FirstBlock
 import GluingCore.SmallOverlap.EmptyFold
@@ -7,7 +7,7 @@ import GluingCore.SmallOverlap.EmptyFold
 /-!
 # Heights of a width-one root
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`): the height of a diagram with a proper root of width one and period
 `p` is one at the position `p - 1` (the last private diagonal of the inner is a singleton) and at
 the position `1`.

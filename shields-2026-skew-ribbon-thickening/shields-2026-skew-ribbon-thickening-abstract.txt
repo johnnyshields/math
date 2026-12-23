@@ -1,0 +1,21 @@
+Title
+-----
+Which ribbon Schur equivalences survive uniform thickening?
+
+Keywords
+--------
+skew Schur equivalence
+ribbon Schur function
+row overlap
+composition factorization
+Jacobi–Trudi determinant
+skew diagram
+marked composition
+
+Abstract (Plain)
+----------------
+We determine all skew diagrams with the same Schur function as a uniformly thickened ribbon. Thickening by w adds w cells to every row and increases every adjacent row overlap from one to w+1. Below the length of the shorter end row of the original ribbon, its entire equivalence class survives. At that length and thereafter, only the diagram and its half-turn remain. Thus the class decreases exactly when the canonical ribbon factorization has at least two factors distinct from their reversals. Below the threshold, each positive-width class larger than the rotation orbit is realized by two orientations of one marked inner diagram. At the threshold, the terminal row of a Jacobi–Trudi determinant distinguishes the outer compositions that ribbon equivalence had identified.
+
+Abstract (Rich Text)
+--------------------
+We determine all skew diagrams with the same Schur function as a uniformly thickened ribbon. Thickening by \(w\) adds \(w\) cells to every row and increases every adjacent row overlap from one to \(w+1\). Below the length of the shorter end row of the original ribbon, its entire equivalence class survives. At that length and thereafter, only the diagram and its half-turn remain. Thus the class decreases exactly when the canonical ribbon factorization has at least two factors distinct from their reversals. Below the threshold, each positive-width class larger than the rotation orbit is realized by two orientations of one marked inner diagram. At the threshold, the terminal row of a Jacobi–Trudi determinant distinguishes the outer compositions that ribbon equivalence had identified.

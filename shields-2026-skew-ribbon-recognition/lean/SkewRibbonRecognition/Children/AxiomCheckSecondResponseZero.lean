@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.SecondResponseZero
+
+#print axioms SkewRibbonRecognition.private_second_response_zero

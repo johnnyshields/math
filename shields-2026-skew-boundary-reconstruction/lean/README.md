@@ -1,6 +1,6 @@
 # Lean 4 formalization — Boundary reconstruction and cofactor rigidity for skew Schur functions
 
-A Lean 4 (`v4.34.1`) development in namespace `SkewSchurReconstruction` for `shields-2026-skew-boundary-reconstruction.tex`.  The proof modules contain no `sorry`, project axioms, or `native_decide`; kernel footprint guards cover the principal results and scope witnesses.
+A Lean 4 (`v4.34.1`) development in namespace `SkewBoundaryReconstruction` for `shields-2026-skew-boundary-reconstruction.tex`.  The proof modules contain no `sorry`, project axioms, or `native_decide`; kernel footprint guards cover the principal results and scope witnesses.
 
 The paper reconstructs connected skew diagrams up to translation from two boundary observations, with neither boundary prescribed.  Strict-Monge geometry controls the leading cofactors, the first changed row, and the adjacent cancellation chain; ratio identities supply additional boundary rigidity and exclusion results.
 
@@ -19,7 +19,7 @@ The shared `_lean_shared/` directory must be available beside the paper director
 
 All theorem, proposition, and corollary rows below have build-verified proofs at the manuscript's hypotheses.  The status describes the formalization, not the paper: all proofs in the paper are unconditional and noncomputational.
 
-Declaration names below are in namespace `SkewSchurReconstruction`.  Structural rows marked — are definitions or standing assumptions, not missing results.
+Declaration names below are in namespace `SkewBoundaryReconstruction`.  Structural rows marked — are definitions or standing assumptions, not missing results.
 
 | Where | Result | Paper | Lean |
 |---|---|---|---|

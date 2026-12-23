@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.MixedHTFinal
+
+#print axioms SkewRibbonRecognition.mixedPrivateChildrenHT_of_residuals

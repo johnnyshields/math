@@ -1,0 +1,44 @@
+/-
+Copyright (c) 2026 Johnny Shields. All rights reserved.
+Released under the MIT license as described in the file LICENSE.txt.
+Authors: Johnny Shields
+-/
+import SkewRibbonRecognition.Completion.MatchedCurrentOfInputs
+import SkewRibbonRecognition.Completion.MatchedCurrentBranch
+import SkewRibbonRecognition.Completion.MatchedTwoCopyEmpty
+import SkewRibbonRecognition.Completion.CurrentEqOrdinary
+import SkewRibbonRecognition.Completion.CurrentEqBranch
+import SkewRibbonRecognition.Completion.PreprocessingCurrent
+import SkewRibbonRecognition.Completion.LandingBranchFromFailure
+
+#print axioms SkewRibbonRecognition.chart_translate_outer_minimal
+#print axioms SkewRibbonRecognition.sw_compose_origin
+#print axioms SkewRibbonRecognition.origin_sw_zero
+#print axioms SkewRibbonRecognition.Comparison.LandingData.sw_normalizeV
+#print axioms SkewRibbonRecognition.Comparison.LandingData.currentEq_normalizeV
+#print axioms SkewRibbonRecognition.matched_marks_normalized
+#print axioms SkewRibbonRecognition.preprocessing_with_data
+#print axioms SkewRibbonRecognition.currentEq_of_matched_inputs
+#print axioms SkewRibbonRecognition.not_mixed_empty_of_branch
+#print axioms SkewRibbonRecognition.currentEq_of_matched_branch
+#print axioms SkewRibbonRecognition.cellSchur_twoCopy_translate
+#print axioms SkewRibbonRecognition.twoCopy_eq_of_empty
+#print axioms SkewRibbonRecognition.currentEq_of_branch_empty
+#print axioms SkewRibbonRecognition.second_mark_eq_transfer
+#print axioms SkewRibbonRecognition.ordinary_readoutMap_domino_eq
+#print axioms SkewRibbonRecognition.ordinary_twoCopy_pair
+#print axioms SkewRibbonRecognition.originalCharts_rotate_second
+#print axioms SkewRibbonRecognition.ordinary_twoCopy_transfer
+#print axioms SkewRibbonRecognition.twoCopy_eq_ordinary
+#print axioms SkewRibbonRecognition.currentEq_of_branch_ordinary
+#print axioms SkewRibbonRecognition.currentEq_of_branch_ordinary'
+#print axioms SkewRibbonRecognition.mixed_compositionMap_hPos_two
+#print axioms SkewRibbonRecognition.mixed_twoCopy_pair
+#print axioms SkewRibbonRecognition.twoCopy_eq_mixed
+#print axioms SkewRibbonRecognition.currentEq_of_branch_aux
+#print axioms SkewRibbonRecognition.currentEq_of_branch
+#print axioms SkewRibbonRecognition.preprocessing_current
+#print axioms SkewRibbonRecognition.landingGG_zero_of_branch
+#print axioms SkewRibbonRecognition.ordinaryShape_of_landing_branch
+#print axioms SkewRibbonRecognition.baselineHyp_of_branch
+#print axioms SkewRibbonRecognition.baseline_consumer_of_branch

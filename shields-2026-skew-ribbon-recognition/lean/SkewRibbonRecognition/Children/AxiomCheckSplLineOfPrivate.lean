@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Children.SplLineOfPrivate
+
+#print axioms SkewRibbonRecognition.no_nonzero_exponent
+#print axioms SkewRibbonRecognition.activeOnLine_unwrapped

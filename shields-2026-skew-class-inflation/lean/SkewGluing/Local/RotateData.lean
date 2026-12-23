@@ -1,10 +1,10 @@
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/Local/RotateData.lean
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/Local/RotateData.lean
 import SkewGluing.Local.Diagonals
 
 /-!
 # Rotation of the diagonal data
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local`).
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local`).
 
 Rotating a marked inner reverses the diagonals: `ℓ*_a = -h_{N-1-a}` and `h*_a = -ℓ_{N-1-a}`,
 with `N = q + w`, while the displacement `v`, the period and the width are unchanged.  This is

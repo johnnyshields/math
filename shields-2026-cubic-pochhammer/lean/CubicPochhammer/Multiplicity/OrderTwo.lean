@@ -97,9 +97,9 @@ theorem oddPow_closed (n : ℕ) (t : ℝ) : 2 * oddPow n t = (1 + t) ^ n - (1 - 
   refine Finset.sum_congr rfl fun i _ => ?_
   rcases Nat.even_or_odd i with he | ho
   · have heven : i % 2 = 0 := Nat.even_iff.mp he
-    rw [if_neg (by omega : ¬ i % 2 = 1), he.neg_pow]
+    rw [ite_eq_right (by omega : ¬ i % 2 = 1), he.neg_pow]
     ring
-  · rw [if_pos (Nat.odd_iff.mp ho), ho.neg_pow]
+  · rw [ite_eq_left (Nat.odd_iff.mp ho), ho.neg_pow]
     ring
 
 /-- `2 ∑_{i even} C(n,i) tⁱ = (1+t)ⁿ + (1-t)ⁿ`. -/
@@ -108,10 +108,10 @@ theorem evenPow_closed (n : ℕ) (t : ℝ) : 2 * evenPow n t = (1 + t) ^ n + (1 
     Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rcases Nat.even_or_odd i with he | ho
-  · rw [if_pos (Nat.even_iff.mp he), he.neg_pow]
+  · rw [ite_eq_left (Nat.even_iff.mp he), he.neg_pow]
     ring
   · have hodd : i % 2 = 1 := Nat.odd_iff.mp ho
-    rw [if_neg (by omega : ¬ i % 2 = 0), ho.neg_pow]
+    rw [ite_eq_right (by omega : ¬ i % 2 = 0), ho.neg_pow]
     ring
 
 /-- `∑_{i odd} i C(n,i) tⁱ = n t ∑_{l even} C(n-1,l) tˡ`, by `i C(n,i) = n C(n-1,i-1)`
@@ -133,13 +133,12 @@ theorem oddPowW_eq (N : ℕ) (t : ℝ) :
   · intro i hi
     obtain ⟨h1, h2⟩ := Finset.mem_filter.mp hi
     rw [Finset.mem_range] at h1
-    dsimp only; omega
+    omega
   · intro l hl
-    dsimp only; omega
+    omega
   · intro i hi
     obtain ⟨h1, h2⟩ := Finset.mem_filter.mp hi
     rw [Finset.mem_range] at h1
-    dsimp only
     obtain ⟨l, rfl⟩ : ∃ l, i = l + 1 := ⟨i - 1, by omega⟩
     have hch : (Nat.choose (N + 1) (l + 1) : ℝ) * ((l : ℝ) + 1)
         = ((N : ℝ) + 1) * (Nat.choose N l : ℝ) := by
@@ -183,14 +182,13 @@ theorem jm2_eq_odd (M : ℕ) (t : ℝ) :
     omega
   · intro k hk
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp hk
-    dsimp only; omega
+    omega
   · intro ν hν
     obtain ⟨h1, h2⟩ := Finset.mem_filter.mp hν
     rw [Finset.mem_range] at h1
-    dsimp only; omega
+    omega
   · intro k hk
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp hk
-    dsimp only
     rw [aterm2, hidx]
     have hc : ((2 * k - 1 : ℕ) : ℝ) = 2 * (k : ℝ) - 1 := by
       rw [Nat.cast_sub (by omega)]; push_cast; ring
@@ -296,7 +294,7 @@ theorem bblock2_center_pos {m k : ℕ} (hk1 : 1 ≤ k) (hcen : 2 * k = m) {t : �
     have hm2 : (m : ℝ) = 2 * (k : ℝ) := by rw [← hcen]; push_cast; ring
     rw [hm2]; ring
   unfold bblock2 aterm2
-  rw [if_pos hmk.symm, add_zero, hcast,
+  rw [ite_eq_left hmk.symm, add_zero, hcast,
     show (k : ℝ) - (k : ℝ) * t = (k : ℝ) * (1 - t) by ring]
   have hC : (0 : ℝ) < (Nat.choose (2 * m - 2) (2 * k - 1) : ℝ) := by
     have : 0 < Nat.choose (2 * m - 2) (2 * k - 1) := Nat.choose_pos (by omega)
@@ -317,7 +315,7 @@ theorem bblock2_eq_hgap2 {m k : ℕ} (hk1 : 1 ≤ k) (hcen : 2 * k < m) (t : ℝ
   have hcd : (((m - 2 * k : ℕ)) : ℝ) = (m : ℝ) - 2 * (k : ℝ) := by
     rw [Nat.cast_sub (by omega)]; push_cast; ring
   unfold bblock2 aterm2 hgap2
-  rw [if_neg hmk, hCsym, hpow, pow_add, hck, hcd]
+  rw [ite_eq_right hmk, hCsym, hpow, pow_add, hck, hcd]
   ring
 
 /-- **`H₂` is nonpositive at every larger gap** (`lem:block-sign` at `r = 2`),
@@ -455,13 +453,12 @@ theorem gmw2_symm (hm : 2 ≤ m) (w : ℕ → ℝ)
     simp only [Finset.mem_Icc]; omega
   · intro a ha
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp ha
-    dsimp only; omega
+    omega
   · intro a ha
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp ha
-    dsimp only; omega
+    omega
   · intro a ha
     obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp ha
-    dsimp only
     have hback : m - (m - a) = a := by omega
     have hchoose : Nat.choose (2 * m - 2) (2 * (m - a) - 1)
         = Nat.choose (2 * m - 2) (2 * a - 1) := by

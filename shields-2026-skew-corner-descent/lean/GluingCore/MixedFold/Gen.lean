@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedFold/Gen.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedFold/Gen.lean`. -/
 import GluingCore.MixedFold.Deviation
 
 /-!
 # The generic words of two case-(d) charts
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Pairs involving mixed charts»
+Formalizes `shields-2026-skew-gluing.tex`, «Pairs involving mixed charts»
 (`prop:gluing-mixed-fold`; `lem:gluing-periods` (ii)).
 
 `MixFoldPair.Gen P Ab Bb` says that `Ab`, `Bb` are `g`-periodic bit words with `A = Ab` at every

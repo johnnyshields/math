@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/SmallCases.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/SmallCases.lean`. -/
 import GluingCore.SmallOverlap.GcdWords
 import GluingCore.SmallOverlap.Drift
 
 /-!
 # The cases of the singleton coding at period `g`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`), the case analysis for a singleton root of period `p` and a second
 root of period `Q`, on the level of the boundary words.
 

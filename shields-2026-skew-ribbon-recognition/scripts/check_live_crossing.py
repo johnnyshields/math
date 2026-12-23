@@ -20,12 +20,19 @@ first nonzero grade of the coarse array), and compare with
 Asserts all four on the sampled legal boards satisfying the open mate implications ph:UM.  The
 first also records where it FAILS off that point: with positive returns or outside coordinates
 nonzero, or without ph:UM, so the identity is a grade-zero, base-point identity only.
+
+Separately, exact polynomial identities in the full denominator-wave amplitude verify
+clipping on one fixed ordinary source, for two wave positions.  They retain the complete
+moving fixed-block inverse and the omitted shifted-column residual.  These full-wave
+record identities are not an extension of the grade-zero response formulas above.
 """
 
 import random
 import sys
 from fractions import Fraction as Fr
 from itertools import combinations
+
+import sympy as sp
 
 
 class HD:
@@ -337,7 +344,80 @@ def denominator(bd, rng):
     return res
 
 
+def check_denominator_wave_clipping():
+    """Full-wave record identities on a fixed source, without a grade-zero restriction."""
+    T = sp.Symbol('T')
+    r, v, M, Q, g = 3, 1, 3, 10, 2
+    S = M * r + v
+    source_rows = [10, 8, 7, 5, 2]
+    source_cols = [8, 6, 5, 2, 0]
+    fixed, coarse_rows, coarse_labels = [2, 5, 8], [10, 7], [0, 2]
+    P = {0: 1, 1: 2, 3: 3, 4: 5, 7: 7, 10: 11}
+    counts = 0
+    omitted_control = sign_control = inverse_control = False
+    for a in (1, 2):
+        e = (M - a) * r + g
+        G = {0: 1, 2: 13, e: T}
+        assert g > v
+        assert all((e + k * r > S) == (k >= a) for k in range(M))
+        h = []
+        for m in range(Q + max(source_rows) + 1):
+            h.append(sp.expand(P.get(m, 0) -
+                               sum(c * h[m - j] for j, c in G.items() if 0 < j <= m)))
+
+        def H(m):
+            return h[m] if m >= 0 else sp.S.Zero
+
+        D = sp.Matrix([[H(x - y) for y in fixed] for x in fixed])
+        B = sp.Matrix([[H(x - y) for y in fixed] for x in coarse_rows])
+        Di = D.inv()
+        left = -B * Di
+        frozen_left = -B * Di.subs(T, 0)
+        for k in coarse_labels:
+            record = {k * r + j: c for j, c in G.items()}
+            clipped = {y: c for y, c in record.items() if y in source_cols}
+            omitted = {y: c for y, c in record.items() if y not in source_cols}
+            assert omitted == ({e + k * r: T} if k >= a else {})
+            assert all(y > S for y in omitted)
+
+            def raised(x):
+                return sum(c * H(Q + x - y) for y, c in clipped.items())
+
+            def complete(x):
+                return sp.Integer(P.get(Q + x - k * r, 0))
+
+            def residual(x):
+                return T * H(Q + x - (e + k * r)) if k >= a else sp.S.Zero
+
+            for x in source_rows:
+                actual, full, loss = raised(x), complete(x), residual(x)
+                assert sp.expand(actual - full + loss) == 0
+                omitted_control |= sp.expand(actual - full) != 0
+                sign_control |= sp.expand(actual - full - loss) != 0
+                counts += 1
+            raw = sp.Matrix([raised(x) for x in coarse_rows])
+            fixed_raw = sp.Matrix([raised(x) for x in fixed])
+            full = sp.Matrix([complete(x) for x in coarse_rows])
+            fixed_full = sp.Matrix([complete(x) for x in fixed])
+            loss = sp.Matrix([residual(x) for x in coarse_rows])
+            fixed_loss = sp.Matrix([residual(x) for x in fixed])
+            actual = raw + left * fixed_raw
+            expected = full + left * fixed_full - loss - left * fixed_loss
+            assert all(sp.cancel(entry) == 0 for entry in actual - expected)
+            without_loss = full + left * fixed_full
+            omitted_control |= any(sp.cancel(entry) != 0 for entry in actual - without_loss)
+            frozen = full + frozen_left * fixed_full - loss - frozen_left * fixed_loss
+            inverse_control |= any(sp.cancel(entry) != 0 for entry in actual - frozen)
+        if a == 2:
+            assert any(sp.diff(entry, T) != 0 for entry in Di)
+    assert omitted_control, 'control: deleting the omitted-column residual must fail'
+    assert sign_control, 'control: reversing the residual sign must fail'
+    assert inverse_control, 'control: freezing the moving fixed-block inverse must fail'
+    return counts
+
+
 def main():
+    print('full denominator-wave clipping identities:', check_denominator_wave_clipping())
     rng = random.Random(int(sys.argv[1]) if len(sys.argv) > 1 else 1)
     stats = {}
     den_signs = {1: 0, -1: 0}

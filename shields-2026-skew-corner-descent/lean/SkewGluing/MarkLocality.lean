@@ -16,7 +16,7 @@ Gluing along a common diagonal preserves connected skewness. The middle of a leg
 mark is connected and has at most one cell on each marked diagonal.
 
 TODO-COPIED: selected gluing and thinness proofs from
-skew-factor-gluing/lean/SkewGluing/MarkLocality.
+skew-gluing/lean/SkewGluing/MarkLocality.
 
 Sorry-free.
 -/

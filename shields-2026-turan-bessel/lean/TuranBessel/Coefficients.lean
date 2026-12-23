@@ -106,7 +106,7 @@ theorem αcoef_pos (ha : 0 < a) (m : ℕ) : 0 < αcoef a m := by
 @[simp] theorem ccoef_one (a : ℝ) : ccoef a 1 = 0 := by simp [ccoef]
 
 theorem ccoef_two (a : ℝ) : ccoef a 2 = 2 / (2 * (2 * a + 1)) := by
-  unfold ccoef; rw [if_neg (by omega)]; push_cast; ring
+  unfold ccoef; rw [ite_eq_right (by omega)]; push_cast; ring
 
 theorem ccoef_nonneg (ha : 0 < a) (m : ℕ) : 0 ≤ ccoef a m := by
   unfold ccoef
@@ -122,13 +122,13 @@ theorem ccoef_nonneg (ha : 0 < a) (m : ℕ) : 0 ≤ ccoef a m := by
 /-- `β_m > 0` for `m ≥ 2`. -/
 theorem βcoef_pos_of_two (ha : 0 < a) {m : ℕ} (hm : 2 ≤ m) : 0 < βcoef a m := by
   unfold βcoef
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
   have hmr : (2 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
   apply div_pos <;> nlinarith
 
 /-- `β_1 = (2a-1)/(2a)`; in particular it is negative for `0 < a < 1/2`. -/
 theorem βcoef_one (a : ℝ) : βcoef a 1 = (2 * a - 1) / (2 * a) := by
-  unfold βcoef; rw [if_neg (by omega)]; push_cast; ring
+  unfold βcoef; rw [ite_eq_right (by omega)]; push_cast; ring
 
 /-- `N_0 = ⟨g, 1, g⁻¹⟩` is rank-one PSD and nonzero. -/
 theorem Nmat_zero_psd (ha : 0 < a) : SymMat.PSD (Nmat a 0) := by

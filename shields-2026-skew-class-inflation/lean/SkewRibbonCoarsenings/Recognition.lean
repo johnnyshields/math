@@ -10,7 +10,7 @@ import SkewRibbonCoarsenings.LocalAlternative
 /-!
 # Recognition by descent
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:recognition`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:recognition`
 (`thm:coarse`, `eq:coarse-certificate`, `eq:coefficient-grid`, `rem:shallow-induction`,
 `prop:budget`, `cor:modular-budget`).
 

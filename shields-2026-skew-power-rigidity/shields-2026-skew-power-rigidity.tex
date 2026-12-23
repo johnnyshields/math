@@ -8,7 +8,7 @@
 
 \hypersetup{
   pdftitle={Power rigidity and inflation for constant-excess skew diagrams},
-  pdfauthor={John Shields},
+  pdfauthor={Johnny Shields},
   pdfkeywords={skew Schur function, power rigidity, skew-equivalence,
     profile inflation, ribbon Schur function, boundary reconstruction,
     Jacobi-Trudi determinant}
@@ -29,7 +29,7 @@
 \title[Power rigidity and inflation]
 {Power rigidity and inflation\\
 for constant-excess skew diagrams}
-\author{John Shields}
+\author{Johnny Shields}
 \date{October 4, 2026}
 \thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
 \hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
@@ -63,7 +63,7 @@ recover boundary fractions; their reduced denominators recover the order.
 For nonsymmetric equal-endpoint words, the balanced-prefix hypothesis
 excludes secondary exchanges between the two boundaries.
 
-The sharp threshold theorem of \cite{Shields2026Inflation} treats
+The sharp threshold theorem of \cite{Shields2026SkewClassInflation} treats
 asymmetric two-row inners against arbitrary connected mates.  Its general
 lowering and no-escape results are reused here.  Our main family instead
 has equal terminal beta gaps.  The complementary
@@ -304,7 +304,7 @@ inflation.
 
 \begin{proof}
 This is the inflation-lowering lemma and no-escape corollary of
-\cite{Shields2026Inflation}.  To check their application, an arbitrary
+\cite{Shields2026SkewClassInflation}.  To check their application, an arbitrary
 mate has the same row count and row and gap multisets as \(I_tD\).
 Its rows exceed \(t\), and its gaps are at least \(t\), so
 subtracting \(t\) gives a connected profile.  For \(t>0\), retain
@@ -360,7 +360,7 @@ At zero, \(G_m(0)\) is linear in its unique largest generator
 \(h_{mS}\), with a nonzero corner-cofactor coefficient, and involves
 no larger generator.  Induction on the largest substituted index shows
 that \(h_m\mapsto G_m(0)\) is injective.  This is the triangular
-substitution argument in \cite{Shields2026Inflation}.
+substitution argument in \cite{Shields2026SkewClassInflation}.
 Consequently equality at zero is exactly ribbon equality.  Ribbon equality
 also gives equal lengths, by maximum ordinary degree in
 \eqref{eq:ribbon}; its homogenization proves equality throughout the
@@ -380,7 +380,7 @@ In particular this auxiliary matrix replaces units by zero.  Put
 \[
  L=H(A,B),\quad P=H(A,Z),\quad Q=H(Z,B),\quad T=H(Z,Z).
 \]
-The path-expansion proposition of \cite{Shields2026Cofactor} gives
+The path-expansion proposition of \cite{Shields2026SkewCofactorIndependence} gives
 \begin{equation}\label{eq:path-input}
  s_D(zh_1,zh_2,\ldots)
  =\epsilon z^\kappa\det(L-zPQ+z^2PTQ-\cdots),
@@ -600,7 +600,7 @@ Equation \eqref{eq:hessenberg-input} makes \(H\) Hessenberg;
 the overlap invariants give exactly \(\ell(\alpha)-1\) zero gaps.
 For an \(n\)-row Hessenberg diagram, set
 \(\widehat s_D(z)=z^n s_D(h_1/z,h_2/z,\ldots)\).
-The seam-coefficients lemma of \cite{Shields2026Inflation} gives
+The seam-coefficients lemma of \cite{Shields2026SkewClassInflation} gives
 \begin{equation}\label{eq:cut-contract}
  [z^0]\widehat s_H(z)=\prod_j s_{H_j}
                   =\prod_i s_{E_{\alpha_i}},\qquad
@@ -902,7 +902,7 @@ After deleting \eqref{eq:asymmetric-contacts}, the residual lists are
 \end{equation}
 Their common order is \(\kappa=M(r-1-|J|)+1\), independent
 of \(\alpha\).  Common-beta deletion preserves connectedness,
-as in the path-expansion proposition of \cite{Shields2026Cofactor}.
+as in the path-expansion proposition of \cite{Shields2026SkewCofactorIndependence}.
 The residual core is zero-free, and \eqref{eq:first-correction} gives
 \[
  [s_{I_pF_\alpha(E)}]_\kappa
@@ -940,7 +940,7 @@ composition.  Equality at a later time lowers to the wall by
 
 Only residue \(p\) is private in \eqref{eq:asymmetric-decoder},
 which recovers outer cuts.  The private-residue-column lemma of
-\cite{Shields2026Inflation} recovers all row betas under stronger
+\cite{Shields2026SkewClassInflation} recovers all row betas under stronger
 separation.  By \Cref{lem:balanced-geometry}, no \(E(g,p)\)
 satisfies this theorem's unequal-terminal-gap hypothesis.
 
@@ -972,7 +972,7 @@ five-tuple alone.
 
 \begin{proof}
 The exceptional family in the four-row classification of
-\cite{Shields2026NegativeCount}, with parameters
+\cite{Shields2026SkewJacobiNegative}, with parameters
 \((c,w,B)=(1,2,b)\), gives the displayed pair.  Inflation replaces
 these parameters by \((1+t,2+t,b+t)\), and its defining inequality
 \(B>c+w\) becomes
@@ -1019,10 +1019,7 @@ gaps and without \(\mathsf P(E)\) is \(I_pF_\alpha(E)\) rigid up to
 rotation against arbitrary connected mates for every \(\alpha\) with
 \(\ell(\alpha)\ge2\), where \(p\) is the smaller gap?
 Here \(\mathsf P(E)\) is the sufficient condition that every
-\(E_m\), \(m\ge1\), is rigid up to rotation.  Under this condition,
-the scalar class recovery under inflation theorem of
-\cite{Shields2026HessenbergRecognition} gives rotation rigidity of
-\(I_tF_\alpha(E)\) for every nonempty \(\alpha\) and integer \(t\ge p\).
+\(E_m\), \(m\ge1\), is rigid up to rotation.
 \end{question}
 
 \section*{Declarations}
@@ -1037,7 +1034,7 @@ the scalar class recovery under inflation theorem of
 \noindent\textbf{Data availability.} No datasets were generated or analyzed.
 
 \smallskip
-\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/papers}.
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/math}.
 
 \smallskip
 \noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6 Astra) and Anthropic's Claude (Opus 5.5) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
@@ -1086,23 +1083,18 @@ V.~Reiner, K.~M. Shaw and S.~van Willigenburg,
 Adv. Math. \textbf{216} (2007), no.~1, 118--152,
 DOI: \href{https://doi.org/10.1016/j.aim.2007.05.006}{10.1016/\allowbreak j.aim.2007.05.006}.
 
-\bibitem{Shields2026Inflation}
+\bibitem{Shields2026SkewClassInflation}
 J.~Shields,
 \emph{Class recovery and inflation for repeated-block skew diagrams},
 preprint, 2026,
 DOI: \href{https://doi.org/10.5281/zenodo.23133727}{10.5281/\allowbreak zenodo.23133727}.
-\bibitem{Shields2026Cofactor}
+\bibitem{Shields2026SkewCofactorIndependence}
 J.~Shields,
 \emph{Cofactor independence and dilation for skew Schur functions},
 preprint, 2026,
 DOI: \href{https://doi.org/10.5281/zenodo.22732784}{10.5281/\allowbreak zenodo.22732784}.
 
-\bibitem{Shields2026HessenbergRecognition}
-J.~Shields,
-\emph{Polynomial recognition and inflation of Hessenberg skew Schur classes},
-preprint, 2026,
-DOI: \href{https://doi.org/10.5281/zenodo.23137873}{10.5281/\allowbreak zenodo.23137873}.
-\bibitem{Shields2026NegativeCount}
+\bibitem{Shields2026SkewJacobiNegative}
 J.~Shields,
 \emph{Skew Schur equivalence by Jacobi--Trudi negative count},
 preprint, 2026,

@@ -1,0 +1,986 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage[nameinlink,capitalize]{cleveref}
+
+\hypersetup{
+  pdftitle={Testing ribbon Schur equivalence with a pinned gap},
+  pdfauthor={Johnny Shields},
+  pdfkeywords={ribbon Schur function, coarsening inventory, skew-equivalence,
+    multiplication tensor, common inner factor, composition of compositions, factor reversal}
+}
+\pdfinfo{
+  /ORCID (https://orcid.org/0009-0004-3882-4571)
+}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{Testing ribbon Schur equivalence with a pinned gap}
+\author{Johnny Shields}
+\date{December 16, 2026}
+\thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
+\hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
+\hspace*{\parindent}This work is archived at \href{https://doi.org/10.5281/zenodo.25297475}{doi:10.5281/zenodo.25297475}.}
+\subjclass[2020]{Primary 05E05; Secondary 05A17, 15A69}
+\keywords{ribbon Schur function, coarsening inventory, skew-equivalence,
+multiplication tensor, common inner factor, composition of compositions, factor reversal}
+
+\begin{document}
+\begin{abstract}
+We give two tests for equality of ribbon Schur functions using coarsening counts with prescribed gap lengths.  For ribbons distinct up to translation and reversal, agreement through three parts determines an orientation and a grid of \(m\) equal intervals.  If the counts agree whenever the grid spacing divides every gap length, the cut columns select at most \(m-2\) further families in total.  Each family fixes three off-grid lengths and allows every partition of the remaining weight on the grid.  One length stays fixed within each reflection orbit of nonconstant columns.  Alternatively, fixing two lengths gives a test with \(m-1\) families per orbit.  In the first test, the columns and grid cuts yield a single distinguishing multiset for unequal functions, with logarithmically many parts and discrepancy one or two in absolute value.  Agreement gives a common inner factor and recovers the classification by factor reversals.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+Which multisets of gap lengths suffice to test equality of two ribbon Schur functions?  A \emph{ribbon} \(F\) is a connected skew Young diagram with no \(2\times2\) square.  Write \(s_F\) for its Schur function and \(N=|F|\) for its weight, the number of cells.  Read the cells from southwest to northeast.  The \emph{cuts} are the positions \(i\) at which the step after cell \(i\) goes north rather than east.  They are the proper partial sums of the composition of row lengths read from bottom to top.  Retain any subset of the cuts.  The successive gaps between the retained cuts, including 0 and \(N\) as boundaries, form a \emph{coarsening} of this composition.  For each multiset \(\lambda\) of positive integers of sum \(N\), let \(I_F(\lambda)\) count its distinct orders that are coarsenings of \(F\).  These counts constitute the \emph{inventory} of \(F\).
+
+Billera, Thomas and van Willigenburg proved that equality of the inventories is equivalent to equality of the ribbon Schur functions and classified the equalities by factor reversals \cite[Theorems~2.6 and~4.1, Corollary~4.2]{Billera2006DecomposableCompositions}.  The pair of weight 15 below agrees on multisets with at most three parts and on those with all parts divisible by 5, yet the counts for \(\{1,2,5,7\}\) differ by one.  After the three-part and grid comparisons, we fix one gap length per reflection orbit.  For each weight left on the grid, at most one triple of off-grid lengths need be tested across all orbits.
+
+\subsection{Main results}\label{subsec:results}
+Identify ribbons up to translation.  Write \(F^*\) for the half-turn of \(F\), which reverses the cut word.  Let \(F,G\) have weight \(N\) and \(G\notin\{F,F^*\}\).  Suppose their inventories agree \emph{through three parts}, that is, whenever \(\#\lambda\le3\).  Write \(c_i\) for the cut bit of \(F\).  Choose the reading \(G'\in\{G,G^*\}\) that agrees with \(F\) at the first \(i\) with \(c_i\ne c_{N-i}\), and write \(f_i\) for its cut bit.  This reading exists and is unique by the two-part counts.  Put
+\[
+  a_i=c_i-f_i,\qquad b_i=c_i-f_{N-i},\qquad
+  p=\gcd\bigl(N,\{i:a_i\ne0\}\bigr).
+\]
+Let \(d\) be the least cyclic period of the word \((0,b_1,\ldots,b_{p-1})\).  Write \(N=dm\) and denote the resulting word on \(\mathbb Z/d\mathbb Z\) by \(\gamma\), with \(\gamma_0=0\).  By \Cref{prop:profile}, \(d,m\ge3\), and
+\begin{equation}\label{eq:profile}
+             c_i=f_i,\qquad c_i-c_{N-i}=\gamma_{i\bmod d}
+                         \qquad(p\nmid i).
+\end{equation}
+Call a nonzero residue \(i\) \emph{active} if \(\gamma_i\ne0\) and \emph{neutral} otherwise.  A length is \emph{off the grid} if it is not divisible by \(d\).  For \(1\le i<d\), column \(i\) is the word \((c_{i+dj})_{0\le j<m}\).  Since \(d\mid p\), \eqref{eq:profile} gives the same columns for both ribbons in the chosen orientation.  Active columns are constant, and at a neutral residue the columns \(i,d-i\) are reversals of each other.  Let \(L\) be the least simultaneous cyclic period of the columns at nonzero residues modulo \(d\).
+
+Group the residues with nonconstant columns into orbits under \(r\mapsto d-r\).  For each orbit choose a member \(r\) and positive integers \(u,v\) satisfying
+\begin{equation}\label{eq:choice}
+             u+v=r<d,\qquad \gamma_v\ne0,\qquad
+                              \gamma_u\in\{0,\gamma_v\}.
+\end{equation}
+Such choices exist by \Cref{prop:profile}.  Call \(r\) the target and \(u\) the pin.  Pinning a gap fixes its length \(u\) without prescribing its position in an order.
+
+For a displacement \(0\le k<m\) and a start \(0\le j<m-k\), put
+\[
+    \delta_i(j,k)=c_{i+d(j+k)}-c_{i+dj}\qquad(0<i<d).
+\]
+For each prescribed triple \((u,v,r)\) form the multiset
+\begin{equation}\label{eq:family}
+            B_{r,k,j}=\{u,\ v+dj,\ N-r-d(j+k)\}
+\end{equation}
+and the integer \emph{selector}
+\begin{equation}\label{eq:selector}
+       \Lambda_{r,k,j}=(1+|\gamma_u|)\delta_r(j,k)-\delta_u(0,k).
+\end{equation}
+The \emph{entry} in row \(j+k\), column \(j\) for target \(r\) compares the counts for
+\[
+              B_{r,k,j}\sqcup d\nu\qquad(\nu\vdash k),
+\]
+where \(d\nu\) multiplies each part by \(d\), and \(\sqcup\) preserves multiplicities.  The partition of zero is empty.  Thus one entry is a family of counts, or equivalently one polynomial in the grid generators (\Cref{sec:pinned}).
+
+\begin{theorem}[Pinned gap test]\label{thm:pinned-test}
+Under the preceding hypotheses, fix any choices \eqref{eq:choice}.  For each \(1\le k\le m-2\), if any \(\Lambda_{r,k,j}\ne0\), select one such pair \(r,j\) over all targets and starts.  Otherwise select none.  Then \(s_F=s_G\) if and only if the inventories agree
+\begin{enumerate}
+\item[\textup{(i)}] on every multiset with all parts divisible by \(d\), and
+\item[\textup{(ii)}] on every selected entry.
+\end{enumerate}
+\end{theorem}
+
+There are at most \(m-2\) entries in total, not per orbit.  Their selection uses only the prescribed triples and the off-grid columns.  No further comparisons with two off-grid parts are required.
+
+\begin{theorem}[A distinguishing multiset]\label{thm:certificate}
+Under the hypotheses and choices of \Cref{thm:pinned-test}, suppose the all-grid counts agree.  From the columns and the sampled cut words \((c_{da})_{1\le a<m}\), \((f_{da})_{1\le a<m}\), one can either certify \(s_F=s_G\) or choose one multiset \(\lambda\) in a selected entry with
+\[
+     \#\lambda\le 3+\lfloor\log_2(m-1)\rfloor,\qquad
+                  |I_F(\lambda)-I_G(\lambda)|\in\{1,2\}.
+\]
+\end{theorem}
+
+The choice of a multiset within a selected entry depends on the sampled cuts.  It gives a certificate for the given pair, not a fixed multiset to test on every pair.
+
+Fixing \(j=0\) prescribes both \(u\) and \(v\) without using the column differences in \eqref{eq:selector}.  Detection can then be delayed: in the weight-36 example of \Cref{app:first-column}, both ribbons give zero counts at this start for \(k=1,2,3\), but their counts differ at \(k=4\).
+
+\begin{theorem}[First columns]\label{thm:first-column}
+Under the hypotheses and choices of \Cref{thm:pinned-test}, suppose the all-grid counts agree.  Then \(s_F=s_G\) if and only if for every chosen target \(r\) the counts agree on
+\[
+        \{u,v,N-r-dk\}\sqcup d\nu
+              \qquad(1\le k<m,\ \nu\vdash k).
+\]
+\end{theorem}
+
+The test compares the first columns jointly across all orbits, using \(m-1\) entries per orbit.  The comparison at \(k=0\) is already a three-part count.
+
+In the product \(A\circ E\) each cell of the outer ribbon \(A\) is replaced by a copy of the inner ribbon \(E\).  Successive copies join by the corresponding step of \(A\).  A ribbon is \emph{nonpalindromic} if it differs from its half-turn.
+
+\begin{corollary}\label{cor:common-inner}
+If the tests of \Cref{thm:pinned-test} hold, there are nonpalindromic ribbons \(A,A',E\), each of weight at least three and strictly less than \(N\), such that
+\[
+               F=A\circ E,\qquad G'=A'\circ E,\qquad s_A=s_{A'}.
+\]
+The inner weight \(q=|E|\) satisfies \(dL\mid q\mid p\).
+\end{corollary}
+
+For example, take the cut sets
+\[
+             \{1,2,5,6,11,13\},\qquad \{1,2,6,10,11,13\}
+\]
+at weight 15, as in the example on three-part agreement in \cite{Shields2026SkewRibbonFourier}.  The bits differ at 5 and 10, and \((0,b_1,\ldots,b_{14})\) consists of three copies of \((0,1,0,0,-1)\).  In the three-part difference \eqref{eq:triple}, a length 5 or 10 leaves two opposite residues modulo 5, whose \(b\)-values cancel.  Thus the counts agree through three parts.  The samples have cut sets \(\{1\},\{2\}\) and are reversals, so the grid counts agree.
+
+Here \(d=5\), \(m=3\), and columns 2 and 3 are \((1,0,0)\) and \((0,0,1)\).  Take \((u,v,r)=(2,1,3)\).  At \(k=1\) and \(j=0\) the two differences in \eqref{eq:selector} are \(0,-1\), so \(\Lambda_{3,1,0}=1\).  This entry compares just \(\{1,2,5,7\}\).  An order can distinguish the words only if 5 comes first or last: no other selection of parts sums to 5.  The first word admits just \((5,1,7,2)\) with 5 first, and the second admits no order with 5 last.  The counts differ by one.
+
+\subsection{Prior work}\label{subsec:prior}
+The short-coarsening criterion of \cite{Shields2026SkewRibbonCoarsenings} bounds the total number of parts logarithmically in the weight.  The gap-position argument of \cite{Shields2026SkewRibbonCuts} gives the size and discrepancy bounds of \Cref{thm:certificate} by inserting three lengths into a sampled gap.  At the first supported change (\Cref{sec:responses}), \eqref{eq:diagonal} justifies the selection in \Cref{thm:pinned-test}, and \eqref{eq:certificate} gives the signed count difference for every prescribed pin and fitting start.
+
+Other proofs recover a common inner factor by a polarized associative Yang--Baxter identity \cite{Shields2026SkewRibbonAYB}, mixed derivatives in step coordinates \cite{Shields2026SkewRibbonClock} or Fourier analysis followed by a comparison of cut columns \cite{Shields2026SkewRibbonFourier}.  When \(u\) is neutral, the mixed identity in \Cref{prop:pinned} with the pin removed is a form of the latter comparison.
+
+\subsection{Proof strategy and organization}\label{subsec:organization}
+The quotient of two boundary series of the samples determines which displacements to consider.  At the first such displacement \(k\) that changes a column, the \(k\)th subdiagonal of each pinned matrix is a common nonzero polynomial times the corresponding selectors \eqref{eq:selector}.  For some target \(r\) the differences \(\delta_r(j,k)\) vary with \(j\), whereas the pin contributes the fixed offset \(-\delta_u(0,k)\).  Hence some selector is nonzero.
+
+\Cref{sec:orientation} gives the orientation, spacing and choice of lengths.  \Cref{sec:responses,sec:pinned} compute that subdiagonal, and \Cref{sec:repetition} proves the variation assertion and recovers the joins when no change occurs.  \Cref{sec:factors} proves \Cref{thm:pinned-test,cor:common-inner} and deduces the classification by factor reversals in canonical lists (\Cref{thm:classification}).  \Cref{sec:certificate} gives the individual count and a list independent of the interior column bits (\Cref{cor:basis}).  The one-target test in \Cref{sec:local} forces a square-zero response and, at positive rank, opposite constant end blocks.  Only a neutral pin requires paired counts.  \Cref{app:first-column} proves \Cref{thm:first-column} by deriving a period from prefix identities and shortening the sample.
+
+\section{The orientation and the spacing}\label{sec:orientation}
+
+For a ribbon \(B\) of weight \(N\) with cut set \(C_B\), put \(\chi_B=(-1)^{\# C_B}s_B\).  In the independent complete homogeneous generators \(h_j\), with \(h_0=1\) and \(h_j=0\) for \(j<0\), the expansion is
+\begin{equation}\label{eq:inventory}
+        \chi_B=\sum_\lambda(-1)^{\#\lambda-1} I_B(\lambda) h_\lambda,
+        \qquad h_\lambda=\prod_{j\in\lambda}h_j ,
+\end{equation}
+with multiplicities in the product.  Indeed, in increasing order the Jacobi--Trudi rows are indexed by \(C_B\cup\{N\}\), the columns by \(\{0\}\cup C_B\), with entry \(h_{i-j}\) at \((i,j)\).  Successive rows of cells overlap in one column.  In expansion along column zero, choosing row \(i\) leaves a triangular block with unit diagonal for the cuts skipped before \(i\), and the determinant on the remaining rows.  Each skipped cut gives one minus sign in \(s_B\).  Iteration gives \eqref{eq:inventory}.  The greatest number of factors is \(\#C_B+1\), attained by retaining every cut.  Hence Schur equality and inventory equality are equivalent, as in \cite[Thm.~2.6]{Billera2006DecomposableCompositions}.  Reversing each list proves invariance under a half-turn.
+
+First use either reading of \(G\) for \(f\) in the definitions of \(a,b\).  Work on \(\mathbb Z/N\mathbb Z\), with \(c_0=f_0=0\).  Agreement at two parts gives
+\begin{equation}\label{eq:pair}
+                     c_i+c_{-i}=f_i+f_{-i}.
+\end{equation}
+At a midpoint the single order gives equality of the two bits directly.  Thus each reflected pair is kept or exchanged.  If there were no asymmetric step, the words would coincide.  At the first asymmetric step exactly one reading agrees with \(F\).  The two contrasts \(a,b\) are odd with disjoint supports, and neither vanishes identically.
+
+For a multiset \(\lambda=\{x_1,x_2,x_3\}\) of positive integers summing to \(N\), let \(\mu_\lambda\) be the product of the factorials of the multiplicities of its parts.  Labeling the three parts gives
+\begin{equation}\label{eq:triple}
+ \mu_\lambda\big(I_F(\lambda)-I_G(\lambda)\big)
+  =\sum_{i\ne j}\big(c_{x_i}c_{-x_j}-f_{x_i}f_{-x_j}\big)
+  =-\sum_{i\ne j}a_{x_i}b_{x_j} .
+\end{equation}
+The first and last labels determine the two stops.  For the second equality pair the terms with interchanged ends: the even parts of \(c,f\) agree by \eqref{eq:pair}, and their odd parts are \((a+b)/2,(b-a)/2\), respectively.  This is the labeled three-part identity in \cite{Shields2026SkewRibbonFourier}.
+
+If \(a_x b_y\ne0\), the three residues \(x,y,-x-y\) are nonzero by oddness and disjointness.  Their positive representatives sum to \(N\) or \(2N\); in the second case negate them all.  Agreement at three parts and \eqref{eq:triple} imply
+\begin{equation}\label{eq:signed}
+                a_x b_y=a_x b_{x+y}+a_{x+y}b_y.
+\end{equation}
+Exactly one term on the right is nonzero.  Thus \(x+y\) retains the \(a\)-value at \(x\) or the \(b\)-value at \(y\).  The subgroup lemma for odd functions in \cite{Shields2026SkewRibbonAYB} uses this rule.  The signed-support lemma in \cite{Shields2026SkewRibbonClock} treats cyclic groups.  A bipartite tournament gives the signed-set argument for finite abelian groups.
+
+\begin{lemma}\label{lem:tournament}
+Let \(P,Q\) be nonempty subsets of a finite abelian group.  Suppose \(P,-P,Q,-Q\) are pairwise disjoint, avoid zero and satisfy
+\[
+         \eta P+\theta Q\subseteq\eta P\cup\theta Q
+                 \qquad(\eta,\theta\in\{1,-1\}).
+\]
+At least one of \(P,Q\) generates a proper subgroup.
+\end{lemma}
+\begin{proof}
+First, \((P+P)\cap Q=(Q+Q)\cap P=\varnothing\).  For instance, \(p+p'=q\) would give \(q-p=p'\) in neither \(Q\) nor \(-P\).
+
+Orient the complete bipartite graph on \(P,Q\) by \(p\to q\) if \(p+q\in P\), and \(q\to p\) otherwise.  A directed rectangle would give
+\[
+             p_1+q_1,\ p_2+q_2\in P,\qquad p_1+q_2,\ p_2+q_1\in Q.
+\]
+The total of the four vertices belongs to \((P+P)\cap(Q+Q)\), hence to neither \(P\) nor \(Q\).  But \(p_1+q_1+q_2\) belongs to \(P\cup Q\) by grouping the first two terms, and to \(Q+Q\) by grouping the first and last.  It therefore belongs to \(Q\), so adding \(p_2\) gives a contradiction.  A shortest directed cycle of length at least six would have a chord between vertices three apart, giving a shorter directed cycle.  There is a sink, say \(q\in Q\) by symmetry.
+
+Then \(P+q=P\), so the translation stabilizer \(H\) of \(P\) is nontrivial and proper.  If \(q'\in Q\setminus H\), some \(p\in P\) has \(p+q'\notin P\).  Applying the sum rule to \(q'\) and each element of \(p+H\) gives \(p+q'+H\subseteq Q\).  Subtracting \(p\) gives \(q'+H\subseteq Q-P\subseteq Q\cup(-P)\).  The coset \(q'+H\) misses \(-P\), which is \(H\)-invariant, so \(q'+H\subseteq Q\).
+
+If both sets generate the group, the images of \(P\) and \(Q\setminus H\) generate the smaller quotient by \(H\).  The four signed sets being projected are unions of full cosets and miss \(H\).  No mixed sum of two such cosets can be the zero coset, since the sum upstairs would contain zero.  Thus the images still satisfy the signed rule and all disjointness conditions.  Descent in the group order proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:profile}
+The orientation and spacing of \Cref{sec:introduction} satisfy \eqref{eq:profile}, with \(\gamma\) odd, nonzero and of least period \(d\).  Moreover \(d\ge3\), \(N/p\ge3\), and each neutral orbit admits a choice \eqref{eq:choice}.
+\end{proposition}
+\begin{proof}
+Apply \Cref{lem:tournament} to \(P=\{i:a_i=1\}\) and \(Q=\{i:b_i=1\}\), using \eqref{eq:signed}.  At least one support gcd with \(N\) exceeds one.  The two gcds cannot coincide: inside their common generated subgroup the two sets would both generate, contrary to the same lemma.  Turn the mate if necessary so that \(p\), the support gcd for \(a\), is the larger one.  At least one \(b\)-site is then off \(p\mathbb Z\).
+
+There, adding any \(a\)-site preserves each nonzero level of \(b\) by \eqref{eq:signed}, since the sum cannot be an \(a\)-site.  The inverse translation is available too, so the zero level is preserved.  These translations generate the shift by \(p\).  Hence \(b\) off \(p\mathbb Z\) agrees with the nonzero odd word \((0,b_1,\ldots,b_{p-1})\) repeated cyclically.  Its least period \(d\) divides \(p\) and is at least three by oddness.  Off \(p\mathbb Z\), both \(i\) and \(N-i\) lie outside the support of \(a\), so \(c_i=f_i\) and \(c_i-c_{N-i}=b_i=\gamma_{i\bmod d}\).  Some asymmetric step occurs before \(d\), so the orientation chosen by the larger gcd is exactly that of the introduction.  The subgroup of order \(N/p\) contains a nonfixed reflected pair from the support of \(a\), giving \(N/p\ge3\).
+
+For neutral \(r\), some \(v\) has \(\gamma_v\ne0\) and \(\gamma_v\ne\gamma_{v-r}\).  Otherwise translation by \(-r\) would preserve each nonzero level, hence all levels.  By oddness \(u=r-v\) is a nonzero residue with \(\gamma_u\in\{0,\gamma_v\}\).  If the positive representatives of \(u,v\) sum to \(r+d\), replace \(u,v,r\) by \(d-u,d-v,d-r\).  This gives \eqref{eq:choice}, including when \(r=d-r\).
+\end{proof}
+
+\section{Boundary series and projections}\label{sec:responses}
+
+Keep the orientation of \Cref{prop:profile} and assume agreement on the all-grid multisets, part~\textup{(i)} of \Cref{thm:pinned-test}.  In \eqref{eq:inventory}, differentiation with respect to \(h_j\) marks a gap of length \(j\).  Read the retained cuts on its two sides from opposite ends of the ribbon.
+
+For a ribbon \(B\) of weight \(N\), work modulo \(z^{N+1}\) with
+\[
+          H=1+\sum_{i=1}^N h_i z^i,\qquad
+          U_B=1+\sum_{i\in C_B} U_{B,i} z^i,\qquad V_B=HU_B .
+\]
+Require \([z^i]V_B=0\) at each cut \(i\).  These equations determine \(U_B\) successively, with diagonal one.  The last coefficients are \([z^N]U_B=0\) and \([z^N]V_B=\chi_B\): move column zero of the Jacobi--Trudi matrix to the end and eliminate the lower unitriangular block indexed by \(C_B\).  For every \(1\le j\le N\),
+\begin{equation}\label{eq:gradient}
+                  \partial_{h_j}\chi_B=[z^{N-j}]U_B U_{B^*} .
+\end{equation}
+Indeed \([z^N]U_{B^*}\,\delta V_B=\delta\chi_B\) by the cut equations, and \([z^N]V_{B^*}\,\delta U_B=0\) by the reflected cut equations.  This boundary calculation is the positive-index part of the product identity in \cite{Shields2026SkewRibbonClock}; compare the marked gap formula in \cite{Shields2026SkewRibbonFourier}.
+
+Set all \(h_i\) off the grid to zero, calling this specialization the grid.  In a derivative evaluated at the grid, differentiate first.  The remaining calculations with the boundary series \(U_B,V_B\) use only proper degrees, modulo \(z^N\).  Put
+\[
+ t=z^d,\qquad W=\mathbb Q(h_{dj}:1\le j<m)[t]/(t^m),\qquad
+ H_d=1+\sum_{j=1}^{m-1}h_{dj}t^j .
+\]
+Every nonzero residue \(i<d\) occupies \(z^i W\), including \(i+d(m-1)\).  At the grid the two series lie in \(W\) and are the boundary series of the sampled ribbons of weight \(m\), whose cuts are the indices \(j\) of cuts at \(dj\) in the original words.  The sampled inventories agree: retaining only gaps divisible by \(d\) is equivalent to retaining only cuts divisible by \(d\), and division by \(d\) gives all sampled coarsenings.
+
+Use the two comparisons
+\[
+                  F\longrightarrow G',\qquad (G')^*\longrightarrow F^*.
+\]
+Write \((U,V)\) and \((\bar U,\bar V)\) for their respective source series at the grid.  By \eqref{eq:gradient} on the equal samples, the two quotients at the grid agree:
+\begin{equation}\label{eq:quotient}
+                  R=U_{G'}/U_F=U_{F^*}/U_{(G')^*}\qquad\text{in }W.
+\end{equation}
+Multiplication by \(R\) carries each source series to the corresponding target series, since the ratio of the second series to the first is \(H_d\) in each pair.
+
+Write \(x_i=h_{di}\) and \(R_i=[t^i]R\).  By the triangular equations and division by a series with constant term one, \(R_i\) is a polynomial homogeneous of weight \(i\) for \(\deg x_j=j\).  Call a displacement \(0<i<m\) \emph{supported} if \(R_i\ne0\).  It preserves a column on its overlap if all the differences at that displacement vanish there.  The \emph{first supported change} is the least supported displacement failing to preserve some column, if one exists.
+
+Before specialization the following identity holds modulo \(z^N\):
+\begin{equation}\label{eq:reflection}
+   U_F U_{F^*}-U_{G'}U_{(G')^*}
+   =U_F U_{(G')^*}\left(\frac{U_{F^*}}{U_{(G')^*}}-\frac{U_{G'}}{U_F}\right).
+\end{equation}
+The quotients agree at the grid by \eqref{eq:quotient}.  We keep their variations separate.
+
+For \(y\in W\) let \(M_y\) denote multiplication by \(y\) in the monomial basis, and put \(M=M_R\).  At \(1\le i<d\) write \(\mathcal C_i=\operatorname{diag}(c_{i+dj}:0\le j<m)\).  By \eqref{eq:profile} this is the diagonal mask of the cut bits in column \(i\) for both words of the first comparison.  Write \(\bar{\mathcal C}_i\) for the analogous mask in the second.  At a neutral residue \(\mathcal C_i=\bar{\mathcal C}_i\); at a residue with \(\gamma_i=1\), \(\mathcal C_i=I\) and \(\bar{\mathcal C}_i=0\).
+
+Consider a variation at the grid with \(-\delta H/H=z^i X\), \(X\in W\).  At each position of this column just one of the two series can vary.  Write
+\[
+     \delta U=z^i \mathcal C_i Z,\qquad \delta V=-z^i(I-\mathcal C_i)Z.
+\]
+Indeed the triangular equations at the grid preserve the residue of the variation.  Since \(\delta U/U-\delta V/V=z^iX\),
+\begin{equation}\label{eq:coordinates}
+  N_i=M_{1/U} \mathcal C_i+M_{1/V}(I-\mathcal C_i),\qquad
+  Z=N_i^{-1}X,\qquad \Pi_i=M_{1/U}\mathcal C_i N_i^{-1}.
+\end{equation}
+The matrix \(N_i\) is lower unitriangular.  It takes the complementary coordinate spaces \(\operatorname{im}\mathcal C_i,\ker \mathcal C_i\) onto \(M_{1/U}\operatorname{im}\mathcal C_i,M_{1/V}\ker \mathcal C_i\), respectively.  Thus \(\Pi_i=N_i \mathcal C_i N_i^{-1}\) projects onto the first of these images along the second, and \(\delta U/U=z^i\Pi_i X\).  Use bars for the analogous objects of the second comparison.  Put \(E_i=\Pi_i-\bar\Pi_i\).  The diagonal of \(\Pi_i\) is that of \(\mathcal C_i\), so \(E_i\) is strictly lower triangular at neutral residues and equals \(I\) when \(\gamma_i=1\).
+
+\begin{lemma}\label{lem:mask}
+In the first comparison the variation of the quotient at the grid is \(z^i T_i X\), where
+\[
+       D_i=M^{-1}\Pi_i M-\Pi_i,\qquad T_i=M D_i=[\Pi_i,M],
+       \qquad [A,B]=AB-BA .
+\]
+For \(L_i=\mathcal C_i M_V+(I-\mathcal C_i)M_U\) one has
+\begin{equation}\label{eq:mask}
+       L_i T_i N_i=[\mathcal C_i,M],\qquad
+       L_i^{-1}\mathcal C_i M_V=\Pi_i,\qquad
+       L_i^{-1}(I-\mathcal C_i)M_U=I-\Pi_i .
+\end{equation}
+The barred formulas hold for the response \(\bar T_i\) of the second comparison, with the same \(M\).
+\end{lemma}
+\begin{proof}
+In the target the two complementary subspaces defining the projection are the images of the source subspaces under \(M^{-1}\).  Its projection is \(M^{-1}\Pi_i M\).  Differentiating the quotient gives the stated variation.
+
+At cuts the second target series has zero variation, and at noncuts the first does.  Applying the product rule to the transferred series gives
+\[
+ \mathcal C_i M_V T_i X=\mathcal C_i M(I-\mathcal C_i)Z,\qquad
+ (I-\mathcal C_i) M_U T_i X=-(I-\mathcal C_i)M \mathcal C_i Z.
+\]
+Addition gives the first identity in \eqref{eq:mask}.  The matrix \(L_i\) is lower unitriangular.  On the image of \(\Pi_i\) it acts as \(\mathcal C_i M_V\), and on the kernel of \(\Pi_i\) it acts as \((I-\mathcal C_i)M_U\).  The other summand in each case vanishes there, proving the two remaining formulas.  The same argument applies to the other comparison.
+\end{proof}
+
+\section{The pinned multiplication tensor}\label{sec:pinned}
+
+Fix a choice \eqref{eq:choice} for a neutral target \(r\).  Write \(\Delta\chi=\gamma_v(\chi_F-\chi_{G'})\) and define the matrix \(J=J^{(r)}\) by
+\begin{equation}\label{eq:entry}
+        J_{\ell j}=\left.\partial_{h_{N-r-d\ell}}\partial_{h_u}
+                          \partial_{h_{v+dj}}\Delta\chi\right|_{\mathrm{grid}}
+                      \qquad(0\le\ell,j<m).
+\end{equation}
+For \(\ell<j\) the three lengths in \eqref{eq:entry} exceed \(N\) in total.  Otherwise put \(k=\ell-j\) and \(B=B_{r,k,j}\) as in \eqref{eq:family}.  The last length \(N-r-d\ell=d-r+d(m-1-\ell)\) is positive even in the last row.  Write \(x_\nu=\prod_{a\in\nu}x_a\), and let \(\mu_B\) be the product of the factorials of the multiplicities in \(B\).  By \eqref{eq:inventory}, for every \(\nu\vdash k\),
+\begin{equation}\label{eq:grid-count}
+ [x_\nu]J_{j+k,j}=\gamma_v(-1)^{\#\nu+2}\mu_B
+             \bigl(I_F(B\sqcup d\nu)-I_G(B\sqcup d\nu)\bigr).
+\end{equation}
+Indeed the three derivatives remove exactly the off-grid parts, giving the factorials also for coincident lengths.  Only grid monomials of weight \(k\) remain.  Their independence identifies the entry test with vanishing of the entire polynomial.
+
+If \(\gamma_v=-1\), interchange the two comparisons, including all source and target notation, for this triple.  Thus \(\mathcal C_v=I\), \(\bar{\mathcal C}_v=0\), and either \(u\) is neutral or \(\mathcal C_u=I\), \(\bar{\mathcal C}_u=0\).  With this convention the quotient difference for \(\Delta\chi\) in \eqref{eq:reflection} is always the second quotient minus the first.
+
+Fixing one input of the multiplication tensor of \(W\) at \(y\) gives \(M_y\), invertible precisely when \(y(0)\ne0\).  The pin \(u\) fixes the direction \(-\delta H=z^u\), with relative input \(X=H_d^{-1}\).
+
+\begin{lemma}\label{lem:mixed}
+Identify column \(j\) of \(J\) with \(\sum_\ell J_{\ell j}t^\ell\) and put \(w=t^j X\).  Then
+\begin{equation}\label{eq:mixed}
+ \begin{aligned}
+ \sum_\ell J_{\ell j}t^\ell
+    &=-U\bar U\bigl(\Theta-\bar\Theta+w(T_u-\bar T_u)X\bigr),\\
+ \Theta&=T_r\bigl(w(I+\Pi_u)X\bigr)-(I-\Pi_r)(w T_u X),\\
+ \bar\Theta&=\bar T_r(w\bar\Pi_u X)+\bar\Pi_r(w\bar T_u X).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the moment take arbitrary \(w\in W\) and \(\epsilon^2=0\).  Replace the proper series \(H_d\) by \(H_d(1-\epsilon z^v w)\).  The two source solutions become
+\[
+               \big(U(1+\epsilon z^v w),V\big),\qquad
+               \big(\bar U,\bar V(1-\epsilon z^v w)\big).
+\]
+Indeed the new entries are all allowed on the indicated sides at residue \(v\), and the second series in each pair is the first multiplied by \(H_d(1-\epsilon z^v w)\).  The same replacements give the two target solutions, so both quotients are still \(R\).
+
+Differentiate in the fixed direction \(-\delta H=z^u\), whose relative direction is now \(z^u X+\epsilon z^r wX\).  In \(\delta U/U-\delta V/V\), division by the tilted \(U\) contributes \(-w\Pi_u X\) at \(\epsilon z^r\); in the other comparison division by the tilted \(\bar V\) contributes \(w(I-\bar\Pi_u)X\).  Subtracting these contributions from \(wX\) gives the two inputs to \eqref{eq:coordinates} at residue \(r\):
+\[
+               w(I+\Pi_u)X,\qquad w\bar\Pi_u X .
+\]
+
+The equations for the forbidden target entries also change.  Multiplying the responses at \(u\) by the changes in the two source series adds, on the left of the equations for \(L_r\) and \(\bar L_r\), respectively,
+\[
+                (I-\mathcal C_r)M_U(w T_u X),\qquad -\bar{\mathcal C}_r M_{\bar V}(w\bar T_u X).
+\]
+Since the tilt fixes \(R\), the commutators on the right are unchanged.  By \eqref{eq:mask} the two inputs pass through \(T_r,\bar T_r\), while subtracting the extra terms and applying \(L_r^{-1},\bar L_r^{-1}\) gives the corrections \(-(I-\Pi_r)(wT_u X)\) and \(\bar\Pi_r(w\bar T_u X)\).  Thus the mixed quotient variations are \(\Theta,\bar\Theta\) in \eqref{eq:mixed}.  Since \(u+v=r<d\), no row is lost.
+
+For \(w=t^j X\) the tilt in \(H\) is \(-\epsilon z^{v+dj}\).  Both generator directions have a minus sign.  By \eqref{eq:gradient} the remaining derivative in \(h_{N-r-d\ell}\) asks for the coefficient at \(r+d\ell\) of \eqref{eq:reflection}, with the chosen sign.  The quotient difference is zero throughout the tilt, but its variation in the fixed direction at \(\epsilon=0\) is \(z^u(\bar T_u-T_u)X\).  The source product acquires the factor \(1+\epsilon z^v w\).  Its derivative times this variation gives the last term inside the parentheses in \eqref{eq:mixed}, with the same overall minus sign as \(\Theta-\bar\Theta\).
+\end{proof}
+
+\begin{proposition}[First changing diagonal]\label{prop:diagonal}
+If \(k\) is the first supported change, every prescribed triple satisfies
+\begin{equation}\label{eq:diagonal}
+                 J^{(r)}_{j+k,j}=-R_k\Lambda_{r,k,j}
+                         \qquad(0\le j<m-k).
+\end{equation}
+All diagonals of smaller displacement vanish.
+\end{proposition}
+\begin{proof}
+Apply the first-diagonal argument of the column-period proposition in \cite{Shields2026SkewRibbonFourier} separately to the two comparisons.  At displacement \(h\) the entries of \([\mathcal C_i,M]\) and \([\bar{\mathcal C}_i,M]\) are both \(R_h\delta_i(j,h)\): at neutral residues the masks agree, and at active residues both are scalar.  These entries vanish for \(h<k\).  The lower unitriangular factors in \eqref{eq:mask} preserve the first possible nonzero diagonal.  Thus \(T_i,\bar T_i\) vanish for \(h<k\) and both have entries \(R_k\delta_i(j,k)\) at displacement \(k\).
+
+In particular \(w(T_u-\bar T_u)X\) vanishes through degree \(j+k\).  In \(\Theta-\bar\Theta\) the responses at \(r\) contribute
+\[
+                 R_k\delta_r(j,k)\bigl(1+(\Pi_u-\bar\Pi_u)_{00}\bigr)
+                  =(1+|\gamma_u|)R_k\delta_r(j,k)
+\]
+in degree \(j+k\).  Here \(X(0)=1\), and the order of comparisons makes the diagonal difference at an active \(u\) equal to \(1\).  The other two terms contribute \(-R_k\delta_u(0,k)\), since the diagonal entries of \(I-\Pi_r\) and \(\bar\Pi_r\) add to one.  All lower degrees vanish.  The source product has constant term one, so \eqref{eq:mixed} gives \eqref{eq:diagonal}.
+\end{proof}
+
+\section{Repetition of the cuts}\label{sec:repetition}
+
+The first changing diagonal detects a difference only if some integer in \eqref{eq:selector} is nonzero.  We apply the first-obstruction argument of \cite{Shields2026SkewRibbonCuts} to windows at displacements supported by the quotient.
+
+\begin{proposition}\label{prop:cutoff}
+Let \(S=\{a:0<a<m,\ c_{da}\ne f_{da}\}\) be the sampled switch set and put \(g=\gcd(m,S)=p/d\).  Every switch is supported and \(g\le m/3\).  Suppose there is no supported change, or that at the first such change \(k\) the differences \(\delta_i(j,k)\) are constant in \(j\) for each \(i\).  Then \(L\mid g\) and
+\begin{equation}\label{eq:cutoff}
+                    L\mid a\qquad(0<a\le m-L,\ R_a\ne0).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Every switch is supported, since the coefficient of \(x_i\) in \(R_i\) is \(c_{di}-f_{di}\) by the triangular equations.  The set \(S\) is nonempty and closed under reflection without a midpoint by \eqref{eq:pair}.  Hence \(i_0=\min S<m/2\) and \(g\le m/3\).
+
+If \(k\) exists, some column has a nonzero constant difference.  Its bits at \(0,k,2k\) would change strictly twice in the same direction if \(2k<m\).  Thus \(i_0<k\), and shift \(i_0\) preserves every column on its overlap.  If \(m-k\ge i_0\), the two windows of length \(i_0\) starting at 0 and \(k\) in that column are permutations of one period.  Their sums cannot differ.  Hence \(k>m-i_0\).
+
+In either case every switch preserves every column on its overlap, since the largest switch is \(m-i_0\).  The complementary switch gives the wrapped comparisons in reverse.  These cyclic shifts generate translation by \(g\), proving \(L\mid g\).  If \(k\) exists, comparing windows of length \(L\) now gives \(k>m-L\).  Thus every supported shift through \(m-L\) preserves a full period on its overlap, proving \eqref{eq:cutoff}.
+\end{proof}
+
+The columns omit the actual steps at multiples of \(d\).  For the sampled bits, the least-divisor construction for gap positions in \cite{Shields2026SkewRibbonCuts} applies to the support of the quotient.  As in the grid argument of \cite{Shields2026SkewRibbonFourier}, we use the independent boundary coordinates of \cite{Shields2026SkewRibbonClock}.  Here \eqref{eq:profile} allows both ends of the interval to be treated in the same reading.
+
+\begin{lemma}\label{lem:joins}
+Assume \(L\mid g\) and \eqref{eq:cutoff}.  For some \(e\) with \(L\mid e\mid g\), on every nonzero residue modulo \(e\) all the sampled bits \(c_{dj},f_{dj}\), \(1\le j<m\), have a common value.  Every supported displacement is divisible by \(e\).
+\end{lemma}
+\begin{proof}
+For a candidate \(e\) take the graph on \(0,\ldots,m-1\) with all fitting edges of supported lengths \(i<m-e\).  Choose the smallest \(e\) with \(L\mid e\mid g\) for which the graph connects each residue modulo \(e\), allowing connections between residues too.  The choice \(g\) works by \Cref{prop:cutoff}.  If \(m-g\) is not a switch, all switches and their complements are strictly below \(m-g\) and give the cyclic shift edges.  Otherwise \(g\) itself is a switch and \(g<m-g\) suffices.
+
+A graph length \(i\) not divisible by \(e\) would fit at all starts \(0,\ldots,e-1\).  The graph would then connect each class modulo \(\gcd(e,i)\).  This smaller divisor is a multiple of \(L\) by \eqref{eq:cutoff}, and its graph allows every old edge.  Hence every graph length is divisible by \(e\).  In particular \(R\) is supported on multiples of \(e\) through \(m-e\), including that endpoint since \(e\mid m\).
+
+If \(e\nmid j\), then \(p=dg\nmid dj\) since \(e\mid g\).  Thus \(c_{dj}=f_{dj}=c_{d(m-j)}=f_{d(m-j)}\) by \eqref{eq:profile} and \(\gamma_0=0\).
+
+At each proper sample position exactly one entry of \(U,V\) is allowed, the first at a cut and the second at a noncut.  The allowed entries together are independent coordinates: prescribe them with both constant terms equal to one, use \(V/U\) for \(H_d\), and the triangular equations recover the two lists.
+
+For \(0<k\le m-e\) divisible by \(e\), let \(Z\) be \(U\) or \(V\) according as the forbidden entry at \(k\) is in \(RU\) or \(RV\).  Since \(R\) and \(Z\) have constant term one,
+\[
+  0=[t^k](RZ)=R_k+[t^k]Z+\sum_{i=1}^{k-1} R_i[t^{k-i}]Z .
+\]
+Only multiples of \(e\) contribute to the sum.  Induction on \(k\) therefore shows that through \(m-e\) the coefficients of \(R\) depend only on entries of \(U,V\) at multiples of \(e\).
+
+Consider an edge from \(j\) to \(j+i\) off the multiples of \(e\).  If \(j+i\le m-e\), different bits would put the independent allowed entry at \(j\) in the forbidden target row at \(j+i\), with coefficient \(R_i\ne0\).  None of the multipliers through that row depends on this entry.  If \(j+i>m-e\), then \(i\le m-2e\), so \(j>e\).  The reflected edge from \(m-j-i>0\) to \(m-j<m-e\) fits in the preceding range, and reflection preserves both endpoint bits by \eqref{eq:profile}.  Connectivity proves the assertion on the sampled bits.
+
+To extend divisibility through the last row, take \(j<m\) not divisible by \(e\) and choose \(Z=U\) or \(V\) with \([t^j]RZ=0\) the forbidden target entry.  Inductively every earlier nonzero \(R_i\) has \(e\mid i\).  For each such \(i\), including zero, the common bit in this residue gives \([t^{j-i}]Z=0\).  Thus \(R_j=0\).
+\end{proof}
+
+\begin{corollary}\label{cor:first-change}
+If a first supported change \(k\) exists, then \(k\le m-2\) and for some prescribed target \(r\) the differences \(\delta_r(j,k)\) vary with \(j\).  In particular some \(\Lambda_{r,k,j}\ne0\).
+\end{corollary}
+\begin{proof}
+If every column had constant differences, \Cref{prop:cutoff,lem:joins} would make every supported shift a multiple of \(L\), contrary to the change at \(k\).  A varying list has at least two terms.  Its column is neutral, and the reflected column has the negatives of the same differences in reverse order.  Hence the list varies also at the prescribed representative.  Subtracting the fixed number \(\delta_u(0,k)\) in \eqref{eq:selector} cannot make every entry zero.
+\end{proof}
+
+\section{Common factors and canonical lists}\label{sec:factors}
+
+For a product with \(|E|=q\) the cuts inside the copies and the joins give
+\begin{equation}\label{eq:cuts}
+             C_{A\circ E}=q C_A\ \cup\!
+                     \bigcup_{0\le j<|A|}(jq+C_E).
+\end{equation}
+Reading steps at three successive levels gives associativity, and reflection gives \((A\circ E)^*=A^*\circ E^*\), with no change in factor order.  Compare the cut formula in \cite{Shields2026SkewRibbonAYB}.
+
+\begin{proof}[Proof of \Cref{thm:pinned-test,cor:common-inner}]
+Every nonconstant column is neutral, so the choices exist by \Cref{prop:profile}.  Necessity follows from \eqref{eq:inventory}.  Assume all-grid agreement.  If there is a first supported change \(k\), \Cref{cor:first-change} ensures that an entry is selected at \(k\).  Whichever nonzero \(\Lambda_{r,k,j}\) was used, \Cref{prop:diagonal} gives a nonzero polynomial there.  By \eqref{eq:grid-count} some count in that entry disagrees.
+
+It remains to prove equality and construct the common inner factor when there is no supported change.  Take \(e\) from \Cref{prop:cutoff,lem:joins} and set \(q=de\).  Then \(L\mid e\mid g=p/d\) gives \(dL\mid q\mid p\).  At positions not divisible by \(d\), the common columns repeat every \(e\) rows.  At positions \(dj\) with \(e\nmid j\), \Cref{lem:joins} gives the same repetition.  Hence all bits in each nonzero residue modulo \(q\) have one common value on the two words.
+
+Read \(E\) from positions \(1,\ldots,q-1\) and \(A,A'\) from the respective joins at the proper multiples of \(q\).  Equation~\eqref{eq:cuts} reconstructs both paths through the last copy.  The counts with all gap lengths divisible by \(q\) agree by part~\textup{(i)}, since \(d\mid q\).  Dividing all lengths by \(q\) gives every coarsening of each outer once.  Thus \(s_A=s_{A'}\).
+
+Choose \(1\le i<d\) with \(\gamma_i\ne0\).  Then \(c_i\ne c_{N-i}=c_{q-i}\), so \(E\ne E^*\).  The two cut words differ at a join and its reflection, where \eqref{eq:pair} gives unequal reflected bits on each outer.  Both outers are nonpalindromic.  Also \(q\ge d\ge3\) and \(N/q=m/e\ge m/g\ge3\), giving the strict weight bounds.
+
+For sufficiency use the unsigned substitution rule of \cite{Shields2026SkewRibbonCoarsenings}.  Write \(G_B=\sum_\lambda I_B(\lambda)h_\lambda\), and denote by \(E^{\odot j}\) the \(j\) copies of \(E\) joined east.  Group a coarsening by the joins it retains.  Dividing the positions of those joins by \(q\) gives a coarsening of \(A\).  Each of its gaps of length \(j\) leaves precisely the coarsenings of \(E^{\odot j}\), independently on the separate runs.  Consequently
+\begin{equation}\label{eq:substitution}
+      G_{A\circ E}=\Psi_E(G_A),\qquad
+      \Psi_E(h_j)=G_{E^{\odot j}},\qquad \Psi_{E^*}=\Psi_E,
+\end{equation}
+where \(\Psi_E\) is a ring endomorphism and the last equality follows by reversing each run.  Since the outers have equal inventories, so do \(F,G'\), and hence \(F,G\).
+\end{proof}
+
+The spacing \(d\) need not itself be an inner weight, even for equal functions.  Take the example of \cite{Shields2026SkewRibbonFourier} with inner cuts \(1,6,7,8,11\) at weight 15 and outer cut sets \(\{1\},\{2\}\) at weight three.  The outers are reversals, so \eqref{eq:substitution} gives equality.  The cut words differ only at 15 and 30, and the length-15 word defining \(d\) repeats \((0,1,0,0,-1)\).  Thus \(d=5\) and \(S=\{3,6\}\), but the bits at 2 and 7 differ.  In columns 2 and 3 the block \((0,1,0)\) repeats three times.  Here \(g=3\), so \(L=e=3\) and the construction gives \(q=15\).  For \((u,v,r)=(2,1,3)\), \(\Lambda_{3,1,1}=-2\), but displacement 1 is unsupported.  A nonzero selector alone need not indicate inequality.
+
+Call a binary factorization trivial if a factor is the unit \((1)\), both factors are rows, or both are columns.  A list is \emph{canonical} if it has no unit factors, each factor admits only trivial factorizations and no neighboring pair composes trivially.  For nonunits this is the unique irreducible factorization of \cite[Def.~3.5 and Thm.~3.6]{Billera2006DecomposableCompositions}; the unit has empty list.
+
+\begin{theorem}[Billera--Thomas--van Willigenburg]\label{thm:classification}
+Two ribbons have equal Schur functions if and only if their canonical lists have equal length and corresponding factors are equal or reversals.  If \(r\) factors of a canonical list differ from their reversals, the Schur class contains exactly \(2^r\) ribbons up to translation.
+\end{theorem}
+\begin{proof}
+Equal Schur functions have the same weight by homogeneity.  Following the paired-list argument of \cite{Shields2026SkewRibbonAYB}, induct on this weight to obtain product presentations whose factors agree in order up to reversal.  For the unit take the empty list; for two nonunits equal up to reversal of the entire ribbon, take each ribbon as its sole factor.  Otherwise \Cref{cor:common-inner} gives two smaller Schur-equal outers.  Apply induction to them and append the common inner.  If the second ribbon was turned, reverse each factor on its side in place.
+
+Split corresponding factors in parallel whenever one admits a nontrivial split, reversing the two factors of the split in place on a reversed mate.  This terminates since each split increases the number of nonunits and their weights have fixed product.  Merge maximal runs of rows and maximal runs of columns on both sides.  By \eqref{eq:cuts} a row splits only into rows and a column only into columns.  Thus the merged lists are canonical, and uniqueness identifies them with the given lists.
+
+Conversely \eqref{eq:substitution} preserves equality through a common inner and permits reversal of the inner.  Iteration therefore permits independent factor reversals.  They preserve canonicity: a nontrivial split would reverse back to one and the row and column types are unchanged.  The \(r\) nonpalindromic factors give \(2^r\) distinct lists, hence by uniqueness exactly that many translation classes.
+\end{proof}
+
+\section{An individual distinguishing count}\label{sec:certificate}
+
+Return to the original order of comparisons and write \(P_a=c_{da}\), \(Q_a=f_{da}\) for \(1\le a<m\).  We use the graphs of starts and exteriors of \cite{Shields2026SkewRibbonCuts} to locate the first supported change and extract a nonzero coefficient of \(R\) there.
+
+Process \(a=1,\ldots,m-1\) in order.  On \(0,\ldots,a\) put all edges at earlier birth distances, forming \(\mathcal H_a^-\).  If 0 and \(a\) are already connected, do nothing.  Otherwise declare \(a\) a \emph{birth} in either of the following cases, recording an exterior \(\mathcal M_a\) of weight \(a\) and a sign \(\epsilon_a\):
+\begin{equation}\label{eq:birth}
+\begin{array}{lll}
+ P_a\ne Q_a:
+      &\mathcal M_a=\{a\}, &\epsilon_a=P_a-Q_a,\\
+ P_a=Q_a,\ P_{a-s}\ne P_a:
+      &\mathcal M_a=\mathcal M_s\sqcup\{a-s\}, &\epsilon_a=(2P_a-1)\epsilon_s .
+\end{array}
+\end{equation}
+The second case requires an earlier birth \(s\) as indicated and uses the least such \(s\).  Let \(\mathcal H_a\) be \(\mathcal H_a^-\) with the edge \(0,a\) added at a birth and unchanged otherwise.
+
+\begin{lemma}\label{lem:births}
+Every supported \(a\) is connected to 0 in \(\mathcal H_a\).  At a birth the subset sums of \(\mathcal M_a\) are distinct and connected to 0 in \(\mathcal H_a\), and
+\begin{equation}\label{eq:birth-coefficient}
+             [x_{\mathcal M_a}]R_a=(-1)^{\#\mathcal M_a-1}\epsilon_a .
+\end{equation}
+In particular every birth is supported.
+\end{lemma}
+\begin{proof}
+Every translate of \(\mathcal H_i\) fitting in \([0,a]\), \(i<a\), lies in \(\mathcal H_a^-\).  On every component of \(\mathcal H_a\) missing 0 the words agree and their bits are constant.  Indeed, if the new vertex stays separate from 0, neither birth condition holds and all its old neighbors are outside the old component of 0.  Induction proves the assertion.
+
+At a birth of the second kind, the subset sums of \(\mathcal M_s\) are connected to 0 in \(\mathcal H_a^-\) by induction.  Those using the new part \(a-s\) are their reflections in \(a\), hence connected to \(a\).  The two groups are disjoint before the edge is added.  This proves the subset-sum assertion, since the switched case is immediate.
+
+Prove connectivity for supported displacements and \eqref{eq:birth-coefficient} together by induction on \(a\).  Take \(Z=U\) if \(Q_a=0\) and \(Z=V\) otherwise.  With \(Z_i=[t^i]Z\), the forbidden target entry gives
+\[
+                R_a=-Z_a-\sum_{0<i<a} R_i Z_{a-i}.
+\]
+At a switch the coefficient of \(x_a\) is \(P_a-Q_a\), and the endpoints are connected after the step.  Otherwise \(Z_a=0\).  If the endpoints are already connected there is nothing more to prove, so suppose they are separate in \(\mathcal H_a^-\).
+
+For each supported \(i<a\), translate a simple path from 0 to \(i\) in \(\mathcal H_i\) into \([a-i,a]\).  Traversed from \(a\), its first edge has birth length \(b\le i\).  The remaining path stays below \(a\) outside the old component of 0, so \(P_{a-i}=P_{a-b}\).  If no birth occurs, this equals \(P_a=Q_a\) and \(Z_{a-i}=0\).  Thus \(R_a=0\) in this case, proving connectivity.  At a birth of the second kind the same reasoning kills all terms with \(i<s\).
+
+For \(i>s\), a contribution to \(x_{\mathcal M_a}\) would require a submultiset of weight \(i\) by homogeneity.  It must use the new part, so its sum belongs to the component of \(a\) in \(\mathcal H_a^-\).  But a supported \(i<a\) belongs to the component of 0.  At \(i=s\) the unique submultiset of that weight is \(\mathcal M_s\), and \([x_{a-s}]Z_{a-s}=2P_a-1\) since \(P_{a-s}\ne P_a\).  By \eqref{eq:birth} this factor takes \(\epsilon_s\) to \(\epsilon_a\); the minus sign in the recurrence gives the extra sign in \eqref{eq:birth-coefficient}.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:certificate}]
+Find the first birth \(k\) that changes a column.  This is the first supported change: if an earlier supported displacement changed a bit, translate its path from \Cref{lem:births} to the start of that comparison.  Every edge preserves the column, a contradiction.  The same argument if no birth changes a column gives no supported change, hence equality by the common factor construction in \Cref{sec:factors}.
+
+At \(k\) take any prescribed target \(r\) and fitting start \(j\), and put \(B=B_{r,k,j}\).  Comparing \eqref{eq:grid-count} with the coefficient of \(x_{\mathcal M_k}\) in \eqref{eq:diagonal} and using \eqref{eq:birth-coefficient} gives
+\begin{equation}\label{eq:certificate}
+ \mu_B\bigl(I_F(B\sqcup d\mathcal M_k)-I_G(B\sqcup d\mathcal M_k)\bigr)
+       =\gamma_v\epsilon_k\Lambda_{r,k,j}.
+\end{equation}
+Indeed the inventory sign is \((-1)^{\#\mathcal M_k+2}\), the negative of the sign multiplying \(\epsilon_k\) in \eqref{eq:birth-coefficient}.  The same grid remainder \(d\mathcal M_k\) therefore distinguishes every entry at displacement \(k\) with nonzero selector.  By \Cref{cor:first-change} this includes the selected entry.  For active \(u\), \(\delta_u(0,k)=0\); otherwise \(\Lambda_{r,k,j}\) is a difference of two bit differences.  Hence each nonzero integer discrepancy has absolute value one or two, including when lengths coincide.  Distinct subset sums give \(2^{\#\mathcal M_k}\le k+1\le m-1\).  The three off-grid parts give the stated bound.
+\end{proof}
+
+The insertion and three-length comparison in \cite{Shields2026SkewRibbonCuts} use the same exterior.  Equation~\eqref{eq:family} lists the fitted lengths of that paper in the order \(h,j,i\), and \eqref{eq:certificate} gives the sign and multiplicity for the prescribed choice.
+
+A list of individual counts can be chosen without reading the interior column bits.
+
+\begin{corollary}\label{cor:basis}
+Under the hypotheses of \Cref{thm:certificate}, let \(b\) be the number of chosen targets and let \(D\) be the gcd of \(m\) and all birth distances.  Given the profile, the target orbits, the choices \eqref{eq:choice} and the samples, one can prescribe at most \(b(m-D)\) multisets whose counts agree if and only if \(s_F=s_G\).  Each has at most \(3+\lfloor\log_2(m-1)\rfloor\) parts.
+\end{corollary}
+\begin{proof}
+Use a formal word of length \(m\) over \(\mathbb Q\) for each target, its reverse for the other member of the orbit, and a palindrome for a singleton orbit.  Set all differences from constant columns to zero.  At each birth \(k\le m-2\), in increasing order, take the linear forms \(\Lambda_{r,k,j}\) in \eqref{eq:selector} over all targets and fitting starts.  Keep each form independent of those already kept and prescribe \(B_{r,k,j}\sqcup d\mathcal M_k\) for it.
+
+Before imposing the palindrome conditions the kernel contains the words of period \(D\) in each orbit, a space of dimension \(bD\).  Restriction cannot increase rank.  At the first changing birth every earlier form vanishes on the actual columns, but some form at this birth does not, by \Cref{cor:first-change}.  Thus some retained form at this birth is nonzero there.  Equation~\eqref{eq:certificate} gives a discrepancy, and in the absence of a changing birth the ribbons are Schur equal by the proof of \Cref{thm:certificate}.  For every prescribed multiset, \Cref{lem:births} gives \(2^{\#\mathcal M_k}\le k+1\le m-1\).
+\end{proof}
+
+\section{End blocks of one column}\label{sec:local}
+
+Retain agreement through three parts and on the grid.  The \emph{paired hypothesis} is agreement on every multiset with exactly two off-grid parts, both in residues with nonconstant columns.  The one-target test uses this hypothesis only for a neutral pin.  No other target's pinned counts enter the test.
+
+\begin{lemma}\label{lem:responses}
+Under the paired hypothesis the two quotients in \eqref{eq:quotient}, varied before specialization, have the same variation \(z^i T_i X\) at the grid for every relative direction \(z^i X\).  In particular
+\begin{equation}\label{eq:response}
+          T_i=\bar T_i,\qquad D_i=\bar D_i,\qquad [E_i,M]=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If column \(i\) is constant, both \(\mathcal C_i\) and \(\bar{\mathcal C}_i\) are scalar.  Their conjugates \(\Pi_i,\bar\Pi_i\) are scalar as well, so both variations vanish by \Cref{lem:mask}.
+
+If column \(i\) is nonconstant, so is column \(d-i\).  By \eqref{eq:gradient}, the coefficient of \(z^{i+d\ell}\) on the left of \eqref{eq:reflection}, differentiated in \(h_{i+dj}\) and then specialized, compares counts with the two off-grid lengths \(N-i-d\ell,i+dj\).  Their residues are \(d-i,i\), so the counts agree by hypothesis, also when the two lengths coincide.  The undifferentiated quotient difference vanishes at the grid.  The two source inputs are units and multiplication by \(H_d\) is invertible, so the quotient variations agree for every relative direction \(X\).  Subtraction of the commutators in \Cref{lem:mask} gives \([E_i,M]=0\).
+\end{proof}
+
+Fix one prescribed triple, with the comparisons ordered as in \Cref{sec:pinned}.  Thus \(\mathcal C_v=I\) and \(\bar{\mathcal C}_v=0\).
+
+\begin{proposition}\label{prop:pinned}
+If \(u\) is neutral, assume the paired hypothesis.  Put \(X=H_d^{-1}\), \(Z_*=(I+E_u)X\) and \(Y_*=T_u X\).  Then
+\begin{equation}\label{eq:pinned}
+              J=-M_{U\bar U}\big(T_r M_{Z_*}-(I-E_r)M_{Y_*}\big)M_X .
+\end{equation}
+Agreement on all entries for this target is equivalent to \(J=0\), and hence to
+\begin{equation}\label{eq:division}
+                  T_r=(I-E_r)M_{Y_*/Z_*} .
+\end{equation}
+In this case \(T_r,D_r\) commute with \(M\) and square to zero.
+\end{proposition}
+\begin{proof}
+For active \(u\), \(\Pi_u=I\) and \(\bar\Pi_u=0\), so \(T_u=\bar T_u=0\) by \Cref{lem:mask}.  Thus \(Z_*=2X\) and \(Y_*=0\).  Since \(w=t^jX\), the only surviving term inside the parentheses in \eqref{eq:mixed} is \(2T_r(t^jX^2)\), giving \(J=-2M_{U\bar U}T_r M_{X^2}\) as in \eqref{eq:pinned}.
+
+For neutral \(u\), \Cref{lem:responses} cancels the source product term in \eqref{eq:mixed} and gives
+\begin{equation}\label{eq:slice}
+          \Theta-\bar\Theta=T_r\bigl(w(I+E_u)X\bigr)-(I-E_r)\bigl(w(T_u X)\bigr) .
+\end{equation}
+Taking \(w=t^j X\) gives \eqref{eq:pinned} also in this case.
+
+By \eqref{eq:grid-count} agreement on all entries means \(J=0\).  The two exterior factors in \eqref{eq:pinned} are invertible, as is \(M_{Z_*}\) since \(Z_*(0)=1+|\gamma_u|\).  Canceling them gives the equivalence with \eqref{eq:division}.  For active \(u\) this says \(T_r=0\), so \(D_r=0\) as well.
+
+For neutral \(u\), \(E_r\) commutes with \(M\) by \eqref{eq:response}.  Hence \eqref{eq:division} makes \(T_r\) and \(D_r=M^{-1}T_r\) commute with \(M\).  Write \(P=\Pi_r\), \(D=D_r\).  The matrices
+\[
+             P,\qquad M^{-1}PM=P+D,\qquad M^{-2}PM^2=P+2D
+\]
+are idempotent.  Taking the second difference in \((P+jD)^2=P+jD\) at \(j=0,1,2\) gives \(2D^2=0\).  Thus \(D^2=T_r^2=0\).
+\end{proof}
+
+For neutral \(u\), \eqref{eq:slice} with arbitrary \(X,w\in W\) gives the mixed column comparison of \cite{Shields2026SkewRibbonFourier} in relative coordinates.  The fixed generator \(h_u\) suffices for \eqref{eq:division}.  As in the square reweighting of \cite{OpenAI2026ArithmeticTensorGeometry}, weighting the directions at \(v+dj\) by \(x^{(j-a)^2}\) selects column \(a\) in the constant term.
+
+When \(J=0\), \eqref{eq:division} gives \(T_r=0\) if \(Y_*=0\); otherwise the lower unitriangular factor \(I-E_r\) preserves the constant first nonzero diagonal of \(M_{Y_*/Z_*}\).
+
+\begin{lemma}\label{lem:rank-windows}
+Suppose \(T_r=0\) or its first nonzero diagonal is constant.  Then \(D_r^2=T_r^2=0\).  If \(s=\operatorname{rank}T_r\), then \(2s\le m\) and every supported displacement below \(m-s\) preserves column \(r\) on its overlap.  If \(s>0\), the first \(s\) bits of the column are constant, the last \(s\) bits have the opposite value, and \(m-s\) is supported.  The same assertions about the bits hold on column \(d-r\).
+\end{lemma}
+\begin{proof}
+If \(T_r=0\), the commutator vanishes and every supported displacement preserves the column.  Otherwise let \(k\) be the displacement of its first nonzero diagonal.  By \eqref{eq:mask} the entries there are \(R_k\delta_r(j,k)\).  Hence \(k\) is supported, every smaller supported displacement preserves the column, and the differences at \(k\) have one nonzero sign.  Three bits at \(0,k,2k\) exclude \(2k<m\).  Thus both \(T_r\) and \(M^{-1}T_r\) square to zero by displacement.  The first \(m-k\) columns have distinct leading rows, and all other columns vanish, so \(s=m-k\).  The common sign gives the opposite constant blocks of length \(s\); reflection reverses both blocks and the fitting comparisons.
+\end{proof}
+
+\begin{theorem}[One-target test]\label{thm:local}
+If \(u\) is neutral, assume the paired hypothesis.  For each \(1\le k\le m-2\) choose a minimizing and a maximizing start \(j\) for \(\delta_r(j,k)\), using one start if the extremes agree.  If the resulting at most \(2m-4\) entries \(J_{j+k,j}\) vanish, then \(D_r^2=T_r^2=0\) and the rank and end-block conclusions of \Cref{lem:rank-windows} hold for this target.
+\end{theorem}
+\begin{proof}
+If \(T_r=0\), apply \Cref{lem:rank-windows} directly.  Otherwise let \(k\) be its first nonzero displacement.  Let \(b\) be the order of \(Y_*\), infinite if it vanishes.  Since \(T_u\) is strictly lower triangular, \(b\ge1\).  If \(b<k\), then \(b\le m-2\) and \eqref{eq:pinned} has constant nonzero diagonal \([t^b]Y_*\) at displacement \(b\): the exterior factors are unitriangular and \(E_r\) is strictly lower triangular.  This contradicts the tested entries.
+
+Thus \(b\ge k\).  If \(k\le m-2\), then by \eqref{eq:mask} the entries at displacement \(k\) in \eqref{eq:pinned} are \([t^k]Y_*-Z_*(0)R_k\delta_r(j,k)\).  Since \(Z_*(0)R_k\ne0\), vanishing at both extremes forces all the differences to be equal.  If \(k=m-1\) there is only one difference.  In either case the first nonzero diagonal of \(T_r\) is constant, as required by \Cref{lem:rank-windows}.  This argument uses \eqref{eq:pinned}, not the division identity \eqref{eq:division} for full vanishing.
+\end{proof}
+
+\appendix
+
+\section{Recognition from the first columns}\label{app:first-column}
+
+The first column can miss the first supported change.  At weight 36 take as common cuts the positions congruent to 1 modulo 4 and the position 18.  Add \(4,12,16,28\) for \(F\) and \(8,12,20,32\) for \(G\).  At spacing 4 the samples have cut sets \(\{1,3,4,7\}\) and \(\{2,3,5,8\}\).  Both have the same outer with cut set \(\{1\}\), and their inners with cuts \(1\) and \(2\) are reversals, all factors of weight three.  Thus the sampled inventories agree by \eqref{eq:substitution}.  Through three parts, the remaining comparisons agree by \eqref{eq:pair} and \eqref{eq:triple}: the cut words differ only on the grid and the reflected contrast off it is constant on each residue, with opposite values on opposite residues.  Here \(d=4\), \((u,v,r)=(1,1,2)\), and the middle bit is the only 1 in column 2.  Displacement 1 is supported by \Cref{prop:cutoff}, but \(\Lambda_{2,1,0}=0\).
+
+In fact the first three positive displacements give zero counts on both sides at start zero.  Of the three off-grid gaps the first two must be the ones of length 1: the other gap exceeds 18 and the word has no cuts in residue 3.  The second 1 would have to end at 18, beyond the available weight.  At displacement 4 the multiset \(\{1,1,4,12,18\}\) has counts 6 and 3.  The gap 18 must come last, and the six orders of \(1,4,12\) before the second 1 are all legal for \(F\); for \(G\) only the two starting with 1 and the order \(12,1,4\) are legal.
+
+\subsection{Prefix identities}\label{subsec:prefix}
+Negate the proper grid variables, writing \(y_i=-x_i\), \(y=\sum_{i=1}^{m-1}y_i t^i\) and \(X=(1-y)^{-1}\) modulo \(t^m\).  In operator products a series denotes multiplication by it.  Identify each binary word \(C\) on \(0,\ldots,m-1\) with its diagonal mask and write \(\mathcal D_C=(I-Cy)^{-1}C\).  For a sample mask \(P\) set \(P_0=1\) to include the empty prefix.  Then \(U_P=\mathcal D_P(1)\) is its first boundary series: at \(i>0\) the coefficient is \(P_i[t^i]yU_P\).
+
+Write \(P,Q,\bar P,\bar Q\) for the four sample masks in the comparisons \(P\to Q,\bar P\to\bar Q\) of \Cref{sec:responses}.  Thus \(\bar P_i=Q_{m-i}\), \(\bar Q_i=P_{m-i}\) for \(0<i<m\).  For each triple order the comparisons as in \Cref{sec:pinned}, so the \(v\)-column in the first comparison is all ones.  This interchange leaves \(R=U_Q/U_P=U_{\bar Q}/U_{\bar P}\) unchanged.  Put \(A=\bar{\mathcal C}_u\) and \(B=\mathcal C_r\), so \(A=0\) for active \(u\).  Set
+\[
+       \Phi=\mathcal D_B(X+\mathcal D_A),\qquad
+       \Psi=(X+\mathcal D_B)\mathcal D_A .
+\]
+
+\begin{lemma}\label{lem:prefix}
+Vanishing of the first column of \(J^{(r)}\) is equivalent to
+\begin{equation}\label{eq:prefix-test}
+ \frac{\Phi(U_Q)}{U_Q}-\frac{\Phi(U_P)}{U_P}
+   =\frac{\Psi(U_{\bar Q})}{U_{\bar Q}}-\frac{\Psi(U_{\bar P})}{U_{\bar P}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Mark the gap \(N-r-dk\) in \eqref{eq:gradient}.  The other two marks have lengths \(u,v\) with \(u+v=r<d\), so the coefficient at \(t^k\) after removing \(z^r\) uses all rows \(0\le k<m\).  Take the two derivatives in the negated generators; their signs cancel.  In a prefix \(T\), inserting one mark in a column \(C\) gives \(\mathcal D_C(T)\): the inserted term is \(CT\) and subsequent grid gaps give the recurrence \(Z=C(T+yZ)\).
+
+For neutral \(u\), the two marks in the direct prefix give \(\Phi(T)\) by their two possible orders.  In the reflected prefix the \(v\)-column is zero, so both marks there give only \(\mathcal D_B\mathcal D_A(T)\).  Splitting the marks gives the product of \(X\) times the direct prefix and \(\mathcal D_A\) of the reflected prefix.  After division by the common product \(U_P U_{\bar Q}=U_Q U_{\bar P}\), this adds \(X\mathcal D_A\) on the reflected side.  Subtracting the two normalized products gives \eqref{eq:prefix-test}.  For active \(u\), both marks must be in the direct prefix, giving \(2\mathcal D_B X\).  Dividing by two gives the same equation with \(A=0\).  The derivatives label the two marks even when \(u=v\).
+\end{proof}
+
+\subsection{The switch period}\label{subsec:rigidity}
+Retain the switch set \(S\) and \(g=\gcd(m,S)\) of \Cref{prop:cutoff}.  Put
+\[
+ \sigma=Q-P=\bar Q-\bar P,\qquad
+ \tau=\bar P-P=\bar Q-Q,\qquad
+ s=\min S,\qquad S=\operatorname{supp}\sigma.
+\]
+These differences are odd with disjoint supports by \eqref{eq:pair}.  In particular \(s<m/2\).  If \(g\nmid i\), then \(p=dg\nmid di\), so \eqref{eq:profile} with \(\gamma_0=0\) gives equality of all four sample bits.  Thus \(\tau\) is supported on \(g\mathbb Z\).  Interchanging the comparisons negates \(\tau\) but preserves \(\sigma\).
+
+Period \(g\) makes every switch preserve the target columns, but a supported displacement need not be a switch.  To treat the remaining displacements we shorten the sample in \Cref{subsec:shortening}.  The second assertion below specifies which coefficients suffice after shortening.
+
+\begin{lemma}\label{lem:rigidity}
+Suppose \eqref{eq:prefix-test} holds for every chosen pair \(A,B\).  Then each \(B\) has cyclic period \(g\).
+
+The same conclusion holds for the following restricted data.  Use two identical comparisons, \(\bar P=P,\bar Q=Q\), with a nonempty switch set.  For a divisor \(h\) of \(m\) suppose that \(P_i=Q_i\) on multiples of \(h\), that \(Q_i=P_{m-i}\) elsewhere and that \(A,B\) have period \(h\).  It suffices that the coefficients on the two sides of \eqref{eq:prefix-test} agree in ordinary degrees one and two in the \(y_i\), and in degree three when none of the three indices is divisible by \(h\).  As in the original setting, each nonconstant \(A\) must be a target \(B\) or its reverse.
+\end{lemma}
+
+In both settings \(S\) is closed under reflection and misses the midpoint.  For the proof of \Cref{lem:rigidity} interchange the endpoints of both comparisons if necessary so that \(\sigma_s=1\); this negates both sides of \eqref{eq:prefix-test} and replaces \(R\) by its inverse.
+
+Call a site with \(\tau_i\ne0\) a discrepancy.  There are none in the restricted setting.  Otherwise, if discrepancies occur, put \(b_*=\gcd(m,\operatorname{supp}\tau)\).  The signed rule \eqref{eq:signed} holds for \(\sigma,\tau\) by equality of the sampled inventories.  As in \Cref{prop:profile}, \Cref{lem:tournament} in the subgroup they generate excludes equal support gcds.  Thus \(g\mid b_*\) and \(g<b_*\).  Off the multiples of \(b_*\), translation by each discrepancy preserves the levels of \(\sigma\), so \(\sigma\) repeats there with period \(b_*\).  Some switch is off those multiples, whence \(s<b_*\) and by oddness \(2s<b_*\).
+
+Consequently \(s,2s\) and all positive sites below \(s\) are free of discrepancies.  Among \(j,j+s,j+2s\) there is at most one discrepancy.  If it comes first, the other signs of \(\sigma\) are \(1,\sigma_{2s}\); if it comes second, they are \(-1,1\); if last, they are \(-\sigma_{2s},-1\), in increasing order.  Every discrepancy can be the middle site of such a triple since it lies between \(b_*\) and \(m-b_*\).
+
+\subsection{Switches and column differences}\label{subsec:switches}
+
+Call \(a=A_0,b=B_0\) the heads of the two columns.  For \(0<i<m\) put
+\[
+\begin{aligned}
+ \phi_i&=B_i(1+A_i)-b(1+a),\qquad
+ \psi_i=A_i(1+B_i)-a(1+b),\\
+ \rho_i&=(1+b)(B_i-b)-a(A_i-a)+P_i\phi_i-\bar P_i\psi_i,\qquad
+ \omega_i=1-B_i+A_i.
+\end{aligned}
+\]
+Set \(\rho_0=0\).  The linear coefficient of the left side of \eqref{eq:prefix-test} minus the right side is \(\sigma_i(\phi_i-\psi_i)\) at \(y_i t^i\).  Thus \(\phi_i=\psi_i\) at every switch.  Put \(d_i=B_i-b=A_i-a\) at switches and \(d_i=0\) elsewhere.  Call a switch with \(d_i\ne0\) a \emph{jump}.  For \(i,j>0\) and \(k=i+j<m\) the polarized quadratic equation is
+\begin{equation}\label{eq:switch-quadratic}
+\begin{aligned}
+ (\sigma_i+\sigma_j)\rho_k-\sigma_i\rho_j-\sigma_j\rho_i
+   &=(\sigma_i d_i+\sigma_j d_j)\omega_k\\
+   &\quad +(\sigma_k\psi_k-\sigma_i\psi_i)\tau_j\\
+   &\quad +(\sigma_k\psi_k-\sigma_j\psi_j)\tau_i.
+\end{aligned}
+\end{equation}
+
+Indeed, for \(M=\Phi,\Psi\) write \(L^M_{ki}=[y_{k-i}]M_{ki}\) for \(i<k\), and let \(\delta_i^M=M_{ii}-M_{00}\), respectively \(\phi_i,\psi_i\).  The linear coefficient in \(M(U_C)/U_C\) is \(n_i(M,C)=L^M_{i0}+C_i\delta_i^M\), which gives \(\sigma_i(\phi_i-\psi_i)\) on subtracting the two sides of \eqref{eq:prefix-test}.  Since \(\Phi-\Psi=\mathcal D_B X-X\mathcal D_A\),
+\[
+ L^\Phi_{ki}-L^\Psi_{ki}=B_k(1+B_i)-A_i(1+A_k).
+\]
+At a switch \(i\) this differs from the value at \(i=0\) by \(-d_i\omega_k\).  Also \(n_i(\Phi,P)-n_i(\Psi,\bar P)=\rho_i+b(1+b)-a(1+a)\).  The polarized coefficient at \(y_i y_j t^k\) in \(U_C\) is \(C_k(C_i+C_j)\), using two labels even if \(i=j\).  Thus in \(M(U_C)/U_C\) the terms depending on \(C\) are
+\[
+ C_i L^M_{ki}+C_j L^M_{kj}+C_k(C_i+C_j)\delta_k^M
+       -C_i n_j(M,C)-C_j n_i(M,C).
+\]
+Combining the four expressions as in \eqref{eq:prefix-test} gives \eqref{eq:switch-quadratic}.
+
+For equal heads \(a=b=z\) put \(\zeta_i=(1-2z)\rho_i\).  At a switch \(\zeta_i\) is 1 on a jump and 0 otherwise.  At any site free of discrepancy the values are
+\[
+\begin{array}{crrrr}
+ (B_i,A_i)&00&01&10&11\\[2pt]
+ z=0&0&-P_i&1+P_i&1\\
+ z=1&1&2+P_i&-1-P_i&0 .
+\end{array}
+\]
+In particular \(\zeta_i>0\) exactly when \(B_i\ne z\) at such a site.
+
+\begin{lemma}\label{lem:six-slots}
+Suppose \(s\) is not a jump.  Let \(0<j\), \(k=j+s\), \(\ell=j+2s<m\), with \(h\nmid j\) in the restricted case.
+\begin{enumerate}
+\item[\textup{(i)}] If \(k\) is a discrepancy, then \(B_j=B_k=B_\ell\).
+\item[\textup{(ii)}] Suppose \(a=b=z\) and neither \(k\) nor \(\ell\) is a discrepancy.  Then
+\[
+ B_k\ne z\ \Longrightarrow\ B_\ell\ne z,\qquad
+ \zeta_\ell=1\ \Longrightarrow\ \zeta_k=1.
+\]
+Moreover \(B_k=B_\ell\) if \(z=1\) or \(j\) is a discrepancy.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In \textup{(ii)}, \eqref{eq:switch-quadratic} at \((s,k)\) gives
+\[
+             (1+\sigma_k)\zeta_\ell=\zeta_k(1+\sigma_k\omega_\ell).
+\]
+If \(\sigma_k=0\), then \(\zeta_\ell=\zeta_k\).  The same holds if \(\sigma_k=1\): then \(\zeta_k\in\{0,1\}\), and for \(\zeta_k=1\) the even integer \(1+\omega_\ell\) between 1 and 3 must be 2.  In both cases the table gives \(B_k=B_\ell\).  This includes a discrepancy at \(j\), which forces \(\sigma_k=1\).
+
+It remains to treat a discrepancy at \(k\) in \textup{(i)} and a negative switch at \(k\) in \textup{(ii)}.  In both cases \(j,\ell\) are free of discrepancies.
+
+Put \(c=2s\), \(\lambda=Q_c\), \(\alpha_i=A_i-a\), \(\beta_i=B_i-b\) and \(\Delta_i=\beta_i-\alpha_i\).  At a switch \(\alpha_i=\beta_i=\rho_i=d_i\), since only equal heads can jump together.  In particular \(A_s=a,B_s=b\).  As \(c\) is free of discrepancy, \eqref{eq:switch-quadratic} at \(s+s\) gives
+\[
+ 0=\rho_c=(1+b+P_c)\beta_c-(a+P_c)\alpha_c .
+\]
+Thus \(B_c=b\): nonzero changes of the same sign require equal heads, when the two coefficients differ.  If \(A_c\ne a\), then \(a=P_c=Q_c=0\), the last equality by the switch constraint.
+
+When \(\sigma_k=-1\), the coefficient of \(\rho_\ell\) in the quadratic relation at \((s,k)\) vanishes; the cubic coefficient at \((s,s,j)\) still compares the last two bits.  This is the only cubic required, and it is available also in the restricted setting.
+
+Take \(y=xt^s+Yt^j\) modulo \(x^3,Y^2\).  Suppress powers of \(t\) in coefficient extractions.  Even when indices coincide, paths are counted by their ordered markers.  For \(j=s\) the generator receives \(x+Y\), so \(x^2Y\) counts the three placements of \(Y\), not permutations of the two copies of \(x\).
+
+Write \(U=U_P\), \(T=U_Q-U\).  The operator
+\[
+ \mathcal N=\Phi-\Psi-(b-a)X^2
+           =\mathcal D_B X-X\mathcal D_A-(b-a)X^2
+\]
+has the same commutator with \(R\) as \(\Phi-\Psi\), since \(X^2\) and \(R\) are multipliers.  The pure \(x\) part of \(\mathcal N U\) is zero: the masks there are constant through \(c\), except possibly for \(A_c\).  In that exception the input at \(c\) and the preceding output at \(s\) of \(\mathcal D_A\) vanish for both prefixes, so we may compute with \(A_c=a\).
+
+Multiplying \eqref{eq:prefix-test} by \(U_Q\) gives
+\[
+ [\mathcal N,R]U=[\Psi,R](U_{\bar P}-U)
+             +(U/U_{\bar P}-1)[\Psi,R]U_{\bar P}.
+\]
+The coefficient of \(xY\) in \(U_{\bar P}-U\) is \(P_j\tau_k\), and all lower terms vanish.  The linear term of \([\Psi,R]\) at step \(s\) is a diagonal difference, zero from 0 to \(s\) and \(\psi_\ell-\psi_k\) from \(k\) to \(\ell\).  On the left use \(\mathcal N T-(R-1)\mathcal N U\), with \([x]R=1\) and \([x^2]R=\lambda\).  Taking the coefficient of \(x^2Y\) gives
+\begin{equation}\label{eq:transfer-cubic}
+ 0=[x^2Y](\mathcal N T)-[xY](\mathcal N U)-\lambda[Y](\mathcal N U)
+                  +P_j\tau_k(\psi_k-\psi_\ell).
+\end{equation}
+
+Since \([1]T=0\), no three-step term of \(\mathcal N\) enters.  Its diagonal is \(\Delta_i\), and the contributions of the paths \(i\to v\) and \(i\to r\to v\) are
+\[
+ \begin{aligned}
+ L_{vi}&=B_v(1+B_i)-A_i(1+A_v)-2(b-a),\\
+ M_{vri}&=B_v-A_i+B_v B_r(1+B_i)-A_i A_r(1+A_v)-3(b-a).
+ \end{aligned}
+\]
+For instance the three splits of the second path between the factors of \(\mathcal D_B X\) give \(B_v(1+B_r+B_rB_i)\).  For equal heads and masks agreeing along a path the two formulas reduce to \(B_v-B_i\) and \((1+B_r)(B_v-B_i)\), respectively.  The prefix recurrence gives \([x]U=[x^2]U=0\), \([Y]U=P_j\), \([xY]U=P_jP_k\) and
+\[
+ [x]T=1,\qquad [Y]T=\sigma_j,\qquad [x^2]T=\lambda,\qquad
+ [xY]T=Q_k(1+Q_j)-P_jP_k.
+\]
+Consequently
+\begin{equation}\label{eq:transfer-paths}
+ \begin{aligned}
+ {}[x^2Y](\mathcal N T)&=\Delta_\ell [x^2Y]T+L_{\ell k}[xY]T+\lambda L_{\ell c}
+          +\sigma_j M_{\ell k j}+M_{\ell k s}+M_{\ell c s},\\
+ {}[xY](\mathcal N U)&=P_jP_k\Delta_k+P_jL_{kj}+M_{k j0}+M_{k s0},\\
+ {}[Y](\mathcal N U)&=P_j\Delta_j+L_{j0}.
+ \end{aligned}
+\end{equation}
+
+For \textup{(i)}, the switches on either side of the discrepancy have signs \(-1,1\).  Thus \(P_j=1\), \(Q_j=0\) and \([xY]T=0\).  At \((s,j),(s,k),(c,j)\), respectively, \eqref{eq:switch-quadratic} gives
+\[
+ d_j(\omega_k-1)=0,\qquad \rho_k+\tau_k\psi_\ell=d_\ell,\qquad
+ (1-\sigma_c)(d_\ell-d_j)=0 .
+\]
+Here \(d_j\omega_\ell=d_j\) since \(d_j\ne0\) requires equal heads.  Put \(C=M_{ks0}=(1+2b)\beta_k-a\alpha_k\).  Since \(L_{kj}=L_{k0}-d_j\omega_k\) and \(P_k\Delta_k+L_{k0}=\rho_k+\tau_k\psi_k\), \eqref{eq:transfer-paths} becomes
+\[
+ \begin{aligned}
+ {}[x^2Y](\mathcal N T)&=(\lambda+1+b)d_\ell+M_{\ell k s}-M_{\ell k j},\\
+ {}[xY](\mathcal N U)&=\rho_k+\tau_k\psi_k-d_j+M_{k j0}+C,\qquad
+ [Y](\mathcal N U)=d_j .
+ \end{aligned}
+\]
+If \(d_j=0\), both \(M_{\ell k s}-M_{\ell k j}\) and \(M_{k j0}-C\) vanish.  Otherwise \(\omega_k=1\), so the masks agree along the paths and these differences are \((1+B_k)d_j\) and \((B_k-b)d_j\).  Substitution in \eqref{eq:transfer-cubic} now gives
+\[
+                2C=(b+\lambda)d_\ell+(2+b-\lambda)d_j.
+\]
+For unequal heads \(d_j=d_\ell=0\), and \(C=0\) forces \(\beta_k=0\) since \(\alpha_k,\beta_k\) cannot have the same nonzero sign.  For equal heads \(z=0\), \(C=\beta_k\).  For \(z=1\) the bounds \(-2\le C=3\beta_k-\alpha_k\le0\) force \(\alpha_k=\beta_k\).  Thus for either equal head, \(C=(1+z)\beta_k\), making \(B_k\) a weighted average of \(B_j,B_\ell\).  The weight of \(B_j\) is positive.  The other can vanish only when \(z=\lambda=0\), in which case \(\sigma_c\le0\) and the third quadratic gives \(d_\ell=d_j\).  The three bits therefore agree.
+
+For the negative switch in \textup{(ii)}, write \(v=B_j\), \(w=B_k=A_k\), \(w'=B_\ell\), \(\theta=w'-A_\ell\).  The quadratic at \((s,k)\) now reads \(\zeta_k\theta=0\).  If \(\theta\ne0\), then \(w=z\) and \(Q_\ell=P_\ell\) by the switch constraint.  At \((s,j)\) the quadratic gives \((1+\sigma_j)(\zeta_k-\zeta_j)=0\) since \(\omega_k=1\).  Hence \(\zeta_j\in\{0,1\}\), also when \(\sigma_j=-1\) since then \(j\) is a switch.  By the table \(A_j=B_j\) unless \(z=P_j=Q_j=0\).  In that exception the output of \(\mathcal D_A\) at \(j\) vanishes on both prefixes, so we may still compute with \(A_j=B_j\).
+
+First set \(A_\ell=w'\).  Since \([xY]T=-P_j\), the equal-mask formulas in \eqref{eq:transfer-paths} give for the right side of \eqref{eq:transfer-cubic}
+\[
+ (\lambda-P_j+(1+w)\sigma_j)(w'-v)+(2+w+z)(w'-z)-(2+v+z)(w-z).
+\]
+Restoring \(A_\ell\) adds only \(\theta\bigl([x^2Y]T+[xY](\mathcal D_B T)+[x^2](\mathcal D_B T)\bigr)\).  When \(\theta\ne0\), the three terms in parentheses are \(P_\ell(\lambda-P_j)\), \(z(-P_j+z+v\sigma_j)\) and \(z(\lambda+z)\).  Collecting differences gives
+\begin{equation}\label{eq:last-edge}
+ \begin{aligned}
+ 0={}&2(1+z)(w'-w)+\bigl(\lambda-P_j+(1+w)\sigma_j+w-z\bigr)(w'-v)\\
+    &+\theta\bigl((P_\ell+z)(\lambda-P_j)+z(2+v\sigma_j)\bigr).
+ \end{aligned}
+\end{equation}
+
+Suppose \(w'\ne w\) and divide \eqref{eq:last-edge} by \(w'-w\).  The first line gives \(2(1+z)\) if \(v=w'\).  If \(v=w\), then \(\zeta_j=\zeta_k\ne\zeta_\ell\).  The quadratic at \((c,j)\) gives
+\[
+ (\sigma_c+\sigma_j)(\zeta_\ell-\zeta_j)
+                 =\sigma_j\zeta_j(\omega_\ell-1)=0,
+\]
+since a jump at \(k\) forces \(\omega_\ell=1\).  Thus \(\lambda+\sigma_j=P_c\), and the first line after division gives
+\[
+             2+z+P_c-P_j+w(1+\sigma_j)\ge1+z.
+\]
+As \(\theta\) is either zero or \(w'-w\), the second line contributes at least \(-(P_\ell+z)+z=-P_\ell\).  Cancellation requires \(z=0,P_\ell=1,\theta\ne0\), hence \(w=0,w'=1,A_\ell=0\).  This is a change from \(\zeta_k=0\) to \(\zeta_\ell=2\), which violates neither implication.  If \(w'=w\), then \(\zeta_\ell=1\) forces \(\zeta_k=1\) since \(k\) is a switch.
+\end{proof}
+
+\begin{lemma}\label{lem:switch-period}
+In either setting \(B\) has period \(g\) unless \((a,b)=(1,0)\).  In that case \(A_i=1,B_i=0\) on the \(g\)-grid, and \(\rho_i=(1+P_i)(1+B_i-A_i)\) is constant on each nonzero class modulo \(g\).
+\end{lemma}
+\begin{proof}
+Suppose first that \(a=b=z\).  If \(i\) is a switch and \(j>0\) is neither a switch nor a discrepancy, then \(k=i+j<m\) cannot be a discrepancy: adding \(-i\) to it would make \(j\) a switch or a discrepancy by \eqref{eq:signed}.  Hence \eqref{eq:switch-quadratic} gives, with brackets denoting indicators,
+\begin{equation}\label{eq:switch-step}
+ \zeta_k=\zeta_j+[B_i\ne z]\omega_k.
+\end{equation}
+By the table preceding \Cref{lem:six-slots}, \(\zeta_k=1+\omega_k\) forces
+\[
+ (B_k,A_k,P_k,Q_k)=(1-z,z,z,z),\qquad (\zeta_k,\omega_k)=(1+2z,2z):
+\]
+indeed \(B_k\ne A_k\) precludes a switch.  The equation \(\zeta_k=3+\omega_k\) is impossible.
+
+If \(s\) jumps, \eqref{eq:switch-quadratic} at \(s+s\) gives \(\zeta_{2s}=1+\omega_{2s}\), since \(2s<m\) and \(2s\) is not a discrepancy.  Advance from \(2s\) cyclically by \(s\).  Each step without wrap from a nonswitch of value 1 or 3 free of discrepancy forces the displayed state or a contradiction by \eqref{eq:switch-step}.  At a site \(k>m-s\) in that state, put \(j=k-(m-s)\).  This is a nonswitch below \(s\), free of discrepancy, and \eqref{eq:switch-step} with the switch \(m-s\) gives
+\[
+ \zeta_j=1+2z\bigl(1-[B_{m-s}\ne z]\bigr)\in\{1,3\}.
+\]
+The next step does not wrap.  Thus every site reached is a nonswitch unless a contradiction has already occurred.  But the cycle contains the switch \(m-s\), immediately if \(m=3s\).  Consequently \(s\) is not a jump, and now \eqref{eq:switch-quadratic} gives \(\zeta_{2s}=0\), so \(B_s=B_{2s}=z\).
+
+Along a step \(j\to j+s<m\) the condition \(B_j\ne z\) persists forward.  For the reverse direction, flag a site free of discrepancy if \(\zeta_j=1\) for \(z=0\), or if \(B_j\ne z\) for \(z=1\).  The flag persists backward between sites free of discrepancy.  Indeed, for \(0<j<s\) both assertions follow from \eqref{eq:switch-step}, and at \(j=0,s\) all bits in question are \(z\).  For \(j>s\) with neither endpoint a discrepancy use \Cref{lem:six-slots}\textup{(ii)} starting at \(j-s\), even if that first site is a discrepancy.  In the restricted case, if \(h\mid j-s\), the cubic need not be available, but periodicity gives the three bits at \(j-s,j,j+s\) as those at \(0,s,2s\), all \(z\).  Finally, every discrepancy \(k\) lies strictly between \(2s\) and \(m-2s\).  Centering \Cref{lem:six-slots}\textup{(i)} there gives \(B_{k-s}=B_k=B_{k+s}\).  This proves forward persistence across either edge and permits a backward step from \(k+s\) to \(k-s\) with the flag intact, since both neighbors are switches.
+
+If \(m-s\) jumps, it is flagged.  Descend by \(s\), passing over discrepancies as above, to a representative below \(s\).  It must be positive since \(s\) and 0 are unflagged.  Adding \(m-s\) to this representative gives another flagged site by \eqref{eq:switch-step}: for \(z=0\) the forced state has value 1, and for \(z=1\) the value stays positive.  Descend again.  The successive low residues are \(m,2m,3m,\ldots\) modulo \(s\), which must reach zero.  This contradiction excludes a jump at \(m-s\).
+
+Now deviations persist also at a wrap from \(k>m-s\), by \eqref{eq:switch-step} with \(i=m-s\) and \(j=k-(m-s)\); the step from \(m-s\) to 0 has both bits \(z\).  Cyclic addition of \(s\) therefore takes the deviation set into itself, hence onto itself.  Thus \(B\) has period \(c=\gcd(m,s)\).  For any switch \(i\), represent a deviating class modulo \(c\) by \(0<j<c\le s\).  Since \(i\le m-s\), the sum fits, and \eqref{eq:switch-step} preserves the deviation.  Translation by \(i\) permutes the classes, so it too preserves the set exactly.  This gives period \(g\).
+
+Suppose next that \(a\ne b\).  At every switch \(A_i=a,B_i=b\), so \(d_i=\psi_i=\rho_i=0\).  For a switch \(i\) and a nonswitch \(j>0\) with \(i+j<m\), \eqref{eq:switch-quadratic} now gives \(\rho_{i+j}=\rho_j\) even at discrepancies.  Every nonzero level of \(\rho\) is preserved by cyclic addition of \(s\): a step without wrap starts at a nonswitch, a wrap from \(k>m-s\) uses \(i=m-s,j=k-(m-s)\), and \(m-s\) itself has value zero.  By finiteness \(\rho\) has period \(c=\gcd(m,s)\).  For every switch \(i\) and \(0<j<c\le s\), the same quadratic gives \(\rho_{i+j}=\rho_j\), and at \(j=0\) both values vanish.  Thus \(\rho\) has period \(g\) and vanishes on the \(g\)-grid.
+
+For \((a,b)=(0,1)\), a zero bit \(B_i\) gives \(\rho_i=-2-P_i-\bar P_i A_i<0\), so \(B_i=1\) on the grid.  Off it \(P_i=\bar P_i\) and \(\rho_i=(2+P_i)(B_i-1)-P_i A_i\), which is at most \(-2\) exactly when \(B_i=0\).  Hence \(B\) has period \(g\).
+
+For \((a,b)=(1,0)\) the values of \(\rho_i\) in the same bit order as in the table are
+\[
+ 1+\bar P_i,\qquad 0,\qquad 2+P_i+\bar P_i,\qquad 1+2P_i-\bar P_i.
+\]
+The last can vanish only at a discrepancy.  There \Cref{lem:six-slots}\textup{(i)} gives the bit of the adjacent switches, namely zero, excluding the last case.  Thus \(A_i=1,B_i=0\) on the grid.  Off it substituting \(P_i=\bar P_i\) gives the asserted formula.
+\end{proof}
+\subsection{Lifting the exceptional pair}\label{subsec:lift}
+
+\begin{proof}[Proof of \Cref{lem:rigidity}]
+By \Cref{lem:switch-period} it remains to treat \((a,b)=(1,0)\) on the nonzero classes modulo \(g\).  Put \(n=m/g\) and \(S'=\{k:gk\in S\}\).  The set \(S'\) generates \(\mathbb Z/n\mathbb Z\) and contains a pair of distinct complementary indices by oddness, so \(n\ge3\).
+
+Fix the class \(j+gi\), \(0\le i<n\), with \(0<j<g\).  Write \(C\) for the common sample mask there and \(\rho\) for the common value of \((1+C_i)(1+B_{j+gi}-A_{j+gi})\).  If \(\rho=0\), the target vanishes on this class.  Assume henceforth that \(\rho\ne0\).  In the restricted setting no index of the class is divisible by \(h\): periodicity would give the bits \(A=1,B=0\) there.  Also \(h\nmid gk\) for \(k\in S'\), hence \(h\nmid g\).  Thus in either setting the two sides of \eqref{eq:prefix-test} agree in the coefficient of \(y_{j+gi}y_g y_{gk}\) for every \(k\in S'\), including the square of the coarse step when \(k=1\).
+
+Put \(\xi=t^g\) and specialize
+\[
+          y=\sum_{k=1}^{n-1}y_{gk}\xi^k+\epsilon t^j f(\xi),
+          \qquad \epsilon^2=0,
+\]
+with \(f\) arbitrary modulo \(\xi^n\).  Write the perturbation of a series \(T\) as \(T+\epsilon t^j\delta T\).  For each of the four prefixes \(T\), the cut equations give \(\delta T=\mathcal D_C(fT)\).  For a mask \(D\) and input \(H\), the equation \(V=D(H+yV)\) likewise gives \(\delta V=\mathcal D_{D|j}(\delta H+fV)\), where \(D|j\) is the restriction to the class.  The all-ones mask gives the same rule for \(X\).
+
+On the \(g\)-grid the masks are \(A=1,B=0\), so the unperturbed values of \(\mathcal D_A T,\Phi(T),\Psi(T)\) are \(XT,0,X^2T\), respectively.  Writing \(A,B\) now for their restrictions to the class, the variations of \(\Phi(T)/T,\Psi(T)/T\) are \(T^{-1}\mathcal F(fT),T^{-1}\mathcal G(fT)\), where
+\[
+ \begin{aligned}
+ \mathcal F&=\mathcal D_B(X+\mathcal D_A)(\mathcal D_C+X),\\
+ \mathcal G&=(X+\mathcal D_B)\mathcal D_A(\mathcal D_C+X)-X^2\mathcal D_C+X^3.
+ \end{aligned}
+\]
+The last two terms come from varying the denominator and the outer \(X\), respectively.
+
+Set \(\mathcal L=U_P/U_{\bar P}\), \(\mathcal K=\mathcal F-\mathcal L\mathcal G\mathcal L^{-1}+2X^3\).  Multiplying the variation of the left side minus the right side of \eqref{eq:prefix-test} by \(R\) gives, as an operator on \(f\),
+\[
+ U_P^{-1}[\mathcal F,R]U_P-U_{\bar P}^{-1}[\mathcal G,R]U_{\bar P}
+                  =U_P^{-1}[\mathcal K,R]U_P,
+\]
+since \(2X^3\) commutes with \(R\).  In passing from the variation to the coefficient of \(y_g y_{gk}\) in \([\mathcal K,R]\), any nonconstant term of an outside multiplier leaves at most one coarse variable besides the marked input.  These lower-degree identities hold at every start, even when a prefix shifts the input \(f\).  Thus only the indicated cubics are needed to conclude \([y_g y_{gk}][\mathcal K,R]=0\) for \(k\in S'\).
+
+By the discrepancy spacing, \(\tau_g=0\), so \([y_g]\mathcal L=0\).  Thus the constant and \(y_g\) coefficients of \(\mathcal K\) are those of
+\[
+ \mathcal F-\mathcal G+2X^3=(\mathcal D_B X-X\mathcal D_A+X^2)(\mathcal D_C+X).
+\]
+The constant term is \(\rho I\).  Put \(\mathcal K_1=[y_g]\mathcal K\).  Since \([y_{gk}]R=\sigma_{gk}\xi^k\), the commutator coefficient gives \([\mathcal K_1,\xi^k]=0\) for \(k=1\) if \(1\in S'\), and for every \(k\in S'\) otherwise.  In the first case the ordinary square coefficient contains the product of the two linear terms just once in each order.  In the second, \([y_g]R=0\).
+
+Write \(q_i=(A_i,B_i,C_i)\) in the restricted masks.  The entry of \(\mathcal K_1\) from \(i\) to \(i+1\) is \(\lambda(q_i,q_{i+1})\), where for \(q=(\alpha,\beta,c)\), \(q'=(\alpha',\beta',c')\),
+\[
+ \lambda(q,q')=\big(\beta'(1+\beta)-\alpha(1+\alpha')+2\big)(1+c)
+                       +(1+\beta'-\alpha')(1+c'c).
+\]
+Indeed the corresponding entry of \([y_g]\mathcal D_C\) is \(c'c\), and likewise for the other masks.  Commutation identifies the entries at starts \(i,i+k\) whenever \(i+k+1<n\).  For \(k=1\) this makes all entries on this diagonal equal.  Otherwise the comparisons give the Cayley graph of \(\mathbb Z/n\mathbb Z\) with steps \(S'\) and vertex \(n-1\) deleted, since complementary steps account for the wrapped edges.  It is connected: translate a spanning tree of the full graph to put a leaf at \(n-1\), then delete that leaf.  Thus all transitions have the same value.
+
+For \(\rho=4\) the only state is \(011\).  For \(\rho=1,2\) the matrices of \(\lambda\), with rows and columns in the respective orders \((000,110)\) and \((001,010,111)\), are
+\[
+           \begin{pmatrix}3&4\\2&3\end{pmatrix},\qquad
+           \begin{pmatrix}6&8&8\\3&6&5\\4&8&6\end{pmatrix}.
+\]
+The only nonconstant path of two transitions of equal value is \(001\to111\to010\), and it cannot be extended at either end with that value.  Since \(n\ge3\), a varying target on the class requires \(n=3\), with target \(011\) and input \(010\).
+
+This classification holds for each target separately.  Now use the hypothesis that each nonconstant input is a target or its reversal.  Reversal sends class \(j\) to class \(g-1-j\) and reverses its three bits, leaving \(010\) unchanged.  No target has this word on any class, including class zero, which is constant by \Cref{lem:switch-period}.  This excludes the last possibility.
+\end{proof}
+
+\subsection{Shortening the sample}\label{subsec:shortening}
+Assume the first columns vanish and return to \(P,Q\) in the original order \(F\to G'\) for all triples.  By \Cref{lem:prefix}, \eqref{eq:prefix-test} holds in the order prescribed for each triple.  In particular the target words have period \(g\) by \Cref{lem:rigidity}.  As each nonconstant column is a target or its reverse, the least simultaneous cyclic period \(L\) divides \(g\).  Put \(h=L\).  A supported displacement need not be a switch, so it remains to show that \(h\) divides every supported displacement.
+
+Use the independent step coordinates of \cite{Shields2026SkewRibbonClock} on the first sample:
+\[
+ U_P=1-\sum_{i=1}^{m-1}P_i v_i t^i,\qquad
+ (1-y)U_P=1-\sum_{i=1}^{m-1}(1-P_i)v_i t^i .
+\]
+Division recovers \(1-y\) from arbitrary \(v_i\), and the triangular equations recover both series.  The forbidden coefficient at \(i\) in \(RU_P\) or \(R(1-y)U_P\) gives
+\begin{equation}\label{eq:step-ratio}
+ R_0=1,\qquad R_i=\sum_{j=1}^i [P_j\ne Q_i]v_j R_{i-j}\qquad(0<i<m),
+\end{equation}
+where brackets denote indicators.  Call \(v_j\) \emph{retained} if \(h\mid j\) and \emph{free} otherwise.  The weight of \(v_j\) is \(j\); its \emph{retained weight} is \(j\) if \(h\mid j\) and zero otherwise.  Write \(R^0\) for the quotient with all free variables set to zero.
+
+\begin{lemma}\label{lem:shortening}
+Suppose some \(l>0\) with \(R_l^0\ne0\) satisfies \(P_i\ne P_{l+i}\) for some \(h\nmid i\), \(0<i<m-l\).  Take the least such \(l\).  There exist sample masks \(P',Q'\) of length \(m-l\) which, together with the truncated columns, satisfy the restricted hypotheses of \Cref{lem:rigidity} with the same \(h\).  Their switch set is nonempty and avoids multiples of \(h\).
+\end{lemma}
+\begin{proof}
+Every monomial of \(R\) involving a free variable has retained weight at least \(l\), even on a row divisible by \(h\).  Indeed, in \eqref{eq:step-ratio} the first free variable \(v_j\) must multiply a term in \(R_k^0\) with \(P_j\ne Q_{k+j}=P_{k+j}\), since \(h\mid k\) and the four words agree off the multiples of \(h\).  Thus \(k\ge l\); further steps cannot decrease the retained weight.
+
+Choose a monomial \(\lambda\) with coefficient \(c\ne0\) in \(R_l^0\).  Put \(M'=m-l\) and \(Y_i=c^{-1}[\lambda]R_{l+i}\) for \(0\le i<M'\), extracting only in the retained variables.  Then \(Y_0=1\).  For \(i>0\) the free variables contribute weight \(i\).  Appending a retained \(v_j\) last in \eqref{eq:step-ratio} would require a term containing a free variable but of retained weight \(l-j<l\).  Hence
+\[
+ Y_i=\sum_{\substack{1\le j\le i\\h\nmid j}}[P_j\ne Q_{l+i}]v_jY_{i-j}.
+\]
+This is the quotient recurrence for the masks
+\[
+ Q'_i=Q_{l+i},\qquad
+ P'_i=\begin{cases}P_i&h\nmid i,\\ Q_{l+i}&h\mid i,\end{cases}
+ \qquad 0<i<M',
+\]
+with \(v_j=0\) on multiples of \(h\).  Even there the bit \(Q_{l+i}\) enters the recurrence.  Off those multiples \(Q'_i=P_{M'-i}=P'_{M'-i}\), and some switch occurs by the choice of \(l\).  Thus \(M'\ge3\).
+
+Write \(Y=\sum_{i<M'}Y_i t^i\).  After multiplication by \(R\), \eqref{eq:prefix-test} reads
+\[
+     \frac{[\Phi,R]U_P}{U_P}=\frac{[\Psi,R]U_{\bar P}}{U_{\bar P}},
+\]
+with the sources interchanged when \(\gamma_v=-1\).  Below retained weight \(l\), every term of \(R\) uses only retained variables and hence shifts by a multiple of \(h\).  Such shifts commute with both periodic masks, hence with \(\Phi,\Psi\).  Thus in extracting \(\lambda\) the entire retained weight \(l\) must come from \(R\), where \([\lambda]R=ct^lY\).  Set the retained variables to zero in all other factors.  Then \(U_P=U_{\bar P}\): off the multiples of \(h\) the masks agree, and at the multiples both boundary coefficients of positive index vanish for the first sample, satisfying either mask.  The order of the sources is now immaterial.  Canceling \(ct^l\) leaves, modulo \(t^{M'}\),
+\[
+                  [\Phi-\Psi,Y]U_{P'}=0.
+\]
+Here the short prefix is \(U_{P'}\) since the altered bits occur only where both coefficients vanish.  The truncated masks still have period \(h\), and reflection is preserved since \(h\mid l\).
+
+It remains to recover the required coefficients in the independent \(y_i\), not merely in the free \(v_i\).  Dividing the commutator identity by \(YU_{P'}\) gives \eqref{eq:prefix-test} for two copies of \(P'\to Q'\) at
+\[
+             y=\frac{\sum_{h\nmid j}(1-2P'_j)v_j t^j}
+                       {1-\sum_{h\nmid j}P'_jv_j t^j}.
+\]
+The linear substitution is diagonal with signs at free indices and zero at the others.  Thus the linear coefficients at free indices agree; at the remaining indices they agree since \(\sigma'_i=0\).  The quadratic coefficients with two free indices now agree as well.
+
+For \(h\mid j\) and \(i+j<M'\), use the expansion giving \eqref{eq:switch-quadratic}.  Here \(\tau'=0\), \(\sigma'_j=\rho'_j=0\), so the quadratic difference is \(\sigma'_i(\rho'_{i+j}-d'_i\omega_{i+j})\).  If \(\sigma'_i\ne0\), periodicity gives \(\rho'_{i+j}=(1+b-a)d'_i\) and \(\omega_{i+j}=1-b+a\).  The expression in parentheses is \(2(b-a)d'_i=0\), since unequal initial bits cannot both change by the same nonzero amount.  Hence all quadratic coefficients agree.  In degree three only the linear part of the substitution can now contribute to the difference.  This proves agreement for every cubic with three free indices, including repetitions.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:first-column}]
+Necessity follows from \eqref{eq:inventory}.  Conversely assume all the specified counts agree.  By \eqref{eq:grid-count} and the three-part counts the first columns vanish identically.  If \Cref{lem:shortening} applies, the gcd of the new length and its switches is a period of every shortened target by \Cref{lem:rigidity}.  This gcd is not divisible by \(h\), since the switches avoid multiples of \(h\).  Yet the shortened words contain a positive integral number of full periods of length \(h\), so their least common cyclic period is still \(h\), a contradiction.
+
+Thus there is no such \(l\).  The argument with the first free variable in \Cref{lem:shortening} now excludes every term of \(R\) involving a free variable.  Every supported displacement is therefore divisible by \(h\) and preserves all columns.  The common factor construction in \Cref{sec:factors} gives equality.
+\end{proof}
+
+\section*{Declarations}
+{\footnotesize
+
+\noindent\textbf{Funding.} This research received no external funding.
+
+\smallskip
+\noindent\textbf{Competing interests.} The author has no relevant interests to disclose.
+
+\smallskip
+\noindent\textbf{Data availability.} No datasets were generated or analyzed.
+
+\smallskip
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification are available at \url{https://github.com/johnnyshields/math}.
+
+\smallskip
+\noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra) and Anthropic's Claude (Sonnet 5.5) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
+
+\begin{thebibliography}{99}
+
+\bibitem{Billera2006DecomposableCompositions}
+L.~J. Billera, H.~Thomas and S.~van Willigenburg,
+\emph{Decomposable compositions, symmetric quasisymmetric functions and equality of ribbon Schur functions},
+Adv. Math. \textbf{204} (2006), no.~1, 204--240,
+DOI: \href{https://doi.org/10.1016/j.aim.2005.05.014}{10.1016/\allowbreak j.aim.2005.05.014}.
+
+\bibitem{OpenAI2026ArithmeticTensorGeometry}
+OpenAI, \emph{Arithmetic tensor geometry}, preprint, December 9, 2026,
+\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{OpenAI Math Release}.
+
+\bibitem{Shields2026SkewRibbonAYB}
+J.~Shields, \emph{A common-factor proof of ribbon Schur equivalence}, preprint, December 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.24838091}{10.5281/\allowbreak zenodo.24838091}.
+
+\bibitem{Shields2026SkewRibbonClock}
+J.~Shields, \emph{A proof of ribbon Schur equivalence by mixed derivatives}, preprint, December 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.25154711}{10.5281/\allowbreak zenodo.25154711}.
+
+\bibitem{Shields2026SkewRibbonCoarsenings}
+J.~Shields, \emph{Short coarsenings determine ribbon Schur equivalence}, preprint, October 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.23644543}{10.5281/\allowbreak zenodo.23644543}.
+
+\bibitem{Shields2026SkewRibbonCuts}
+J.~Shields, \emph{Gap positions in coarsenings of Schur-equivalent ribbons}, preprint, December 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.25154755}{10.5281/\allowbreak zenodo.25154755}.
+
+\bibitem{Shields2026SkewRibbonFourier}
+J.~Shields, \emph{A Fourier proof of ribbon Schur equivalence}, preprint, December 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.25154740}{10.5281/\allowbreak zenodo.\allowbreak 25154740}.
+
+\end{thebibliography}
+\end{document}

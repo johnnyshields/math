@@ -26,8 +26,8 @@ lean_lib Shields where
 lean_lib SkewJacobiNegative where
   globs := #[.submodules `SkewJacobiNegative]
 
-lean_lib SkewSchurReconstruction where
-  globs := #[.submodules `SkewSchurReconstruction]
+lean_lib SkewBoundaryReconstruction where
+  globs := #[.submodules `SkewBoundaryReconstruction]
 
 lean_lib SkewGluing where
   globs := #[.submodules `SkewGluing]

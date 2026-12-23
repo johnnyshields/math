@@ -3,7 +3,7 @@ Copyright (c) 2026 Johnny Shields. All rights reserved.
 Released under the MIT license as described in the file LICENSE.txt.
 Authors: Johnny Shields
 -/
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/CellProfile.lean;
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/CellProfile.lean;
 -- retained the cell, connectivity, translation-uniqueness, and content-interval interface.
 -- The profile sum is spelled explicitly instead of importing the transpose interface.
 import SkewGluing.Diagram

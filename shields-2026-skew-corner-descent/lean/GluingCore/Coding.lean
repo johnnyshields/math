@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Coding.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Coding.lean
 import GluingCore.Coding.CaseC
 
 /-!
 # The coding of a composite's boundary words
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
 `eq:gluing-holes`, `eq:gluing-caps`, `eq:gluing-interface`, `eq:gluing-ordinary-endpoints`).
 
 The parent boundary words are `wordA F k = ℓ_{k-1} - ℓ_k` and `wordB F k = h_{k-1} - h_k` on the

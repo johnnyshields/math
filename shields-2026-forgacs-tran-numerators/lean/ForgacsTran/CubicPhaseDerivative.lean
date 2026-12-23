@@ -672,9 +672,9 @@ theorem cubic_phase_binders {u v : ℝ} (huv : u ≤ v) (hsub : Set.Icc u v ⊆ 
   · intro θ
     rw [ftPrincipalAmp_cubic_eq]
     by_cases h : θ ∈ Set.Icc u v
-    · simp only [h, if_true]
+    · simp only [h, ite_true]
       exact cubicAmp_eq_polar huv hsub h
-    · simp only [h, if_false]
+    · simp only [h, ite_false]
       exact (Complex.norm_mul_exp_arg_mul_I (cubicAmp θ)).symm
   · intro M
     have heq : Set.EqOn
@@ -709,7 +709,7 @@ theorem cubic_phase_binders {u v : ℝ} (huv : u ≤ v) (hsub : Set.Icc u v ⊆ 
     intro a ha b hb hab
     have h := hmain ha hb hab
     simpa [ha, hb] using h
-  · simp only [if_pos (Set.left_mem_Icc.2 huv), if_pos (Set.right_mem_Icc.2 huv)]
+  · simp only [ite_eq_left (Set.left_mem_Icc.2 huv), ite_eq_left (Set.right_mem_Icc.2 huv)]
     exact cubicPsi_sub_le huv hsub
 
 

@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/CSign/Height.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/CSign/Height.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.OuterWindows
 
 /-!
 # Heights of border strips
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the height of a ribbon removable on the right or on the left,
 read off the diagonals of the ambient diagram (thesis Lemma 5.2.9, used in thesis Lemma 5.5.11
 of `OlsonHarris2024HopfApplications`).

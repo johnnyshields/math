@@ -76,7 +76,7 @@ theorem hasDerivAt_log_besselIReal (hν : -1 < ν) (hx : 0 < x) :
   have hshift : HasDerivAt (fun t : ℝ => t + 1) 1 ν := (hasDerivAt_id ν).add_const 1
   have hcomp : HasDerivAt (fun t : ℝ => Real.log (Zfun (t + 1) ((x / 2) ^ 2)))
       (Zparam1 (ν + 1) ((x / 2) ^ 2) / Zfun (ν + 1) ((x / 2) ^ 2)) ν := by
-    simpa using (hasDerivAt_log_Zfun ha hlam).comp ν hshift
+    simpa [Function.comp_def] using (hasDerivAt_log_Zfun ha hlam).comp ν hshift
   have haff : HasDerivAt (fun t : ℝ => t * Real.log (x / 2)) (Real.log (x / 2)) ν := by
     simpa using (hasDerivAt_id ν).mul_const (Real.log (x / 2))
   refine (haff.add hcomp).congr_of_eventuallyEq ?_
@@ -93,7 +93,7 @@ theorem hasDerivAt_deriv_log_besselIReal (hν : -1 < ν) (hx : 0 < x) :
   have hg : HasDerivAt
       (fun t : ℝ => Zparam1 (t + 1) ((x / 2) ^ 2) / Zfun (t + 1) ((x / 2) ^ 2))
       (-(Afun (ν + 1) ((x / 2) ^ 2)) / Zfun (ν + 1) ((x / 2) ^ 2) ^ 2) ν := by
-    simpa using (hasDerivAt_logDeriv_Zfun ha hlam).comp ν hshift
+    simpa [Function.comp_def] using (hasDerivAt_logDeriv_Zfun ha hlam).comp ν hshift
   refine (hg.const_add (Real.log (x / 2))).congr_of_eventuallyEq ?_
   filter_upwards [eventually_gt_nhds hν] with t ht
   exact (hasDerivAt_log_besselIReal ht hx).deriv

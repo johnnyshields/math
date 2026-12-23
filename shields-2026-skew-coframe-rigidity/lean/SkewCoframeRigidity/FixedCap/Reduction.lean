@@ -12,7 +12,7 @@ import SkewCoframeRigidity.Coframe.CoequalData
 /-!
 # Fixed-cap rigidity: the coherent form of the two observations
 
-Formalizes `shields-2026-skew-coframe-rigidity.tex`, «Rigidity with the same literal cap»
+Formalizes `shields-2026-skew-coframe-rigidity.tex`, «Cap rigidity and coframe comparison»
 (`sec:fixed-caps`, `sc:fixed-cap`, equation `sc:fcp-observations`).  For connected normalized
 `B, B'` and a fixed connected normalized cap `K`, equality of the two functions
 `s_B = s_{B'}` and `s_{K ◁ B} = s_{K ◁ B'}` is equivalent, over the raw field of the coherent

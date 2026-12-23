@@ -1,7 +1,7 @@
 # Lean 4 formalization — The cubic threshold for coefficientwise log-concavity of multiple-Pochhammer series
 
 Formalizes the core of `shields-2026-cubic-pochhammer.tex` against Mathlib
-(`leanprover/lean4:v4.30.0-rc2`, namespace `CubicPochhammer`).  `lake build` is
+(`leanprover/lean4:v4.34.1`, namespace `CubicPochhammer`).  `lake build` is
 green with **no `sorry`** and **no project axiom**: every result below rests on
 Lean's own `[propext, Classical.choice, Quot.sound]` and nothing else.
 

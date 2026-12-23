@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/Periodic.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/Periodic.lean`. -/
 import GluingCore.SmallOverlap.Words
 
 /-!
 # Period words of two roots
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`): the use of `lem:gluing-periods` on the boundary words of a diagram
 with a root of width zero.
 

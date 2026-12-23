@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/Defs.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/Defs.lean
 import GluingCore.CellSchur
 import GluingCore.Composition
 import GluingCore.OlsonHarris.Cited
@@ -6,7 +6,7 @@ import GluingCore.OlsonHarris.Cited
 /-!
 # Definitions for the decomposition of the Olson-Harris composition theorem
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the vocabulary in which the proof of Olson-Harris, Thm. 5.3.9
 (`OlsonHarris2024HopfApplications`, Chapter 5), is split into independent statements.
 

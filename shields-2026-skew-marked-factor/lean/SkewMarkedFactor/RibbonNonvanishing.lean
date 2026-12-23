@@ -107,18 +107,82 @@ theorem HessNeg.det_sign : ∀ (N : ℕ) (M : Matrix (Fin N) (Fin N) ℚ), HessN
 
 /-! ### The alphabet `1^x` and the elementary functions -/
 
-/-- The specialization `p_j ↦ x` as an algebra homomorphism. -/
-def specAlg (x : ℚ) : Lambda →ₐ[ℚ] ℚ :=
+/-- The specialization `p_j ↦ x` as a `ℚ`-algebra homomorphism into any `ℚ`-algebra. -/
+def specAlgOver {K : Type*} [CommRing K] [Algebra ℚ K] (x : K) : Lambda →ₐ[ℚ] K :=
   (MvPolynomial.aeval fun _ : ℕ+ => x).comp powerSumEquiv.symm.toAlgHom
 
-theorem specAlg_apply (x : ℚ) (Q : Lambda) : specAlg x Q = powerSumSpecialize x Q := rfl
+/-- The ring homomorphism underlying `specAlgOver`. -/
+abbrev specHomOver {K : Type*} [CommRing K] [Algebra ℚ K] (x : K) : Lambda →+* K :=
+  (specAlgOver x : Lambda →+* K)
 
-theorem specAlg_pPoly (x : ℚ) {k : ℕ} (hk : 0 < k) : specAlg x (pPoly k) = x := by
+section
+
+variable {K : Type*} [Field K] [Algebra ℚ K]
+
+theorem specAlgOver_pPoly (x : K) {k : ℕ} (hk : 0 < k) : specAlgOver x (pPoly k) = x := by
   have h : powerSumEquiv.symm (pPoly k) = MvPolynomial.X (⟨k, hk⟩ : ℕ+) :=
     powerSumEquiv_symm_pPoly (⟨k, hk⟩ : ℕ+)
   change MvPolynomial.aeval (fun _ : ℕ+ => x) (powerSumEquiv.symm (pPoly k)) = x
   rw [h]
   exact MvPolynomial.aeval_X _ _
+
+/-- The series `Σ h_k(1^x) t^k` over `K`. -/
+def hSpecOver (x : K) : PowerSeries K := PowerSeries.map (specHomOver x) hSeries
+
+theorem map_derivative_specOver (x : K) (F : PowerSeries Lambda) :
+    PowerSeries.map (specHomOver x) (PowerSeries.derivative F) =
+      PowerSeries.derivative (PowerSeries.map (specHomOver x) F) := by
+  ext n
+  simp [PowerSeries.coeff_derivative, PowerSeries.coeff_map]
+
+theorem coeff_newtonSpecOver (x : K) (m : ℕ) :
+    PowerSeries.coeff m (PowerSeries.map (specHomOver x) newtonSeries) =
+      if m = 0 then 0 else x := by
+  rw [PowerSeries.coeff_map]
+  rcases m with _ | m
+  · simp [newtonSeries, pPoly]
+  · simp only [newtonSeries, PowerSeries.coeff_mk]
+    change specAlgOver x (pPoly (m + 1)) = _
+    rw [specAlgOver_pPoly x (Nat.succ_pos m)]
+    simp
+
+/-- The generating series of complete generators at the alphabet `1^x` satisfies
+`(1 - t) H' = x H` over any `ℚ`-field. -/
+theorem hSpecOver_ode (x : K) :
+    (1 - PowerSeries.X) * PowerSeries.derivative (hSpecOver x) =
+      PowerSeries.C x * hSpecOver x := by
+  have hN := congrArg (PowerSeries.map (specHomOver x)) newtonSeries_mul_hSeries
+  rw [map_mul, map_mul, PowerSeries.map_X, map_derivative_specOver] at hN
+  have hnew : (1 - PowerSeries.X) * PowerSeries.map (specHomOver x) newtonSeries =
+      PowerSeries.C x * PowerSeries.X := by
+    ext n
+    rw [sub_mul, one_mul, map_sub]
+    rcases n with _ | n
+    · rw [PowerSeries.coeff_zero_X_mul, mul_comm, PowerSeries.coeff_zero_X_mul,
+        coeff_newtonSpecOver]
+      simp
+    · rw [PowerSeries.coeff_succ_X_mul, coeff_newtonSpecOver, coeff_newtonSpecOver,
+        mul_comm (PowerSeries.C x), PowerSeries.coeff_succ_X_mul]
+      rcases n with _ | n
+      · simp
+      · simp
+  apply mul_left_cancel₀ (PowerSeries.X_ne_zero (R := K))
+  have : PowerSeries.X * ((1 - PowerSeries.X) * PowerSeries.derivative (hSpecOver x)) =
+      (1 - PowerSeries.X) * (PowerSeries.map (specHomOver x) newtonSeries * hSpecOver x) := by
+    have hN' : PowerSeries.map (specHomOver x) newtonSeries * hSpecOver x =
+        PowerSeries.X * PowerSeries.derivative (hSpecOver x) := hN
+    rw [mul_left_comm, hN']
+  rw [this, ← mul_assoc, hnew]; ring
+
+end
+
+/-- The specialization `p_j ↦ x` as an algebra homomorphism. -/
+def specAlg (x : ℚ) : Lambda →ₐ[ℚ] ℚ := specAlgOver x
+
+theorem specAlg_apply (x : ℚ) (Q : Lambda) : specAlg x Q = powerSumSpecialize x Q := rfl
+
+theorem specAlg_pPoly (x : ℚ) {k : ℕ} (hk : 0 < k) : specAlg x (pPoly k) = x :=
+  specAlgOver_pPoly x hk
 
 /-- The ring homomorphism `ev x`. -/
 abbrev specHom (x : ℚ) : Lambda →+* ℚ := (specAlg x : Lambda →+* ℚ)
@@ -134,44 +198,17 @@ theorem eSpec_mul_hSpec (x : ℚ) : eSpec x * hSpec x = 1 := by
 
 theorem map_derivative_spec (x : ℚ) (F : PowerSeries Lambda) :
     PowerSeries.map (specHom x) (PowerSeries.derivative F) =
-      PowerSeries.derivative (PowerSeries.map (specHom x) F) := by
-  ext n
-  simp [PowerSeries.coeff_derivative, PowerSeries.coeff_map]
+      PowerSeries.derivative (PowerSeries.map (specHom x) F) :=
+  map_derivative_specOver x F
 
 theorem coeff_newtonSpec (x : ℚ) (m : ℕ) :
     PowerSeries.coeff m (PowerSeries.map (specHom x) newtonSeries) =
-      if m = 0 then 0 else x := by
-  rw [PowerSeries.coeff_map]
-  rcases m with _ | m
-  · simp [newtonSeries, pPoly]
-  · simp only [newtonSeries, PowerSeries.coeff_mk]
-    change specAlg x (pPoly (m + 1)) = _
-    rw [specAlg_pPoly x (Nat.succ_pos m)]
-    simp
+      if m = 0 then 0 else x :=
+  coeff_newtonSpecOver x m
 
 theorem hSpec_ode (x : ℚ) :
-    (1 - PowerSeries.X) * PowerSeries.derivative (hSpec x) = PowerSeries.C x * hSpec x := by
-  have hN := congrArg (PowerSeries.map (specHom x)) newtonSeries_mul_hSeries
-  rw [map_mul, map_mul, PowerSeries.map_X, map_derivative_spec] at hN
-  have hnew : (1 - PowerSeries.X) * PowerSeries.map (specHom x) newtonSeries =
-      PowerSeries.C x * PowerSeries.X := by
-    ext n
-    rw [sub_mul, one_mul, map_sub]
-    rcases n with _ | n
-    · rw [PowerSeries.coeff_zero_X_mul, mul_comm, PowerSeries.coeff_zero_X_mul, coeff_newtonSpec]
-      simp
-    · rw [PowerSeries.coeff_succ_X_mul, coeff_newtonSpec, coeff_newtonSpec,
-        mul_comm (PowerSeries.C x), PowerSeries.coeff_succ_X_mul]
-      rcases n with _ | n
-      · simp
-      · simp
-  apply mul_left_cancel₀ (PowerSeries.X_ne_zero (R := ℚ))
-  have : PowerSeries.X * ((1 - PowerSeries.X) * PowerSeries.derivative (hSpec x)) =
-      (1 - PowerSeries.X) * (PowerSeries.map (specHom x) newtonSeries * hSpec x) := by
-    have hN' : PowerSeries.map (specHom x) newtonSeries * hSpec x =
-        PowerSeries.X * PowerSeries.derivative (hSpec x) := hN
-    rw [mul_left_comm, hN']
-  rw [this, ← mul_assoc, hnew]; ring
+    (1 - PowerSeries.X) * PowerSeries.derivative (hSpec x) = PowerSeries.C x * hSpec x :=
+  hSpecOver_ode x
 
 theorem eSpec_ode (x : ℚ) :
     (1 - PowerSeries.X) * PowerSeries.derivative (eSpec x) = - (PowerSeries.C x * eSpec x) := by

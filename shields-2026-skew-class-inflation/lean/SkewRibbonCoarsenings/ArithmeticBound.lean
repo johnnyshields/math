@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.ArithmeticOptimization
 /-!
 # The arithmetic detector budget `B(n)`
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:depth`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:depth`
 (`def:arithmetic-bound`, `eq:arithmetic-bound`, `prop:refined-budget`).
 
 `arithBound n` is the budget `B(n)`: `B(1) = 1`, `B(2) = B(3) = B(4) = 2`, and for `n ≥ 5` the

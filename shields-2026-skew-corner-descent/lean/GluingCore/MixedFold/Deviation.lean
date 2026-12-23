@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedFold/Deviation.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedFold/Deviation.lean`. -/
 import GluingCore.MixedFold.Generic
 
 /-!
 # Generic bits, deviations and the generic height
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Pairs involving mixed charts»
+Formalizes `shields-2026-skew-gluing.tex`, «Pairs involving mixed charts»
 (`prop:gluing-mixed-fold`, `eq:gluing-mixed-phases`; the generic words `A⁰`, `B⁰` of
 `lem:gluing-periods` (ii)).
 

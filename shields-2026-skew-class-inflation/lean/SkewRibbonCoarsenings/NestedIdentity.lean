@@ -10,7 +10,7 @@ import SkewRibbonCoarsenings.NestedBottom
 /-!
 # The nested marked identity
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:detector` (`eq:deltaH`,
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:detector` (`eq:deltaH`,
 `thm:nested`, `eq:nested-product`).
 
 `deltaFun`, `thetaFun`, `Hfun` are the quantities `Δ`, `θ_i`, `H_y` of `eq:deltaH` (`fY` is `f_y`),

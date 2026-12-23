@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/NecessityReduction/Statements.lean`. -/
+`skew-gluing/lean/SkewGluing/NecessityReduction/Statements.lean`. -/
 import GluingCore.CommonFactorGraph
 import GluingCore.OlsonHarris.Deductions
 import GluingCore.Score
@@ -8,7 +8,7 @@ import GluingCore.Local
 /-!
 # Statements consumed by the reduction of composition necessity
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Source-minimal fibers» (`eq:chart-score`,
+Formalizes `shields-2026-skew-gluing.tex`, «Source-minimal fibers» (`eq:chart-score`,
 `thm:source-minimal-domination`, `eq:component-key`, `prop:component-key`) and «Reduction of
 composition necessity» (`sec:necessity-reduction`).
 

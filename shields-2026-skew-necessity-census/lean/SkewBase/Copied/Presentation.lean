@@ -1,5 +1,5 @@
--- [TODO-COPIED] from skew-factor-gluing/lean/SkewGluing/NecessityReduction/Presentation.lean
--- [TODO-COPIED] and skew-factor-gluing/lean/SkewGluing/NecessityReduction/Statements.lean
+-- [TODO-COPIED] from skew-gluing/lean/SkewGluing/NecessityReduction/Presentation.lean
+-- [TODO-COPIED] and skew-gluing/lean/SkewGluing/NecessityReduction/Statements.lean
 import SkewBase.Copied.Composition
 
 /-!
@@ -14,13 +14,13 @@ Sorry-free.
 
 namespace SkewGluing
 
--- [TODO-COPIED] from skew-factor-gluing/lean/SkewGluing/NecessityReduction/Statements.lean
+-- [TODO-COPIED] from skew-gluing/lean/SkewGluing/NecessityReduction/Statements.lean
 /-- Two diagrams are rotation mates: they are equal up to translation, or one is a translate of
 the rotation of the other. -/
 def RotationMates (F G : Diagram) : Prop :=
   (∃ t, G = translate t F) ∨ ∃ t, G = translate t (rotate F)
 
--- [TODO-COPIED] from skew-factor-gluing/lean/SkewGluing/NecessityReduction/Presentation.lean
+-- [TODO-COPIED] from skew-gluing/lean/SkewGluing/NecessityReduction/Presentation.lean
 /-! ### Presentations -/
 
 /-- A left-associated composition presentation: a first factor and the marked inners composed

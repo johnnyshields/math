@@ -11,7 +11,7 @@ import SkewGluing.Local.Assemble
 # Composition coordinates
 
 TODO-COPIED: coordinate and interval declarations from
-skew-factor-gluing/lean/SkewGluing/Local/ComposeRows.lean and ComposeOrd.lean.
+skew-gluing/lean/SkewGluing/Local/ComposeRows.lean and ComposeOrd.lean.
 Supplies actual copy coordinates for `lem:row-amalgamation` in
 `shields-2026-skew-corner-descent.tex`, «Marked inners and finite end caps».
 Sorry-free.

@@ -14,7 +14,7 @@ Supports `shields-2026-skew-corner-descent.tex`, «Equal windows and the determi
 
 namespace SkewGluing
 
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/MarkLocality.lean, horizontal empty mark.
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/MarkLocality.lean, horizontal empty mark.
 /-- The empty mark with the horizontal edge reading. -/
 def emptyMarkH (E : Diagram) : MarkedInner where
   E := E
@@ -22,7 +22,7 @@ def emptyMarkH (E : Diagram) : MarkedInner where
   v := vH E
   case := .a
 
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/MarkLocality.lean, empty-mark legality.
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/MarkLocality.lean, empty-mark legality.
 /-- The empty mark on `E` (horizontal edge reading) is legal for a connected skew diagram `E`. -/
 theorem emptyMarkH_isLegal {E : Diagram} (hE : IsConnectedSkew E) : (emptyMarkH E).IsLegal := by
   have hne := hE.2.1

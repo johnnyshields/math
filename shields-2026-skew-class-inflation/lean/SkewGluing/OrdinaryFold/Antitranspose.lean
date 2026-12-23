@@ -1,4 +1,4 @@
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/OrdinaryFold/Antitranspose.lean
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/OrdinaryFold/Antitranspose.lean
 import SkewGluing.Antitranspose
 import SkewGluing.Local
 import SkewGluing.Coding
@@ -6,7 +6,7 @@ import SkewGluing.Coding
 /-!
 # Boundary words of an antitransposed diagram
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`eq:gluing-gauge`, and "antitransposition changes the bit pair to `(1 - B, 1 - A)`, giving case
 (b)"), in the form used by `prop:gluing-ordinary-fold` ("antitranspose the pair if necessary").
 

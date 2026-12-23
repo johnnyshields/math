@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/MurnaghanNakayama/PowerSumSpan.lean
 import GluingCore.OlsonHarris.Plan.Defs
 
 /-!
 # The power sums span `Λ`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the input of thesis §5.1 (`OlsonHarris2024HopfApplications`)
 that every element of `Λ = ℚ[h₁, h₂, …]` is a rational combination of the products `p_ν`.
 

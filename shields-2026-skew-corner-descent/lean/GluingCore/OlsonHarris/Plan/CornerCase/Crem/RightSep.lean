@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/CornerCase/Crem/RightSep.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.Crem.RightCells
 import GluingCore.OlsonHarris.Plan.CornerCase.Crem.Ranges
@@ -6,7 +6,7 @@ import GluingCore.OlsonHarris.Plan.CornerCase.Crem.Ranges
 /-!
 # The pieces of the remainder after removing a right ribbon lie on separated diagonals
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the edge-disjointness of the union in thesis Lemma 5.5.8
 (`OlsonHarris2024HopfApplications`), for a ribbon `windowRibbon D j₀ m` removable on the right.
 

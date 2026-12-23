@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/EmptyBuild.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/EmptyBuild.lean`. -/
 import GluingCore.SmallOverlap.Blocks
 import GluingCore.SmallOverlap.EmptyRoot
 
 /-!
 # The period-`g` empty root
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`), the construction for an empty root: the inner is the first `g`
 diagonals, the outer is read from the block starts, and the empty composition reproduces the
 boundary words.

@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedPairs/Periodic.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedPairs/Periodic.lean`. -/
 import GluingCore.MixedPairs.Bridge
 
 /-!
 # Pairs involving mixed charts, on bit words
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Pairs involving mixed charts»
+Formalizes `shields-2026-skew-gluing.tex`, «Pairs involving mixed charts»
 (`lem:gluing-collision`, `lem:gluing-incompatible`, and the paragraph opening the subsection).
 
 Everything here is a statement about two boundary codings (`MixFoldCoding`) of the same pair of

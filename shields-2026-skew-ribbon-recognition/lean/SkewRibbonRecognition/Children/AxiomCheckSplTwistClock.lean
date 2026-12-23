@@ -1,0 +1,14 @@
+import SkewRibbonRecognition.Children.SplTwistClock
+
+#print axioms SkewRibbonRecognition.Comparison.twist_clock
+#print axioms SkewRibbonRecognition.Comparison.twist_clock_monomial
+#print axioms SkewRibbonRecognition.Comparison.q1Entries_of_monomial
+#print axioms SkewRibbonRecognition.Comparison.mixedResp_eq_coeff
+#print axioms SkewRibbonRecognition.Comparison.twist_const_of_partial_clock
+#print axioms SkewRibbonRecognition.Comparison.q1Entries_of_euler
+#print axioms SkewRibbonRecognition.Comparison.twist_nonclock_const
+#print axioms SkewRibbonRecognition.Comparison.hA_of_monomial_entries
+#print axioms SkewRibbonRecognition.Comparison.hbarIdent_nat
+#print axioms SkewRibbonRecognition.Comparison.twist_const_ne_zero
+#print axioms SkewRibbonRecognition.Comparison.rho0_ne_zero
+#print axioms SkewRibbonRecognition.Comparison.hA_of_monomial_entries'

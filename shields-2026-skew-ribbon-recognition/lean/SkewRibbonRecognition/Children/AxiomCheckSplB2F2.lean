@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Children.SplB2F2
+
+#print axioms SkewRibbonRecognition.Comparison.mixed_b2_clock_data_F2
+#print axioms SkewRibbonRecognition.Comparison.mixed_stationary_data_F2

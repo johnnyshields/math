@@ -1,0 +1,475 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage[nameinlink,capitalize]{cleveref}
+
+\hypersetup{
+  pdftitle={A proof of ribbon Schur equivalence by mixed derivatives},
+  pdfauthor={Johnny Shields},
+  pdfkeywords={ribbon Schur function, skew-equivalence, mixed derivatives,
+    common inner factor, composition of compositions, factor reversal, coarsening}
+}
+\pdfinfo{/ORCID (https://orcid.org/0009-0004-3882-4571)}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title[Ribbon Schur equivalence by mixed derivatives]
+{A proof of ribbon Schur equivalence\\by mixed derivatives}
+\author{Johnny Shields}
+\date{December 13, 2026}
+\thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
+\hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
+\hspace*{\parindent}This work is archived at \href{https://doi.org/10.5281/zenodo.25154711}{doi:10.5281/zenodo.25154711}.}
+\subjclass[2020]{Primary 05E05; Secondary 05A17}
+\keywords{ribbon Schur function, skew-equivalence, mixed derivatives,
+common inner factor, composition of compositions, factor reversal, coarsening}
+
+\begin{document}
+\begin{abstract}
+We prove the Billera--Thomas--van Willigenburg classification of ribbon Schur equivalence by mixed derivatives.  For Schur-equal ribbons that are neither translates nor half-turns of one another, we construct a common inner factor after at most one half-turn.  At zero in the step coordinates, first derivatives detect disagreements but cannot distinguish two common cuts from two common noncuts at reflected positions.  Mixed derivatives of order at most logarithmic in the span force repetition at the least common inner weight divisible by a prescribed period.  Induction on the Schur-equal outer ribbons gives the classification and exact class size.  For distinct Schur-equal ribbons in fixed orientations, we also determine the greatest common inner weight under divisibility.  With the step coordinates left free, the orders of vanishing of the nonzero first derivatives of a boundary quotient have this weight as their gcd.  It equals the weight of the longest identical canonical suffix.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+Billera, Thomas and van Willigenburg characterized equality of ribbon Schur functions by reversal of factors in a composition of compositions \cite[Theorem~4.1 and Corollary~4.2]{Billera2006DecomposableCompositions}.  We give a proof by mixed derivatives that finds a common inner factor in the two given ribbons whenever they are distinct up to translation and half-turn.  In the expansion in complete homogeneous functions, the coefficient of a monomial counts, up to sign, ways to merge consecutive rows to obtain a prescribed multiset of lengths.  The multiset does not specify where the merged rows begin or end.
+
+A ribbon is a nonempty connected skew Young diagram containing no \(2\times2\) square.  Up to translation it is the composition of its row lengths read from bottom to top.  Its weight \(N\) equals its span, the number of distinct contents of its cells.  A half-turn reverses the composition; write \(F^*\) for the reversal of \(F\).  The proper partial sums of \(F\) are its \emph{cuts}: on the path of cells from southwest to northeast, step \(i\) after cell \(i\) goes north at a cut and east otherwise.  In \(D\circ E\) each cell of \(D\) is replaced by a copy of \(E\).  Successive copies join by merging their meeting rows within a part of \(D\), and by concatenation between parts.  The steps inside the copies repeat; the steps between copies record \(D\).
+
+The first result is the common inner factor theorem of \cite{Shields2026SkewRibbonAYB}.
+\begin{theorem}[Common inner factor]\label{thm:common-inner}
+Let \(F,G\) be ribbons of span \(N\) with \(s_F=s_G\) and \(G\notin\{F,F^*\}\).  There exist \(G'\in\{G,G^*\}\) and ribbons \(\delta,\zeta,\epsilon\), each of span at least three and strictly less than \(N\), such that
+\[
+ F=\delta\circ\epsilon,\qquad G'=\zeta\circ\epsilon,\qquad s_\delta=s_\zeta.
+\]
+\end{theorem}
+
+A binary factorization is trivial if a factor is the unit \((1)\), both factors are rows, or both are columns.  A list of factors is \emph{canonical} if it contains no unit, each factor admits only trivial factorizations and no adjacent pair composes trivially.  This is the irreducible factorization of \cite[Def.~3.5 and Thm.~3.6]{Billera2006DecomposableCompositions}, with the empty list for the unit.
+
+\begin{theorem}[Billera--Thomas--van Willigenburg]\label{thm:classification}
+Two ribbons have the same Schur function if and only if their canonical lists have equal length and corresponding factors are equal or reversals of one another.  If \(r\) factors in the list of a ribbon differ from their reversals, its Schur class among ribbons up to translation has exactly \(2^r\) members.
+\end{theorem}
+
+Short coarsenings suffice to recognize equality, which is also equivalent to equality of the associated substitution maps \cite{Shields2026SkewRibbonCoarsenings}.  The common-factor proof in \cite{Shields2026SkewRibbonAYB} compares the two orientations of the second ribbon by a polarized associative Yang--Baxter identity and then counts placements of coarsenings in two intervals.  Here the two orientations give recurrences in independent variables indexed by the steps of the first ribbon.
+
+At a position and its reflection, two common cuts and two common noncuts give the same pair of differences, namely zero.  To test whether such steps repeat, we associate to a hypothetical discrepancy a set of indices for a mixed derivative.  The derivative does not depend on the order of differentiation, but its value counts permutations of the indices subject to the recurrence.  Previously established periods force the initial entries of these permutations.  In the differentiated product identity the terms from shorter initial segments cancel, leaving two terms that determine how the discrepancy propagates.
+
+The periods form a divisibility chain starting at the least period of a normalized cut difference.  Each strict increase at least doubles the period and adds one index to the derivative test.  For the chosen orientation, every common inner factor of weight divisible by the initial period has weight divisible by the final period.
+
+For distinct Schur-equal ribbons in fixed orientations, leave the step coordinates free.  The greatest common inner weight under divisibility is the gcd of the orders in \(z\) of the nonzero first derivatives of the quotient of the boundary series.  A proper positive divisor \(e\) of \(N\) divides this weight exactly when it divides every such order through \(N-e\).  Even then, \(e\) need not be a common inner weight.  In the orientation chosen for the period construction, the greatest common inner weight can lie strictly between the final period and the gcd of the positions where the cuts differ.
+
+\Cref{sec:boundary} gives the terminal product identity and both recurrences.  \Cref{sec:support} confines changes in one orientation to a proper subgroup and determines the other signed difference off it.  \Cref{sec:propagation} proves partial periodicity by propagation, and \Cref{sec:repetition} extends it to all internal steps.  \Cref{sec:descent} proves \Cref{thm:common-inner,thm:classification} by cancellation and descent on the outer ribbons.  \Cref{sec:generic-orders} recovers the greatest common inner weight.
+
+\section{Boundary series in two orientations}\label{sec:boundary}
+
+Work over \(\mathbb Q\) with the algebraically independent complete homogeneous generators \(h_1,h_2,\ldots\).  Equal Schur functions have the same weight by homogeneity.  For weight \(N\) all series in \(z\) are taken modulo \(z^{N+1}\); write \(W_i=[z^i]W\).  Temporarily let \(h_0\) be an invertible indeterminate and put \(H=\sum_{i=0}^N h_i z^i\).
+
+For a ribbon \(D\) with cut set \(C_D\), let \(U_D\) be the series with constant term one, supported on \(\{0\}\cup C_D\), such that
+\[
+ (HU_D)_i=0\quad(i\in C_D),\qquad \chi_D=(HU_D)_N.
+\]
+The equations at the cuts determine the coefficients successively, with diagonal \(h_0\).  These series are the ribbon case of the boundary coordinates and exchange identity for skew diagrams in \cite{Shields2026SkewCoframeRigidity}.  We give the calculation here, including the coefficient of degree \(N\).
+
+\begin{lemma}\label{lem:boundary-product}
+If \(s_F=s_G\), then \(\chi_F=\chi_G\) and
+\begin{equation}\label{eq:boundary-product}
+ U_F U_{F^*}=U_G U_{G^*}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At \(h_0=1\) the Jacobi--Trudi matrix for \(D\) has entries \(h_{i-j}\), with rows \(C_D\cup\{N\}\) and columns \(\{0\}\cup C_D\) in increasing order, and \(h_k=0\) for \(k<0\).  Indeed, with both indices read from bottom to top, the single-column overlaps of consecutive rows give precisely these differences of partial sums.  Move column zero to the end.  Elimination on the unit lower triangular square indexed by \(C_D\) leaves the last entry \(\chi_D\), so
+\begin{equation}\label{eq:terminal}
+ s_D=(-1)^{|C_D|}\chi_D\qquad(h_0=1).
+\end{equation}
+The coefficient of \(h_N\) in \(\chi_D\) is one.  Equality of Schur functions thus gives equality of the two signs and of the two terminal polynomials.  The latter equality holds with \(h_0\) free as well: dividing all letters by \(h_0\) leaves \(U_D\) unchanged and divides \(\chi_D\) by \(h_0\).
+
+For any variation of the letters, \(d(HU_D)\) vanishes at the cuts of \(D\).  Since the positive indices of \(U_{D^*}\) belong to \(N-C_D\),
+\[
+ d\chi_D=[z^N]U_{D^*}\,d(HU_D)=[z^N]U_{D^*}U_D\,dH.
+\]
+The term with \(dU_D\) drops out because \(HU_{D^*}\) vanishes at \(N-C_D\).  Hence \(\partial_{h_j}\chi_D=[z^{N-j}]U_DU_{D^*}\) for \(0\le j\le N\).  Comparing derivatives proves \eqref{eq:boundary-product}; the derivative in \(h_0\) supplies degree \(N\).
+\end{proof}
+
+Set \(h_0=1\) and fix ribbons \(F,G\) of span \(N\) with \(s_F=s_G\).  Write \(f_i,g_i,r_i,t_i\) for the signs of the steps of \(F,G,F^*,G^*\), respectively, with a cut positive and a noncut negative.  Thus \(r_i=f_{N-i}\) and \(t_i=g_{N-i}\).  For a condition \(P\) write \([P]\) for its indicator.  The coefficient of \(h_i\) in \((U_D)_i\) is \(-[i\in C_D]\).  Comparison of linear terms in \eqref{eq:boundary-product} gives
+\[
+ f_i+r_i=g_i+t_i\qquad(0<i<N).
+\]
+At the midpoint, if present, this gives \(f_i=g_i\).  Put
+\[
+ \alpha_i=\frac{f_i-g_i}{2}=\frac{t_i-r_i}{2},\qquad
+ \beta_i=\frac{f_i-t_i}{2}=\frac{g_i-r_i}{2},\qquad
+ A=\operatorname{supp}\alpha,\quad B=\operatorname{supp}\beta.
+\]
+Extend the two differences by zero at zero and regard them as functions on \(\mathbb Z/N\mathbb Z\).  They are odd.  Each reflected pair of signs in \(G\) either agrees with the pair in \(F\) or interchanges its entries.  Consequently \(A,B\) are disjoint, and \(\alpha_i=f_i\) on \(A\), \(\beta_i=f_i\) on \(B\).  Call the positions in \(A\) \emph{switches}.  A proper position outside both sets is \emph{neutral}; there all four signs agree.  For the proof of \Cref{thm:common-inner} assume \(G\notin\{F,F^*\}\), so neither support is empty.
+
+Solve \(\chi_F=0\) for \(h_N\).  This is the same equation for all four ribbons by \Cref{lem:boundary-product} and reversal, which transposes the Jacobi--Trudi matrix and reverses both index orders.  Put \(V_D=HU_D\) for each of the four ribbons.  The series \(U_D,V_D\) both have constant term one and coefficient zero at \(N\).  At a proper position precisely one of the two coefficients is allowed to vary.  On \(F\) write
+\begin{equation}\label{eq:coordinates}
+ U_F=1-\sum_{f_i=1}v_i z^i,\qquad V_F=1-\sum_{f_i=-1}v_i z^i.
+\end{equation}
+The step coordinates \(v_1,\ldots,v_{N-1}\) are independent: arbitrary values in \eqref{eq:coordinates} give \(H=V_F/U_F\), satisfying the cut equations and the terminal equation.  Conversely the triangular solve recovers \eqref{eq:coordinates} from \(h_1,\ldots,h_{N-1}\).
+
+Define \(1+X=U_G/U_F\) and \(1+Y=U_{G^*}/U_F\).  Multiplication by \(1+X\) sends \((U_F,V_F)\) to \((U_G,V_G)\), and similarly for \(1+Y\) and \(G^*\).  By \eqref{eq:boundary-product}, multiplication by \((1+X)(1+Y)\) gives the pair for \(F^*\).
+
+Let \(Z=X,Y,X+Y+XY\) and \(w=g,t,r\), respectively.  At a proper index \(k\) the coefficient on the side of \eqref{eq:coordinates} with sign \(-w_k\) must vanish after multiplication by \(1+Z\).  Thus \(Z_0=0\) and
+\begin{equation}\label{eq:recurrence}
+ Z_k=[f_k\ne w_k]v_k+\sum_{0<j<k}[f_j\ne w_k]v_j Z_{k-j}\qquad(0<k<N).
+\end{equation}
+At the terminal index both coefficients must vanish, giving
+\begin{equation}\label{eq:terminal-sums}
+ Z_N=\sum_{f_j=1}v_j Z_{N-j}=\sum_{f_j=-1}v_j Z_{N-j}.
+\end{equation}
+The single equation at each proper index uses the ribbon hypothesis.  In the two boundary series of a general skew diagram \cite{Shields2026SkewCoframeRigidity}, an index allowing both coefficients gives no such equation, and one allowing neither gives two.
+
+For \(0<k<N\), subtract the recurrences for \(X\) and \(Y\) from the one for \(X+Y+XY\).  The linear terms cancel since \(A\) and \(B\) are disjoint and their union is the set where \(f\ne r\).  Using \([f_j\ne r_k]-[f_j\ne g_k]=f_j\beta_k\) and its counterpart for \(t_k\) gives
+\begin{equation}\label{eq:mixed}
+ (XY)_k=\sum_{0<j<k}v_j\bigl([f_j\ne r_k](XY)_{k-j}
+             +f_j\beta_k X_{k-j}+f_j\alpha_k Y_{k-j}\bigr).
+\end{equation}
+
+\section{The subgroup of changed positions}\label{sec:support}
+
+For any set \(I\) of proper positions put \(\sigma(I)=\sum_{i\in I}i\).  When \(\sigma(I)\le N\), write
+\[
+ X[I]=\left.\left(\prod_{i\in I}\partial_{v_i}\right)X_{\sigma(I)}\right|_{v=0},
+\]
+and likewise for \(Y\).  Since \(\sigma(\varnothing)=0\) and \(X_0=Y_0=0\), we have \(X[\varnothing]=Y[\varnothing]=0\).  Give \(v_i\) weight \(i\).  By \eqref{eq:recurrence} and \eqref{eq:terminal-sums}, each coefficient of index \(k\) is homogeneous of weight \(k\).  The mixed derivative of the series at zero is therefore \(X[I]z^{\sigma(I)}\) for \(X\), and zero if the sum exceeds \(N\).  In particular
+\[
+ \left.\partial_{v_i}X\right|_{v=0}=[i\in A]z^i,\qquad
+ \left.\partial_{v_i}Y\right|_{v=0}=[i\in B]z^i.
+\]
+
+For \(0<\sigma(I)<N\), the value \(X[I]\) counts the following permutations of \(I\).  The first entry must belong to \(A\).  After entries of sum \(s\), a new entry \(j\) is allowed if and only if \(f_j\ne g_{s+j}\).  Indeed, for \(|I|>1\), taking the last entry \(j\) in \eqref{eq:recurrence} gives
+\[
+ X[I]=\sum_{j\in I}[f_j\ne g_{\sigma(I)}]X[I\setminus\{j\}].
+\]
+Every permutation occurs at most once since the indices are distinct.  Call the permutations counted here admissible for \(X\).  For \(Y\) the rule uses \(B\) and \(t\) instead of \(A\) and \(g\).
+
+Take \(a\in A\), \(b\in B\) and \(k=a+b<N\).  Differentiating \eqref{eq:mixed} in \(v_a,v_b\) at zero gives
+\[
+                       1=f_b\beta_k+f_a\alpha_k.
+\]
+On the left the only contribution pairs the first derivatives at \(a\) and \(b\); the product in the sum on the right has no linear term.  Exactly one of \(\alpha_k,\beta_k\) is nonzero.  Thus \(k\) either belongs to \(A\) with sign \(f_a\), or to \(B\) with sign \(f_b\).  The sum cannot equal \(N\), since \(-a\in A\).  If it exceeds \(N\), apply the proper-index test to \(N-a,N-b\) and reflect the result.  Oddness gives the same rule for \(a+b\) modulo \(N\).
+
+Let \(P=\{i:\alpha_i=1\}\), \(Q=\{i:\beta_i=1\}\).  The four sets \(P,-P,Q,-Q\) are pairwise disjoint, avoid zero and satisfy
+\begin{equation}\label{eq:signed-sums}
+ \eta P+\theta Q\subseteq \eta P\cup\theta Q\qquad(\eta,\theta\in\{1,-1\}).
+\end{equation}
+The set sums in \eqref{eq:signed-sums} and translations of the step words are taken modulo \(N\).  Prefix sums and sums of derivative indices are ordinary integer sums.
+
+\begin{lemma}\label{lem:signed-support}
+Let \(P,Q\) be nonempty subsets of a finite cyclic group.  Suppose that \(P,-P,Q,-Q\) are pairwise disjoint, avoid zero and satisfy \eqref{eq:signed-sums}.  Then at least one of \(P,Q\) generates a proper subgroup.
+\end{lemma}
+\begin{proof}
+Suppose otherwise and take a counterexample of smallest group order.  First,
+\((Q+Q)\cap P=\varnothing\): if \(q_1+q_2=p\) with \(q_i\in Q\), \(p\in P\), then \(p-q_1=q_2\) contradicts \eqref{eq:signed-sums}.  The same holds with the sets exchanged.
+
+We seek a nonzero subgroup outside which both sets are unions of its cosets.  For \(a\in P\) put \(L(a)=\{b\in Q:a+b\in Q\}\).  Choose \(a\) maximizing \(|L(a)|\), and make the analogous choice in \(Q\).  Both maxima cannot exhaust the respective opposite sets: the sum of the two chosen elements would lie in both sets.  After interchanging \(P,Q\) if necessary, put
+\[
+ L=L(a),\qquad W=Q\setminus L\ne\varnothing,\qquad K=\langle W\rangle.
+\]
+For \(w\in W\) we have \(a+w\in P\).  If \(b\in L\), then \((a+w)+b=(a+b)+w\notin P\), since both summands on the right belong to \(Q\).  Thus \(L(a+w)\supseteq L\), with equality by maximality.  Repeating the argument gives \(a+K\subseteq P\) with the same set \(L\) at each point: in a finite group every element of \(K\) is a nonnegative sum of elements of \(W\).  In particular \(K\) is nonzero and proper.
+
+It follows that \(L+a+K\subseteq Q\).  No coset in this union meets \(K\), since otherwise \(0\in Q\).  Hence the union avoids \(W\) and lies in \(L\).  Finiteness gives \(L+a=L\) and then \(L+K=L\).  In particular \(L=Q\setminus K\).
+
+For any \(u\in P\) we claim \(u+W\subseteq P\).  If \(u\notin K\), a sum \(u+w\in Q\) would belong to \(L\), forcing \(u\in L\) as well.  If \(u\in K\), then \(u+L=L\), whence \(L(u)\supseteq L\) and equality holds by maximality.  This proves the claim by \eqref{eq:signed-sums}.  Consequently \(P+K=P\).
+
+In the quotient by \(K\), the images of \(P,L\) both generate, since the discarded part \(W\) maps to zero.  Neither image contains zero, and their signed copies remain disjoint because \(P,L\) are unions of full cosets.  The sum of two such cosets, one from each signed set, cannot be the zero coset: it would contain zero in violation of \eqref{eq:signed-sums}.  Hence the sum misses the discarded signed elements of \(K\) and satisfies the same inclusion in the quotient.  This gives a smaller counterexample.
+\end{proof}
+
+The subgroup lemma of \cite{Shields2026SkewRibbonAYB} treats odd functions on finite abelian groups.  Here the signed sum rule suffices for the same choice of orientation.
+
+\begin{proposition}\label{prop:profile}
+After at most one half-turn of \(G\), let \(p=\gcd(N,A)\) be the gcd of \(N\) and the switches.  Then \(p>1\), \(N/p\ge3\), and off \(p\mathbb Z\) the two step words agree and \(\beta\) agrees with a nonzero odd function \(B_0\) modulo \(p\), normalized by \(B_0(0)=0\).  Its least positive period \(\ell\) divides \(p\) and is at least three.
+\end{proposition}
+\begin{proof}
+Turning \(G\) interchanges \(g,t\), \(X,Y\) and the two differences.  Choose the orientation with \(\gcd(N,A)\ge\gcd(N,B)\).  By \Cref{lem:signed-support}, \(p>1\).  The subgroup generated by \(A\) contains an element distinct from its negative, so it has order \(N/p\ge3\).  If \(B\subseteq p\mathbb Z\), both gcds would equal \(p\).  Applying the same lemma inside that subgroup would contradict generation by both sets.
+
+Off \(p\mathbb Z\) we have \(f=g\).  Adding a switch to a position there with nonzero \(\beta\) preserves its \(\beta\)-value by \eqref{eq:signed-sums}, since the sum cannot lie in \(A\).  The negative switch is available too, so the zero values are preserved as well.  The switches generate translation by \(p\), proving the assertion about \(B_0\).  Its least period divides \(p\), and a nonzero odd word cannot have period one or two.
+\end{proof}
+
+Keep this orientation, still writing \(G\) for the mate.  For \(i\notin p\mathbb Z\),
+\begin{equation}\label{eq:profile}
+             f_i=g_i,\qquad (f_i-f_{N-i})/2=B_0(i).
+\end{equation}
+In particular all positions in \(\ell\mathbb Z\setminus p\mathbb Z\) are neutral.  At every nonzero level of \(B_0\) the sign is known, but at a zero level \eqref{eq:profile} alone does not specify the common sign.
+
+\section{Propagation on a finite interval}\label{sec:propagation}
+
+Fix a list \(D=(a_1,\ldots,a_q)\) of distinct proper positions, beginning with a switch \(a_1\in A\) and followed by positions in \(\ell\mathbb Z\setminus p\mathbb Z\).  Let \(J_i=\{a_1,\ldots,a_i\}\), \(s_i=\sigma(J_i)\), with \(J_0=\varnothing\), \(s_0=0\).  Put \(d=s_q\) and \(h=N-d\).  A \emph{defect} for this list is a neutral position \(u\notin\ell\mathbb Z\) such that
+\[
+                   0<u<h,\qquad f_u\ne f_{d+u}.
+\]
+Since \(\ell\mid d\), the other position \(d+u\) is also neutral by \eqref{eq:profile}.  Reflection interchanges the two signs: \(h-u\) is a defect with \(f_{h-u}=f_{d+u}=-f_u\).
+
+\begin{lemma}[Propagation]\label{lem:propagation}
+Suppose \(h\ge\ell\).  For every defect \(u\) and every \(y>0\) with \(B_0(y)\ne0\) and \(u+y<h\), put \(I=J_q\cup\{u,y\}\), \(k=d+u+y\).  Assume the following two conditions for each such test.
+\begin{enumerate}
+\item After the first \(i\) entries of \(D\), for \(0\le i<q\), the only member of \(I\setminus J_i\) allowed next by the rule for \(X\) is \(a_{i+1}\), which is allowed.
+\item For \(1\le i<q\), \(t_{k-s_i}=r_k\).
+\end{enumerate}
+If \(u\) is a defect, then
+\[
+ f_v=f_u\ne f_{d+v}\qquad(0<v<h,\ v\equiv u\pmod\ell).
+\]
+\end{lemma}
+\begin{proof}
+The entries of \(I\) are distinct: \(u,y\) lie off \(\ell\mathbb Z\), and by neutrality of \(u\) we have \(B_0(u)=0\ne B_0(y)\).  Also \(u+y\notin\ell\mathbb Z\), since otherwise \(B_0(y)=B_0(-u)=0\).  Thus \(\alpha_k=0\) and \(\beta_k=B_0(u+y)\).  After all of \(D\), the rule for \(X\) admits \(u\) by the defect and \(g_{d+u}=f_{d+u}\), but not \(y\), since \(g_{d+y}=B_0(d+y)=f_y\).
+
+Apply the mixed derivative indexed by \(I\) to \eqref{eq:mixed} at zero, moving the sum with \((XY)_{k-j}\) to the left.  The right side becomes
+\[
+             \beta_k\sum_{j\in I} f_j X[I\setminus\{j\}]=B_0(u+y)f_y.
+\]
+Indeed, deleting a member of \(D\) prevents an admissible permutation from continuing at that omission, by the first condition.  Deleting \(u\) leaves \(y\) forbidden after \(D\).  Deleting \(y\) gives just the listed order followed by \(u\).
+
+On the left, collect terms by the set \(J\) of indices differentiating \(X\).  For \(I=J\sqcup R\) with both sets nonempty the contribution is
+\begin{equation}\label{eq:prefix}
+ X[J]\left(Y[R]-\sum_{j\in R}[f_j\ne r_k]Y[R\setminus\{j\}]\right).
+\end{equation}
+In the sum, the derivative at \(j\) acts on the explicit variable \(v_j\).  There are no multiplicities, since the indices are distinct.  The switch \(a_1\) lies outside \(B\) since \(A\) and \(B\) are disjoint, and the other entries of \(D\) are neutral, as is \(u\).  Thus only \(y\) can start a permutation for \(Y\), so \(y\in R\) in every nonzero contribution.  The first condition now restricts \(J\) to an initial set \(J_i\) or to \(J_q\cup\{u\}\).
+
+For \(J=J_i\) with \(1\le i<q\), the set \(R\) has at least two entries and sum \(k-s_i\).  The recurrence for \(Y[R]\) uses the sign \(t_{k-s_i}\), equal to \(r_k\) by the second condition.  It cancels the entire parenthesis in \eqref{eq:prefix}.  For \(J=J_q\), the remaining set is \(\{u,y\}\), giving \([f_u\ne t_{u+y}]-[f_u\ne r_k]\).  For \(J=J_q\cup\{u\}\) the contribution is one.  Hence
+\begin{equation}\label{eq:propagation}
+       1+[f_u\ne t_{u+y}]-[f_u\ne r_{d+u+y}]=B_0(u+y)f_y.
+\end{equation}
+
+If \(B_0(u+y)\ne0\), nonnegativity of the left side of \eqref{eq:propagation} forces \(B_0(u+y)=B_0(y)\).  If \(B_0(u+y)=0\), the first indicator is zero and the second one.  Both positions \(u+y,d+u+y\) are neutral, so \(u+y\) is a defect with initial sign \(f_u\).  This alternative holds also for \(y<0\) with \(0<u+y<h\) and \(B_0(y)\ne0\): apply the positive test to \(h-u\) with displacement \(-y\).  Since \(\ell\mid h\), reflection negates the levels of \(B_0\), and at defects it reverses both initial signs.
+
+As \(u\notin\ell\mathbb Z\), some residue \(b\) modulo \(\ell\) satisfies
+\[
+             B_0(b)\ne0,\qquad B_0(u+b)\ne B_0(b).
+\]
+Otherwise translation by \(u\) would map each nonzero level set into itself, hence onto itself by finiteness, and would preserve the zeros too.  This contradicts the least period.  Since \(B_0(-u)=0\ne B_0(b)\), the residue \(u+b\) is nonzero modulo \(\ell\).  As \(h\ge\ell\), it has a representative \(w\) in \((0,h)\).  Apply the alternative with displacement \(w-u\).  The levels differ, forcing \(B_0(w)=0\) and a defect at \(w\) with initial sign \(f_u\).  For any \(v\) in the stated range, \(B_0(v-w)=B_0(-b)\ne0\) and \(B_0(v)=0\).  The move from \(w\) to \(v\) therefore gives a defect with the same initial sign.
+\end{proof}
+
+\begin{proposition}\label{prop:first-period}
+The common word \(f=g\) off \(\ell\mathbb Z\) is \(p\)-periodic.
+\end{proposition}
+\begin{proof}
+For a switch \(E\in A\) take the one-entry list \((E)\).  Here \(h=N-E\ge p\).  Only \(E\) can start a permutation for \(X\) in the test of \Cref{lem:propagation}, and there is no nonempty strict prefix.  A failure of \(f_u=f_{E+u}\) for \(0<u<h\) off \(\ell\mathbb Z\) must be a defect, since nonzero levels of \(B_0\) already determine the same sign at both positions.
+
+First take \(E<N/2\).  Then \(N-2E\ge p\), since it is a positive multiple of \(p\).  For a defect at \(u\), take \(0<v<\ell\) congruent to \(u\) modulo \(\ell\).  Both \(v\) and \(v+E\) lie in \((0,h)\).  By \Cref{lem:propagation} their initial signs agree, yet the defect at \(v\) requires them to differ.
+
+For \(E>N/2\), the positive integer \(h=N-E\) is itself a switch below \(N/2\).  Subtract \(h\) repeatedly from \(u+E\) to obtain a position in \((0,h)\).  No endpoint is reached since \(u\notin\ell\mathbb Z\) and \(\ell\mid h,E\).  Every subtraction preserves the sign by the small-switch case.  The resulting position is congruent to \(u\) modulo \(\ell\), so a defect at \(u\) would give it sign \(f_u\) by \Cref{lem:propagation}, contrary to \(f_{u+E}\ne f_u\).
+
+No switch is a midpoint.  For the translation by \(E\) modulo \(N\), a step across the end is the reverse of a step of length \(N-E\) inside the interval.  Thus every switch preserves the signs off \(\ell\mathbb Z\), and the switches generate translation by \(p\).
+\end{proof}
+
+\section{Repetition of the internal steps}\label{sec:repetition}
+
+\Cref{prop:first-period} leaves out the multiples of \(\ell\).  If the word already repeats with period \(\ell\) on its domain, those multiples can serve as the joins.  Otherwise the least translation preserving the word and its domain specifies which further steps need to be tested.  As in \cite{Shields2026SkewRibbonCoarsenings}, successive least periods select the mismatches in reverse order.  Here they force the initial entries of an admissible permutation.
+
+\begin{proposition}\label{prop:repetition}
+There exists \(T\) with \(\ell\mid T\mid p\) such that \(f=g\) off \(T\mathbb Z\) and this common word is \(T\)-periodic there.  Moreover, \(T\) divides every \(e\) with \(\ell\mid e\mid p\) for which \(f=g\) off \(e\mathbb Z\) and the common word is \(e\)-periodic there.
+\end{proposition}
+\begin{proof}
+Set \(T_0=\ell\).  Suppose the common word is \(p\)-periodic off \(T_i\mathbb Z\).  Let \(T_{i+1}\) be the least positive translation preserving both this domain in \(\mathbb Z/N\mathbb Z\) and the signs on it.  The translations form a subgroup containing translation by \(p\).  They must preserve the omitted subgroup, so
+\[
+                         T_i\mid T_{i+1}\mid p.
+\]
+Every \(e\) as in the statement is a multiple of \(T_0\).  If \(T_i\mid e\), translation by \(e\) preserves the domain off \(T_i\mathbb Z\) and the signs there, since this domain lies outside \(e\mathbb Z\).  Hence \(T_{i+1}\mid e\) by the subgroup property.  Thus equality \(T_i=T_{i+1}\) gives both assertions with \(T=T_i\).
+
+At a strict increase we must prove \(p\)-periodicity on \(T_i\mathbb Z\setminus T_{i+1}\mathbb Z\).  These positions are neutral, since they are multiples of \(\ell\) but not of \(p\).
+
+Write \(m=i\), and suppose a switch \(E\) fails to preserve a sign on this layer.  Replacing a step across the end by its reverse as in \Cref{prop:first-period}, we have
+\[
+ x_m\in T_m\mathbb Z\setminus T_{m+1}\mathbb Z,\qquad
+ 0<x_m<N-E,\qquad f_{x_m}\ne f_{E+x_m}.
+\]
+We may take \(N-E\ge2p\).  Indeed the only smaller possibility is \(E=N-p\), in which case \(p\) is a switch.  The sequence from \(x_m\) to \(x_m+N-p\) in steps of \(p\) stays in this layer.  Some consecutive signs differ, and for the switch \(p\) we have \(N-p\ge2p\).
+
+Reflection replaces \(x_m\) by \(N-E-x_m\) and interchanges the two signs, by neutrality.  Take \(x_m\le(N-E)/2\) and put \(d_m=E+x_m\).  Then
+\[
+ d_m\in T_m\mathbb Z\setminus T_{m+1}\mathbb Z,\qquad N-d_m\ge p\ge T_{m+1}.
+\]
+
+To obtain a list for \Cref{lem:propagation}, we choose a mismatch in each preceding layer, reserving an interval of length at least \(T_1\) for the final test.  For \(j=m,m-1,\ldots,1\), suppose
+\[
+ d_j\in T_j\mathbb Z\setminus T_{j+1}\mathbb Z,\qquad N-d_j\ge T_{j+1}.
+\]
+Translation by \(d_j\) preserves the domain off \(T_j\mathbb Z\) but fails to preserve the signs there, by the definition of \(T_{j+1}\).  It preserves the signs off \(T_{j-1}\mathbb Z\), by the definition of \(T_j\).  Thus there is a mismatch at a position in \(T_{j-1}\mathbb Z\setminus T_j\mathbb Z\).  Take its representative \(x_{j-1}\) strictly between zero and \(T_{j+1}\).  This is possible since the residue is nonzero; the mismatch persists since \(T_{j+1}\) is a period off \(T_j\mathbb Z\).  In particular \(0<x_{j-1}<N-d_j\) and
+\[
+                        f_{x_{j-1}}\ne f_{d_j+x_{j-1}}.
+\]
+Again both positions are neutral.  Replacing \(x_{j-1}\) by \(N-d_j-x_{j-1}\) interchanges the signs and preserves the layer, so we may take \(x_{j-1}\le (N-d_j)/2\).  Put \(d_{j-1}=d_j+x_{j-1}\).  Then
+\[
+ d_{j-1}\in T_{j-1}\mathbb Z\setminus T_j\mathbb Z,\qquad
+ N-d_{j-1}\ge \frac{N-d_j}{2}\ge T_j,
+\]
+since every strict step in the divisor chain at least doubles its term.
+
+The list \(D=(E,x_m,\ldots,x_0)\) has sum \(d=d_0\in\ell\mathbb Z\setminus T_1\mathbb Z\) and \(h=N-d\ge T_1\).  This also holds for \(m=0\), when the list is just \((E,x_0)\).  Since \(d\) is not a period off \(\ell\mathbb Z\), a representative \(0<u<T_1\) gives \(f_u\ne f_{d+u}\), with \(u\notin\ell\mathbb Z\).  It is a defect: if \(B_0(u)\ne0\), the common level at \(u,d+u\) would force the same sign there.
+
+We check both conditions of \Cref{lem:propagation} for this list.  Its entries are distinct since the \(x_j\) belong to different layers and \(E\) is a multiple of \(p\).  In any test only \(E\) can start.  Immediately before \(x_j\), the sum \(s\) of the preceding entries is \(E\) for \(j=m\) and \(d_{j+1}\) otherwise.  The mismatch chosen for \(x_j\) allows this entry, since \(s+x_j=d_j\) lies off \(p\mathbb Z\) and hence \(g_{d_j}=f_{d_j}\).
+
+On the other hand \(T_{j+1}\mid s\).  For \(b<j\), the position \(x_b\) lies off \(T_{b+1}\mathbb Z\), where \(T_{b+2}\) is a period dividing \(s\).  Hence \(g_{s+x_b}=f_{x_b}\), so \(x_b\) cannot be taken before \(x_j\).  Nor can any tested \(u\), since \(T_1\mid s\) and \(u\) is off \(\ell\mathbb Z\).  For the additional index \(y\), the nonzero level \(B_0(y)\) gives \(g_{s+y}=f_y\) since \(\ell\mid s\).  This proves the first condition for all tests.  Every nonempty strict prefix has sum \(s\) divisible by \(T_1\).  At the test index \(k=d+u+y\), both \(k-s\) and \(k\) lie off \(\ell\mathbb Z\); on this domain \(t=r\) and the reflected word has period \(T_1\).  Thus \(t_{k-s}=r_k\), the second condition.
+
+By \Cref{lem:propagation}, all positions in \((0,h)\) congruent to this defect \(u\) modulo \(\ell\) have initial sign \(f_u\).  The nonzero representative of \(u+d\) modulo \(T_1\) lies in this interval and is congruent to \(u\) modulo \(\ell\).  Its sign is \(f_{u+d}\) by the period \(T_1\), a contradiction.
+
+This proves invariance on the new layer under every switch, hence under translation by \(p\).  The construction can continue at each strict increase and must stop, at latest at \(p\).
+\end{proof}
+
+The mixed derivatives used to prove repetition have order at most \(3+\lfloor\log_2(p/\ell)\rfloor\).  The single-switch test in \Cref{prop:first-period} has order three.  At a strict increase from \(T_m\) to \(T_{m+1}\), the list \(D=(E,x_m,\ldots,x_0)\) gives a test of order \(m+4\) after adjoining \(u,y\), and \(2^{m+1}\ell\le T_{m+1}\le p\).
+
+The admissible permutations also describe certain first derivatives away from zero.  Let \(J\) be the set of entries of a proper prefix of the list \((E,x_m,\ldots,x_0,u)\) constructed under the mismatch assumption, \(s=\sum_{j\in J}j\) and \(a\) the next entry.  Then
+\[
+ \left.\partial_{v_a}X\right|_{v_i=0\ (i\notin J)}
+ = z^{s+a}\prod_{j\in J}v_j+O(z^{s+a+1}).
+\]
+Indeed, through degree \(s+a<N\), a term of \eqref{eq:recurrence} surviving differentiation and specialization uses \(a\) exactly once and otherwise only entries of \(J\).  Only \(E\) can start.  Before the first occurrence of \(x_j\), any sum of copies of \(E\) and entries from earlier layers is divisible by \(T_{j+1}\).  As above, this excludes every deeper layer and \(u\).  Thus each entry of \(J\) must occur before \(a\).  At weight \(s+a\) each occurs exactly once, and the listed order is the only admissible one.
+
+Setting variables to zero can raise the order of vanishing of a first derivative.  The orders in \Cref{sec:generic-orders} are taken before any such specialization.
+
+\section{Common factors and canonical lists}\label{sec:descent}
+
+For a ribbon \(E\) of weight \(e\), the internal steps of the copies and the steps between copies give
+\begin{equation}\label{eq:cuts}
+ C_{D\circ E}=eC_D\ \cup\!\bigcup_{0\le j<|D|}(je+C_E).
+\end{equation}
+In particular a divisor \(e\) of the weight is an inner weight exactly when the cut word is constant on every nonzero residue modulo \(e\).  The steps in \((0,e)\) then give the inner and those at proper multiples of \(e\) give the outer.  The same formula gives associativity by separating the steps at three levels of copies, and gives \((D\circ E)^*=D^*\circ E^*\) by reflection \cite{Shields2026SkewRibbonAYB}.
+
+In the orientation of \Cref{prop:profile}, the weight \(e\) of any common inner factor divides \(N\) and every switch, hence \(e\mid p\).  By \Cref{prop:repetition}, \(\ell\mid e\) then implies \(T\mid e\).
+
+Retaining any subset of the cuts of \(D\) gives an ordered coarsening \(\rho\).  Sorting the parts of each \(\rho\) in weakly decreasing order gives a multiset of partitions, the \emph{coarsening inventory} of \(D\).  Its multiplicities are the coefficients of \(G_D=\sum_\rho\prod_i h_{\rho_i}\), summed over all ordered coarsenings.  Expanding the cut equations for \(U_D\) in \eqref{eq:terminal} supplies one minus sign for each retained cut.  Thus a coarsening with \(q\) parts contributes to \(s_D\) with sign \((-1)^{|C_D|+1-q}\), as in \cite{Shields2026SkewRibbonAYB}.  The greatest number of factors in a monomial of \(G_D\) or \(s_D\) is \(|C_D|+1\), attained by retaining all cuts.  Independence of the \(h_i\) now gives equivalence of Schur equality and inventory equality.  Reversal preserves the inventory by reversing all orders.
+
+Write \(E^{\odot j}\) for \(j\) copies of \(E\) with all meeting rows merged.  The substitution \(\Psi_E(h_j)=G_{E^{\odot j}}\) on the polynomial ring in the complete homogeneous generators satisfies the unsigned composition laws of \cite{Shields2026SkewRibbonCoarsenings}:
+\begin{equation}\label{eq:substitution}
+ G_{D\circ E}=\Psi_E(G_D),\qquad
+ \Psi_{D\circ E}=\Psi_E\Psi_D,\qquad \Psi_{E^*}=\Psi_E.
+\end{equation}
+Indeed, the retained joins between copies, divided by \(e\), specify an ordered coarsening \(\rho\) of \(D\).  The choices inside its successive intervals give the factors \(G_{E^{\odot\rho_i}}\) independently.  This proves the first identity.  Apply it to \((D\circ E)^{\odot j}=D^{\odot j}\circ E\), which follows from \eqref{eq:cuts}, for the second.  Reversal commutes with taking these powers, giving the third.
+
+The substitution is injective.  In \(\Psi_E(h_j)\) the coarsening with one part contributes \(h_{je}\), and every other monomial involves only lower indices.  For a nonzero polynomial in generators through \(h_j\), the coefficient of the highest power of \(h_{je}\) after substitution is the image of its leading coefficient in \(h_j\).  This is nonzero by induction on \(j\), starting with constants.
+
+\begin{proof}[Proof of \Cref{thm:common-inner}]
+In the orientation of \Cref{prop:profile} write \(G'\) for the chosen mate.  Take \(T\) from \Cref{prop:repetition}.  The cuts of \(F,G'\) in \((0,T)\) give a single ribbon \(\epsilon\), and the cuts at \(jT\) give the cuts \(j\) of two ribbons \(\delta,\zeta\), respectively.  By \eqref{eq:cuts} these ribbons give \(F=\delta\circ\epsilon\) and \(G'=\zeta\circ\epsilon\).  By \eqref{eq:substitution}, \(\Psi_\epsilon(G_\delta)=\Psi_\epsilon(G_\zeta)\), so injectivity yields \(G_\delta=G_\zeta\), hence \(s_\delta=s_\zeta\).  Finally \(T\ge\ell\ge3\) and \(N/T\ge N/p\ge3\), so each factor has span strictly less than \(N\).
+\end{proof}
+
+We follow \cite{Shields2026SkewRibbonAYB} in descending on the outer ribbons and normalizing the paired lists.
+
+\begin{proposition}\label{prop:paired-lists}
+Two ribbons have equal Schur functions if and only if they admit factorizations of the same length in which corresponding factors are equal or reversed.  Equal Schur functions also give equal substitution maps.
+\end{proposition}
+\begin{proof}
+For necessity induct on the common span \(N\), proving the assertion on maps at the same time.  The unit has empty list and identity map.  If the two ribbons are equal or reversed, the one-factor lists suffice at every larger span, and their maps agree by \eqref{eq:substitution}.
+
+Otherwise choose \(G',\delta,\zeta,\epsilon\) as in \Cref{thm:common-inner}.  The outer ribbons \(\delta,\zeta\) have equal Schur functions and span \(N/|\epsilon|<N\).  Apply the induction hypothesis to them and append \(\epsilon\) to both lists.  The maps satisfy
+\[
+ \Psi_F=\Psi_\epsilon\Psi_\delta=\Psi_\epsilon\Psi_\zeta=\Psi_{G'}=\Psi_G.
+\]
+If \(G'=G^*\), turn each factor on its side, including the appended inner, without changing their order.  This represents \(G\) and keeps every correspondence equal or reversed.  Conversely any such lists give equal maps by \eqref{eq:substitution}, and evaluation at \(h_1\) gives equal inventories.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:classification}]
+Take the paired lists of \Cref{prop:paired-lists} and remove units in parallel.  Whenever a factor admits a nontrivial split, split its mate at the same time, using the reversed factors in the same order for a reversed mate.  This process ends since the number of nonunit factors increases and their weights, each at least two, have fixed product.  Merge maximal runs of adjacent rows and maximal runs of adjacent columns on both sides.  By \eqref{eq:cuts} a row splits only into rows and a column only into columns.  Hence the resulting lists are canonical and still paired.  Uniqueness for nonunit compositions \cite[Thm.~3.6]{Billera2006DecomposableCompositions} identifies them with the canonical lists of the two ribbons.
+
+Conversely, reversing any collection of canonical factors preserves the absence of nontrivial splits, since a split could be reversed back.  It also preserves the row and column types, so no new trivial adjacency occurs.  The Schur function is unchanged by \Cref{prop:paired-lists}.  The \(r\) nonpalindromic factors each allow two distinct choices.  Uniqueness makes different choices give distinct compositions, and the necessary direction exhausts the class.  There are therefore \(2^r\) translation classes, including just one for the empty list.
+\end{proof}
+
+\section{Generic derivative orders}\label{sec:generic-orders}
+
+Fix two distinct ribbons \(F,G\) of span \(N\) with \(s_F=s_G\), allowing \(G=F^*\).  Keep the given orientations and let \(A\) be the set of switches for this pair.  Write \(1+X=U_G/U_F\) in the coordinates \eqref{eq:coordinates} of \(F\), and put
+\[
+ \Sigma=\{k:1\le k\le N,\ X_k\ne0\},\qquad p=\gcd(N,A).
+\]
+Let \(C\) be the set of least exponents of the nonzero columns \(\partial_{v_i}X\), \(0<i<N\), and \(S\) the set of least exponents of all nonzero linear combinations of these columns over \(\mathbb Q(v_1,\ldots,v_{N-1})\).  A common inner weight is the weight of a single ribbon occurring as an inner factor of both \(F\) and \(G\).  We include the unit.
+
+\begin{proposition}[Greatest common inner factor]\label{prop:generic-orders}
+The sets \(C,S,\Sigma\) have the same gcd \(D\).  There is a unique common inner factor of weight \(D\), and every common inner weight divides \(D\).  The two outer ribbons have equal Schur functions.
+\end{proposition}
+\begin{proof}
+We have \(A\subseteq C\subseteq S\subseteq\Sigma\).  Indeed, for \(E\in A\) the column \(\partial_{v_E}X\) starts with \(z^E\) by \eqref{eq:recurrence}, and a zero coefficient of \(X\) remains zero in every column.  Since \(A\) is nonempty and \(N-E\in A\) whenever \(E\in A\), its gcd divides \(E+(N-E)=N\) and equals \(p\).  No switch is a midpoint, so \(N/p\ge3\).
+
+Fix a positive integer \(b\).  If \(k\) is the first member of \(\Sigma\) not divisible by \(b\), then \(k\in C\).  Indeed, every earlier coefficient involves only variables \(v_j\) with \(b\mid j\), by induction in \eqref{eq:recurrence}: a nonzero term \(v_jX_{i-j}\) in \(X_i\) with \(i<k\) requires both \(i\) and \(i-j\) to be multiples of \(b\).  Homogeneity of weight \(k\) forces some \(v_j\) with \(b\nmid j\) to occur in \(X_k\), also when \(k=N\) by \eqref{eq:terminal-sums}.  The corresponding derivative is nonzero in characteristic zero and vanishes at all earlier indices.  Thus the three sets have the same gcd even on any initial interval meeting \(\Sigma\): take \(b>N\) to see that \(\min\Sigma\in C\), then take \(b\) to be the gcd of the restricted \(C\).
+
+Every common inner weight \(e\) divides \(D\).  By \eqref{eq:cuts}, every switch is a multiple of \(e\), and after a positive sum \(s\) divisible by \(e\) no \(j\) off \(e\mathbb Z\) can be appended in \eqref{eq:recurrence}, since \(g_{s+j}=f_j\) for \(s+j<N\).  Thus \(X\) is supported on multiples of \(e\), including at the terminal index since \(e\mid N\).
+
+To recover a factor from the support, we adapt the descending gcd argument of \cite{Shields2026SkewRibbonFourier} to the full quotient.  Set
+\[
+ q_0=p,\qquad q_{r+1}=\gcd\bigl(q_r,\{i\in\Sigma:i<N-q_r\}\bigr).
+\]
+An empty set of additional indices leaves \(q_r\) unchanged.  This chain stabilizes at a divisor \(d\) with \(D\mid d\mid p\).  Every supported index through \(N-d\) is divisible by \(d\), since the endpoint itself is divisible by \(d\).
+
+The words agree off \(d\mathbb Z\).  For \(i\in\Sigma\) with \(i<N-d\) we claim
+\[
+                 f_j=f_{j+i}\qquad(0<j<N-i,\ d\nmid j).
+\]
+If \(j+i\le N-d\), a disagreement would give the term \(v_jX_i\) in \(X_{j+i}\), since \(d\mid i\) and \(g_{j+i}=f_{j+i}\).  All coefficients in \eqref{eq:recurrence} are nonnegative, contradicting \(j+i\notin\Sigma\).
+
+If \(j+i>N-d\), then \(i\le N-2d\), so \(j>d\).  The reflected comparison starts at \(N-i-j>0\) and ends at \(N-j<N-d\).  By \eqref{eq:boundary-product},
+\[
+                       U_G/U_F=U_{F^*}/U_{G^*}.
+\]
+The coordinates of \(G^*\) and those of \(F\) both parametrize the same terminal equation by \eqref{eq:coordinates}, so the quotient has the same support in either set of variables.  Applying the preceding case to \((G^*,F^*)\) gives \(g_{j+i}=f_j\), proving the claim.
+
+First, \(p\) is a cyclic period off \(d\mathbb Z\).  Unless \(N-d\) is a switch, every switch \(E\) and its complement \(N-E\) are strictly below \(N-d\).  The claim for \(E\) covers the steps inside the interval and that for \(N-E\) covers the steps across the end in reverse.  The switches generate translation by \(p\).  If \(N-d\) is a switch, so is \(d\), whence \(p=d\).  Now \(d<N-d\), and the claim for \(d\) alone joins all representatives of each nonzero residue modulo \(d\).
+
+Suppose \(q_r\) is a cyclic period off \(d\mathbb Z\).  For any \(i\in\Sigma\) with \(i<N-q_r\), represent a position off \(d\mathbb Z\) modulo \(q_r\) by \(0<j<q_r\).  Since \(d\mid q_r\), this representative is still off \(d\mathbb Z\), and \(j+i<N\).  The claim compares \(j\) and \(j+i\).  By periodicity this gives invariance under the full cyclic shift by \(i\), hence under translation by \(q_{r+1}\) on taking all such \(i\).
+
+At termination the words agree and are \(d\)-periodic off \(d\mathbb Z\).  By \eqref{eq:cuts} they share an inner factor of weight \(d\), the unit if \(d=1\).  Thus \(d\mid D\), so \(d=D\).  The cuts in \((0,D)\) specify this factor uniquely.  The outer Schur functions agree by \eqref{eq:substitution} and injectivity, as in the proof of \Cref{thm:common-inner}.
+\end{proof}
+
+For any proper positive divisor \(e\) of \(N\) and any \(R\in\{C,S,\Sigma\}\), we have the truncated test
+\[
+              e\mid D\quad\Longleftrightarrow\quad
+              e\mid i\ \text{for every }i\in R\text{ with }i\le N-e.
+\]
+Necessity follows from \Cref{prop:generic-orders}.  For sufficiency it is enough to take \(R=\Sigma\) by the initial-interval assertion in the proof.  Each switch or its complement is at most \(N/2\le N-e\), so \(e\mid p\).  In the descending chain, \(e\mid q_r\) implies \(N-q_r\le N-e\), hence \(e\mid q_{r+1}\).  Thus \(e\) divides the terminal value \(D\).
+
+Now suppose \(G\ne F^*\) and the fixed pair \((F,G)\) has the orientation chosen in \Cref{prop:profile}.  Then \Cref{prop:repetition,prop:generic-orders} give
+\[
+                             \ell\mid T\mid D\mid p.
+\]
+Both divisibilities \(T\mid D\) and \(D\mid p\) can be strict.  Take an inner ribbon of weight six with cuts \(\{1,4\}\) and two outer ribbons of weight six with cuts \(\{2,3\}\) and \(\{3,4\}\).  The products have span \(36\) and equal Schur functions by \eqref{eq:substitution}, since the outers are reversals.  The switches are \(12,24\), whereas turning the second ribbon gives a switch at one.  Thus \(p=12\) in the chosen orientation, and \(B_0\) repeats \(0,1,-1\), so \(\ell=3\).  The inner ribbon itself consists of two copies of \((1,2)\) joined by merging the meeting rows, so \(T=3\).  Weight six is shared, and \(X_{18}\) contains \(v_6v_{12}\) by \eqref{eq:recurrence}, since position six is a noncut and eighteen a cut.  Hence \(6\mid D\mid\gcd(12,18)=6\).  The truncated test detects divisors of \(D\), not necessarily common inner weights: \(2\mid D\), but positions one and three have different signs.
+
+For any pair as in \Cref{prop:generic-orders}, the longest identical suffix of the canonical lists has weight \(D\), the product of its factor weights (one for the empty suffix).  Its weight divides \(D\) since it gives a common inner factor.  Conversely, split off the common inner factor of weight \(D\).  By \Cref{thm:classification} the canonical lists of the outers are paired.  Append the inner list to both.  Only two rows or two columns can merge at the join.  Reversal preserves these types, so any merge gives identical factors on both sides.  Thus \(D\) divides the suffix weight even if the join disappears.
+
+\section*{Declarations}
+{\footnotesize
+
+\noindent\textbf{Funding.} This research received no external funding.
+
+\smallskip
+\noindent\textbf{Competing interests.} The author has no relevant interests to disclose.
+
+\smallskip
+\noindent\textbf{Data availability.} No datasets were generated or analyzed.
+
+\smallskip
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification are available at \url{https://github.com/johnnyshields/math}.
+
+\smallskip
+\noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra) and Anthropic's Claude (Sonnet 5.5) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
+
+\begin{thebibliography}{99}
+
+\bibitem{Billera2006DecomposableCompositions}
+L.~J. Billera, H.~Thomas and S.~van Willigenburg,
+\emph{Decomposable compositions, symmetric quasisymmetric functions and equality of ribbon Schur functions},
+Adv. Math. \textbf{204} (2006), no.~1, 204--240,
+DOI: \href{https://doi.org/10.1016/j.aim.2005.05.014}{10.1016/\allowbreak j.aim.2005.05.014}.
+
+\bibitem{Shields2026SkewRibbonAYB}
+J.~Shields, \emph{A common-factor proof of ribbon Schur equivalence}, preprint, December 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.24838091}{10.5281/\allowbreak zenodo.24838091}.
+
+\bibitem{Shields2026SkewCoframeRigidity}
+J.~Shields, \emph{Coframe rigidity and finite stationary separation for skew Schur functions}, preprint, December 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.24630693}{10.5281/\allowbreak zenodo.24630693}.
+
+\bibitem{Shields2026SkewRibbonCoarsenings}
+J.~Shields, \emph{Short coarsenings determine ribbon Schur equivalence}, preprint, October 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.23644543}{10.5281/\allowbreak zenodo.23644543}.
+
+\bibitem{Shields2026SkewRibbonFourier}
+J.~Shields, \emph{A Fourier proof of ribbon Schur equivalence}, preprint, December 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.25154740}{10.5281/\allowbreak zenodo.25154740}.
+
+\end{thebibliography}
+\end{document}

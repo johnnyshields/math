@@ -12,6 +12,7 @@ import SkewCoframeRigidity.SpliceExample
 import SkewCoframeRigidity.Coframe.CoequalData
 import SkewCoframeRigidity.CapRecognition
 import SkewCoframeRigidity.FixedCap
+import SkewCoframeRigidity.RowCap.Modular
 import SkewCoframeRigidity.UnitRestoration.Linearized
 import SkewCoframeRigidity.UnitRestoration.SpliceNonzeroMain
 import SkewCoframeRigidity.UnitRestoration.AdjugateOrderMain
@@ -21,4 +22,10 @@ import SkewCoframeRigidity.UnitRestoration.ZeroFree
 import SkewCoframeRigidity.UnitRestoration.WholeUnit
 import SkewCoframeRigidity.Stationary
 import SkewCoframeRigidity.Unshifted
+import SkewCoframeRigidity.Transfer
+import SkewCoframeRigidity.OneOneSplice
+import SkewCoframeRigidity.LastCut
+import SkewCoframeRigidity.Exchange
+import SkewCoframeRigidity.Periods
+import SkewCoframeRigidity.Chronological
 import SkewCoframeRigidity.AxiomCheck

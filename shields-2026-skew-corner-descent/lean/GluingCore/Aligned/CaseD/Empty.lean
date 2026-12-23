@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/Empty.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/Empty.lean`. -/
 import GluingCore.Aligned.CaseD.Eta
 
 /-!
 # Aligned marks, case (d): the case `b = 0`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, `eq:gluing-reassociation`, `eq:gluing-mixed-profile`).
 
 For `a = N_V` the lower mark is the horizontal empty mark of `V` and `γ = id`:

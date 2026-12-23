@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/OrdinaryFold/Compose.lean`. -/
+`skew-gluing/lean/SkewGluing/OrdinaryFold/Compose.lean`. -/
 import GluingCore.Coding
 
 /-!
 # Boundary words of a composite with an ordinary mark of case (a)
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
 `eq:gluing-ordinary-endpoints`), in the form used by `prop:gluing-ordinary-fold`: the bits of the
 boundary words of `D ∘_ω E` at the exceptional residues read the bits of the outer, and at the
 other residues they are the bits of `E`.

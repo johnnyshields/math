@@ -9,7 +9,7 @@ import SkewGluing.Composition
 /-!
 # Diagonal class assembly
 
-TODO-COPIED: skew-factor-gluing/lean/SkewGluing/Local/Assemble.lean.
+TODO-COPIED: skew-gluing/lean/SkewGluing/Local/Assemble.lean.
 Supplies actual connected skew closure for `lem:row-amalgamation` in
 `shields-2026-skew-corner-descent.tex`, «Marked inners and finite end caps».
 Sorry-free.

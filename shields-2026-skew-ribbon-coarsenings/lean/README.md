@@ -8,11 +8,11 @@ in `SkewRibbonCoarsenings/AxiomCheck.lean`.
 
 A composition of weight `n` is carried by its cut set, a subset of `{1, …, n-1}`, and the coarsening
 polynomial `G_β` and the multiplicities `m_β(λ)` are defined from it directly.  The paper proves that
-unequal coarsening inventories of two compositions of weight `n` have a distinguishing coefficient of
+unequal coarsening inventories of two compositions of weight `n` have a coefficient difference of
 magnitude one or two at a partition with at most `B(n) ≤ Ω(n) + 2` parts, where `B(n)` is an explicit
 arithmetic cutoff of order `2 log₆ n`; that equality of inventories is equivalent to a factor-reversal
 description of the two compositions, with inventory equivalence a two-sided congruence for the
-composition product; and that the cumulative distinguishing depth is given exactly by two recursive
+composition product; and that the cumulative first distinguishing depth is given exactly by two recursive
 families.  The Lean tree proves all of this, including the classification of Billera, Thomas and van
 Willigenburg as an output of the descent, and the inclusion `eq:old-inclusion`.
 
@@ -32,29 +32,29 @@ marked **⚠️ Partial** below reflects the state of the Lean formalization, no
 
 | Where | Result | Paper | Lean | Status |
 |---|---|---|---|---|
-| §1 Thm 1.1 | Small discrepancies; modular recognition | `thm:main-recognition`, `eq:main-modular` | `Assembly.thm_main_recognition`, `eq_main_modular`; `MainTheorems.main_recognition_logb` | ✅ Full |
+| §1 Thm 1.1 | Small discrepancies; modular recognition | `thm:main-recognition`, `eq:main-modular` | `Assembly.thm_main_recognition`, `eq_main_modular`; `MainTheorems.main_recognition_logb`; `UnitRefinement.thm_main_recognition_unit` (a certificate with a repeated pair has unit discrepancy) | ✅ Full |
 | §1 Thm 1.2 | Structure and composition; near-power stability | `thm:main-structure`, `eq:REV` | `Assembly.thm_main_structure`, `eq_REV`, `eq_congruence` | ✅ Full |
-| §1 Thm 1.3 | Exact cumulative depth, and its modular sharpness | `thm:main-depth`, `eq:frontier` | `Assembly.thm_main_depth`, `thm_main_depth_modular`; `DepthFamilies.uBound_le_cumDepth'`, `even_modular_sharp`, `odd_modular_sharp` | ✅ Full |
+| §1 Thm 1.3 | Exact cumulative depth, and its modular sharpness | `thm:main-depth`, `eq:frontier` | `Assembly.thm_main_depth`, `thm_main_depth_modular`; `DepthFamilies.uBound_le_cumDepth'`, `even_modular_sharp`, `odd_modular_sharp`; `ModularDepth.cumDepthMod_eq_cumDepth`, `cumDepthMod_one` (`eq:modular-depth-defs`, `eq:modular-frontier`, cumulative equality only) | ✅ Full |
 | §2 Prop 2.4 | Seam, substitution and composition laws, grid projection | `prop:unsigned`, `eq:seam`, `eq:substitution`, `eq:Psi-laws`, `eq:projection`, `eq:split` | `Unsigned.prop_unsigned`, `Seam.G_concat_cuts`, `Unsigned.Psi_G`, `Psi_compCuts`, `Psi_revCuts`, `proj_Psi` | ✅ Full |
 | §2 Cor 2.5 | Reversing factors preserves `G` | `cor:reversal-suffices` | `Unsigned.reversal_suffices` | ✅ Full |
 | §3 Thm 3.5 | Support separation | `thm:support` | `Support.supportSeparation` | ✅ Full |
 | §3 Prop 3.7 | Normalization | `prop:normalization`, `eq:gcd-normalization`, `eq:w`, `eq:basic-periods`, `eq:mask`, `eq:mask-odd` | `Assembly.prop_normalization`, `Normalization.normalization` | ✅ Full |
-| §4 Thm 4.4 | Nested marked identity | `thm:nested`, `eq:nested-product` | `NestedIdentity.nested_identity` | ✅ Full |
+| §4 Thm 4.5 | Nested marked identity | `thm:nested`, `eq:nested-product` | `NestedIdentity.nested_identity` | ✅ Full |
 | §5 Prop 5.3 | Propagation of period masks | `prop:propagation` | `Propagation.propagation` | ✅ Full |
 | §5 Prop 5.4 | Termination at a literal common inner factor | `prop:termination`, `eq:common-factor` | `Termination.termination_common_factor` | ✅ Full |
-| §5 Prop 5.5 | Local alternative | `prop:local-alternative`, `eq:coarse-local-budget` | `LocalAlternativeProof.localAlternativeB`, `localAlternativeOmega` | ✅ Full |
-| §6 Thm 6.1 | Coarse recognition | `thm:coarse`, `eq:coarse-certificate`, `eq:coefficient-grid` | `Assembly.thm_coarse`, `Recognition.coarse_recognition`, `mult_scale` | ✅ Full |
+| §5 Prop 5.5 | Local alternative | `prop:local-alternative`, `eq:coarse-local-budget` | `LocalAlternativeProof.localAlternativeB`, `localAlternativeOmega`; `LabeledAlternative.labeledLocalAlternativeB`, `labeledLocalAlternativeOmega` (labeled finite output) | ✅ Full |
+| §6 Thm 6.1 | Coarse recognition | `thm:coarse`, `eq:coarse-certificate`, `eq:coefficient-grid` | `Assembly.thm_coarse`, `Recognition.coarse_recognition`, `mult_scale`; `UnitRefinement.thm_coarse_unit` | ✅ Full |
 | §6 Prop 6.3 | Recognition under a divisibility-monotone budget | `prop:budget` | `Assembly.prop_budget`, `Recognition.budget_recognition` | ✅ Full |
 | §6 Cor 6.4 | Near-power class identity | `cor:class`, `eq:old-inclusion` | `ClassInclusion.cor_class_unconditional`, `oldInclusion` | ✅ Full |
-| §6 Cor 6.5 | Modular budget | `cor:modular-budget` | `Assembly.cor_modular_budget`, `Recognition.modular_budget` | ✅ Full |
+| §6 Cor 6.5 | Modular budget | `cor:modular-budget` | `Assembly.cor_modular_budget`, `Recognition.modular_budget`; `RingRecognition.ring_recognition`, `ring_recognition_full`, `ring_recognition_zmod` (commutative unital rings with `2 ≠ 0`) | ✅ Full |
 | §7 Prop 7.4 | Arithmetic budget `B` covers every detector | `prop:refined-budget` | `ArithmeticBound.arithBound_mono`, `arithBound_le_Omega_add_two`, `arithBound_two_pow`, `arithBound_three_pow`, `arithBound_prime_pow`; `DetectorBudget.chain_blocks_le_arithBound`, `chain_blocks_le_omega` | ✅ Full |
 | §7 Prop 7.5 | Logarithmic cutoff | `prop:logarithmic-cutoff`, `eq:even-threshold`, `eq:odd-threshold` | `LogarithmicCutoff.arithBound_le_uBound`, `six_pow_arithBound_le`, `arithBound_le_logb`, `arithBound_two_eq_logb`, `logb_const_optimal` | ✅ Full |
 | §7 Thm 7.6 | All-odd lift | `thm:lift`, `eq:OA-lift`, `eq:lift-extraction`, `eq:lift-difference` | `LiftIdentity.thm_lift`, `OddInvariant.OA_lift`, `LiftIdentity.lift_extraction`, `lift_difference` | ✅ Full |
 | §8 Prop 8.1 | Composition coordinates | `prop:coordinates`, `eq:coordinates` | `Coordinates.prop_coordinates_automorphism`, `eq_coordinates`, `prop_coordinates_retraction` | ✅ Full |
 | §8 Prop 8.2 | Leading substitution and content | `prop:depth-cancel`, `eq:leading-substitution` | `DepthCancel.depth_cancel`, `depth_cancel_int`, `content_Psi` | ✅ Full |
-| §8 Thm 8.3 | Recovery at prescribed factor weights | `thm:recovery`, `eq:outer-recovery`, `eq:inner-derivative`, `eq:inner-recovery`, `eq:two-factor-cancel` | `Recovery.outer_recovery`, `inner_derivative`, `inner_recovery`, `two_factor_cancel_forward`; `Assembly.eq_two_factor_cancel` | ✅ Full |
+| §8 Thm 8.3 | Recovery at prescribed factor weights | `thm:recovery`, `eq:outer-recovery`, `eq:inner-derivative`, `eq:inner-recovery`, `eq:two-factor-cancel` | `Recovery.outer_recovery`, `inner_derivative`, `inner_recovery`, `two_factor_cancel_forward`; `Assembly.eq_two_factor_cancel`; `RingRecovery.two_factor_cancel_ring`, `two_factor_cancel_ring_full` (inner weight not invertible in the ring) | ✅ Full |
 | §8 Prop 8.4 | Characteristic-two example | `prop:parity` | `ParityExample.parity_weight_seventeen` | ✅ Full |
-| §8 Cor 8.5 | Odd characteristic | `cor:odd-characteristic` | `Assembly.cor_odd_characteristic` | ✅ Full |
+| §8 Cor 8.5 | Odd characteristic | `cor:odd-characteristic`, `eq:signed-ring-recognition` | `Assembly.cor_odd_characteristic`; `RingRecognition.ribbon_difference_coeff`, `signed_ring_recognition`, `signed_ring_recognition_arithBound`, `ribbon_image_eq_iff` | ✅ Full |
 
 The ribbon Schur function is defined independently of `G`, as a Jacobi–Trudi determinant over the
 ribbon shape from the shared skew Schur library (`RibbonSchur.ribbonParts_bridge` identifies it with
@@ -69,7 +69,7 @@ the tableau sum), so `eq:ribbon-expansion` is a theorem and not a convention
 | §1 | Depth, `D_=(n)`, `C(N)` | `eq:depth-defs` | `DepthDefs.dep`, `depthEq`, `cumDepth` | ✅ Full |
 | §1 | The cited inclusion as a statement | `eq:old-inclusion` | `MainTheorems.OldInclusion`; proved by `ClassInclusion.oldInclusion` | ✅ Full |
 | §2 | Labeled count `K` | `eq:K` | `Defs.K` | ✅ Full |
-| §2 Lem 2.1 | Labeled counts and multiplicities | `lem:labels`, `eq:label-factor` | `Labels.labeled_count_eq`, `labeled_diff_eq`, `labeled_diff_small` | ✅ Full |
+| §2 Lem 2.1 | Labeled counts and multiplicities | `lem:labels`, `eq:label-factor` | `Labels.labeled_count_eq`, `labeled_diff_eq`, `labeled_diff_small`; `UnitRefinement.labeled_diff_repeated_unit` | ✅ Full |
 | §2 Rmk 2.2 | Magnitudes one or two survive reduction modulo `q` | `rem:modular-order` | `Labels.labeled_diff_small_not_dvd`, `labeled_example_ones` | ✅ Full |
 | §2 | Ribbon expansion | `eq:ribbon-expansion` | `RibbonExpansion.ribbon_expansion` | ✅ Full |
 | §2 | Cut set of a composition product | `eq:composition-cuts` | `CompositionProduct.composition_cuts`, `partsCuts_compose`, `compose_assoc`, `compose_reverse` | ✅ Full |
@@ -83,19 +83,21 @@ the tableau sum), so `eq:ribbon-expansion` is a theorem and not a convention
 | §4 Lem 4.2 | Four-block identity | `lem:four-start`, `eq:four-identity` | `FourStart.four_identity`, `four_bound`, `mask_periodic_of_four_vanish` | ✅ Full |
 | §4 Lem 4.3 | Antichain cancellation | `lem:antichain` | `Antichain.antichain_cancellation`; `ChainSums.K_eq_chainSum` | ✅ Full |
 | §4 | Detector data of the nested identity | `eq:chain`, `eq:detector-list`, `eq:layers`, `eq:deltaH`, `eq:J` | `NestedStep.NestedData`, `NestedLabels.Nested.detList`, `NestedJ.Jcal_eq_JJ` | ✅ Full |
-| §4 Lem 4.5 | Bottom probes | `lem:bottom`, `eq:bottom-probes`, `eq:shifted-reflection` | `BottomProbes.bottom_probes`, `probeF_reflect` | ✅ Full |
-| §4 Lem 4.6 | Probe selection | `lem:selection`, `eq:probe-bounds`, `eq:sum-congruence` | `Selection.selection` | ✅ Full |
+| §4 Cor 4.4 | Complementary deletion and the induction identity | `cor:deletion`, `eq:deletion-rule`, `eq:deletion-invariant` | `NestedJ.Jcal_eq_JJ`, `JJ_contract`; `NestedInvariant.NestedData.deletion_invariant`, `deletion_invariant_zero` | ✅ Full |
+| §4 Lem 4.6 | Bottom probes | `lem:bottom`, `eq:bottom-probes`, `eq:shifted-reflection` | `BottomProbes.bottom_probes`, `probeF_reflect` | ✅ Full |
+| §4 Lem 4.7 | Probe selection | `lem:selection`, `eq:probe-bounds`, `eq:sum-congruence` | `Selection.selection` | ✅ Full |
 | §5 Lem 5.1 | Reflected packing | `lem:packing`, `eq:packing-ledger`, `eq:packing-budget`, `eq:original-weight` | `Packing.packing`, `packingBudget_of_two_mul`, `packBox_le` | ✅ Full |
 | §5 Ex 5.2 | Reflection example, weight 30 | `ex:reflection` | `ReflectionExample.reflection_ordinary_difference`, `reflection_labeled_difference` | ✅ Full |
 | §6 Rmk 6.2 | Shallow induction | `rem:shallow-induction` | `Assembly.rem_shallow_induction`, `Recognition.shallow_transfer` | ✅ Full |
 | §6 | Congruence for `∘` | `eq:congruence` | `Assembly.eq_congruence` | ✅ Full |
 | §7 Lem 7.1 | Restrictions on period growth | `lem:ratios` | `PeriodRatios.ratios_three`, `ratios_four`, `ratios_doubling_chain` | ✅ Full |
 | §7 Lem 7.2 | Ratio-list optimization | `lem:arithmetic-optimization`, `eq:T` | `ArithmeticOptimization.arithmetic_optimization`, `arithT` | ✅ Full |
-| §7 Def 7.3 | The cutoff `B(n)` | `def:arithmetic-bound`, `eq:arithmetic-bound` | `ArithmeticBound.arithBound` | ✅ Full |
+| §7 Def 7.3 | The cutoff `B(n)`, the uncapped maximum | `def:arithmetic-bound`, `eq:arithmetic-bound` | `ArithmeticBound.arithBound`, `arithBound_le_self` (the cap `n` is inactive) | ✅ Full |
 | §7 | The frontier `U(n)` | `eq:frontier` | `ArithmeticBound.uBound`, `candidate_threshold` | ✅ Full |
 | §7 | All-odd invariant and lifted pair | `eq:OA`, `eq:sharpness-lift` | `AlternatingNear.OA`, `liftR`, `liftS` | ✅ Full |
 | §7 Rmk 7.7 | Signed versus unsigned depth | `rem:exact-scope` | `OddCharacteristic.exact_scope_unsigned`, `exact_scope_signed` | ✅ Full |
 | §8 | Certificate recurrence | `eq:subset-dp` | `SubsetDP.subset_dp`, `partition_subset_dp` | ✅ Full |
+| §9 | Gcd reformulation of the full-parity question | `q:full-parity` | `FullParityGcd.coeffGcd_eq_one_or_two`, `fullParity_iff_primitive` (the question itself is stated, not asserted) | ✅ Full |
 | §A | Multilevel detector example | `app:multilevel` | `MultilevelExample.multilevel_ordinary_difference`, `multilevel_labeled_difference` | ✅ Full |
 
 ## Differences from paper

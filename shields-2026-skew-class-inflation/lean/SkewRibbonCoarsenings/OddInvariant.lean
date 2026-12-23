@@ -9,7 +9,7 @@ import SkewRibbonCoarsenings.AlternatingNear
 /-!
 # The all-odd invariant lifts
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:depth`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:depth`
 (`thm:lift`, `eq:OA-lift`).
 
 A word of `N` alternating cells `R, S, R, …` together with a set `A` of available cell boundaries

@@ -19,7 +19,7 @@ import SkewJacobiNegative.Gluing.Homogenization
 /-!
 # The row-inner transport
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
+Formalizes `shields-2026-skew-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
 `lem:gluing-row-transport`.
 
 For `q ≥ 2` and `0 ≤ w < q` the affine profile map `𝓛_{q,w}` (`Profile.lift`) is induced on skew

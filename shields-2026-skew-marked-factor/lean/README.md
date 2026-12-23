@@ -1,8 +1,8 @@
 # Lean 4 formalization — Factor Schur functions of marked compositions from differential operators
 
-A Lean 4 (`v4.34.1`) development in namespace `SkewMarkedFactor` for `shields-2026-skew-marked-factor.tex`.  Coverage below distinguishes proved assemblies from missing mathematics; no project axiom or proof-gap hypothesis is used to stand for a missing result.
+A Lean 4 (`v4.34.1`) development in namespace `SkewMarkedFactor` for `shields-2026-skew-marked-factor.tex`.  The main results are kernel-checked with no `sorry`, project axiom, or additional proof-gap hypothesis.
 
-The paper recovers the inner and outer Schur functions from a parent function and a supplied period, for ordinary legal charts with arbitrary connected outers and for mixed legal charts with ribbon outers.  It also compares ordinary Schur-equal charts at a common period under inner rigidity and exhibits both recovery mechanisms.  It does not select a period or construct a chart for an arbitrary mate.
+The paper recovers the inner and outer Schur functions from a parent function and a supplied period, for ordinary legal charts with arbitrary connected outers and for mixed legal charts whose outer has empty or discrete southeast interior.  It compares ordinary Schur-equal charts at a common period under inner rigidity, and, when one outer has nonempty discrete interior, produces smaller Schur-equal proper probes for ordinary or mixed charts.  It does not select a period or construct a chart for an arbitrary mate.
 
 The proofs in the paper are noncomputational and do not depend on the code here.
 
@@ -17,8 +17,6 @@ The pinned Mathlib packages and the repository-wide `_lean_shared/` tree are req
 
 ## Result coverage
 
-**Work in progress.**  All proofs in the paper are unconditional and noncomputational.  A row marked **⚠️ Partial** below reflects the state of the Lean formalization, not of the paper.
-
 | Where | Result | Paper | Lean |
 |---|---|---|---|
 | §4 Thm 4.2 | factor recovery at a supplied period | `thm:extraction` | ✅ Full — `factor_recovery` gives the exact terminal order, canonical primitive inner readout, complete normalized-character outer readout, and actual fraction-field ratios in both ordinary conventions. `factor_recovery_empty_vertical` explicitly covers the vertical empty edge. |
@@ -27,6 +25,11 @@ The pinned Mathlib packages and the repository-wide `_lean_shared/` tree are req
 | §5 Cor 5.2 | ordinary and mixed terminal ratios | `lem:terminal-readout` | ✅ Full — `ordinary_ratio_display` supplies the ordinary clause and `mixed_terminal_readout` the mixed clause, with both denominators nonzero and the quotient taken in the fraction field. |
 | §6 Thm 6.2 | common-period comparison | `thm:transport` | ✅ Full — `common_period_transport` proves membership of both actual parents in one marked fiber, using the genuine standing inner-rigidity hypothesis and supplied common-period charts. |
 | §6 Cor 6.3 | two-row inner specialization | `cor:two-row` | ✅ Full — `two_row_common_period_transport` supplies inner rigidity from row/overlap invariants; the connected outer and the connected mate's initial attachment type are unrestricted. |
+| §7 Prop 7.5 | ordinary probe decoder | `prop:ordinary-probe` | ✅ Full — `ordinary_probe_two` and `ordinary_probe_three` identify the exact fraction-field value for every admissible word, including both empty edges. `probe_mode_active_iff` relates character and Hall activity; `ordinary_probe_available` supplies an admissible mode from a nonempty discrete interior. |
+| §7 Prop 7.8 | weighted activity for discrete interiors | `prop:weighted-activity` | ✅ Full — `discrete_weighted_activity_real` proves terminal nonvanishing and the nonzero weight-two coefficient for arbitrary real \(0<\rho<p\). `mixedOneOver_rat`, `mixedOneOver_linear`, and `realLambdaEquiv_one_tmul` identify the operator and the scalar extension. |
+| §7 Prop 7.9 | mixed factor recovery and probe on discrete interiors | `prop:mixed-discrete` | ✅ Full — `mixed_factor_recovery_discrete` recovers the area, factors, phase, and multiplier; `mixed_probe_discrete` and `mixed_normalized_probe_eq_discrete` give the exact probe and its equality for any connected mixed mate. |
+| §7 Thm 7.11 | discrete-outer comparison at a common period | `thm:discrete-transport` | ✅ Full — `discrete_transport` matches the mark class and inner functions, supplies the prescribed proper Schur-equal probes and the one-period area drop, and identifies the actual marked fibers when the inners agree up to translation or rotation. |
+| §7 Cor 7.12 | rigid inners, ordinary or mixed marks | `cor:discrete-rigid` | ✅ Full — `discrete_rigid_transport` identifies the marked fiber for both actual parents under connected-inner rigidity, even when the discrete interior is empty. |
 
 ## Structural coverage
 
@@ -75,12 +78,22 @@ The pinned Mathlib packages and the repository-wide `_lean_shared/` tree are req
 | §5 eq. (5.5) | mixed terminal specialization | `eq:mixed-readout` | ✅ Full — `mixed_terminal_readout` proves the weighted ratio \(V_p^{M-1}s_F/V_p^Ms_F=s_E/(\rho\chi)\) with nonzero denominators. |
 | §6 eq. (6.1) | antitranspose gauge | `eq:gauge` | ✅ Full — `ordinary_mark_gauge` is equality of actual cell sets and includes both empty-edge readings. |
 | §6 Lem 6.1 | ordinary mark atlas | `lem:mark-atlas` | ✅ Full — `ordinary_mark_unique`, `ordinary_mark_displacement`, and `ordinary_mark_gauge` use only the fixed inner and period. |
-| §7 eq. (7.1) | general two-row legal family | `eq:two-row-mark` | ✅ Full — `twoRowMark_legal` and `twoRow_normalizers` produce legality and all normalizers from the stated parameter bounds. |
-| §7 eq. (7.2) | general two-row terminal formula | `eq:two-row-last` | ✅ Full — `twoRow_formulas` includes arbitrary connected outers, singletons, and all zero-parameter boundaries. |
-| §7 eq. (7.3) | general two-row penultimate formula | `eq:two-row-previous` | ✅ Full — `twoRow_formulas` retains the cases of zero overlap, empty marks, and equal overlap and width. |
-| §7 eq. (7.4) | nonribbon example tails | `eq:example-tail` | ✅ Full — `example_derivative_tails`, `example_parents_schur_eq`, and `example_parents_not_rotated_translates` prove the literal example and its exact tails. |
-| §7 eq. (7.5) | complete six-term outer and empty-edge example | `eq:example-outer` | ✅ Full — `example_outer_readout`, `example_rotated_readouts`, `gaugeExample_vertical_readout`, and `gaugeExample_readout_ne_column` establish both examples, including the indispensable involution. |
-| §7 eq. (7.6) | legal mixed hook and weighted tail | `eq:mixed-example` | ✅ Full — `mixedExampleMark_legal`, `mixedExampleParent_eq`, `mixedExampleParent_schur`, `mixedExampleMark_normalizers`, `mixedExample_weighted_tail`, `mixedExample_wDeriv_inner`, `mixedExample_terminal_quotient`, `mixedExample_ratio`, `mixedExample_outer_operators`, and `mixedExample_readout_h2` prove the literal mark, the composite \((3,2,1)/(1)\), the displayed tails, the quotient, the ratios, and the readout of \(h_2\); `mixedExample_Phi_h2` and `mixedExample_Phi_e2` give \(\Phi(h_2)=h_1P\) and \(\Phi(e_2)=-s_{(3,2,1)}\) on the actual composites. |
+| §7 eq. (7.1) | interior area | `eq:interior-area` | ✅ Full — `Gluing.card_eq_span_add_card_southeastInterior` counts the cells of a skew diagram by span and actual southeast interior. |
+| §7 Lem 7.1 | discrete-interior profile and Hessenberg criterion | `lem:discrete-profile` | ✅ Full — `Gluing.mem_southeastInterior_cells_iff`, `Gluing.card_southeastInterior_row`, `Gluing.southeastInterior_row_last`, `Gluing.discreteInterior_cells_iff`, and `Gluing.discreteInterior_iff_profile` give the row description and both criteria. `Gluing.discrete_interval_expansion` and `Gluing.interior_square` give the expansion and the square, with its row, column, span and area bounds. |
+| §7 eq. (7.2) | interval expansion of a Hessenberg determinant | `eq:interval-expansion` | ✅ Full — `Gluing.discrete_interval_expansion` uses Boolean seam masks; `Gluing.jtMatrix_subdiag`, `Gluing.jtMatrix_interval_index`, and `Gluing.jtMatrix_interval_index_pos` give the seam factors and the positive block indices. |
+| §7 Lem 7.2 | Hall activity on discrete interiors | `lem:hall-activity` | ✅ Full — `discrete_hall_activity` proves the two-mode disjunction on the actual Schur function. `HallLeading.pDeriv_two_or_three_ne_zero` reduces it to the top-degree product of runs, and `hall_unit_run_active` supplies the active run. |
+| §7 Lem 7.3 | area law for legal compositions | `lem:area-law` | ✅ Full — `readout_inner_area` and `readout_compose_area` prove the two cardinality equalities for all legal marks, including both empty edges. |
+| §7 eq. (7.3) | the area formula | `eq:area-law` | ✅ Full — `readout_compose_area` gives the exact composition cardinality and `probe_area_bound` derives the decrease by a period. |
+| §7 Lem 7.4 | equality of high factors | `lem:high-factor` | ✅ Full — `span_mem_cellSchur_vars` detects the highest generator, and `high_factor_eq` cancels the low factors with a span hypothesis on only the first connected diagram and support and nonvanishing hypotheses on only the second multiplier. |
+| §7 Lem 7.6 | moment-path positivity | `lem:moment-paths` | ✅ Full — `fractional_moment_cut_pos` and `fractional_quadratic_moment_cut_pos` prove positivity of both cut sums over any ordered field, including the reals; `momentCut_eq_sublists_sum` and `quadraticMomentCut_eq_sublists_sum` identify the signed block expansions. |
+| §7 Lem 7.7 | signs at a negative alphabet | `lem:negative-specialization` | ✅ Full — `discrete_negative_specialization_pos_real` and `discrete_negative_euler_pos_real` prove both strict signs with the exact row-plus-interior exponent at every real \(0<x<1\). |
+| §7 Lem 7.10 | mixed mark atlas | `lem:mixed-atlas` | ✅ Full — `mixed_mark_unique` proves uniqueness among all readout-legal marks at the same inner and period, using the two-displacement classification. |
+| §8 eq. (8.1) | general two-row legal family | `eq:two-row-mark` | ✅ Full — `twoRowMark_legal` and `twoRow_normalizers` produce legality and all normalizers from the stated parameter bounds. |
+| §8 eq. (8.2) | general two-row terminal formula | `eq:two-row-last` | ✅ Full — `twoRow_formulas` includes arbitrary connected outers, singletons, and all zero-parameter boundaries. |
+| §8 eq. (8.3) | general two-row penultimate formula | `eq:two-row-previous` | ✅ Full — `twoRow_formulas` retains the cases of zero overlap, empty marks, and equal overlap and width. |
+| §8 eq. (8.4) | nonribbon example tails | `eq:example-tail` | ✅ Full — `example_derivative_tails`, `example_parents_schur_eq`, and `example_parents_not_rotated_translates` prove the literal example and its exact tails. |
+| §8 eq. (8.5) | complete six-term outer and empty-edge example | `eq:example-outer` | ✅ Full — `example_outer_readout`, `example_rotated_readouts`, `gaugeExample_vertical_readout`, and `gaugeExample_readout_ne_column` establish both examples, including the indispensable involution. |
+| §8 eq. (8.6) | legal mixed hook and weighted tail | `eq:mixed-example` | ✅ Full — `mixedExampleMark_legal`, `mixedExampleParent_eq`, `mixedExampleParent_schur`, `mixedExampleMark_normalizers`, `mixedExample_weighted_tail`, `mixedExample_wDeriv_inner`, `mixedExample_terminal_quotient`, `mixedExample_ratio`, `mixedExample_outer_operators`, and `mixedExample_readout_h2` prove the literal mark, the composite \((3,2,1)/(1)\), the displayed tails, the quotient, the ratios, and the readout of \(h_2\); `mixedExample_Phi_h2` and `mixedExample_Phi_e2` give \(\Phi(h_2)=h_1P\) and \(\Phi(e_2)=-s_{(3,2,1)}\) on the actual composites. |
 
 ## Differences from the paper
 
@@ -89,6 +102,8 @@ The sign \(\varepsilon_\eta(D)\) of `eq:full-normalization` is formalized as \((
 Mixed weighted covariance is proved for a mark in case (d), the case-(c) statement being the whole rotation, which leaves \(\Psi_\eta\) and \(\chi\) unchanged (`compositionMap_rotate`, `mixedChi_rotate`); the antitransposition relations for the mixed maps are not used.
 
 Mixed annihilation uses the proved absence of removable period-multiple ribbons and Murnaghan–Nakayama, rather than expressing the same boundary obstruction as a closed beta set.  The penultimate tableau identity is evaluated after the translation-invariant modified map; literal singleton basis vectors remain distinct in the free shape space.
+
+For `lem:area-law`, weighted degrees of the period derivative and of the generator images replace direct counts of ribbon complements and overlapping copies. For `lem:moment-paths`, increasing shifted beta-moment ratios give both cut-sum inequalities without a path model. The same ratios prove `lem:negative-specialization` through a first-seam recurrence; a square-zero extension carries the Euler evaluation. For `lem:hall-activity`, the last nonzero term of the iterated Leibniz rule replaces the exponential argument. For `prop:weighted-activity`, derivation commutators give the weight-two coefficient, and polynomial dependence on the normalized phase transfers the rational identities to real parameters.
 
 ## Dependencies
 

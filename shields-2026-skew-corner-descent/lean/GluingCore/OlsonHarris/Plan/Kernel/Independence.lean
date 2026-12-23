@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/Kernel/Independence.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/Kernel/Independence.lean
 import GluingCore.OlsonHarris.Plan.Kernel.RibbonAdd
 
 /-!
 # Linear independence of the Schur functions of Young diagrams
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): thesis §5.2 (`OlsonHarris2024HopfApplications`), the
 linear independence of the Schur functions `s_σ` of the Young diagrams `σ` in `Λ`.
 

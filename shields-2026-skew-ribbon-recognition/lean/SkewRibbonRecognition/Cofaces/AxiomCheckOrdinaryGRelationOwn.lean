@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Cofaces.OrdinaryGRelationOwn
+
+#print axioms SkewRibbonRecognition.ordinary_active_G_relation_own

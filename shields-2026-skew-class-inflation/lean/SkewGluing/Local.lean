@@ -1,4 +1,4 @@
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/Local.lean
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/Local.lean
 import SkewGluing.Local.Statements
 import SkewGluing.Local.Windows
 import SkewGluing.Local.Injective
@@ -8,7 +8,7 @@ import SkewGluing.Local.Final
 /-!
 # Local common-factor gluing: the geometry of a legal mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
+Formalizes `shields-2026-skew-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
 «Diagonal geometry» (`lem:gluing-local`, `eq:gluing-profile`, `eq:gluing-mixed-profile`, and the
 fixed-chart injectivity paragraph).
 

@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/LowerAssemble.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/LowerAssemble.lean`. -/
 import GluingCore.Aligned.LowerLegal
 import GluingCore.Invariance
 import GluingCore.Aligned.LowerCase
@@ -7,7 +7,7 @@ import GluingCore.Aligned.LowerCase
 /-!
 # The legal lower mark of an ordinary chart: assembly
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, ordinary case, `b > 0`).
 
 The rotation of a `LowerChart`, the upper attachment of the lower mark (from the lower one by

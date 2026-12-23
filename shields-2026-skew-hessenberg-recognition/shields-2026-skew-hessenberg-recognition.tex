@@ -7,7 +7,7 @@
 \usepackage[nameinlink,capitalize]{cleveref}
 \hypersetup{
   pdftitle={Polynomial recognition and inflation of Hessenberg skew Schur classes},
-  pdfauthor={John Shields},
+  pdfauthor={Johnny Shields},
   pdfkeywords={skew Schur function, skew-equivalence, power rigidity,
     Hessenberg determinant, cut-set reconstruction, profile inflation,
     ribbon Schur function}}
@@ -30,7 +30,7 @@
 \title[Polynomial recognition and inflation of Hessenberg skew Schur classes]
 {Polynomial recognition and inflation\\
 of Hessenberg skew Schur classes}
-\author{John Shields}
+\author{Johnny Shields}
 \date{October 4, 2026}
 \thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
 \hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
@@ -135,7 +135,7 @@ We use the following polynomial readings in their arbitrary-mate form.  Here ord
  (-1)^{n-1}[h_S]s_D
  =\det(h_{x_{i+1}-y_j})_{i,j=1}^{n-1}\ne0.
 \end{equation}
-The minimum-square monomial of this cofactor, padded with zeros to length \(n-1\), reads the gap multiset.  These readings are proved in the polynomial-readings lemma of \cite{Shields2026Cofactor}; the overlap invariants originate in \cite{Reiner2007Coincidences}.
+The minimum-square monomial of this cofactor, padded with zeros to length \(n-1\), reads the gap multiset.  These readings are proved in the polynomial-readings lemma of \cite{Shields2026SkewCofactorIndependence}; the overlap invariants originate in \cite{Reiner2007Coincidences}.
 
 \begin{lemma}\label{lem:hessenberg-membership}
 For every connected diagram, the signed cofactor in \eqref{eq:maximal-cofactor} is a monomial if and only if its Jacobi--Trudi matrix is upper Hessenberg.  Equivalently, \(r_i>g_{i-1}+g_i\) for \(2\le i\le n-1\).
@@ -146,7 +146,7 @@ The first subdiagonal of the cofactor in \eqref{eq:maximal-cofactor} has indices
 
 When \eqref{eq:hessenberg} holds, every block in this proof is a singleton, so the cofactor is triangular and equals \(\prod_i h_{g_i}\).  Thus every connected mate of a Hessenberg source is Hessenberg, including when zero gaps occur.
 
-A nonempty connected skew Schur polynomial is irreducible in \(\Lambda\), by the corrected theorem of Barekat, Reiner and van Willigenburg \cite{Barekat2009CoincidencesCorrigendum}.  The theorem on two boundary observations in \cite{Shields2026SkewSchur} gives
+A nonempty connected skew Schur polynomial is irreducible in \(\Lambda\), by the corrected theorem of Barekat, Reiner and van Willigenburg \cite{Barekat2009CoincidencesCorrigendum}.  The theorem on two boundary observations in \cite{Shields2026SkewBoundaryReconstruction} gives
 \begin{equation}\label{eq:boundary-input}
  s_D=s_H,\qquad s_{\bar D}=s_{\bar H}
  \quad\Longrightarrow\quad D=H,
@@ -160,7 +160,7 @@ The interval expansion for a Hessenberg profile is
  \prod_{i:\ i,i+1\text{ in one block of }\pi}h_{g_i},\qquad
  R_J=\sum_{j\in J}r_j-\sum_{j,j+1\in J}g_j.
 \end{equation}
-Here \(\pi\) ranges over interval partitions.  It follows by grouping the feasible determinant permutations into consecutive interval cycles.  Extending an interval increases its span by a positive row-minus-gap difference; a nontrivial span therefore exceeds every row it contains.  The seam-coefficient identities used below are the corresponding coefficients of this expansion, as in \cite{Shields2026Inflation}.
+Here \(\pi\) ranges over interval partitions.  It follows by grouping the feasible determinant permutations into consecutive interval cycles.  Extending an interval increases its span by a positive row-minus-gap difference; a nontrivial span therefore exceeds every row it contains.  The seam-coefficient identities used below are the corresponding coefficients of this expansion, as in \cite{Shields2026SkewClassInflation}.
 
 \section{Positional exposure}\label{sec:exposure}
 
@@ -193,7 +193,7 @@ At a zero gap between rows \(i\) and \(i+1\), the lower-left Jacobi--Trudi block
 \]
 Both profiles on the right are connected skew diagrams.  Iteration proves \eqref{eq:block-expansion}.  Every unit other than the \(k-1\) cut units lies within a block.  Hence \(\iota(D)\) counts the internal common betas.
 
-The common-beta path expansion of \cite{Shields2026Cofactor} identifies the lowest ordinary component as a signed nonzero residual skew Schur determinant, of degree \(n-|X\cap Y|\).  The row count and the number of zero gaps are also polynomial readings.  This proves \eqref{eq:internal-units} and its invariance, so a mate of a source with zero-free blocks has zero-free blocks as well.
+The common-beta path expansion of \cite{Shields2026SkewCofactorIndependence} identifies the lowest ordinary component as a signed nonzero residual skew Schur determinant, of degree \(n-|X\cap Y|\).  The row count and the number of zero gaps are also polynomial readings.  This proves \eqref{eq:internal-units} and its invariance, so a mate of a source with zero-free blocks has zero-free blocks as well.
 
 Near-concatenation preserves zero-freeness.  With normalized lists and \(q\) the span of \(Q\),
 \[
@@ -269,7 +269,7 @@ The block expansion \eqref{eq:block-expansion} gives
 \[
  s_{F_\beta(E)}=r_\beta(s_{E_1},s_{E_2},\ldots).
 \]
-The polynomial \(s_{E_m}\) is linear in its largest generator \(h_{mS}\), with nonzero coefficient by \eqref{eq:maximal-cofactor}, and has no larger generator.  This substitution is injective by the triangular-substitution lemma of \cite{Shields2026Inflation}: in a nonzero relation, the highest power of the largest substituted generator has nonzero leading coefficient, inductively.  Hence equality is exactly \(r_\beta=r_\alpha\).  Conversely, take \(\alpha=(m)\) in \eqref{eq:exposure}.  Its ribbon class consists only of \((m)\), so \(\mathsf P(E)\) follows.
+The polynomial \(s_{E_m}\) is linear in its largest generator \(h_{mS}\), with nonzero coefficient by \eqref{eq:maximal-cofactor}, and has no larger generator.  This substitution is injective by the triangular-substitution lemma of \cite{Shields2026SkewClassInflation}: in a nonzero relation, the highest power of the largest substituted generator has nonzero leading coefficient, inductively.  Hence equality is exactly \(r_\beta=r_\alpha\).  Conversely, take \(\alpha=(m)\) in \eqref{eq:exposure}.  Its ribbon class consists only of \((m)\), so \(\mathsf P(E)\) follows.
 \end{proof}
 
 \subsection{Disjoint gap supports}
@@ -381,7 +381,7 @@ The weakening from all-power rigidity is strict.  Set \(E=(3,4,3,6,4;1,1,1,1)\).
 Choose an endpoint label \(a\) occurring exactly once among the rows of \(E\) and not among its gaps.  Let \(b\) be the other endpoint.  Permit arbitrary repetitions of internal row labels smaller than \(a\), at most one occurrence of \(b<a\) when it is not an internal label, and arbitrary repetitions of the original positive gap labels.  If no legal positive-gap Hessenberg interval of at least two rows formed from these allowances has span \(a\), then \(\mathsf P(E)\) holds.  The test is finite.
 \end{proposition}
 \begin{proof}
-The private-endpoint argument extends the two-row power-rigidity lemma of \cite{Shields2026Inflation}, with the interval exclusion replacing its shortest-row condition.  Orient the chosen endpoint first.  In every power, \(a\) occurs once.  Internal rows are original internal rows or merger rows \(a+b>a\); the opposite endpoint occurs once unless its label is already internal.  A nontrivial interval of span \(a\) can contain only smaller rows, so the stated allowances contain every possibility in every power.
+The private-endpoint argument extends the two-row power-rigidity lemma of \cite{Shields2026SkewClassInflation}, with the interval exclusion replacing its shortest-row condition.  Orient the chosen endpoint first.  In every power, \(a\) occurs once.  Internal rows are original internal rows or merger rows \(a+b>a\); the opposite endpoint occurs once unless its label is already internal.  A nontrivial interval of span \(a\) can contain only smaller rows, so the stated allowances contain every possibility in every power.
 
 A connected mate has the same row and gap multisets and is Hessenberg.  The interval test excludes strictly upper-triangular occurrences of \(h_a\), and gap privacy excludes subdiagonal occurrences.  Hence \(h_a\) occurs only at the unique \(a\)-diagonal site, in both diagrams.  In the source, its coefficient is the Schur function of the nonempty connected first-row deletion, and is irreducible.  If the distinguished row were internal in a mate, deleting its diagonal site would leave two nonempty diagonal blocks and a zero lower-left block between them.  Its cofactor would be a product of two nonconstant connected skew Schur polynomials, contradicting irreducibility.  The row is therefore exterior.  Orient it first; equality of the full polynomials and their \(h_a\)-coefficients gives \eqref{eq:boundary-input}.  This identifies every mate of every power.
 
@@ -412,7 +412,7 @@ For a constant-gap Hessenberg profile \(D=(r_1,\ldots,r_N;c^{N-1})\), with \(c>0
 This substitution is faithful.  Every connected mate of \(D\) has the same constant gap and row count, and its shifted row composition has ribbon function \(r_\delta\).
 \end{lemma}
 \begin{proof}
-For an interval \(J\), its span is \(c+\sum_{j\in J}\delta_j\).  Each adjacent pair of rows inside it contributes \(h_c\).  Comparing \eqref{eq:interval} with \eqref{eq:ribbon} proves \eqref{eq:constant-gap-substitution}, the constant-gap substitution of \cite{Shields2026Inflation}.  All \(\delta_i\) are positive.  In the localization at \(h_c\), the generators \(h_{j+c}\), \(j>0\), are algebraically independent over \(\mathbb Z[h_c,h_c^{-1}]\), so the substitution is injective.  The row count, gap multiset, and Hessenberg membership pass to every connected mate.  Applying the same substitution to that mate proves the last assertion.
+For an interval \(J\), its span is \(c+\sum_{j\in J}\delta_j\).  Each adjacent pair of rows inside it contributes \(h_c\).  Comparing \eqref{eq:interval} with \eqref{eq:ribbon} proves \eqref{eq:constant-gap-substitution}, the constant-gap substitution of \cite{Shields2026SkewClassInflation}.  All \(\delta_i\) are positive.  In the localization at \(h_c\), the generators \(h_{j+c}\), \(j>0\), are algebraically independent over \(\mathbb Z[h_c,h_c^{-1}]\), so the substitution is injective.  The row count, gap multiset, and Hessenberg membership pass to every connected mate.  Applying the same substitution to that mate proves the last assertion.
 \end{proof}
 
 \begin{proposition}\label{prop:constant-gap-recognition}
@@ -716,7 +716,7 @@ Suppose \((P,Q)=(S+p-Q,S+p-P)\).  Put \(J^*=S+p-J\), and
 If positive residues \(r,s<S\) lie outside \(W\), and the numbers of \(t\) satisfying \(\{t,S-t\}=\{r,s\}\) differ between \(J\) and \(J^*\), then the full parents separate every nonpalindromic outer word from its reversal.
 \end{proposition}
 \begin{proof}
-Use the restored-contact argument in the balanced-wall lemma of \cite{Shields2026PowerRigidity}, with the full residue alphabet \(W\) replacing \(\{0,p,-p\}\).  If the lowest components have different signs, their nonzero common core already separates the parents.  Otherwise group the unit sites first in both row and column orders.  Selecting every unit has the common sign \(\varepsilon_\alpha\).  In the next ordinary degree exactly one contact \(z\) is not selected.  Set its diagonal entry to zero for this coefficient.  Bordered expansion contributes
+Use the restored-contact argument in the balanced-wall lemma of \cite{Shields2026SkewPowerRigidity}, with the full residue alphabet \(W\) replacing \(\{0,p,-p\}\).  If the lowest components have different signs, their nonzero common core already separates the parents.  Otherwise group the unit sites first in both row and column orders.  Selecting every unit has the common sign \(\varepsilon_\alpha\).  In the next ordinary degree exactly one contact \(z\) is not selected.  Set its diagonal entry to zero for this coefficient.  Bordered expansion contributes
 \begin{equation}\label{eq:restored-contact}
  -\varepsilon_\alpha\sum_{u,v}D_{uv}\,h_{u-z}h_{z-v},
 \end{equation}
@@ -771,7 +771,7 @@ Here \(\eta_\alpha\) is the deletion sign.
 Apply the full-alphabet residue test to \eqref{eq:full-repeated-lists} after shifting the row list by \(p\).  The only actual \(h_c\)-sites are the \(q_0M\) specified internal sites, all of difference \(c\) within one period.  They are disjoint because equal positive differences pair strictly ordered lists.  Selecting all of them leaves exactly the inflated repeated lists of \(E'\), with the same outer composition.  Laplace expansion proves \eqref{eq:parent-deletion} with \eqref{eq:deletion-sign}.
 \end{proof}
 
-The full alphabets in \Cref{prop:parent-deletion} include contacts; using only \(P,Q\) would not exclude their contribution.  The identity preserves every parent layer and may be iterated to a nonsymmetric whole-parent terminal, including the constant-excess balanced-wall lemma of \cite{Shields2026PowerRigidity}.  Decreasing row count proves termination of a chosen valid chain, not existence of such a chain for every inner.
+The full alphabets in \Cref{prop:parent-deletion} include contacts; using only \(P,Q\) would not exclude their contribution.  The identity preserves every parent layer and may be iterated to a nonsymmetric whole-parent terminal, including the constant-excess balanced-wall lemma of \cite{Shields2026SkewPowerRigidity}.  Decreasing row count proves termination of a chosen valid chain, not existence of such a chain for every inner.
 
 \subsection{Restored sites and explicit inners}
 
@@ -815,7 +815,7 @@ Write
 \[
  E=(a+p,a+b+e,b+p;a,b),\qquad a,b,e,p>0.
 \]
-If \(a=b\), symmetry and \Cref{thm:cut-set-inverse} apply.  If \(e=p\), the inner has constant excess, so use the balanced-wall lemma of \cite{Shields2026PowerRigidity}, which permits every positive gap word on that domain.  Otherwise
+If \(a=b\), symmetry and \Cref{thm:cut-set-inverse} apply.  If \(e=p\), the inner has constant excess, so use the balanced-wall lemma of \cite{Shields2026SkewPowerRigidity}, which permits every positive gap word on that domain.  Otherwise
 \[
  S=a+b+e+2p,\qquad P=\{b+2p\},\qquad Q=\{b+e+p\}.
 \]
@@ -912,7 +912,7 @@ The differences between their entries, in the displayed orders, form
 \]
 Thus the only contacts are \(f=p\), \(e=p\), and \(b+e+f=p\).  The cross contact excludes the other two, and two contacts mean constant excess.  These exhaust residual orders two, one and zero.
 
-By \Cref{thm:cut-set-inverse}, only outer reversal remains at \(p\).  It is global rotation when \(a=c,e=f\).  If \(e=f=p\), use the balanced-wall lemma of \cite{Shields2026PowerRigidity}, which permits every positive gap word.  Exclude these cases below and compare the two inner orientations at a fixed nonpalindromic outer word.
+By \Cref{thm:cut-set-inverse}, only outer reversal remains at \(p\).  It is global rotation when \(a=c,e=f\).  If \(e=f=p\), use the balanced-wall lemma of \cite{Shields2026SkewPowerRigidity}, which permits every positive gap word.  Exclude these cases below and compare the two inner orientations at a fixed nonpalindromic outer word.
 
 If there are two residual pairs, \(J=\varnothing\) and
 \(P_1+Q_2-(S+p)=c-a\).  When \(a\ne c\), \Cref{prop:direct-cofactor} applies.  Otherwise \(a=c\) and \(e\ne f\).  For \(d=a+p\), comparison of all residue pairs gives
@@ -956,7 +956,7 @@ For the cross contact \(b+e+f=p\), core symmetry gives \(a-c=f-e\), and
 \]
 The pair \(\{c+2p,a+p\}\) avoids \(W\) unless \(a=b\); the reflected pair avoids it unless \(c=b\).  Both exceptions together force \(a=c,e=f\), already excluded.  Again the contacts are neither equal nor complementary, and \Cref{prop:contact-orientation} applies.
 
-This exhausts the parameters and proves orientation at \(p\).  The inflation-lowering lemma of \cite{Shields2026Inflation} transfers separation to every larger integer time.  Equality and global rotation supply the reverse implications.
+This exhausts the parameters and proves orientation at \(p\).  The inflation-lowering lemma of \cite{Shields2026SkewClassInflation} transfers separation to every larger integer time.  Equality and global rotation supply the reverse implications.
 \end{proof}
 
 \begin{proposition}\label{prop:four-inners}
@@ -1022,7 +1022,7 @@ Deleting their row betas and column betas gives \(E'=(3a-2c,4a-3c,a;2a-c,c)\).  
 
 \section{Inflation and legal generation}\label{sec:inflation}
 
-Call a balanced positive-gap Hessenberg inner \emph{wall-recognized} if it is symmetric, has constant excess, has at most four rows, satisfies one of \Cref{prop:private-residue,prop:direct-cofactor,prop:wrapped-selection,prop:contact-orientation,prop:mixed-deletion,prop:restored-site} in either orientation, is one of the four inners of \Cref{prop:four-inners}, or admits a finite valid deletion chain of \Cref{prop:internal-deletion,prop:parent-deletion} to an applicable oriented terminal theorem.  A chain using a core deletion must continue with core identities and end at an oriented core theorem.  A chain of full-parent deletions may end at a whole-parent theorem, including the constant-excess balanced-wall lemma of \cite{Shields2026PowerRigidity}.  A nonsymmetric chain must end at a nonsymmetric oriented terminal.  All residue, actual-difference, and geometric conditions in these statements are part of this definition.
+Call a balanced positive-gap Hessenberg inner \emph{wall-recognized} if it is symmetric, has constant excess, has at most four rows, satisfies one of \Cref{prop:private-residue,prop:direct-cofactor,prop:wrapped-selection,prop:contact-orientation,prop:mixed-deletion,prop:restored-site} in either orientation, is one of the four inners of \Cref{prop:four-inners}, or admits a finite valid deletion chain of \Cref{prop:internal-deletion,prop:parent-deletion} to an applicable oriented terminal theorem.  A chain using a core deletion must continue with core identities and end at an oriented core theorem.  A chain of full-parent deletions may end at a whole-parent theorem, including the constant-excess balanced-wall lemma of \cite{Shields2026SkewPowerRigidity}.  A nonsymmetric chain must end at a nonsymmetric oriented terminal.  All residue, actual-difference, and geometric conditions in these statements are part of this definition.
 
 \begin{theorem}[Scalar class recovery under inflation]\label{thm:main}
 Let \(E\) be connected and zero-free with at least two rows, and suppose \(\mathsf P(E)\).  For every nonempty positive composition \(\alpha\) and integer \(0\le t<p\),
@@ -1038,9 +1038,9 @@ If \(u\ne v\), or if \(u=v\), \(E\) satisfies \eqref{eq:hessenberg}, and \(E\) i
 The power hypothesis is discharged on the respective domains of \Cref{prop:arithmetic-recognition,prop:pattern-recognition,prop:multiplicity-recognition,prop:boundary-runs,prop:general-private-endpoint}, in the rigid cases of \Cref{thm:five-row-classification}, and on the strip of \Cref{cor:stretched-strip}.
 \end{theorem}
 \begin{proof}
-\Cref{thm:exposure} gives the arbitrary-mate class at zero.  The no-escape inclusion of \cite{Shields2026Inflation} lowers every mate at time \(t\) into that class.  Its hypotheses hold for every connected diagram: the common row and gap multisets permit subtraction of \(t\), and the inflation-lowering operator recovers the old determinant.
+\Cref{thm:exposure} gives the arbitrary-mate class at zero.  The no-escape inclusion of \cite{Shields2026SkewClassInflation} lowers every mate at time \(t\) into that class.  Its hypotheses hold for every connected diagram: the common row and gap multisets permit subtraction of \(t\), and the inflation-lowering operator recovers the old determinant.
 
-For \(0\le t<p\), the pre-wall lemma of \cite{Shields2026PowerRigidity} gives
+For \(0\le t<p\), the pre-wall lemma of \cite{Shields2026SkewPowerRigidity} gives
 \begin{equation}\label{eq:prewall-substitution}
  s_{I_tF_\alpha(E)}
  =\sum_{\rho\succeq\alpha}(-h_t)^{\ell(\alpha)-\ell(\rho)}
@@ -1048,12 +1048,12 @@ For \(0\le t<p\), the pre-wall lemma of \cite{Shields2026PowerRigidity} gives
 \end{equation}
 Its hypotheses are connectedness and zero-freeness of \(E\), not a restriction on internal activation depths.  Across any outer cut the only available lower-left entry is \(h_t\); the other indices are at most \(t-u\) or \(t-v\), both negative.  Internal entries that activate earlier remain in the power polynomials in \eqref{eq:prewall-substitution}.  Ribbon equality preserves the number of parts and gives equality of this homogenized substitution.  Conversely, lowering recovers equality at zero.  With the no-escape inclusion, this proves \eqref{eq:prewall-class}.
 
-At \(t=p\), unequal-terminal separation in \cite{Shields2026PowerRigidity} distinguishes distinct outer words within the image of every fixed zero-free inner with \(u\ne v\).  In the balanced case the retained Hessenberg hypothesis permits \Cref{thm:cut-set-inverse}, leaving only outer reversal.  Symmetry makes this a global rotation.  For a nonsymmetric wall-recognized inner, the relevant coefficient criterion or valid deletion chain excludes the reversed nonpalindromic word.  Constant excess uses the balanced-wall lemma of \cite{Shields2026PowerRigidity}; the three-row, four-row and fixed-inner cases were proved in \Cref{thm:three-row-wall,thm:four-row-wall,prop:four-inners}.  A palindromic outer word supplies no second alternative.
+At \(t=p\), unequal-terminal separation in \cite{Shields2026SkewPowerRigidity} distinguishes distinct outer words within the image of every fixed zero-free inner with \(u\ne v\).  In the balanced case the retained Hessenberg hypothesis permits \Cref{thm:cut-set-inverse}, leaving only outer reversal.  Symmetry makes this a global rotation.  For a nonsymmetric wall-recognized inner, the relevant coefficient criterion or valid deletion chain excludes the reversed nonpalindromic word.  Constant excess uses the balanced-wall lemma of \cite{Shields2026SkewPowerRigidity}; the three-row, four-row and fixed-inner cases were proved in \Cref{thm:three-row-wall,thm:four-row-wall,prop:four-inners}.  A palindromic outer word supplies no second alternative.
 
 The no-escape inclusion now gives \eqref{eq:postwall-class} against arbitrary connected mates at \(p\).  Lowering from a larger time to \(p\) proves permanence.  Rotation always preserves the polynomial, which supplies the reverse inclusions.  The final assertion lists the results proving the all-power hypothesis; it does not remove their stated geometric or arithmetic assumptions.
 \end{proof}
 
-A legal marked composition \(D\circ_W B\) retains the two placements of \(W\) and satisfies Hypotheses I--IV of McNamara and van Willigenburg \cite{McNamara2009Classification}.  A factor reversal rotates the factor together with its marks.  The horizontal row marks in the two-row inflation theorem of \cite{Shields2026Inflation} admit the following verification for an arbitrary connected inner.
+A legal marked composition \(D\circ_W B\) retains the two placements of \(W\) and satisfies Hypotheses I--IV of McNamara and van Willigenburg \cite{McNamara2009Classification}.  A factor reversal rotates the factor together with its marks.  The horizontal row marks in the two-row inflation theorem of \cite{Shields2026SkewClassInflation} admit the following verification for an arbitrary connected inner.
 
 \begin{lemma}\label{lem:prewall-chart}
 Let \(E\) be any connected profile with nonnegative gaps and \(n\ge2\), and let \(S,u,v,p\) be as in \eqref{eq:terminal}.  Normalize the southwest cell of \(I_tE\) to \((n-1,0)\), with rows increasing downward and columns rightward.  For \(0<t<p\), the marks
@@ -1191,7 +1191,7 @@ Does every equality of zero joins of three connected zero-free multirow blocks a
 \noindent\textbf{Data availability.} No datasets were generated or analyzed.
 
 \smallskip
-\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/papers}.
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/math}.
 
 \smallskip
 \noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6 Astra, GPT-5.6 Sol) and Anthropic's Claude (Opus 5.5, Opus 5) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
@@ -1240,24 +1240,24 @@ V.~Reiner, K.~M. Shaw and S.~van Willigenburg,
 Adv. Math. \textbf{216} (2007), no.~1, 118--152,
 DOI: \href{https://doi.org/10.1016/j.aim.2007.05.006}{10.1016/\allowbreak j.aim.2007.05.006}.
 
-\bibitem{Shields2026SkewSchur}
+\bibitem{Shields2026SkewBoundaryReconstruction}
 J.~Shields,
 \emph{Boundary reconstruction and cofactor rigidity for skew Schur functions},
 preprint, 2026,
 DOI: \href{https://doi.org/10.5281/zenodo.22723463}{10.5281/\allowbreak zenodo.22723463}.
 
-\bibitem{Shields2026Inflation}
+\bibitem{Shields2026SkewClassInflation}
 J.~Shields,
 \emph{Class recovery and inflation for repeated-block skew diagrams},
 preprint, 2026,
 DOI: \href{https://doi.org/10.5281/zenodo.23133727}{10.5281/\allowbreak zenodo.23133727}.
-\bibitem{Shields2026Cofactor}
+\bibitem{Shields2026SkewCofactorIndependence}
 J.~Shields,
 \emph{Cofactor independence and dilation for skew Schur functions},
 preprint, 2026,
 DOI: \href{https://doi.org/10.5281/zenodo.22732784}{10.5281/\allowbreak zenodo.22732784}.
 
-\bibitem{Shields2026PowerRigidity}
+\bibitem{Shields2026SkewPowerRigidity}
 J.~Shields,
 \emph{Power rigidity and inflation for constant-excess skew diagrams},
 preprint, 2026,

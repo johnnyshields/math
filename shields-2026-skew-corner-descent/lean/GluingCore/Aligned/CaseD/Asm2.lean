@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/Asm2.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/Asm2.lean`. -/
 import GluingCore.Aligned.CaseD.Asm1
 
 /-!
 # Aligned marks, case (d): comparing the two sides class by class
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`eq:gluing-reassociation`, `eq:gluing-nested-count`).
 
 `alD_NCI V a θ C` is the nested count `eq:gluing-nested-count` in interleaved form: the

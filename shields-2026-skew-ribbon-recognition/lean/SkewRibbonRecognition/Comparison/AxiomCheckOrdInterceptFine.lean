@@ -1,0 +1,4 @@
+import SkewRibbonRecognition.Comparison.OrdinaryInterceptFine
+
+#print axioms SkewRibbonRecognition.Comparison.partialField_fineB_of_ne_clock
+#print axioms SkewRibbonRecognition.Comparison.fineB_inl_eq_zero

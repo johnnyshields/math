@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/HatMark.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/CornerCase/HatMark.lean
 import GluingCore.OlsonHarris.Plan.CornerCase.Combinatorics
 
 /-!
 # The hatted mark of a corner mark is skew
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`) and «Diagonal geometry» (`lem:gluing-local`): thesis
 Remark 5.3.7 (`OlsonHarris2024HopfApplications`) for a legal mark of case (c).
 

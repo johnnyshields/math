@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/ProfD.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/ProfD.lean`. -/
 import GluingCore.Aligned.CaseD.Prof0
 
 /-!
 # Aligned marks, case (d): the heights of `C ∘_μ V` when `μ` has case (d)
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`eq:gluing-nested-count`, `eq:gluing-mixed-profile`).
 
 If the lower mark `μ` has case (d), then `eq:gluing-mixed-profile` for `μ` and the outer `C` is the

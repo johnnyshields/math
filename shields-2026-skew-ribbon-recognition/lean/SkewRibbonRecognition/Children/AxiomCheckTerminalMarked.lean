@@ -1,0 +1,7 @@
+import SkewRibbonRecognition.Children.TerminalSignedMarked
+
+#print axioms SkewRibbonRecognition.terminal_children_marked
+#print axioms SkewRibbonRecognition.terminal_P_children_marked
+#print axioms SkewRibbonRecognition.terminal_core_any_marked
+#print axioms SkewRibbonRecognition.terminal_P_any_marked
+#print axioms SkewRibbonRecognition.terminalSignedOffMarked_of

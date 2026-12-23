@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/InnerFactor.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/InnerFactor.lean`. -/
 import GluingCore.Aligned.Statement
 import GluingCore.Aligned.Lattice
 import GluingCore.Invariance
@@ -8,7 +8,7 @@ import GluingCore.Aligned.InnerFactor.Final
 /-!
 # The inner factor of a divisible chart
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`prop:gluing-divisible`), the first assertion: if `F = D ∘_ω E = C ∘_η B` are proper legal
 charts of periods `q < Q` with `q ∣ Q`, then `B = V ∘_ω E` for a connected `V` with at least two
 cells.

@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/Kernel.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/Kernel.lean
 import GluingCore.OlsonHarris.Plan.Defs
 import GluingCore.OlsonHarris.Plan.Kernel.Main
 
 /-!
 # The shape algebra, the two actions, and the kernel of `schur`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): thesis §5.1–§5.2 (`OlsonHarris2024HopfApplications`), in
 particular Thm. 5.2.2: the kernel of `schur : S → Sym` is spanned by the elements
 `f ⇀ h - h ↼ f`.

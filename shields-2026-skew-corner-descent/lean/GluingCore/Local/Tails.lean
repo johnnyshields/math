@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/Local/Tails.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/Local/Tails.lean
 import Mathlib.Data.Int.LeastGreatest
 import GluingCore.Local.RotateData
 
 /-!
 # Middle tails of a legal mark
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-local`).
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-local`).
 
 On a marked diagonal `a < w` compare the diagonal of `E` at `a` with the diagonal at `a + q`
 translated back by `-v`: `dLo a = ℓ_{a+q} - p - ℓ_a` and `dHi a = h_{a+q} - p - h_a`.  The lower

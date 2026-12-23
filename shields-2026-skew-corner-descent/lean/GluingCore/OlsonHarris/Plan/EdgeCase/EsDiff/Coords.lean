@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/EsDiff/Coords.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/EsDiff/Coords.lean
 import GluingCore.OlsonHarris.Plan.EdgeCase.EsDiff.Defs
 
 /-!
 # Diagonal coordinates of a legal mark of case (a)
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): the cell-level description of `E`, `W₋`,
 `W₊`, the middle and the key ribbon used in thesis Lemma 5.4.3 (`OlsonHarris2024HopfApplications`).
 

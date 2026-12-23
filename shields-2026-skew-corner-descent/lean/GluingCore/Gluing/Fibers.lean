@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Gluing/Fibers.lean`. -/
+`skew-gluing/lean/SkewGluing/Gluing/Fibers.lean`. -/
 import GluingCore.Gluing.Roots
 import GluingCore.Gluing.Edges
 import GluingCore.Divisible
@@ -7,7 +7,7 @@ import GluingCore.Divisible
 /-!
 # Comparing the fibers of two proper charts of one diagram
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Completion of the gluing proof» (`thm:gluing`)
+Formalizes `shields-2026-skew-gluing.tex`, «Completion of the gluing proof» (`thm:gluing`)
 and the comparison table of `thm:source-minimal-domination`: for two proper charts of one diagram,
 a period `p` dividing a period `q` puts the period-`q` fiber inside the period-`p` fiber
 (`lem:gluing-equal` for `p = q`, `prop:gluing-divisible` for `p < q`).

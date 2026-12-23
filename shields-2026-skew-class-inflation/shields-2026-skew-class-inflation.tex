@@ -8,7 +8,7 @@
 
 \hypersetup{
   pdftitle={Class recovery and inflation for repeated-block skew diagrams},
-  pdfauthor={John Shields},
+  pdfauthor={Johnny Shields},
   pdfkeywords={skew Schur function, skew-equivalence, repeated-block diagram,
     ribbon Schur function, profile inflation, marked composition, class recovery}
 }
@@ -28,7 +28,7 @@
 \title[Repeated-block classes and inflation]
 {Class recovery and inflation\\
 for repeated-block skew diagrams}
-\author{John Shields}
+\author{Johnny Shields}
 \date{October 4, 2026}
 \thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
 \hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
@@ -76,7 +76,7 @@ Schur function, indexing the ribbon's rows from top to bottom, and put
 The classification of these classes by reversal of composition factors
 is stated in \cite[Cor.~4.2]{Billera2006DecomposableCompositions},
 with the necessity direction supplied by
-\cite{Shields2026Coarsenings}.
+\cite{Shields2026SkewRibbonCoarsenings}.
 Both papers read ribbon rows from bottom to top.  Our convention reverses
 those diagrams and leaves \(r_\alpha\) unchanged; all literal marked
 presentations below use the top-to-bottom convention.
@@ -159,7 +159,7 @@ For \(0<t<p\), the first class has legal presentations
 At \(t=0\), use the horizontal empty-overlap convention.
 For \(0\le t<p\), ribbon factor reversals and global rotation generate
 every member of the first class
-\cite{Shields2026Coarsenings}.
+\cite{Shields2026SkewRibbonCoarsenings}.
 \end{theorem}
 
 Inflation is injective on profiles and commutes with rotation.  At the
@@ -176,7 +176,7 @@ legal charts transported by the alternatives in \Cref{lem:inflate-chart}.
 The two main theorems give the separated repeated-block inverse without
 inner rigidity and the exact threshold for additive profile inflation.
 The latter is not the multiplication of beta
-numbers studied in the cofactor companion \cite{Shields2026Cofactor}.
+numbers studied in the cofactor companion \cite{Shields2026SkewCofactorIndependence}.
 The overlap invariants used below belong to Reiner, Shaw and van
 Willigenburg \cite{Reiner2007Coincidences}.  The Toeplitz-minor
 correspondence and its row/column reversal interpretation are due to
@@ -224,7 +224,7 @@ the Schur function.
 
 \subsection{Readings on an arbitrary mate}\label{subsec:readings}
 
-The polynomial-readings lemma of \cite{Shields2026Cofactor} applies to
+The polynomial-readings lemma of \cite{Shields2026SkewCofactorIndependence} applies to
 any connected diagram, before a Hessenberg condition has been established.
 It says that \(s_D\) determines the row count as its maximum ordinary
 degree, and the row multiset as the indices of its unique minimum-square
@@ -284,7 +284,7 @@ multiplicity.  The minimum-square monomial, whose coefficient is one,
 removes any scalar ambiguity between associated factors.
 
 The other reconstruction input is the theorem on two boundary observations
-in \cite{Shields2026SkewSchur}.  If \(D,H\) are connected and
+in \cite{Shields2026SkewBoundaryReconstruction}.  If \(D,H\) are connected and
 \(\overline D,\overline H\) are obtained by deleting their entire first
 rows, then
 \begin{equation}\label{eq:boundary-reconstruction-input}
@@ -297,7 +297,7 @@ The conclusion is equality up to translation with the displayed orientation;
 \subsection{Seam coefficients}\label{subsec:seam-coefficients}
 
 For an upper-Hessenberg profile, the interval expansion of
-\cite{Shields2026NegativeCount} is
+\cite{Shields2026SkewJacobiNegative} is
 \begin{equation}\label{eq:interval-expansion}
  s_D=\sum_{T\subseteq\{1,\ldots,n-1\}}
  (-1)^{|T|}\prod_{i\in T}h_{g_i}
@@ -339,7 +339,7 @@ Every interval label exceeds \(d\), so \(h_d\) occurs in
 \eqref{eq:interval-expansion} only at the specified seams.  Its constant
 and highest coefficients respectively cut and contract all those seams,
 giving \eqref{eq:seam-extremes}.  This is the safe-cut argument of
-\cite{Shields2026NegativeCount}; only separation from the interval labels
+\cite{Shields2026SkewJacobiNegative}; only separation from the interval labels
 is needed, and other gaps may lie on either side of \(d\).
 
 Cutting removes an incident gap.  At a contraction with endpoint rows
@@ -375,7 +375,7 @@ parts, write \(\gamma\succeq\alpha\).  The classical ribbon formula is
  h_{\gamma_1}\cdots h_{\gamma_{\ell(\gamma)}}.
 \end{equation}
 We use it together with the factor-reversal classification in
-\cite{Shields2026Coarsenings}.  For compositions, ordinary
+\cite{Shields2026SkewRibbonCoarsenings}.  For compositions, ordinary
 near-concatenation \(\rho\odot\sigma\) merges the last and first
 parts by addition, and
 \begin{equation}\label{eq:ribbon-composition}
@@ -425,7 +425,7 @@ constant gap.  It does not by itself expose an arbitrary mate.
 
 \subsection{Marked geometry}\label{subsec:marked-geometry}
 
-We use the full marked geometry of \cite{Shields2026Gluing}, following
+We use the full marked geometry of \cite{Shields2026SkewGluing}, following
 McNamara and van Willigenburg \cite{McNamara2009Classification}.
 A marked inner \(\omega\) consists of a connected diagram \(E\),
 two congruent connected end copies \(W_-=W_{\mathrm{sw}}\) and
@@ -503,7 +503,7 @@ with \(d\) the lower cell.  The ribbon ranks are
 to the actual cell union.
 
 Here are the local geometry and coding facts from
-\cite[local geometry and coding lemmas]{Shields2026Gluing} used in
+\cite[local geometry and coding lemmas]{Shields2026SkewGluing} used in
 chart transport.  Normalize the southwest cell to \((0,0)\).
 For the interval \([\ell_k,h_k]\) on diagonal \(k\), set
 \[
@@ -1548,7 +1548,7 @@ boundary inverse is not supplied here for arbitrary inners.
 \noindent\textbf{Data availability.} No datasets were generated or analyzed.
 
 \smallskip
-\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification are available at \url{https://github.com/johnnyshields/papers}.
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification are available at \url{https://github.com/johnnyshields/math}.
 
 \smallskip
 \noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6 Astra, GPT-5.6 Sol) and Anthropic's Claude (Opus 5.5, Opus 5) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.
@@ -1586,31 +1586,31 @@ V.~Reiner, K.~M. Shaw and S.~van Willigenburg,
 Adv. Math. \textbf{216} (2007), no.~1, 118--152,
 DOI: \href{https://doi.org/10.1016/j.aim.2007.05.006}{10.1016/\allowbreak j.aim.2007.05.006}.
 
-\bibitem{Shields2026SkewSchur}
+\bibitem{Shields2026SkewBoundaryReconstruction}
 J.~Shields,
 \emph{Boundary reconstruction and cofactor rigidity for skew Schur functions},
 preprint, 2026,
 DOI: \href{https://doi.org/10.5281/zenodo.22723463}{10.5281/\allowbreak zenodo.22723463}.
 
-\bibitem{Shields2026Cofactor}
+\bibitem{Shields2026SkewCofactorIndependence}
 J.~Shields,
 \emph{Cofactor independence and dilation for skew Schur functions},
 preprint, 2026,
 DOI: \href{https://doi.org/10.5281/zenodo.22732784}{10.5281/\allowbreak zenodo.22732784}.
 
-\bibitem{Shields2026Gluing}
+\bibitem{Shields2026SkewGluing}
 J.~Shields,
 \emph{Local common-factor gluing and reduction of composition necessity for skew Schur functions},
 preprint, 2026,
 DOI: \href{https://doi.org/10.5281/zenodo.23133702}{10.5281/\allowbreak zenodo.23133702}.
 
-\bibitem{Shields2026Coarsenings}
+\bibitem{Shields2026SkewRibbonCoarsenings}
 J.~Shields,
 \emph{Short coarsenings determine ribbon Schur equivalence},
 preprint, 2026,
 DOI: \href{https://doi.org/10.5281/zenodo.23644543}{10.5281/\allowbreak zenodo.\allowbreak 23644543}.
 
-\bibitem{Shields2026NegativeCount}
+\bibitem{Shields2026SkewJacobiNegative}
 J.~Shields,
 \emph{Skew Schur equivalence by Jacobi--Trudi negative count},
 preprint, 2026,

@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/MurnaghanNakayama/Beta.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/MurnaghanNakayama/Beta.lean
 import GluingCore.OlsonHarris.Plan.MurnaghanNakayama.Determinant
 import GluingCore.CellSchurTableau
 import GluingCore.DualEvaluation
@@ -6,7 +6,7 @@ import GluingCore.DualEvaluation
 /-!
 # Jacobi–Trudi for skew Young diagrams, and β-numbers
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the dictionary between skew Young diagrams `λ / μ` and the
 determinants `jtDet` used by the derivation form of the Murnaghan–Nakayama rule.
 

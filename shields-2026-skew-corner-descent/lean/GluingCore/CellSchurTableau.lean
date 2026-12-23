@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/CellSchurTableau.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/CellSchurTableau.lean
 import Mathlib.Data.Int.Notation
 import Mathlib.Data.Nat.Notation
 import Mathlib.Data.Rat.Init
@@ -8,7 +8,7 @@ import GluingCore.CellSchur
 /-!
 # The tableau skew Schur function of a disconnected skew shape
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
+Formalizes `shields-2026-skew-gluing.tex`, «Local common-factor gluing» (`sec:gluing`),
 the paragraph on profiles: the function of a skew diagram is the product of the functions of its
 connected components.
 

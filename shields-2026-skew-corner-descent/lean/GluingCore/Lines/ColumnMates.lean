@@ -1,12 +1,12 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Lines/ColumnMates.lean`. -/
+`skew-gluing/lean/SkewGluing/Lines/ColumnMates.lean`. -/
 import GluingCore.Antitranspose
 import GluingCore.Lines.Rows
 
 /-!
 # Antitransposition of a marked inner whose diagram is a column
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-lines`), second assertion, the column case.
 
 For a legal mark `ω` with a nonempty copy whose diagram `E` lies in one column, the antitransposed

@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/MurnaghanNakayama/Shift.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/MurnaghanNakayama/Shift.lean
 import GluingCore.OlsonHarris.Plan.MurnaghanNakayama.Determinant
 import GluingCore.DualEvaluation
 
 /-!
 # Multiplication by a power sum on a Jacobi–Trudi determinant, in `N` variables
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): thesis §5.1.3 (`OlsonHarris2024HopfApplications`), the
 multiplication form of the Murnaghan–Nakayama rule.
 

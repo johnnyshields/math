@@ -17,7 +17,7 @@ supplemental copies in the mixed cases. The target-paper result here is the span
 nonempty connected outer and legal marked inner. The remaining chart and gauge declarations are
 copied supporting material from the sibling project.
 
-TODO-COPIED: copied from skew-factor-gluing.
+TODO-COPIED: copied from skew-gluing.
 
 Sorry-free.
 -/

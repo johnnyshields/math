@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/OrdinaryFold.lean`. -/
+`skew-gluing/lean/SkewGluing/OrdinaryFold.lean`. -/
 import GluingCore.OrdinaryFold.Fold
 import GluingCore.OrdinaryFold.Antitranspose
 import GluingCore.OrdinaryFold.Empty
@@ -8,7 +8,7 @@ import GluingCore.OrdinaryDrift
 /-!
 # `prop:gluing-ordinary-fold`: two ordinary roots fold to a period-`g` root
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Two ordinary roots» (`prop:gluing-ordinary-fold`,
+Formalizes `shields-2026-skew-gluing.tex`, «Two ordinary roots» (`prop:gluing-ordinary-fold`,
 with `eq:gluing-ordinary-slot`, `eq:gluing-original-ordinary-mark`).
 
 **Statement** (`OrdinaryPair.exists_gcd_root`).  Let `F` have two proper legal ordinary charts with

@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedFold/Heights.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedFold/Heights.lean`. -/
 import GluingCore.MixedFold.Slots
 
 /-!
 # Heights of the parent at the pinch positions
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Pairs involving mixed charts»
+Formalizes `shields-2026-skew-gluing.tex`, «Pairs involving mixed charts»
 (`prop:gluing-mixed-fold`, `eq:gluing-pinches` and the sum of the two generic slot bits).
 
 With the generic words, the first interface relation of the first chart gives

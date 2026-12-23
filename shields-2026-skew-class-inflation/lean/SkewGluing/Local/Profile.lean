@@ -1,10 +1,10 @@
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/Local/Profile.lean
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/Local/Profile.lean
 import SkewGluing.Local.Statements
 
 /-!
 # The profile of a composite
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`eq:gluing-profile`,
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`eq:gluing-profile`,
 `eq:gluing-mixed-profile`, and the southeast endpoint `se_E(a) + j v`).
 
 For an outer diagram `D` with contents `[m, M]` the heights are `M_j = h_j - ℓ_j + 1` with

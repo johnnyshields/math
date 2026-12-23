@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/
+-- TODO-COPIED from skew-gluing/lean/
 -- SkewGluing/OlsonHarris/Plan/EdgeCase/EdgeRibbon/Lift.lean
 import GluingCore.OlsonHarris.Plan.EdgeCase.EdgeRibbon.Data
 
 /-!
 # The lift of a ribbon of the outer diagram to the composite
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`): the key ribbon `K↑(E)` of a mark of case (a) and the ribbon
 `A ∘ K↑(E)` of thesis Lemma 5.4.5 (`OlsonHarris2024HopfApplications`).
 

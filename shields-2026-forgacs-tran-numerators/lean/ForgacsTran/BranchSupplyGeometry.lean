@@ -396,7 +396,7 @@ the amplitude.
 repairing `hWL` with an endpoint value for `z`. -/
 theorem ftDen_coeff_one_of_two_le (Q : Polynomial ℂ) {r : ℕ} (hr : 2 ≤ r) (z : ℂ) :
     (ftDen Q r z).coeff 1 = Q.coeff 1 := by
-  rw [ftDen, coeff_add, coeff_C_mul, coeff_X_pow, if_neg (by omega)]
+  rw [ftDen, coeff_add, coeff_C_mul, coeff_X_pow, ite_eq_right (by omega)]
   ring
 
 /-! ### `hKvar` at a general pencil

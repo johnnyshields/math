@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Cofaces.OrdinaryPairLine
+
+#print axioms SkewRibbonRecognition.Comparison.ordinary_landing_PG_line

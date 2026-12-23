@@ -1,11 +1,11 @@
--- TODO-COPIED: skew-factor-gluing/lean/SkewGluing/PeriodWords/Cycle.lean
+-- TODO-COPIED: skew-gluing/lean/SkewGluing/PeriodWords/Cycle.lean
 import Mathlib.RingTheory.Coprime.Lemmas
 import SkewGluing.PeriodWords.Defs
 
 /-!
 # Connectivity of two-period systems through the cycles of the smaller period
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-periods`).
 
 The proof of `lem:gluing-periods` contracts the classes of the smaller period `s`; translation by

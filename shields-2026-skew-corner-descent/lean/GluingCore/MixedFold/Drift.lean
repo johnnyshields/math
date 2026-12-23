@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/MixedFold/Drift.lean`. -/
+`skew-gluing/lean/SkewGluing/MixedFold/Drift.lean`. -/
 import GluingCore.MixedFold.Gen
 
 /-!
 # Zero drift
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Pairs involving mixed charts»
+Formalizes `shields-2026-skew-gluing.tex`, «Pairs involving mixed charts»
 (`prop:gluing-mixed-fold`, the drift argument: `Δ = 0`, and `eq:gluing-pinches`).
 
 With the generic words `Ab`, `Bb` and the deviation sums of `MixedFold.Gen`, the singleton height

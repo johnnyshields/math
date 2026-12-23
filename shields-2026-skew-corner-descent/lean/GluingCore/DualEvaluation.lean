@@ -1,4 +1,4 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/DualEvaluation.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/DualEvaluation.lean
 import Mathlib.Data.Int.Notation
 import Mathlib.Data.Nat.Notation
 import Mathlib.Data.Rat.Init
@@ -13,7 +13,7 @@ import Vendor.AlgebraicCombinatorics.SymmetricFunctions.Definitions
 /-!
 # Evaluating `Λ` at complete and elementary alphabets; the dual Jacobi--Trudi identity
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Component keys» (`sec:minimal-fibers`), the
+Formalizes `shields-2026-skew-gluing.tex`, «Component keys» (`sec:minimal-fibers`), the
 involution `ι` with `ι(h_j) = e_j`, and the second Jacobi--Trudi identity that identifies
 `ι(s_D)` with a skew Schur function of the transposed shape.
 

@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/MixedEta.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/MixedEta.lean`. -/
 import GluingCore.Aligned.MixedEta.Base
 import GluingCore.Aligned.MixedEta.Package
 import GluingCore.Aligned.MixedEta.Extract
@@ -11,7 +11,7 @@ set_option linter.unusedSectionVars false
 /-!
 # `lem:gluing-aligned`: ordinary `ω` and a mixed upper mark `η`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`lem:gluing-aligned`, `eq:gluing-reassociation`, `eq:gluing-nested-count`).
 
 `aligned_ordinary_mixed_eta_proof` is the case of `lem:gluing-aligned` in which the inner mark

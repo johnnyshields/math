@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.SplMatrixPowersOutcome
+
+#print axioms SkewRibbonRecognition.matrixPowersOutcome_of_line

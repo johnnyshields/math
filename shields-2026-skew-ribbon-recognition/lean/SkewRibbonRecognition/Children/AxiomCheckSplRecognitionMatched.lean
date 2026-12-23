@@ -1,0 +1,3 @@
+import SkewRibbonRecognition.Children.SplRecognitionMatched
+
+#print axioms SkewRibbonRecognition.recognition_combined_curLM

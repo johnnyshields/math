@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/OrdinaryFold/Realize.lean`. -/
+`skew-gluing/lean/SkewGluing/OrdinaryFold/Realize.lean`. -/
 import GluingCore.OrdinaryFold.Generic
 import GluingCore.OrdinaryFold.Compose
 import GluingCore.CommonFactorGraph
@@ -7,7 +7,7 @@ import GluingCore.CommonFactorGraph
 /-!
 # The fold of two ordinary roots: the root from the slot form of the words
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Two ordinary roots»
+Formalizes `shields-2026-skew-gluing.tex`, «Two ordinary roots»
 (`prop:gluing-ordinary-fold`),
 the construction of the period-`g` root from the generic boundary words.
 

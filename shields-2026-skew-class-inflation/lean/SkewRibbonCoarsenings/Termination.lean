@@ -11,7 +11,7 @@ import SkewRibbonCoarsenings.CompositionProduct
 /-!
 # Realization at the original weight: termination
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:realization`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:realization`
 (`prop:termination`, `eq:common-factor`).
 
 `maskPeriodSeq` is the iteration `p_0 = e`, `p_{j+1} = per(𝓑_{p_j})` (the least period of the mask

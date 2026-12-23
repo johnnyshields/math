@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/Construct.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/Construct.lean`. -/
 import GluingCore.SmallOverlap.InnerOuter
 
 /-!
 # The singleton root of period `g`
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`), the singleton construction: from the period-`g` singleton coding
 `eq:gluing-singleton` of the boundary words of a diagram `F` a legal width-one mark and a connected
 outer are read off and compose to `F`.

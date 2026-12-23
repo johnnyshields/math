@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/OrdinaryDrift/Words.lean`. -/
+`skew-gluing/lean/SkewGluing/OrdinaryDrift/Words.lean`. -/
 import Mathlib.Algebra.CharP.Defs
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Data.Int.Notation
@@ -15,7 +15,7 @@ import GluingCore.Diagram
 /-!
 # Boundary words of two ordinary roots: the arithmetic of the drift lemma
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Two ordinary roots»
+Formalizes `shields-2026-skew-gluing.tex`, «Two ordinary roots»
 (`eq:gluing-gcd-data`, `lem:gluing-ordinary-drift`, `eq:gluing-pinch-equations`,
 `eq:gluing-pinches`).
 

@@ -898,7 +898,7 @@ theorem amplitude_floor_off_windows {S : Finset ℝ} {ν : ℝ → ℕ} {A c : �
       ring
     calc Real.exp (-(c * S.card * M)) = ∏ _θj ∈ S, Real.exp (-(c * M)) := hconst.symm
       _ ≤ ∏ θj ∈ S, |θ - θj| ^ ν θj :=
-          Finset.prod_le_prod (fun j _ => (Real.exp_pos _).le) hterm
+          Finset.prod_le_prod₀ (fun j _ => (Real.exp_pos _).le) hterm
   exact le_trans (mul_le_mul_of_nonneg_left hprodlb hA.le) hprod
 
 /-- **`hint` built from its three primitive components.**  The interior supply
@@ -1344,7 +1344,7 @@ theorem dominance_shrinking_of_fixed_window
     -- the divisor floor, evaluated on the band
     have hprod : (max hd 1 / (M : ℝ)) ^ N ≤ ∏ θk ∈ S, |θ - θk| ^ ν θk := by
       rw [hN, ← Finset.prod_pow_eq_pow_sum]
-      refine Finset.prod_le_prod (fun i _ => by positivity) (fun i hi => ?_)
+      refine Finset.prod_le_prod₀ (fun i _ => by positivity) (fun i hi => ?_)
       exact pow_le_pow_left₀ (by positivity) (h3 i hi) _
     have hlow : AI * (max hd 1) ^ N / (M : ℝ) ^ N
         ≤ AI * ∏ θk ∈ S, |θ - θk| ^ ν θk := by

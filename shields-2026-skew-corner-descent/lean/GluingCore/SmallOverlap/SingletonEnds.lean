@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/SingletonEnds.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/SingletonEnds.lean`. -/
 import GluingCore.SmallOverlap.SingletonInner
 
 /-!
 # The end bits of a width-one root
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Period words, line inners, and small
+Formalizes `shields-2026-skew-gluing.tex`, «Period words, line inners, and small
 overlaps» (`lem:gluing-small`), the bits at the two ends of the boundary words of a diagram with a
 proper root of width one.
 

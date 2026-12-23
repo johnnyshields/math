@@ -1,11 +1,11 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/Kernel/Ferrers.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/Kernel/Ferrers.lean
 import GluingCore.OlsonHarris.Plan.Defs
 import GluingCore.CellSchurTableau
 
 /-!
 # Ferrers diagrams as cell diagrams
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the cell-diagram vocabulary used in the proof of the kernel of
 `schur` (thesis Thm. 5.2.2, `OlsonHarris2024HopfApplications`).
 

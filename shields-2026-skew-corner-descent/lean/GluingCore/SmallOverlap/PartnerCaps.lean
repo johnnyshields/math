@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/SmallOverlap/PartnerCaps.lean`. -/
+`skew-gluing/lean/SkewGluing/SmallOverlap/PartnerCaps.lean`. -/
 import GluingCore.SmallOverlap.SmallArith
 
 /-!
 # The caps of a mixed root, read on the diagram
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
+Formalizes `shields-2026-skew-gluing.tex`, «Diagonal geometry» (`lem:gluing-coding`,
 `eq:gluing-caps`), in the form used for the partner of a width-one root: the bits of the boundary
 words of the diagram `F` itself at the positions fixed by a mixed root.
 

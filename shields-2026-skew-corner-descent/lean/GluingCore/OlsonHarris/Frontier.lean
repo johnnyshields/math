@@ -1,5 +1,5 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/OlsonHarris/Frontier.lean`. -/
+`skew-gluing/lean/SkewGluing/OlsonHarris/Frontier.lean`. -/
 import GluingCore.OlsonHarris.Cited
 import GluingCore.OlsonHarris.Rotation
 import GluingCore.OlsonHarris.Plan.Assemble
@@ -7,7 +7,7 @@ import GluingCore.OlsonHarris.Plan.Assemble
 /-!
 # The Olson-Harris composition theorem
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `def:gluing-graph`): the composition theorem of Olson-Harris, Thm. 5.3.9 of
 `OlsonHarris2024HopfApplications`, in the cell form of `MarkedInner.compose`
 (`OlsonHarrisComposition`).

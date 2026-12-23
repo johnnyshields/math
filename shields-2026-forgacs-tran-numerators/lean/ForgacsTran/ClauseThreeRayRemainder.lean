@@ -448,7 +448,7 @@ theorem exists_real_ftCoeffPoly_pow (q0 q1 q2 : ℝ) {k M : ℕ} (hkM : k ≤ M)
     ∃ P : Polynomial ℝ,
       P.map (algebraMap ℝ ℂ) = ftCoeffPoly (quadPoly q0 q1 q2) (X ^ k) 2 M := by
   obtain ⟨P, hP⟩ := exists_real_ftCoeffPoly q0 q1 q2 (M - k)
-  exact ⟨P, by rw [hP, ftCoeffPoly_X_pow, if_neg (by omega)]⟩
+  exact ⟨P, by rw [hP, ftCoeffPoly_X_pow, ite_eq_right (by omega)]⟩
 
 /-- **`PhaseSupply` at `r = 2` over weights of every degree.**  `hwin = 1`, `κ_0 = 0` and
 `κ_1 = π/2` are literals in the conclusion and do not mention `k`, while

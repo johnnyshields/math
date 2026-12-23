@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/Nci.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/Nci.lean`. -/
 import GluingCore.Aligned.CaseD.Asm3
 
 /-!
 # Aligned marks, case (d): the nested count, parity by parity
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`eq:gluing-nested-count`).
 
 `alD_NC V a θ C` states the nested count for the composite `X = C ∘_μ V` in the four forms in which

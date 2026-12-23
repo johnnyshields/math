@@ -1,11 +1,11 @@
 /- TODO-COPIED: adapted from
-`skew-factor-gluing/lean/SkewGluing/Aligned/CaseD/NcD.lean`. -/
+`skew-gluing/lean/SkewGluing/Aligned/CaseD/NcD.lean`. -/
 import GluingCore.Aligned.CaseD.NcOrd
 
 /-!
 # Aligned marks, case (d): the nested count for a lower mark of case (d)
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Equal and divisible periods»
+Formalizes `shields-2026-skew-gluing.tex`, «Equal and divisible periods»
 (`eq:gluing-nested-count`, `eq:gluing-mixed-profile`).
 
 For a lower mark `μ` of case (d) the southeast rows of `C ∘_μ V` are `H_i + J θ`

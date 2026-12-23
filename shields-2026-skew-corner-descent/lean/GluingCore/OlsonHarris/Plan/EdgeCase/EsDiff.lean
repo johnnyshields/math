@@ -1,10 +1,10 @@
--- TODO-COPIED from skew-factor-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/EsDiff.lean
+-- TODO-COPIED from skew-gluing/lean/SkewGluing/OlsonHarris/Plan/EdgeCase/EsDiff.lean
 import GluingCore.OlsonHarris.Plan.EdgeCase.EsDiff.Induction
 
 /-!
 # Removing the key ribbons of a downset from a composite (case (a))
 
-Formalizes `shields-2026-skew-factor-gluing.tex`, «Charts and the common-factor graph»
+Formalizes `shields-2026-skew-gluing.tex`, «Charts and the common-factor graph»
 (`sec:gluing`, `eq:gluing-offsets`, `def:gluing-graph`): thesis Lemma 5.4.3, iterated over the cells
 of a downset, and the exponent count of Lemma 5.4.6 (`OlsonHarris2024HopfApplications`).
 

@@ -1,0 +1,21 @@
+Title
+-----
+Rigidity of skew Hall–Littlewood and Macdonald functions
+
+Keywords
+--------
+skew Hall–Littlewood function
+skew Macdonald function
+skew Schur function
+ribbon
+marked composition
+order of contact
+permanent
+
+Abstract (Plain)
+----------------
+Two nonempty connected skew diagrams have proportional stable Hall–Littlewood functions over ℚ(t) exactly when they agree up to translation and a half-turn. The same classification holds for generic skew Macdonald functions. For Schur-equivalent ribbons in distinct turn orbits we compute the order of contact at zero of their leading-normalized Hall–Littlewood functions. This order depends on the suffix beginning at the last asymmetric composition factor and is unbounded as the class varies. In contrast, the Jack first-jet theorem implies that the normalized value and first transverse derivative on the generic Macdonald diagonal determine every nonempty connected diagram up to translation and a half-turn. We give equality tests without rescaling for tight connected diagrams. Within any connected Schur class of size greater than two, either raw Macdonald convention distinguishes all tight representatives.
+
+Abstract (Rich Text)
+--------------------
+Two nonempty connected skew diagrams have proportional stable Hall–Littlewood functions over \(\mathbb Q(t)\) exactly when they agree up to translation and a half-turn. The same classification holds for generic skew Macdonald functions. For Schur-equivalent ribbons in distinct turn orbits we compute the order of contact at zero of their leading-normalized Hall–Littlewood functions. This order depends on the suffix beginning at the last asymmetric composition factor and is unbounded as the class varies. In contrast, the Jack first-jet theorem implies that the normalized value and first transverse derivative on the generic Macdonald diagonal determine every nonempty connected diagram up to translation and a half-turn. We give equality tests without rescaling for tight connected diagrams. Within any connected Schur class of size greater than two, either raw Macdonald convention distinguishes all tight representatives.

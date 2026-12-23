@@ -10,7 +10,7 @@ import SkewRibbonCoarsenings.TriangleIdentity
 /-!
 # The four-block detector
 
-Formalizes `shields-2026-ribbon-coarsenings.tex`, section `sec:detector`
+Formalizes `shields-2026-skew-ribbon-coarsenings.tex`, section `sec:detector`
 (`lem:four-start`, `eq:four-identity`).
 
 `four_identity` is `eq:four-identity` (stated as `2 ΔK = v(a) ∑_cyc …`), `four_bound` its bound
