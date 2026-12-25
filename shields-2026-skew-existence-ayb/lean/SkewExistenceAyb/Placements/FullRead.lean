@@ -1,0 +1,341 @@
+/-
+Copyright (c) 2026 Johnny Shields. All rights reserved.
+Released under the MIT license as described in the file LICENSE.txt.
+Authors: Johnny Shields
+-/
+import Mathlib
+
+/-!
+# Two private endpoints at a full first diagonal
+
+`subsec:full-read`, the comparison of two private endpoints modulo `d`, from
+`eq:shifted-level`.  Here `a = -H`, `k = -T`, `B` is the leading list on `ℤ/d`, `Δ x` the
+difference at start `x`, `π x` the residue of the start and `τ q` a start step of residue `q`.
+The shift of residue `-H` is not assumed: at `g = d` it has no representative.
+-/
+
+namespace SkewExistenceAyb.Placements
+
+variable {d : ℕ} [NeZero d] {K G : Type*} [Field K] [CharZero K] [AddCommGroup G]
+
+/-- `eq:shifted-level` and the zero shift. -/
+structure ShiftedLevel (B : ZMod d → K) (a k : ZMod d) (π : G →+ ZMod d) (τ : ZMod d → G)
+    (Δ : G → K) : Prop where
+  lift : ∀ q, π (τ q) = q
+  refl : ∀ i, B (a - i) = -B i
+  blank : B 0 = 0
+  zero : ∀ x, π x ≠ 0 → k - π x ≠ 0 → (B (π x) - B (k - π x)) * Δ x = 0
+  ident : ∀ x q, π x ≠ 0 → k - π x ≠ 0 → π x + q ≠ 0 → q ≠ a →
+    (B (π x + q) - B q) * Δ x + (B q - B (k - π x)) * Δ (x + τ q) = 0
+
+variable {B : ZMod d → K} {a k : ZMod d} {π : G →+ ZMod d} {τ : ZMod d → G} {Δ : G → K}
+
+/-- The shifts preserving a set. -/
+def stab (S : Set (ZMod d)) : AddSubgroup (ZMod d) where
+  carrier := {g | ∀ z ∈ S, g + z ∈ S}
+  zero_mem' z hz := by rwa [zero_add]
+  add_mem' {g g'} h h' z hz := by
+    rw [add_assoc]
+    exact h _ (h' _ hz)
+  neg_mem' {g} h z hz := by
+    have it : ∀ n : ℕ, n • g + z ∈ S := by
+      intro n
+      induction n with
+      | zero => rwa [zero_nsmul, zero_add]
+      | succ n ih =>
+        rw [succ_nsmul', add_assoc]
+        exact h _ ih
+    have hd : 1 ≤ d := Nat.one_le_iff_ne_zero.2 (NeZero.ne d)
+    have e : (d - 1) • g = -g := by
+      refine eq_neg_of_add_eq_zero_left ?_
+      rw [← succ_nsmul, Nat.sub_add_cancel hd]
+      simp
+    exact e ▸ it (d - 1)
+
+/-- The level `β` with `z₀` adjoined. -/
+def levelSet (B : ZMod d → K) (z₀ : ZMod d) (β : K) : Set (ZMod d) := {z | z = z₀ ∨ B z = β}
+
+omit [CharZero K] in
+theorem stab_reflect (refl : ∀ i, B (a - i) = -B i) {β : K} {g z₀ : ZMod d}
+    (h : g ∈ stab (levelSet B z₀ β)) : g ∈ stab (levelSet B (a - z₀) (-β)) := by
+  intro z hz
+  have hz' : a - z ∈ levelSet B z₀ β := by
+    rcases hz with rfl | hz
+    · exact Or.inl (sub_sub_cancel _ _)
+    · exact Or.inr (by rw [refl, hz, neg_neg])
+  rcases (stab _).neg_mem h _ hz' with h1 | h1
+  · exact Or.inl (by linear_combination (-1 : ZMod d) * h1)
+  · rw [show -g + (a - z) = a - (g + z) by ring, refl] at h1
+    exact Or.inr (by rw [← h1, neg_neg])
+
+namespace ShiftedLevel
+
+variable (h : ShiftedLevel B a k π τ Δ)
+include h
+
+omit [NeZero d] [CharZero K] in
+theorem second_level {x : G} (hx : π x ≠ 0) (hx' : k - π x ≠ 0) (hne : Δ x ≠ 0) :
+    B (k - π x) = B (π x) :=
+  (sub_eq_zero.1 ((mul_eq_zero.1 (h.zero x hx hx')).resolve_right hne)).symm
+
+omit [CharZero K] in
+/-- At a nonzero level the start preserves the level with zero adjoined. -/
+theorem mem_stab {x : G} (hx : π x ≠ 0) (hx' : k - π x ≠ 0) (hne : Δ x ≠ 0)
+    (hβ : B (π x) ≠ 0) : π x ∈ stab (levelSet B 0 (B (π x))) := by
+  intro q hq
+  rcases eq_or_ne q 0 with rfl | hq0
+  · exact Or.inr (by rw [add_zero])
+  have hq := hq.resolve_left hq0
+  rcases eq_or_ne (π x + q) 0 with h0 | h0
+  · exact Or.inl h0
+  have hqa : q ≠ a := by
+    intro e
+    have ha : B a = 0 := by
+      have := h.refl 0
+      rwa [sub_zero, h.blank, neg_zero] at this
+    exact hβ (by rw [← hq, e, ha])
+  have := h.ident x q hx hx' h0 hqa
+  rw [h.second_level hx hx' hne, hq, sub_self, zero_mul, add_zero] at this
+  exact Or.inr (sub_eq_zero.1 ((mul_eq_zero.1 this).resolve_right hne))
+
+end ShiftedLevel
+
+/-- In `ℤ/d` there is at most one element of order two. -/
+theorem eq_of_add_self_eq_zero {u v : ZMod d} (hu : u + u = 0) (hv : v + v = 0) (hu0 : u ≠ 0)
+    (hv0 : v ≠ 0) : u = v := by
+  have half : ∀ w : ZMod d, w + w = 0 → w ≠ 0 → w.val + w.val = d := by
+    intro w hw hw0
+    have h1 : w.val ≠ 0 := fun e => hw0 ((ZMod.val_eq_zero w).1 e)
+    have h2 := ZMod.val_lt w
+    have h3 : d ∣ w.val + w.val := by
+      rw [← ZMod.natCast_eq_zero_iff, Nat.cast_add, ZMod.natCast_zmod_val, hw]
+    obtain ⟨m, hm⟩ := h3
+    have : m = 1 := by
+      rcases m with _ | _ | m
+      · omega
+      · rfl
+      · have : d * (m + 1 + 1) = d * m + d + d := by ring
+        omega
+    rw [hm, this, mul_one]
+  have := half u hu hu0
+  have := half v hv hv0
+  exact ZMod.val_injective d (by omega)
+
+/-- **Every discrepancy lies on the blank level.**  `hturn` is `eq:shifted-level` for the turned
+differences. -/
+theorem level_blank {κ : G} (hκ : π κ = k)
+    (h : ShiftedLevel B a k π τ Δ) (hturn : ShiftedLevel B a k π τ (fun y => Δ (κ - y)))
+    {x : G} (hx : π x ≠ 0) (hx' : k - π x ≠ 0) (hne : Δ x ≠ 0) : B (π x) = 0 := by
+  by_contra hβ
+  have hBa : B a = 0 := by
+    have := h.refl 0
+    rwa [sub_zero, h.blank, neg_zero] at this
+  -- the subgroup generated by the start and the end
+  have both : ∀ y : G, π y ≠ 0 → k - π y ≠ 0 → Δ y ≠ 0 → B (π y) ≠ 0 →
+      π y ∈ stab (levelSet B 0 (B (π y))) ∧ k - π y ∈ stab (levelSet B 0 (B (π y))) := by
+    intro y hy hy' hney hβy
+    have e : π (κ - y) = k - π y := by rw [map_sub, hκ]
+    have lev := h.second_level hy hy' hney
+    have t := hturn.mem_stab (x := κ - y) (by rwa [e]) (by rwa [e, sub_sub_cancel])
+      (by rwa [sub_sub_cancel]) (by rwa [e, lev])
+    rw [e, lev] at t
+    exact ⟨h.mem_stab hy hy' hney hβy, t⟩
+  set X := π x with hX
+  set β := B X with hβX
+  obtain ⟨m1, m2⟩ := both x hx hx' hne hβ
+  rw [← hX, ← hβX] at m1 m2
+  have hk : k ∈ stab (levelSet B 0 β) := by
+    have := (stab (levelSet B 0 β)).add_mem m1 m2
+    rwa [add_sub_cancel] at this
+  have value : ∀ g ∈ stab (levelSet B 0 β), g ≠ 0 → B g = β := by
+    intro g hg hg0
+    have := hg 0 (Or.inl rfl)
+    rw [add_zero] at this
+    exact this.resolve_left hg0
+  rcases eq_or_ne a 0 with ha | ha
+  · have e1 := value _ ((stab _).neg_mem m1) (neg_ne_zero.2 hx)
+    have e2 := h.refl X
+    rw [ha, zero_sub, e1, ← hβX] at e2
+    exact hβ ((mul_eq_zero.1 (show (2 : K) * β = 0 by linear_combination e2)).resolve_left
+      two_ne_zero)
+  have haJ : a ∉ stab (levelSet B 0 β) := fun c => hβ (by rw [← value a c ha, hBa])
+  have hnX : B (-X) = β := value _ ((stab _).neg_mem m1) (neg_ne_zero.2 hx)
+  have h2 : (2 : K) ≠ 0 := two_ne_zero
+  -- the difference at start `-H`
+  have hka : k - a ≠ 0 := fun c => haJ (sub_eq_zero.1 c ▸ hk)
+  set y := x + τ (a - X) with hy
+  have hπy : π y = a := by rw [hy, map_add, h.lift]; exact add_sub_cancel _ _
+  have hDy : Δ y ≠ 0 := by
+    intro c
+    have := h.ident x (a - X) hx hx' (by rwa [add_sub_cancel])
+      (fun e => hx (by linear_combination (-1 : ZMod d) * e))
+    rw [add_sub_cancel, hBa, h.refl, ← hy, c, mul_zero, add_zero, ← hβX,
+      zero_sub, neg_neg] at this
+    exact hne ((mul_eq_zero.1 this).resolve_left hβ)
+  have hBy : B (k - a) = 0 := by
+    have := h.second_level (by rwa [hπy]) (by rwa [hπy]) hDy
+    rwa [hπy, hBa] at this
+  -- the difference at start `x - H`
+  have haX : a + X ≠ 0 := fun c => haJ (by
+    rw [eq_neg_of_add_eq_zero_left c]
+    exact (stab _).neg_mem m1)
+  have hBaX : B (a + X) = -β := by
+    rw [show a + X = a - -X by ring, h.refl, hnX]
+  set w := y + τ X with hw
+  have hπw : π w = a + X := by rw [hw, map_add, h.lift, hπy]
+  have hDw : Δ w ≠ 0 := by
+    intro c
+    have := h.ident y X (by rwa [hπy]) (by rwa [hπy]) (by rwa [hπy])
+      (fun e => hβ (by rw [hβX, e, hBa]))
+    rw [hπy, hBaX, ← hβX, ← hw, c, mul_zero, add_zero] at this
+    have h3 : (-β - β) ≠ 0 := fun e => hβ (by
+      have : (2 : K) * β = 0 := by linear_combination -e
+      exact (mul_eq_zero.1 this).resolve_left h2)
+    exact hDy ((mul_eq_zero.1 this).resolve_left h3)
+  have hw' : k - π w ≠ 0 := by
+    rw [hπw]
+    intro c
+    refine haJ ?_
+    have := (stab (levelSet B 0 β)).sub_mem hk m1
+    rwa [show k - X = a by linear_combination c] at this
+  have hBw : B (π w) = -β := by rw [hπw, hBaX]
+  obtain ⟨n1, -⟩ := both w (by rwa [hπw]) hw' hDw (by rw [hBw]; exact neg_ne_zero.2 hβ)
+  rw [hBw, hπw] at n1
+  -- the two subgroups
+  have ne : β ≠ -β := fun e => hβ (by
+    have : (2 : K) * β = 0 := by linear_combination e
+    exact (mul_eq_zero.1 this).resolve_left h2)
+  have sum : ∀ u ∈ stab (levelSet B 0 β), ∀ v ∈ stab (levelSet B 0 (-β)), u ≠ 0 → v ≠ 0 →
+      u + v = a := by
+    intro u hu v hv hu0 hv0
+    have Bu := value u hu hu0
+    have Bv : B v = -β := by
+      have := hv 0 (Or.inl rfl)
+      rw [add_zero] at this
+      exact this.resolve_left hv0
+    have r1 := stab_reflect h.refl hu
+    have r2 := stab_reflect h.refl hv
+    rw [sub_zero] at r1 r2
+    rw [neg_neg] at r2
+    have p := r2 u (Or.inr Bu)
+    have q := r1 v (Or.inr Bv)
+    rw [add_comm v] at p
+    rcases p with p | p
+    · exact p
+    rcases q with q | q
+    · exact q
+    exact absurd (p.symm.trans q) ne
+  have s1 := sum X m1 (a + X) n1 hx haX
+  have hXX : X + X = 0 := by linear_combination s1
+  have s2 := sum X m1 (-(a + X)) ((stab _).neg_mem n1) hx (neg_ne_zero.2 haX)
+  have vv : (a + X) + (a + X) = 0 := by linear_combination s1 - s2
+  have := eq_of_add_self_eq_zero hXX vv hx haX
+  exact ha (by linear_combination (-1 : ZMod d) * this)
+
+/-- **Two private endpoints** (`subsec:full-read`): with `B` of least period `d`, odd
+about `-H` and blank at `0`, every difference with both endpoints private vanishes. -/
+theorem two_private_full {κ : G} (hκ : π κ = k)
+    (h : ShiftedLevel B a k π τ Δ) (hturn : ShiftedLevel B a k π τ (fun y => Δ (κ - y)))
+    (hper : ∀ p, (∀ i, B (p + i) = B i) → p = 0) (x : G) (hx : π x ≠ 0) (hx' : k - π x ≠ 0) :
+    Δ x = 0 := by
+  classical
+  by_contra hne
+  have hβ := level_blank hκ h hturn hx hx' hne
+  have hk : B (k - π x) = 0 := by rw [h.second_level hx hx' hne, hβ]
+  set X := π x with hX
+  set D : ZMod d → K := fun q => B (X + q) - B q with hD
+  have partner : ∀ q, D (a - X - q) = D q := by
+    intro q
+    simp only [hD]
+    rw [show X + (a - X - q) = a - q by ring, show a - X - q = a - (X + q) by ring,
+      h.refl, h.refl]
+    ring
+  have D0 : D 0 = 0 := by simp only [hD, add_zero, hβ, h.blank, sub_zero]
+  -- a change starting on the blank level
+  have low : ∀ q, q ≠ -X → q ≠ a → B q = 0 → B (X + q) = 0 := by
+    intro q h1 h2 h3
+    have := h.ident x q hx hx' (fun c => h1 (eq_neg_of_add_eq_zero_right c)) h2
+    rw [h3, hk, sub_zero, sub_zero, zero_mul, add_zero] at this
+    exact (mul_eq_zero.1 this).resolve_right hne
+  have van : ∀ q, q ≠ 0 → q ≠ a → q ≠ -X → D q = 0 := by
+    intro q _ hqa hqX
+    change B (X + q) - B q = 0
+    by_cases hq : B q = 0
+    · rw [hq, low q hqX hqa hq, sub_zero]
+    by_contra hch
+    have hXq : X + q ≠ 0 := fun c => hqX (eq_neg_of_add_eq_zero_right c)
+    have hid := h.ident x q hx hx' hXq hqa
+    rw [hk, sub_zero] at hid
+    have hD' : Δ (x + τ q) ≠ 0 := fun c => by
+      rw [c, mul_zero, add_zero] at hid
+      exact hne ((mul_eq_zero.1 hid).resolve_left hch)
+    have hπ : π (x + τ q) = X + q := by rw [map_add, h.lift]
+    have hkq : k - (X + q) ≠ 0 := fun c => hq (by
+      rw [show q = k - X by linear_combination (-1 : ZMod d) * c, hk])
+    have zero : B (X + q) = 0 := by
+      have := level_blank hκ h hturn (x := x + τ q) (by rwa [hπ]) (by rwa [hπ]) hD'
+      rwa [hπ] at this
+    have e1 : B (a - X - q) = 0 := by
+      rw [show a - X - q = a - (X + q) by ring, h.refl, zero, neg_zero]
+    have e2 : B (X + (a - X - q)) = -B q := by
+      rw [show X + (a - X - q) = a - q by ring, h.refl]
+    by_cases hz : a - X - q = 0
+    · have := partner q
+      rw [hz, D0] at this
+      exact hch this.symm
+    have := low (a - X - q) (fun c => hqa (by linear_combination (-1 : ZMod d) * c))
+      (fun c => hqX (by linear_combination (-1 : ZMod d) * c)) e1
+    rw [e2, neg_eq_zero] at this
+    exact hq this
+  have Da : D a = D (-X) := by
+    rw [← partner (-X)]
+    congr 1
+    ring
+  have total : ∑ q, D q = 0 := by
+    simp only [hD, Finset.sum_sub_distrib]
+    rw [sub_eq_zero]
+    exact Equiv.sum_comp (Equiv.addLeft X) B
+  have DX : D (-X) = 0 := by
+    have supp : ∑ q ∈ ({a, -X} : Finset (ZMod d)), D q = 0 := by
+      rw [← total]
+      refine Finset.sum_subset (Finset.subset_univ _) fun q _ hq => ?_
+      simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hq
+      rcases eq_or_ne q 0 with rfl | h0
+      · exact D0
+      exact van q h0 hq.1 hq.2
+    by_cases e : a = -X
+    · rwa [e, Finset.insert_eq_of_mem (Finset.mem_singleton_self _), Finset.sum_singleton]
+        at supp
+    rw [Finset.sum_pair e, Da, ← two_mul] at supp
+    exact (mul_eq_zero.1 supp).resolve_left two_ne_zero
+  refine hx (hper X fun i => sub_eq_zero.1 ?_)
+  change D i = 0
+  by_cases h0 : i = 0
+  · rw [h0, D0]
+  by_cases h1 : i = a
+  · rw [h1, Da, DX]
+  by_cases h2 : i = -X
+  · rw [h2, DX]
+  exact van i h0 h1 h2
+
+/-- The list `(0, 0, 1, 0, -1)` on `ℤ/5`. -/
+def oddList : ZMod 5 → ℚ := ![0, 0, 1, 0, -1]
+
+/-- `oddList` satisfies the hypotheses of `two_private_full` with `H = 4`; the difference is zero
+there, as the conclusion requires. -/
+theorem shiftedLevel_instance :
+    ShiftedLevel oddList 1 0 (AddMonoidHom.id (ZMod 5)) id (fun _ => (0 : ℚ)) ∧
+      (∀ p, (∀ i, oddList (p + i) = oddList i) → p = 0) ∧ oddList 2 ≠ 0 := by
+  have refl : ∀ i : ZMod 5, oddList (1 - i) = -oddList i := by
+    unfold oddList; decide +kernel
+  refine ⟨⟨fun _ => rfl, refl, rfl, fun _ _ _ => mul_zero _,
+    fun _ _ _ _ _ _ => by simp⟩, fun p h => ?_,
+    by unfold oddList; decide +kernel⟩
+  have h0 := h 0
+  have h2 := h 2
+  revert h0 h2
+  unfold oddList
+  revert p
+  decide +kernel
+
+end SkewExistenceAyb.Placements

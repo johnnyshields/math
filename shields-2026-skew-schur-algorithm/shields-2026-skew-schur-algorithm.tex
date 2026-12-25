@@ -26,7 +26,7 @@
 \theoremstyle{definition}
 \newtheorem{question}[theorem]{Question}
 
-\title[Recognition and indexing of skew Schur classes]
+\title[Linear-time recognition and indexing of skew Schur equivalence classes]
 {Linear-time recognition and indexing\\
 of skew Schur equivalence classes}
 \author{Johnny Shields}
@@ -48,9 +48,9 @@ We decide skew Schur equality in deterministic linear time on a word RAM, counti
 
 \section{Introduction}\label{sec:intro}
 
-Given two skew diagrams \(F,G\), how quickly can one decide whether \(s_F=s_G\) in the ring of symmetric functions?  For connected diagrams equality is characterized by factorizations related by half-turns with transported overlap marks \cite{Shields2026SkewExistenceAyb}.  No factorization is given, and even irreducible ones need not be unique \cite[Def.~5.5 and Rem.~5.6]{McNamara2009Classification}.
+Given two skew diagrams \(F,G\), how quickly can one decide whether \(s_F=s_G\) in the ring of symmetric functions?  In the formulation of Chan and Pak \cite{Chan2026EqualityConditions}, this tests equality of the entire vector of Littlewood--Richardson coefficients, not of two designated entries.  For connected diagrams equality is characterized by factorizations related by half-turns with transported overlap marks \cite{Shields2026SkewExistenceAyb}.  No factorization is given, and even irreducible ones need not be unique \cite[Def.~5.5 and Rem.~5.6]{McNamara2009Classification}.
 
-Use English coordinates, starting at zero.  An input \(F=\lambda/\mu\) consists of \(H\) pairs of endpoints \([\mu_i,\lambda_i)\), including any empty rows.  Write \(h,b\) for the numbers of occupied rows and columns and put \(L=h+b\).  A \emph{trimmed} presentation has no empty rows or columns and starts at row and column zero.  Its boundary word \(P_F\) of length \(L\) is defined by
+Use English coordinates, starting at zero.  An input \(F=\lambda/\mu\) consists of \(H_{\rm in}\) pairs of endpoints \([\mu_i,\lambda_i)\), including any empty rows.  Write \(h,b\) for the numbers of occupied rows and columns and put \(L=h+b\).  A \emph{trimmed} presentation has no empty rows or columns and starts at row and column zero.  Its boundary word \(P_F\) of length \(L\) is defined by
 \begin{equation}\label{eq:word}
  P_F(j)=(Y(j),1-X(j)),\qquad
  \begin{aligned}
@@ -58,9 +58,9 @@ Use English coordinates, starting at zero.  An input \(F=\lambda/\mu\) consists 
  \{j:X(j)=1\}&=\{\lambda_i+h-1-i:0\le i<h\}.
  \end{aligned}
 \end{equation}
-Both streams are binary.  Order words lexicographically with \(00<01<10<11\).  Order partition pairs lexicographically, comparing the entire outer partition first.  A partition is its list of positive parts, a proper prefix coming first.  The empty diagram has empty word and trimmed pair \((\varnothing,\varnothing)\).
+Encode the binary pair at \(j\) by the digit \(2Y(j)+1-X(j)\), and order the words lexicographically.  Order partition pairs lexicographically, comparing the entire outer partition first.  A partition is its list of positive parts, a proper prefix coming first.  The empty diagram has empty word and trimmed pair \((\varnothing,\varnothing)\).
 
-On a word RAM we charge unit cost for indexing, comparisons, integer arithmetic including division with remainder, Boolean operations and shifts.  Boundary symbols are directly addressable.  Words have \(\Theta(\log(2+L))\) bits for boundary input; for row input they must also accommodate the coordinates, differences and indices through \(H\).
+On a word RAM we charge unit cost for indexing, comparisons, integer arithmetic including division with remainder, Boolean operations and shifts.  Boundary symbols are directly addressable.  Words have \(\Theta(\log(2+L))\) bits for boundary input; for row input they must also accommodate the coordinates, differences and indices through \(H_{\rm in}\).
 
 \begin{theorem}[Linear-time normal forms]\label{thm:linear}
 For any skew diagram \(F\), a deterministic algorithm constructs both
@@ -68,14 +68,16 @@ For any skew diagram \(F\), a deterministic algorithm constructs both
 \item[\textup{(i)}] the diagram of least boundary word among trimmed diagrams \(G\) with \(s_G=s_F\), and
 \item[\textup{(ii)}] the least pair \((\alpha,\beta)\) among all partitions \(\beta\subseteq\alpha\) with \(s_{\alpha/\beta}=s_F\).
 \end{enumerate}
-The outputs are row intervals.  Either output alone is a complete invariant of skew Schur equality.  The algorithm takes \(O(1+H+L)\) time and \(O(1+L)\) auxiliary words.  For a connected diagram supplied by its boundary word both bounds are \(O(L)\).  An equality test costs the sum of the two input bounds.
+The outputs are row intervals.  Either output alone is a complete invariant of skew Schur equality.  The algorithm takes \(O(1+H_{\rm in}+L)\) time and \(O(1+L)\) auxiliary words.  For a connected diagram supplied by its boundary word both bounds are \(O(L)\).  An equality test costs the sum of the two input bounds.  Since the Littlewood--Richardson coefficients are the coordinates in the Schur basis, the test decides equality of the full vectors without computing their entries.
 \end{theorem}
 
-For example, the corner \((2,1)/\varnothing\) and its half-turn \((2,2)/(1)\) have respective words
+The two normal forms can differ.  The corner \((2,1)/\varnothing\) and its half-turn \((2,2)/(1)\) have respective words
 \[
-          11\,10\,01\,00,\qquad 11\,01\,10\,00.
+          3210,\qquad 3120.
 \]
 They have the same function \cite[Prop.~3.4]{McNamara2009Classification}.  Area three and two occupied rows and columns leave only these two trimmed shapes, and these data are invariant under skew Schur equality.  Thus the second word is least, but the first diagram has the least partition pair.
+
+\Cref{thm:linear} also compares Richardson cohomology classes in a fixed complex Grassmannian \(G(k,n)\) without forming their Schubert expansions.  Write \(\lambda^\vee\) for the rotated complement in the \(k\times(n-k)\) rectangle.  First test each product \(\sigma_\lambda\sigma_\mu\) for vanishing: it is nonzero exactly when \(\mu\subseteq\lambda^\vee\).  For two nonzero products compare the normal forms of their diagrams \(\lambda^\vee/\mu\).  Indeed, by Schubert duality the coefficient of \(\sigma_{\nu^\vee}\) is \(c^{\lambda^\vee}_{\mu,\nu}\), and every contributing \(\nu\) lies in \(\lambda^\vee\), so no term is lost \cite{Liu2026Richardson}.
 
 A proper composition of pitch \(p\) appears in the boundary word as repetition modulo \(p\) except in two labeled residue classes.  Testing one pitch in a word of length \(n\), even with constant-time queries that skip matching runs, gives a bound of \(O(1+n/p)\) queries.  Summing these bounds costs a logarithmic factor.  In each dyadic range, a shift for which the two-residue condition persists on a longest prefix restricts the mismatch positions of every other shift on its own prefix.  The resulting total is linear (\Cref{lem:shifts}).
 
@@ -89,9 +91,9 @@ Here the indices lie in \([0,T)\); charge the length of a supplied integer separ
 
 For a connected class the factor orientations give linear-time ranking, unranking and exact uniform sampling.  With several components the uniform sampler on trimmed diagrams takes expected linear time.  The transpose test also recognizes a sign twist of skew Specht modules in characteristic zero or greater than the area (\Cref{cor:sign-twist}).
 
-An edit of two symbols can change the least word at a linear number of places.  Nevertheless, with both connected words subject to edits and of length bounded by \(L\), one can update exact equality in \(L^{1/2+o(1)}\) worst-case time per valid substitution after \(O(L\log^3(2+L))\) preprocessing (\Cref{thm:changing}).  The test looks for a common cut, which need not be a minimizing cut of either word.
+An edit of two symbols can change the least word at a linear number of places.  Nevertheless, with both connected words subject to edits and of length bounded by \(L\), one can update exact equality in \(L^{1/2+o(1)}\) worst-case time per valid substitution after \(O(L\log^3(2+L))\) preprocessing (\Cref{thm:changing}).  The test looks for a common cut, which need not be a minimizing cut of either word.  The same theorem treats trimmed words with any number of components, at fixed lengths and with a constant number of symbol substitutions per edit.  There the worst-case update time is still sublinear for an exact test.  It has a smaller bound for a randomized test, which never rejects a true equality and has bounded error probability over any prescribed polynomial number of edits.
 
-\Crefrange{sec:words}{sec:components} prove \Cref{thm:linear}, and \crefrange{sec:access}{sec:gray} treat the class operations and prove \Cref{thm:indexed}.  \Cref{sec:patterns,sec:changing} concern prescribed factors and changing inputs.  \Cref{app:index} supplies the string index.
+\Crefrange{sec:words}{sec:components} prove \Cref{thm:linear}, and \crefrange{sec:access}{sec:gray} treat the class operations and prove \Cref{thm:indexed}.  \Cref{sec:transposition} treats transposition, module characters and several components.  \Cref{sec:cut-product} describes a class at a proper cut, and \cref{sec:changing} uses it for changing inputs.  \Cref{app:index} supplies the string index, and \cref{sec:patterns} treats prescribed factors.
 
 \section{Boundary words and components}\label{sec:words}
 
@@ -115,17 +117,17 @@ For one connected block \(F\), use \(h,b\) for its occupied dimensions, index it
 \]
 are the first and one past the last normalized contents of each row.  They give the ones of \(Y,X\) in \eqref{eq:word} after translation.  Thus a block can be encoded by initializing two zero arrays of length \(N+1\) and setting two bits per row, irrespective of its original offset.
 
-Write \(Z=1-X\).  The word \(P_F=(Y,Z)\) has caps \(11\) at zero and \(00\) at \(N\).  On content \(j<N\) the number of cells is
+Write \(Z=1-X\).  The word \(P_F=(Y,Z)\) has caps \(3\) at zero and \(0\) at \(N\).  On content \(j<N\) the number of cells is
 \[
-              d(j)=\sum_{k=0}^j(Y(k)+Z(k)-1),
+              H_F(j)=\sum_{k=0}^j(Y(k)+Z(k)-1),
 \]
-positive up to the final value \(d(N)=0\).  In fact row \(i\) is present when \(u_i\le j<v_i\).  If the diagonal row interval is \([a_j,b_j]\), the internal steps satisfy \(Y(j)=a_{j-1}-a_j\) and \(X(j)=b_{j-1}-b_j\).  These are the closed boundary words of \cite{Shields2026SkewRestorationClock} in support labels.  A half-turn, denoted by a star, reverses the positions, exchanges the two labels and complements both bits.  We also write \(P^*\) for this operation on words.
+positive up to the final value \(H_F(N)=0\).  In fact row \(i\) is present when \(u_i\le j<v_i\).  If the diagonal row interval is \([a_j,b_j]\), the internal steps satisfy \(Y(j)=a_{j-1}-a_j\) and \(X(j)=b_{j-1}-b_j\).  These are the closed boundary words of \cite{Shields2026SkewRestorationClock} in support labels.  A half-turn, denoted by a star, reverses the positions, exchanges the two labels and complements both bits.  We also write \(P^*\) for this operation on words.
 
 Conversely, for a word of length \(N+1\ge2\) with positive preterminal heights and final height zero, the caps are forced.  List the one positions of \(Y,X\) in decreasing order as \(u_i,v_i\); the two lists have the same length \(h\).  The normalized rows are
 \begin{equation}\label{eq:rows}
          (\mu_i,\lambda_i)=(u_i+i+1-h,\ v_i+i+1-h).
 \end{equation}
-Indeed \(u_{h-1}=0\) and strict decrease of the positions makes the endpoints weakly decreasing.  Since \(d(v_i-1)>0\), there are at least as many starts strictly before \(v_i\) as ends through \(v_i\).  Hence \(u_i<v_i\).  For \(i<h-1\), the inequality \(d(v_{i+1})>0\) gives \(u_i\le v_{i+1}\).  The corresponding adjacent rows overlap.  Thus \eqref{eq:rows} recovers a connected diagram, including the single cell for the word \(11\,00\).
+Indeed \(u_{h-1}=0\) and strict decrease of the positions makes the endpoints weakly decreasing.  Since the height at \(v_i-1\) is positive, there are at least as many starts strictly before \(v_i\) as ends through \(v_i\).  Hence \(u_i<v_i\).  For \(i<h-1\), positivity at \(v_{i+1}\) gives \(u_i\le v_{i+1}\).  The corresponding adjacent rows overlap.  Thus \eqref{eq:rows} recovers a connected diagram, including the single cell for the word \(30\).
 
 In a trimmed placement the first content of the next component to the northeast exceeds the last of its predecessor by two.  Its first symbol therefore follows the preceding terminal cap immediately.  The global word is the concatenation of the connected words in southwest-to-northeast order, and \eqref{eq:rows} inverts the whole concatenation by \eqref{eq:word}.  In particular, for component spans \(N_i\),
 \begin{equation}\label{eq:sum}
@@ -164,7 +166,7 @@ A connected word has a proper chart of pitch \(p\) in the candidate range if and
 All other slots repeat their inner values.
 \end{lemma}
 \begin{proof}
-By the boundary formulas for marked compositions \cite{Shields2026SkewGluing}, the two variable slots of a proper chart read the two outer streams.  They start at one and end at zero.  Conversely, the population loss from positions \(0,\ldots,w\) to \(Mp,\ldots,N_F\) is \(d(w)+d(Mp-1)\ge2\).  Only varying slots in phases at most \(w\) contribute, each at most one.  With just two varying slots, both have initial bit one and terminal bit zero.
+By the boundary formulas for marked compositions \cite{Shields2026SkewGluing}, the two variable slots of a proper chart read the two outer streams.  They start at one and end at zero.  Conversely, the population loss from positions \(0,\ldots,w\) to \(Mp,\ldots,N_F\) is \(H_F(w)+H_F(Mp-1)\ge2\).  Only varying slots in phases at most \(w\) contribute, each at most one.  With just two varying slots, both have initial bit one and terminal bit zero.
 
 The two-slot proposition and its construction in \cite{Shields2026SkewRestorationClock} now give the legal chart.  At positive width the construction makes the following choices, with the last two columns giving the bits at visit \(j\):
 \[
@@ -184,7 +186,7 @@ Ordering the slots chooses a reading.  It need not be the reading of a given cha
 \subsection{Recomposition}\label{subsec:insertion}
 From the unmarked word \(P_E\) and \(p\) alone, recover \(w=N_E-p\) and compare \(P_E(i)\) with \(P_E(p+i)\) for \(0\le i\le w\).  By \eqref{eq:decode} these are precisely the first and last visits in the parent.  Exactly two labeled bits change.  Take their slots in the order of \Cref{lem:decoder}.
 
-For \(B\in\mathcal C(D)\) put \(M=N_B=N_D\), using the invariance of the two dimensions.  Form \(I_{p,E}(B)\) by the following word operation, identifying the result with its diagram by \eqref{eq:rows}.
+For \(B\in\mathcal C(D)\) put \(M=N_B=N_D\), using the invariance of the two dimensions.  Form \(\Phi_{p,E}(B)\) by the following word operation, identifying the result with its diagram by \eqref{eq:rows}.
 \begin{enumerate}
 \item Write \(M\) copies of \(P_E[0:p]\), then \(P_E[p:p+w+1]\).
 \item At visit \(j\), put the first bit of \(P_B(j)\) in label \(a_1\) at \(jp+t\) and the second in label \(a_2\) at \(jp+s\).  Do this for \(1\le j<M\); at \(0,M\) the bits are already correct.
@@ -193,7 +195,7 @@ The two positions exist at every visit.  The boundary formula of \Cref{lem:decod
 
 Turning the parent sends phase \(u\) of a varying slot to \(w-u\) and visit \(j\) to \(M-j\).  It exchanges the labels and complements their values.  Hence it reverses the order of the two slots even at a tie.  The decoded outer and inner become \(D^*,E^*\), and
 \begin{equation}\label{eq:transport}
-                  I_{p,E^*}(B)=\bigl(I_{p,E}(B^*)\bigr)^*.
+                  \Phi_{p,E^*}(B)=\bigl(\Phi_{p,E}(B^*)\bigr)^*.
 \end{equation}
 In particular the second insertion uses the transported mark, including both end copies.  No insertion into an arbitrary unverified pair of factors is required.
 
@@ -206,12 +208,12 @@ Among successful pitches minimize \((w,p+w)\) lexicographically, the minimum of 
 Only the outer is split further.  Its span is at most half the parent span by \eqref{eq:span}.  The procedure therefore stops and the sum of all word lengths, including the recorded inner words, is \(O(N_F+1)\).
 
 \begin{proposition}\label{prop:record}
-Two connected diagrams have the same skew Schur function if and only if their records agree.  The least boundary word of the class is obtained by starting with the word at pitch zero and performing the successive insertions with the recorded inner words.
+Two connected diagrams have the same skew Schur function if and only if their records agree.  At each insertion of pitch \(p\) with \(E\ne E^*\), the first \(p\) symbols are independent of the outer and differ between the two inner orientations.  Thus every word obtained with the smaller inner word precedes every word obtained with the larger.  The least boundary word of the class is obtained by starting with the word at pitch zero and performing the successive insertions with the recorded inner words.
 \end{proposition}
 \begin{proof}
 If no pitch succeeds, the first-composition theorem of \cite{Shields2026SkewExistenceAyb} gives \(\mathcal C(F)=\{F,F^*\}\), using half-turn invariance.  Otherwise reconstruction at a given pitch \cite{Shields2026SkewRestorationClock}, applied in both directions, gives the same proper pitches on every connected mate.  Since the spans agree, so do the scores.  At the minimum the prescribed marked fiber theorem of the same paper gives
 \begin{equation}\label{eq:fiber}
- \mathcal C(F)=I_{p,E}(\mathcal C(D))\ \cup\ I_{p,E^*}(\mathcal C(D)).
+ \mathcal C(F)=\Phi_{p,E}(\mathcal C(D))\ \cup\ \Phi_{p,E^*}(\mathcal C(D)).
 \end{equation}
 The caps of any substituted outer still force precisely the same two slots to vary in the first image, and the decoder reads that outer.  In the other image use \eqref{eq:transport}.  Thus the last inner agrees up to turn and the decoded outers are mates.  Induction on the span proves invariance of the record.
 
@@ -225,10 +227,10 @@ For a fixed inner the inserted bits occur in the lexicographic bit order of the 
 For a word \(U\) of length \(n\), let \(\operatorname{LCE}(i,j)\) denote the length of the common prefix of the suffixes starting at \(i,j\).  The following standard indexing fact is proved in \Cref{app:index}.
 
 \begin{lemma}\label{lem:index}
-A nonempty word of bit pairs admits deterministic preprocessing in \(O(n)\) time and space for constant-time longest common extension queries.
+For fixed \(C>0\), a nonempty word of length \(n\) with integer letters in \([0,Cn]\) admits deterministic preprocessing in \(O(n)\) time and space for constant-time longest common extension queries.  This includes words of bit pairs with \(C=3\).
 \end{lemma}
 
-For a shift \(p\), a slot varies exactly when two consecutive values in its progression differ.  The following scan returns the two varying slots or rejects the shift.
+For a word \(U\) of bit pairs and a shift \(p\), a slot varies exactly when two consecutive values in its progression differ.  The following scan returns the two varying slots or rejects the shift.
 \begin{enumerate}
 \item Start with \(i=0\) and an empty list.  While \(i<n-p\), replace \(i\) by \(i+\operatorname{LCE}(i,i+p)\).  If \(i=n-p\), end the loop.
 \item For each label at which \(U(i)\) and \(U(i+p)\) differ, add the label and phase \(i\bmod p\) to the list if not already present.  Reject immediately on a third distinct slot.  Increment \(i\) by one and continue the loop.
@@ -269,7 +271,7 @@ The first sum on the right includes the greatest common divisor itself for each 
 
 Neither the prefix lengths nor the maximizing shift have to be found.  At each connected word of length \(n\), build the index of \Cref{lem:index} and visit the shifts in increasing order.  Keep the successful shift of least score with its two slots.  Once a success of width \(w\) is known, skip subsequent shifts of width at least \(w\); stop at width zero.  If there are no candidates or none succeeds, use the base entry.  Otherwise apply \eqref{eq:decode} and repeat on the outer.  Store the last factors on a stack, so popping after reaching the base gives the record in order.  By \Cref{lem:shifts} each stage takes time and space linear in its own word length.  Summing over the decreasing spans gives both the record and the least word of \Cref{prop:record} in linear time and space.
 
-In the model of one symbol per probe, equality alone requires linearly many probes in the worst case.  Compare two copies of the row word \(11\,(01)^{N-1}\,00\).  Changing an unread interior symbol in one copy to \(10\) preserves the connected word condition but changes the number of rows.  This argument concerns unaugmented symbol input, not packed words or row intervals.
+In the model of one symbol per probe, equality alone requires linearly many probes in the worst case.  Compare two copies of the row word \(3\,1^{N-1}0\).  Changing an unread interior symbol in one copy to \(2\) preserves the connected word condition but changes the number of rows.  This argument concerns unaugmented symbol input, not packed words or row intervals.
 
 \section{The least partition pair}\label{sec:pair}
 
@@ -335,12 +337,16 @@ Originally the proper-prefix pair contributes one to the rank of \(v\) and zero 
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:linear}]
-Scan the \(H\) supplied pairs, keeping the occupied block in progress.  Split and encode as in \Cref{sec:words}.  If there are no occupied rows return the empty diagram for both orders.  For each nonempty block compute the record by \Cref{sec:search} and the two minima by \Cref{prop:record,sec:pair}.  By \eqref{eq:sum} the total cost of the block computations is \(O(L)\).  No array indexed by empty lines or by the original column coordinates is needed.
+Scan the \(H_{\rm in}\) supplied pairs, keeping the occupied block in progress.  Split and encode as in \Cref{sec:words}.  If there are no occupied rows return the empty diagram for both orders.  For each nonempty block compute the record by \Cref{sec:search} and the two minima by \Cref{prop:record,sec:pair}.  By \eqref{eq:sum} the total cost of the block computations is \(O(L)\).  No array indexed by empty lines or by the original column coordinates is needed.
 
-For the first minimum use the four-way trie.  For the second, apply \Cref{lem:ranks} separately to the two collections of projected blocks.  The ranks are bounded by the number of components, so two stable counting passes, on the secondary ranks and then the primary ranks, implement \eqref{eq:order} in linear time and space.  Reverse this northeast-first order for the support concatenation.  In both cases apply \eqref{eq:rows} to the ordered word to output the \(h\) rows.  The total time is \(O(1+H+L)\), with \(O(1+L)\) auxiliary words.  A connected word needs no row scan or component sort.  The two constructions minimize over exactly the classes of \Cref{lem:multiset}.  Thus either output is identical on equal functions, and conversely identical outputs exhibit a common representative.
+For the first minimum use the four-way trie.  For the second, apply \Cref{lem:ranks} separately to the two collections of projected blocks.  The ranks are bounded by the number of components, so two stable counting passes, on the secondary ranks and then the primary ranks, implement \eqref{eq:order} in linear time and space.  Reverse this northeast-first order for the support concatenation.  In both cases apply \eqref{eq:rows} to the ordered word to output the \(h\) rows.  The total time is \(O(1+H_{\rm in}+L)\), with \(O(1+L)\) auxiliary words.  A connected word needs no row scan or component sort.  The two constructions minimize over exactly the classes of \Cref{lem:multiset}.  Thus either output is identical on equal functions, and conversely identical outputs exhibit a common representative.
 \end{proof}
 
 The bound depends on the occupied width: one row pair can encode an arbitrarily long interval.  For input by cells in row order, a scan supplies the occupied intervals, omitting missing rows.  Polynomially bounded integer coordinates also allow unsorted cell lists to be put in row order by a constant number of radix passes.  Since \(L\le2|F|\), this gives linear time in the number of cells for nonempty cell input.  Writing an explicit cell list itself costs \(\Theta(|F|)\) time.
+
+For decision alone, a randomized test takes polynomial bit time even with binary endpoints, when the occupied width can be exponential in the input length.  Let \(r\) be the larger supplied row count, assumed positive.  In the two Jacobi--Trudi determinants assign each distinct positive-index complete generator \(h_i\) an independent uniform value from \(\{1,\ldots,M\}\), where \(M\) is the least power of two at least \(2r\).  Keep \(h_0=1\) and \(h_i=0\) for \(i<0\).  There are at most \(2r^2\) indices, and all minors have absolute value at most \(r!M^r\), so exact determinant evaluation takes polynomial bit time.  Equality always passes.  Otherwise the difference is a nonzero polynomial of total degree at most \(r\) in these independent generators, so the Schwartz--Zippel bound gives error at most \(r/M\le1/2\).
+
+For a product of skew Schur functions, concatenate the trimmed words of its factors.  This represents their disjoint sum, whose function is the product \cite[Sect.~6, (A)]{Reiner2007Coincidences}.  Thus \Cref{thm:linear} tests equality of two products in \(O(1+\sum_F(1+H_{{\rm in},F}+L_F))\) word operations, summing over all supplied factors on both sides.  Nonzero integer multipliers must agree as well: filling each column from the top with \(1,2,\ldots\) uniquely maximizes the weight lexicographically, so each leading coefficient is one.  Charge the comparison of the multipliers separately.
 
 \section{Access to a Schur class}\label{sec:access}
 
@@ -350,7 +356,7 @@ An index starts at zero.  Logarithms in bit counts are to base two, and reading 
 Reading the active bits from the last factor back to the base, most significant first, gives the index in increasing boundary-word order.  The indices run once through \([0,2^r)\).  On connected boundary input of span \(N\), ranking, unranking and exact uniform sampling take \(O(N+1)\) time and space, apart from reading a supplied integer.  Sampling uses precisely \(r\) fair bits, optimal even in expectation.
 \end{proposition}
 \begin{proof}
-For a fixed inner, insertion preserves order and recovers the outer.  The two inner orientations give identical insertions for a self-turned word.  Otherwise they differ within the first \(p\) symbols, by reflection and \(p+w+1\le2p\), so the two images in \eqref{eq:fiber} are disjoint consecutive blocks in that order.  Equal port positions alone do not imply equal words: both orientations of the empty-marked corner have the same ports.  Starting with the one or two words of the base orbit proves the index rule by induction.  The independent turns act on actual diagrams, as in the factor cube of \cite{Shields2026SkewSchurOrbits}; alternative markings do not contribute extra bits.
+For a fixed inner, insertion preserves order and recovers the outer.  The two inner orientations give identical insertions for a self-turned word.  Otherwise, by \Cref{prop:record}, the two images in \eqref{eq:fiber} are disjoint consecutive blocks in the order of the inner words.  Equal port positions alone do not imply equal words: both orientations of the empty-marked corner have the same ports.  Starting with the one or two words of the base orbit proves the index rule by induction.  The independent turns act on actual diagrams, as in the factor cube of \cite{Shields2026SkewSchurOrbits}; alternative markings do not contribute extra bits.
 
 Before ranking a proposed member, compare the class records by \Cref{prop:record}.  For a member, each comparison with a turn during decoding supplies the next bit if active.  To invert, reject negative indices and those at least \(2^r\), and pad on the left to \(r\) bits.  Construct from the base, using the low bits first and none at inactive factors.  For \(r=0\) only zero is valid.  A one-based index must be positive and is decreased by one.  Charge the length of an arbitrary supplied binary string separately.
 
@@ -359,142 +365,24 @@ By \eqref{eq:span}, \(r\le1+\lfloor\log N\rfloor\), so a valid index fits in a c
 
 For ribbon compositions, Rubey \cite[Def.~3.1 and Lem.~3.2]{Rubey2011RibbonSchur} already minimizes the factors individually up to reversal and compares the last asymmetric orientation; see also the implementation reference following his Theorem~2.5.  The order in \Cref{prop:connected-access} is on general boundary words, not on partition pairs.
 
-\subsection{Transposition}
-Put \(JF=(F^{\mathsf t})^*\).  Call a pair of ports tied when their phases coincide.  At a nonbase entry \((p,E)\), the two comparisons that change from one to zero between \(E(i)\) and \(E(p+i)\) in \Cref{subsec:insertion} determine the phases.  Tiedness survives a turn.
-
-\begin{corollary}\label{cor:transpose}
-For connected \(F\), test the factors \(E\) from last to first for
-\[
-                   E^{\mathsf t}=E\qquad\text{or}\qquad JE=E
-\]
-up to translation.  Stop after testing the first untied entry, or test through the base if all ports are tied.  Then \(s_{F^{\mathsf t}}=s_F\) if and only if every tested factor passes.  For arbitrary inputs the test of \(s_{F^{\mathsf t}}=s_G\) takes the sum of the linear input bounds of \Cref{thm:linear}.
-\end{corollary}
-\begin{proof}
-On words \(J\) exchanges labels, and transpose reverses and complements both bits without exchanging labels.  Both operations and the half-turn preserve the set of successful pitches and their scores.  Denote the inner and outer decoded at \(p\) by \(I_pF,O_pF\).  The splice in \eqref{eq:decode} gives \(I_p(JF)=JI_pF\).  The slot order under \(J\) changes only at a tie, so \(O_p(JF)=J^\tau O_pF\), where \(\tau\) is one for a tie and zero otherwise.  Combining this with the turn rule of \eqref{eq:transport} gives
-\begin{equation}\label{eq:transpose}
- I_p(F^{\mathsf t})=(I_pF)^{\mathsf t},\qquad
- O_p(F^{\mathsf t})=
- \begin{cases}
-   (O_pF)^{\mathsf t},&\tau=1,\\
-   (O_pF)^*,&\tau=0.
- \end{cases}
-\end{equation}
-Thus the inner must be in the same turn orbit as its transpose, precisely the stated test.  A tie passes the question to the outer; otherwise the earlier factors merely turn, preserving every orbit.  At a chartless base the orbit is the whole class.  This proves both implications by \Cref{prop:record}.
-
-Empty overlap gives a tie, as can positive overlap.  Unequal phases stop the test for either ordinary or mixed attachments.  When both ordinary readings are legal, reversing the reading changes the outer by \(J\), not necessarily to a mate.  The sorted reading fixes this choice.  The formulas for \(J\) show that a change by \(J\) passes back only at ties, and both literal tests commute with \(J\) and star.
-
-For each component transpose just the suffix prescribed by \eqref{eq:transpose} and reduce each changed word to its lesser orientation.  The result is the record of the transpose.  Reconstruct the least connected words and compare with those of \(G\), incrementing and decrementing counts at the leaves of a trie.  By \Cref{lem:multiset} equality means that all counts are zero, including for the empty multiset.  The sum of all stage lengths is linear by \eqref{eq:sum} and the halving of outer spans.
-\end{proof}
-
-Earlier transpose results include \cite[Cor.~7.31]{Reiner2007Coincidences} and \cite[Prop.~5.1 and Conj.~5.2]{McNamara2009Classification}.  In \Cref{cor:transpose} neither the last entry alone nor the whole list tested indiscriminately suffices.  Write \(+=11,-=00,\mathrm a=10,\mathrm b=01\).  The corner \(+\mathrm{ab}-\) passes.  With singleton overlap at pitch two above \(+\mathrm{abb}-\) it gives \(+\mathrm a+-\mathrm{babab}-\).  The numbers of varying slots at pitches \(2,3,4\) are \(2,6,4\); the successful slots are \((0,Y),(1,Y)\).  The outer fails but is not tested, and the parent is fixed by neither reflection.  With empty overlap at pitch three above \(+\mathrm{abba}-\) the word is \(+\mathrm{abaabbabbabaab}-\).  The counts at pitches two through seven are \(4,2,8,10,4,10\); the slots \((0,Y),(0,Z)\) now require testing the outer, which fails.  For a disconnected example take a row domino and a column domino.  Together they pass; adding another row domino preserves the set of types but not the required multiplicities.
-
-\begin{corollary}\label{cor:sign-twist}
-For diagrams \(F,G\) of common area \(n\) and a field \(k\) of characteristic zero or greater than \(n\), the row-tabloid skew Specht modules satisfy
-\[
-            S_k^G\simeq S_k^F\otimes\operatorname{sgn}
-                    \quad\Longleftrightarrow\quad s_G=s_{F^{\mathsf t}}.
-\]
-Thus \Cref{cor:transpose} recognizes this isomorphism in the sum of the linear input bounds.
-\end{corollary}
-\begin{proof}
-At \(n=0,1\) the assertion is immediate.  For \(n\ge2\), use the integer multiplicity argument for skew Specht modules in \cite{Shields2026SkewExistenceAyb}.  In the rationalized group of module classes the permutation modules \(M^\beta=k[\mathfrak S_n/H_\beta]\), \(\beta\vdash n\), form a basis, with \(H_\beta\) permuting labels within consecutive blocks of sizes \(\beta_i\).  The coordinates \(\dim_k\operatorname{Hom}_{k\mathfrak S_n}(M^\beta,V)\) identify a class with the homogeneous symmetric function having those monomial coefficients.  Under this identification \(S_k^F\) gives \(s_F\) and \(M^\gamma\) gives \(h_\gamma\).
-
-In a matrix intertwining \(M^\beta\) and \(M^\gamma\otimes\operatorname{sgn}\), one entry determines all entries on its orbit of pairs of cosets, with the sign of the transporting permutation.  Since the characteristic is not two, an orbit contributes one dimension exactly when the stabilizer contains no odd permutation.  Orbits correspond to intersection matrices of margins \(\beta,\gamma\), and the stabilizer permutes within each intersection.  Thus precisely the zero-one matrices contribute.  Their count is \([x^\beta]e_\gamma\), by choosing the variables in each column.  The twist therefore acts by \(h_\gamma\mapsto e_\gamma\), the involution taking \(s_F\) to \(s_{F^{\mathsf t}}\).  Semisimplicity and injectivity of the class coordinates give the result without reducing ordinary character values modulo the characteristic.
-\end{proof}
-
-In characteristic zero, invariance under the twist is equivalent to vanishing of the ordinary character on odd permutations.  In characteristic two a row domino is sign-invariant but its function differs from that of its transpose.
-
-\subsection{Uniform sampling with several components}\label{subsec:sample}
-Let \(m_i\) be the multiplicities of the distinct connected Schur classes, \(c_i=2^{r_i}\) their sizes and \(N_i\) their spans.  By \Cref{lem:multiset,prop:connected-access} and the unique placement in \Cref{sec:words}, the number \(T\) of distinct trimmed diagrams in the class is given by
-\[
- k=\sum_i m_i,\qquad R=\sum_i m_i r_i,\qquad
- M=\frac{k!}{\prod_i m_i!},\qquad T=M2^R.
-\]
-Indeed there are \(M\) words of class types, each with \(2^R\) independent fillings of its positions.  This is the trimmed component count of \cite{Shields2026SkewExistenceAyb}.  The denominator counts equal functions, not necessarily identical input shapes.  The empty list gives \(T=1\).  Since all resulting words have length \(L=\sum_i m_i(N_i+1)\) over four symbols, \(\log T\le2L\).
-
-\begin{proposition}\label{prop:sample}
-An exact uniform sampler on these \(T\) diagrams takes \(O(1+H+L)\) expected time and \(O(1+L)\) auxiliary words.  Its expected bit count lies between \(\log T\) and \(\log T+O(\log(k+1))\).  Bounded worst-case bit use is possible exactly when \(T\) is a power of two; in that case \(\log T\) bits and worst-case linear time suffice.
-\end{proposition}
-\begin{proof}
-Build a binary trie on the least connected words, taking the two bits of each letter in order.  Accumulate multiplicities at the leaves and subtree masses at the nodes.  Ignore unary nodes when merging.  At a branch with child masses \(a,b\), the list of types below it projects to a binary word with \(a\) zeros and \(b\) ones.  Conversely start with constant lists at the leaves and merge bottom-up, taking the next element from the child specified by each bit.  These operations are inverse, the binary interleaving bijection of Bodini and Durand \cite{Bodini2026EntropicSampling}.  The product of the branch binomials telescopes to \(M\).
-
-With \(a,b\) remaining, choose left with probability \(a/(a+b)\) and right otherwise.  Decrement the chosen mass, forcing the rest when one child empties.  For initial masses \(a_0,b_0\) each word has probability \(a_0!b_0!/(a_0+b_0)!\).  Using these conditional laws at successive branches gives a uniform type list.  Draw the \(R\) independent orientation bits for its positions.  Each trimmed diagram then has probability \(1/T\).
-
-All merges together have at most \(2L\) positions, since each occurrence pays once per branching ancestor, and also at most \(k(k-1)\), since there are at most \(k-1\) branches for \(k>0\).  Comparing a fresh random binary fraction with \(a/(a+b)\) already costs at most two bits in expectation per choice: double the rational remainder for the next digit and stop at the first difference.  The probability of passing \(j\) digits is \(2^{-j}\).
-
-For the sharper bound use uniform-state splitting and recycling as in Draper and Saad \cite{Draper2026RandomnessRecycling}.  If there is a branch put \(K=(2k)^4\) and start with \((X,V)=(0,1)\).  Conditional on the outputs, acceptance and rejection history and range \(V\), but not on the individual bits, \(X\) is uniform on \([0,V)\).  Before a nontrivial choice, while \(V<K\) replace the state by \((2X+\mathrm{bit},2V)\) with a fresh fair bit.  This preserves the invariant and leaves \(V<2K\).  Write \(V=q_0(a+b)+r_0\), \(0\le r_0<a+b\), and use
-\[
-\begin{array}{c|c|c}
- \text{interval for }X & \text{action} & \text{new state}\\ \hline
- {[0,q_0a)} & \text{left} & (X,q_0a)\\
- {[q_0a,q_0(a+b))} & \text{right} & (X-q_0a,q_0b)\\
- {[q_0(a+b),V)} & \text{refill and retry} & (X-q_0(a+b),r_0).
-\end{array}
-\]
-Every nonempty interval maps bijectively to the new range.  The retry probability is \(\rho=r_0/V\le k/K\); a retry consumes no letter.  Conditional on success the probabilities are the required ones.  This proves almost sure termination and the invariant, even across branches.  Only \(O(\log(k+1))\)-bit integers are needed.
-
-Each fresh bit raises \(\log V\) by one.  A left choice decreases it by \(\log((a+b)/a)-\log(1-\rho)\), and similarly for a right choice.  A retry decreases it by \(-\log\rho\).  The first terms on all successes sum to \(\log M\) on every completed history.  The extra conditional expected loss per attempt is
-\[
- -(1-\rho)\log(1-\rho)-\rho\log\rho
- \le (k/K)\log(\mathrm e K/k),
-\]
-using \(-(1-x)\ln(1-x)\le x\) and monotonicity of \(x\ln(\mathrm e/x)\), with zero loss at \(\rho=0\).  There are at most \(k(k-1)/(1-k/K)\) attempts in expectation, so the expected extra loss totals \(O(1)\).  The unused \(\log V\) is less than \(\log(2K)\).  Telescoping and adding \(R\) proves the upper bit bound; the stopping-string argument proves the lower one.  One type uses only \(R\) bits, and with at least two types \(M\ge k\) by choosing the positions of one type.  For time use \(\log T\le2L\), the merge bound \(2L\) and the bounded retry expectation.  The trie and lists take linear space.  The sampler computes no factorials.
-
-Padding all stopping strings to a finite bound would make every output probability dyadic, so \(T\), equivalently \(M\), must be a power of two.  For \(2\le j\le n-2\), the two-adic valuation of \(\binom nj\) is at most \(\lfloor\log n\rfloor\): each floor difference in the factorial formula contributes at most one.  Yet \(\binom nj\ge\binom n2>n\).  With at least two types, factor off the binomial choosing the least multiplicity.  This forces that multiplicity to be one and \(k\) a power of two.  If at least two types remained, \(k-1\ge2\) would also have to be a power of two.  Hence the only additional case beyond zero or one type is two types with counts \(1,k-1\) and \(k\) a power of two.  Choose the singleton position with \(\log k\) bits, fixing which type to place when \(k=2\), and add the \(R\) orientation bits.  This achieves the stated worst-case bounds.
-\end{proof}
-
-\subsection{Two index orders}\label{subsec:indices}
-The index of a trimmed diagram can require linearly many bits: \(k\) copies of the corner class alone give \(k\) bits.  We use bit costs for this arithmetic.
-
-\begin{proposition}\label{prop:component-index}
-After normalization, ranking and unranking in \([0,T)\) take
-\[
- O((1+L)^2\log^2(2+L))\quad\text{or}\quad O((1+L)^3\log^2(2+L))
-\]
-bit operations, respectively in the interleaving order below or in boundary-word order, apart from reading a supplied integer.
-\end{proposition}
-\begin{proof}
-Reject out-of-range indices and, for ranking, compare the canonical component words and their multiplicities first.  Require a trimmed candidate unless ranking modulo empty lines, in which case trim explicitly.  Charge the candidate scan separately.  A valid index has at most \(2L\) significant bits; zero indexes the unique empty object.
-
-\emph{Interleaving order.}  In branch preorder, left before right, use the lexicographic indices of the projection words of \Cref{subsec:sample} as digits.  With \(a,b\) symbols remaining let \(C=\binom{a+b}a\).  The zero block has size \(C_0=Ca/(a+b)\).  For zero retain \(C_0\) and decrement \(a\); for one add \(C_0\) to the index, retain \(C-C_0\) and decrement \(b\).  Stop when both counts vanish, before dividing.  To invert, compare with \(C_0\), subtracting it in the one branch.  This includes forced symbols.  Build the initial binomials by \(\binom nj=\binom n{j-1}(n-j+1)/j\).
-
-Read the digits with radices the initial branch binomials, most significant first.  Append the \(R\) orientation bits in component order.  Invert by splitting off the low bits and dividing by the radices in reverse preorder.  Merge bottom-up, split the low bits according to the now known lengths \(r_i\), and apply \Cref{prop:connected-access}.  The bijection in the proof of \Cref{prop:sample} gives every index exactly once.
-
-There are \(O(1+L)\) digit updates on \(O(1+L)\)-bit integers, with word-sized multipliers and divisors.  The sum of the radix bit lengths is \(O(1+L)\) by their product \(M\) and the number of branches.  Successive schoolbook multiplications or divisions by the radices thus cost \(O((1+L)^2)\) bit operations, giving the first bound with the digit updates.  This order need not be the boundary order: the column domino lies between the two corner words.
-
-\emph{Boundary order.}  With \(t>0\) slots remaining, total count \(T_0\) and current masses \(m_i\), fixing one particular next oriented word of type \(i\) leaves
-\[
-                         W_i=T_0m_i/(t c_i)
-\]
-completions by deleting that occurrence.  For ranking a next word \(v\), sum \(W_i\) times the number of type-\(i\) words below \(v\) over available types.  Find these numbers by binary search on connected indices, constructing midpoint words as needed.  Add the sum to the rank, replace \(T_0\) by the chosen \(W_i\), decrement that mass and repeat.  Prefix-freeness ensures that all skipped blocks precede the chosen one regardless of the suffix.
-
-For unranking, refine a prefix of the next component by each possible next symbol in order.  Within each type, the interval of words beginning with a nonempty prefix has endpoints the lower bounds at the prefix and at that string with its last symbol increased by one, allowing a sentinel 4 above symbol 3.  If the lengths are \(l_i\), the block size is \(\sum_i W_i l_i\).  Subtract earlier blocks and retain the selected prefix.  When only one candidate word remains, emit it and update as above.  No connected code is a proper prefix of another or belongs to two different types.  This proves the inverse with at most \(L\) refinements.  For one type simply concatenate equal-length connected indices.
-
-There are \(O(\log(2+L))\) connected evaluations per type search, each linear in the type's boundary length; a comparison need not read past the candidate's end.  The distinct lengths counted once per type sum to at most \(L\).  Each refinement has \(O(L)\) arithmetic contributions on \(O(1+L)\)-bit totals with polynomially bounded multipliers and divisors, since \(c_i\le2N_i\).  Schoolbook arithmetic, including the initial count as above, gives the second bound.
-\end{proof}
-
-The conventions matter in \Cref{prop:component-index}.  If order and placement are forgotten, distribute \(m_i\) indistinguishable occurrences among \(c_i\) words independently for each type, giving \(\prod_i\binom{m_i+c_i-1}{m_i}\) choices.  Sample uniform strings of \(m_i\) stars and \(c_i-1\) bars by the direct rational comparisons above, or index by the binary digits of \Cref{subsec:indices}.  Their total length is \(O(1+L)\) since \(c_i\le2N_i\).  Emit words only for positive multiplicities.  This gives expected linear sampling time and polynomial bit cost for indexing.  Forgetting order after ordered sampling is not generally uniform: with two corners in different orientations both orders give the same unordered pair.
-
-With only global translation removed and \(k>1\), the \(a=2(k-1)\) row and column gaps are arbitrary nonnegative integers.  There is no uniform law on this countably infinite set.  Order cell sets by total gap \(g\), then lexicographically by gap vector, then by trimmed index.  The shell size and cumulative count through it are \(T\binom{g+a-1}{a-1}\) and \(T\binom{g+a}a\).  Doubling and binary search find the shell.  For \(a\ge2\) remaining gaps of sum \(g\), the number of vectors with first gap at least \(j\le g\) is \(\binom{g-j+a-1}{a-1}\).  This gives each gap by search down to the forced last one.  Since \(g\) is at most the index and \(a=O(L)\), compressed gaps take polynomial bit cost in \(L\) and the index length.  Writing blank rows also costs their number.  Connected and empty diagrams have no internal gaps.
-
 \section{Depth and turns in a connected class}\label{sec:depth}
 
-In this section and through \Cref{sec:patterns} let \(F\) be nonempty and connected, of span \(N=L-1\).  The time bounds are for boundary words; for row input add the scan and trimming of \Cref{thm:linear}.  Write the oriented record in factor order as
+In this section and through \Cref{sec:gray} let \(F\) be nonempty and connected, of span \(N=L-1\).  The time bounds are for boundary words; for row input add the scan and trimming of \Cref{thm:linear}.  Write the oriented record in factor order as
 \[
                   E_1,(p_2,E_2),\ldots,(p_t,E_t),
 \]
 with prefix spans \(n_1,\ldots,n_t=N\).  Here \(t\) is the number of factors in an irreducible factorization in the sense of \cite[Def.~5.5]{McNamara2009Classification}: the base admits no proper chart and each later step minimizes the score at its own product.  There is no further test on the later inners.  Put \(a_j=[E_j\ne E_j^*]\), with brackets denoting indicators.  The factor-turn theorem of \cite{Shields2026SkewSchurOrbits} makes the length, pitches, activity indicators and individual turns independent of the physical readings.
 
-Call \(r=\sum_j a_j\) the rank of the connected class and number the active levels in increasing order by \(i=1,\ldots,r\).  Its size is \(T=2^r\).  By \Cref{prop:connected-access} the member index is \(x=\sum_{i=1}^r x_i2^{i-1}\) in the orientation bits \(x_i\).  Both occupied dimensions are at least \(T\) by the minimum area and span theorem of \cite{Shields2026SkewSchurOrbits}.
+Call \(r=\sum_j a_j\) the rank of the connected class and number the active levels in increasing order by \(i=1,\ldots,r\).  Its size is \(T=2^r\).  By \Cref{prop:connected-access} the member index is \(x=\sum_{i=1}^r x_i2^{i-1}\) in the orientation bits \(x_i\).  Join two members when they differ by the turn of one active factor; by the factor-turn theorem this \emph{irreducible graph} is an ordered cube of dimension \(r\), with the whole turn as its antipodal map \cite{Shields2026SkewSchurOrbits}.  Both occupied dimensions are at least \(T\) by the minimum area and span theorem of \cite{Shields2026SkewSchurOrbits}.
 
 \subsection{Testing an inner before choosing the outer}
-Write \(H_E(i)\) for the height \(d(i)\) of \Cref{subsec:boundaries} on the word of \(E\).  For \(p\ge2\) and \(0\le w<p\), call a connected word \(E\) of span \(p+w\) a \emph{template} if its head \(P_E[0:w+1]\) and fragment \(P_E[p:p+w+1]\) differ in exactly two bits, each falling from one to zero.
+For \(p\ge2\) and \(0\le w<p\), call a connected word \(E\) of span \(p+w\) a \emph{template} if its head \(P_E[0:w+1]\) and fragment \(P_E[p:p+w+1]\) differ in exactly two bits, each falling from one to zero.
 
 \begin{lemma}\label{lem:template}
 A template admits the ordered insertion of \Cref{subsec:insertion} with every connected outer \(D\) of span \(M\ge2\).  The result is a legal pitch-\(p\) composition recovering \(D,E\).
 \end{lemma}
 \begin{proof}
-The charge of a block is the sum of \(Y+Z-1\) over it.  The head charge minus the fragment charge is two.  Since the fragment ends at height zero, \(H_E(w)+H_E(p-1)=2\), so both heights are one.  Denote the two ordered slots by \((u_Y,f(Y)),(u_Z,f(Z))\), where the subscripts name the inserted streams and \(f\) gives their carrying labels.
+As in the template bijection of \cite{Shields2026SkewSchurOrbits}, take the charge of a block to be the sum of \(Y+Z-1\) over it.  The head charge minus the fragment charge is two.  Since the fragment ends at height zero, \(H_E(w)+H_E(p-1)=2\), so both heights are one.  Denote the two ordered slots by \((u_Y,f(Y)),(u_Z,f(Z))\), where the subscripts name the inserted streams and \(f\) gives their carrying labels.
 
 Repeat the first \(p\) pairs \(M\) times, append the fragment and insert the two streams, including the unchanged cap visits.  For the resulting word \(F\), in a full block \(0\le j<M\) at \(0\le i<p\),
 \begin{equation}\label{eq:template-height}
@@ -509,20 +397,17 @@ Except for the cell, the span satisfies
 \begin{equation}\label{eq:depth}
               N\ge2^t+\sum_{j=1}^t a_j2^{t-j}\ge2^t+2^r-1.
 \end{equation}
-The first bound is sharp for every activity string, the second for every \(0\le r\le t\).  At each exact span \(N\ge2\) the maximum length is \(\lfloor\log_2 N\rfloor\).
+For each prescribed activity string, exactly \(2^t\) trimmed diagrams attain equality in the first bound, forming \(2^{t-r}\) classes.  The second bound is sharp for every \(0\le r\le t\).  At each exact span \(N\ge2\) the maximum length is \(\lfloor\log_2 N\rfloor\).
 \end{proposition}
 \begin{proof}
 The base has span at least \(2+a_1\), since a subsequent proper step excludes a cell outer and the span-two words are self-turned.  At each later step \(n_j=p_jn_{j-1}+w_j\ge2n_{j-1}+a_j\), where \(w_j\) is the overlap width: pitch two at width zero has a domino inner, and any larger pitch costs at least \(3n_{j-1}\).  Iteration gives the first bound.  Placing the ones last gives the second.
 
-Equality in the first bound requires either domino at each inactive level and either three-cell corner at each active level.  Indeed the only other span-three diagrams are two lines and a square, all self-turned.  After the base every pitch must be two, with empty marks on dominoes and singleton marks on corners.  Conversely all these choices work by \Cref{lem:template}.  The empty pitch two is minimal.  At a corner the noncarrying label alternates throughout, so a better score requires an empty pitch dividing \(2n_{j-1}+1\).  Such a pitch is odd and at least three, and every residue varies on the alternating label since at least two visits fit.  This contradicts \Cref{lem:decoder}.  Thus all these towers are canonical.  The oriented record distinguishes exactly \(2^t\) diagrams in \(2^{t-r}\) classes for the prescribed string.  Joint equality requires the active levels last.
+Equality in the first bound requires either domino at each inactive level and either three-cell corner at each active level.  Indeed the only other span-three diagrams are two lines and a square, all self-turned.  After the base every pitch must be two, with empty marks on dominoes and singleton marks on corners.  Conversely all these choices work by \Cref{lem:template}.  The empty pitch two is minimal.  At a corner the noncarrying label alternates throughout, so a better score requires an empty pitch dividing \(2n_{j-1}+1\).  Such a pitch is odd and at least three, and every residue varies on the alternating label since at least two visits fit.  This contradicts \Cref{lem:decoder}.  Thus all these towers are canonical.  The oriented record distinguishes the two choices at each level, and the class record identifies them exactly at the active levels.  Joint equality requires the active levels last.
 
 Take the digits following the leading one in the binary expansion of \(N\) as the activity string.  The construction attains length \(\lfloor\log_2 N\rfloor\), maximal by \eqref{eq:depth}.  The maximum number of proper splits is one less.  At \(N=2^t\) all deepest diagrams are domino towers in singleton classes.  The cell has \(N=t=1\), \(r=0\).
 \end{proof}
 
 At a general span the deepest diagrams need not attain the bound for their activity string.  To generate all of them, take \(t=\lfloor\log_2 N\rfloor\) for \(N\ge2\), and all later pitches two except possibly one three.  Divide backward, keeping the remainders, and require \(n_1\in\{2,3\}\).  Choose any connected base of that span and any templates of the indicated types.  Retain a step only if no better pitch succeeds.  Indeed \(n_1\prod_{j>1}p_j\le N<2^{t+1}\) excludes any factor at least four or two factors of three in this product.  The bases are chartless, and \Cref{lem:template} and the unique ordered decoding give sufficiency and absence of duplication.  At these prime pitches a multiple cannot improve the score, and any other competitor forces lines by the coprime line lemma of \cite{Shields2026SkewGluing}.  The test matters: the row of span nine admits pitch two of width one but chooses pitch three with width zero.
-
-\subsection{Two turn graphs}
-By the factor-turn theorem the irreducible moves form an ordered cube, with whole turn its antipodal map.  From each vertex there are \(\binom rk\) vertices at distance \(k\) and \(k!\) shortest paths to each, from the possible orders of the changed coordinates.  Allow instead any left-associated presentation with proper steps, including the one-factor presentation.  By the interval-turn theorem of \cite{Shields2026SkewSchurOrbits}, the nontrivial single turns flip exactly the nonempty consecutive intervals.  Taking successive binary differences with a zero at each end identifies the vertices with the even strings of length \(r+1\).  A move toggles two endpoints.  A difference of weight \(2k\) requires exactly \(k\) moves, since one can pair the endpoints.  Thus there are \(\binom{r+1}{2k}\) vertices at distance \(k\), with \((2k)!/2^k\) shortest paths to each by ordering the pairs and forgetting the order within each.  Rank zero gives a single vertex.  Neither graph counts physical marks or the bits changed in a move.
 
 \section{Boundary queries and a fixed-class test}\label{sec:indexed}
 
@@ -536,7 +421,7 @@ The two orientations at an active insertion use either identical ordered injecti
 where \(S\) is the product of the suffix pitches.  This map is injective and preserves bit order.
 \end{lemma}
 \begin{proof}
-For ports \((u,a),(v,b)\) the turned set is
+As in the port lemma of \cite{Shields2026SkewSchurOrbits}, the turn sends the ports \((u,a),(v,b)\) to the set
 \(\{(w-v,\bar b),(w-u,\bar a)\}\), with the bar exchanging labels.  The slot involution has no fixed point.  If the sets meet they both consist of one two-element orbit, so their sorted orders agree.  Otherwise each port list is constant in the other orientation, including the cap visits.  For \eqref{eq:address} start at the identity.  Prepending one insertion changes \(S\) to \(pS\) and gives a port \((u,b)\) offset \(Su+c_b\) and carrier \(d_b\).  Each insertion orders the visits and then the slots, even when both carriers agree.
 \end{proof}
 
@@ -577,10 +462,10 @@ At a global bit store three masks \(A,P,C\) and a terminal rule.  Each disjoint 
 
 For index \(x\), form \(d=(x\mathbin{\mathrm{xor}}P)\mathbin{\mathrm{and}}A\).  If \(d\ne0\), return the bit of \(C\) at the most significant one of \(d\).  This is the first failed branch in descent from the last factor.  If \(d=0\), use the terminal rule.  Tabulate the most significant bit of positive integers through \(N+1\) by halving.  The rank bound makes these one-word operations.  With only the record and its ports one can instead descend by quotients and remainders in \(O(t)\) time per bit.
 
-For the first difference use a second traversal with one child per orientation at each nonbase level, duplicating even a common injection of two active choices.  The same node bound holds.  Find once at each active level the first disagreement in the initial block, or in the whole word at an active base.  Push the position through \eqref{eq:address} at each occurrence, indexing the entries at that level by the integer of higher choices.  For unequal indices the most significant set bit of their XOR gives the level, and the higher choices agree.  Lower choices leave that first block untouched, and the embedding preserves order.  Thus the table gives the first differing bit, whose pair position gives the common-prefix length in pairs.  Equal indices agree throughout.
+For the first difference use a second traversal with one child per orientation at each nonbase level, duplicating even a common injection of two active choices.  The same node bound holds.  Find once at each active level the first disagreement in the initial block, or in the whole word at an active base.  Push the position through \eqref{eq:address} at each occurrence, indexing the entries at that level by the integer of higher choices.  For unequal indices the most significant set bit of their XOR gives the level, and the higher choices agree.  By \Cref{prop:record} lower choices leave that first block untouched, and the embedding preserves order.  Thus the table gives the first differing bit, whose pair position gives the common-prefix length in pairs.  Equal indices agree throughout.
 \end{proof}
 
-With a prescribed component order and separately accessible member indices, a table of positions locates the component of each bit, so the same probes apply componentwise.  This does not give a one-word index for arbitrary component arrangements in \Cref{prop:component-index}.
+With a prescribed component order and separately accessible member indices, a table of positions locates the component of each bit, so the same probes apply componentwise.  This does not give a one-word index for the arbitrary component arrangements indexed later in \Cref{prop:component-index}.
 
 \begin{proposition}\label{prop:fixed-class}
 Against a fixed connected class one can maintain the minimum boundary distance of a changing word of the same length, the number of closest members and their least index.  Initialization and space are linear, the worst-case time per bit edit is \(O(t)=O(\log(2+N))\), and queries take constant time.  The changing word need not encode a diagram.
@@ -597,7 +482,7 @@ A pair substitution takes at most two bit edits.  For valid inputs distance zero
 
 Indeed a ribbon has one cell on each content.  At prime span a ribbon has rank at most one.  Otherwise a minimizing split has an outer of positive rank, hence both dimensions at least two.  Its width \(w\) is positive since \(N=Mp+w\) is prime.  In the area increment formula of \cite{Shields2026SkewSchurOrbits}, the outer contributes at least \(pM\), the \(w\) terminal heights contribute at least \(w\), and the second port phase is positive, multiplying the outer height minus one.  All other corrections are nonnegative.  This would give area greater than span.
 
-For primes \(N=2m+5\ge11\) put the following interiors between the caps, writing \(1=01,2=10\):
+For primes \(N=2m+5\ge11\) put the following interiors between the caps:
 \[
                   12\,1^m2^{m+1}1,\qquad 21\,1^m2^{m+1}1.
 \]
@@ -664,20 +549,160 @@ For the minimum-span towers, a pair with highest difference \(i\) differs in \(2
 
 Thus the consecutive-order obstruction of \Cref{prop:layout-limits} does not apply to the fixed permutation in \Cref{prop:packed-walk}.
 
-\section{Prescribed factors and attachments}\label{sec:patterns}
+\section{Transposition and several components}\label{sec:transposition}
+
+\subsection{Transposition}
+Put \(JF=(F^{\mathsf t})^*\).  Call a pair of ports tied when their phases coincide.  At a nonbase entry \((p,E)\), the two comparisons that change from one to zero between \(E(i)\) and \(E(p+i)\) in \Cref{subsec:insertion} determine the phases.  Tiedness survives a turn.
+
+\begin{corollary}\label{cor:transpose}
+For connected \(F\), test the factors \(E\) from last to first for
+\[
+                   E^{\mathsf t}=E\qquad\text{or}\qquad JE=E
+\]
+up to translation.  Stop after testing the first untied entry, or test through the base if all ports are tied.  Then \(s_{F^{\mathsf t}}=s_F\) if and only if every tested factor passes.  For arbitrary inputs the test of \(s_{F^{\mathsf t}}=s_G\) takes the sum of the linear input bounds of \Cref{thm:linear}.
+\end{corollary}
+\begin{proof}
+For the connected test we follow the transpose action theorem of \cite{Shields2026SkewSchurOrbits}.  On words \(J\) exchanges labels, and transpose reverses and complements both bits without exchanging labels.  Both operations and the half-turn preserve the set of successful pitches and their scores.  Denote the inner and outer decoded at \(p\) by \(I_pF,O_pF\).  The splice in \eqref{eq:decode} gives \(I_p(JF)=JI_pF\).  The slot order under \(J\) changes only at a tie, so \(O_p(JF)=J^\tau O_pF\), where \(\tau\) is one for a tie and zero otherwise.  Combining this with the turn rule of \eqref{eq:transport} gives
+\begin{equation}\label{eq:transpose}
+ I_p(F^{\mathsf t})=(I_pF)^{\mathsf t},\qquad
+ O_p(F^{\mathsf t})=
+ \begin{cases}
+   (O_pF)^{\mathsf t},&\tau=1,\\
+   (O_pF)^*,&\tau=0.
+ \end{cases}
+\end{equation}
+Thus the inner must be in the same turn orbit as its transpose, precisely the stated test.  A tie passes the question to the outer; otherwise the earlier factors merely turn, preserving every orbit.  At a chartless base the orbit is the whole class.  This proves both implications by \Cref{prop:record}.
+
+Empty overlap gives a tie, as can positive overlap.  Unequal phases stop the test for either ordinary or mixed attachments.  When both ordinary readings are legal, reversing the reading changes the outer by \(J\), not necessarily to a mate.  The sorted reading fixes this choice.  The formulas for \(J\) show that a change by \(J\) passes back only at ties, and both literal tests commute with \(J\) and star.
+
+For each component transpose just the suffix prescribed by \eqref{eq:transpose} and reduce each changed word to its lesser orientation.  The result is the record of the transpose.  Reconstruct the least connected words and compare with those of \(G\), incrementing and decrementing counts at the leaves of a trie.  By \Cref{lem:multiset} equality means that all counts are zero, including for the empty multiset.  The sum of all stage lengths is linear by \eqref{eq:sum} and the halving of outer spans.
+\end{proof}
+
+Earlier transpose results include \cite[Cor.~7.31]{Reiner2007Coincidences} and \cite[Prop.~5.1 and Conj.~5.2]{McNamara2009Classification}.  In \Cref{cor:transpose} neither the last entry alone nor the whole list tested indiscriminately suffices.  The corner \(3210\) passes.  With singleton overlap at pitch two above \(32110\) it gives \(3230121210\).  The numbers of varying slots at pitches \(2,3,4\) are \(2,6,4\); the successful slots are \((0,Y),(1,Y)\).  The outer fails but is not tested, and the parent is fixed by neither reflection.  With empty overlap at pitch three above \(321120\) the word is \(3212211211212210\).  The counts at pitches two through seven are \(4,2,8,10,4,10\); the slots \((0,Y),(0,Z)\) now require testing the outer, which fails.  For a disconnected example take a row domino and a column domino.  Together they pass; adding another row domino preserves the set of types but not the required multiplicities.
+
+For two diagrams of common area \(n\), \Cref{thm:linear} also tests isomorphism of row-tabloid skew Specht modules over any field of characteristic zero or greater than \(n\), by the Specht and descent theorem of \cite{Shields2026SkewExistenceAyb}.
+
+\begin{corollary}\label{cor:sign-twist}
+For diagrams \(F,G\) of common area \(n\) and a field \(k\) of characteristic zero or greater than \(n\), the row-tabloid skew Specht modules satisfy
+\[
+            S_k^G\simeq S_k^F\otimes\operatorname{sgn}
+                    \quad\Longleftrightarrow\quad s_G=s_{F^{\mathsf t}}.
+\]
+Thus \Cref{cor:transpose} recognizes this isomorphism in the sum of the linear input bounds.
+\end{corollary}
+\begin{proof}
+The proof of the sign criteria in \cite{Shields2026SkewExistenceAyb} gives \(S_k^{F^{\mathsf t}}\simeq S_k^F\otimes\operatorname{sgn}\) over these fields.  Apply the Specht and descent theorem of the same paper to \(G\) and \(F^{\mathsf t}\).
+\end{proof}
+
+In characteristic zero, invariance under the twist is equivalent to vanishing of the ordinary character on odd permutations.  In characteristic two a row domino is sign-invariant but its function differs from that of its transpose.
+
+\subsection{Schur and Weyl modules}
+
+For a diagram \(F\) of area \(n\) and \(V=K^m\), take the skew Schur module of \(F\) to be the image in \(V^{\otimes n}\) of column antisymmetrization followed by row symmetrization on the tensor positions.
+
+\begin{theorem}[Fixed-degree criterion]\label{thm:fixed-degree}
+Let \(m\ge1\) and let \(K\) be an infinite field of characteristic zero or greater than \(n\).  The formal character of the skew Schur module of \(F\), with integer weight multiplicities, is \(s_F(x_1,\ldots,x_m)\).  For two diagrams of area \(n\), equality of these polynomials is equivalent to isomorphism of the modules for \(GL_m(K)\), and also to isomorphism after restriction to \(SL_m(K)\).  This includes zero modules.
+\end{theorem}
+\begin{proof}
+For \(n=0\) the module is trivial, so suppose \(n>0\).  At a given weight, row symmetrization identifies the row-tabloid quotient with its image since the row group order is invertible.  Project the column alternations of colorings to this quotient.  By the color-rank lemma of \cite{Shields2026SkewExistenceAyb} their rank is the semistandard count of this content, ignoring unused colors.  This gives the stated formal character.
+
+The span of the \(GL_m(K)\) action on the tensor power is the commutant of \(K[\mathfrak S_n]\).  Indeed in \(\operatorname{End}(V)^{\otimes n}\) the commuting tensors are the permutation invariants.  Their orbit sums are the coefficient tensors of \(B^{\otimes n}\) for a generic matrix \(B\).  Evaluations on invertible matrices span this coefficient space: a polynomial vanishing there over an infinite field is identically zero.  The split semisimple decomposition in the proof of the Specht and descent theorem of \cite{Shields2026SkewExistenceAyb} makes this commutant a direct sum of full matrix algebras on the nonzero multiplicity spaces, which are therefore pairwise inequivalent simple \(GL_m(K)\)-modules.
+
+For a straight shape \(\nu\), let \(a\) be the sum of the row permutations and \(b\) the alternating sum of the column permutations.  Identifying tabloids with coset sums gives the straight Specht module as the simple left ideal generated by \(ba\).  Hence \(ba\) has rank one in its own matrix block and is zero in the others.  Inversion of permutations interchanges \(ba\) and \(ab\), fixing each block since every conjugacy class is closed under inversion.  It preserves rank, as one sees by comparing the dimensions of the corresponding left and right ideals.  Thus the same ranks hold for \(ab\).  Its tensor image gives the corresponding multiplicity space or zero.  The nonzero characters are the linearly independent \(s_\nu(x_1,\ldots,x_m)\) with \(\ell(\nu)\le m\).  Every skew image is a sum of these spaces, so formal characters suffice.
+
+For \(m\ge2\), an intertwiner for \(SL_m(K)\) also intertwines over the algebraic closure: use polynomial dependence on the parameter in each elementary transvection, infinitude and generation by transvections.  Over the closure every invertible matrix is a scalar times a determinant-one matrix.  Scalars act on both spaces by the same \(n\)th power, giving the assertion over \(K\).  Equivalently two torus weights with the same restriction differ by a constant vector, which must vanish at equal total.  At \(m=1\) the special group is trivial and each nonzero image is one-dimensional of weight \(n\).
+\end{proof}
+
+The intertwiner argument itself does not require semisimplicity.  Without fixed degree the trivial and determinant characters already have equal restrictions.
+
+For two diagrams of common area \(n\), suppose \(m\ge1\) is at least both occupied row counts.  No Schur constituent is lost since a Littlewood--Richardson filling uses at most one new letter per row.  Over every field in \Cref{thm:fixed-degree}, \Cref{thm:linear} therefore tests isomorphism of skew Schur modules for either group in the sum of the linear input bounds.  The same bound applies to both skew Schur and skew Weyl modules for \(GL_m(\mathbb C)\), since their characters are the corresponding skew Schur polynomials \cite[Sect.~1]{Reiner2007Coincidences}.
+
+\subsection{Uniform sampling with several components}\label{subsec:sample}
+Let \(m_i\) be the multiplicities of the distinct connected Schur classes, \(c_i=2^{r_i}\) their sizes and \(N_i\) their spans.  By \Cref{lem:multiset,prop:connected-access} and the unique placement in \Cref{sec:words}, the number \(T\) of distinct trimmed diagrams in the class is given by
+\[
+ k=\sum_i m_i,\qquad R=\sum_i m_i r_i,\qquad
+ M=\frac{k!}{\prod_i m_i!},\qquad T=M2^R.
+\]
+Indeed there are \(M\) words of class types, each with \(2^R\) independent fillings of its positions.  This is the trimmed component count of \cite{Shields2026SkewExistenceAyb}.  The denominator counts equal functions, not necessarily identical input shapes.  The empty list gives \(T=1\).  Since all resulting words have length \(L=\sum_i m_i(N_i+1)\) over four symbols, \(\log T\le2L\).
+
+\begin{proposition}\label{prop:sample}
+An exact uniform sampler on these \(T\) diagrams takes \(O(1+H_{\rm in}+L)\) expected time and \(O(1+L)\) auxiliary words.  Its expected bit count lies between \(\log T\) and \(\log T+O(\log(k+1))\).  Bounded worst-case bit use is possible exactly when \(T\) is a power of two; in that case \(\log T\) bits and worst-case linear time suffice.
+\end{proposition}
+\begin{proof}
+Build a binary trie on the least connected words, taking the two bits of each letter in order.  Accumulate multiplicities at the leaves and subtree masses at the nodes.  Ignore unary nodes when merging.  At a branch with child masses \(a,b\), the list of types below it projects to a binary word with \(a\) zeros and \(b\) ones.  Conversely start with constant lists at the leaves and merge bottom-up, taking the next element from the child specified by each bit.  These operations are inverse, the binary interleaving bijection of Bodini and Durand \cite{Bodini2026EntropicSampling}.  The product of the branch binomials telescopes to \(M\).
+
+With \(a,b\) remaining, choose left with probability \(a/(a+b)\) and right otherwise.  Decrement the chosen mass, forcing the rest when one child empties.  For initial masses \(a_0,b_0\) each word has probability \(a_0!b_0!/(a_0+b_0)!\).  Using these conditional laws at successive branches gives a uniform type list.  Draw the \(R\) independent orientation bits for its positions.  Each trimmed diagram then has probability \(1/T\).
+
+All merges together have at most \(2L\) positions, since each occurrence pays once per branching ancestor, and also at most \(k(k-1)\), since there are at most \(k-1\) branches for \(k>0\).  Comparing a fresh random binary fraction with \(a/(a+b)\) already costs at most two bits in expectation per choice: double the rational remainder for the next digit and stop at the first difference.  The probability of passing \(j\) digits is \(2^{-j}\).
+
+For the sharper bound use uniform-state splitting and recycling as in Draper and Saad \cite{Draper2026RandomnessRecycling}.  If there is a branch put \(K=(2k)^4\) and start with \((X,V)=(0,1)\).  Conditional on the outputs, acceptance and rejection history and range \(V\), but not on the individual bits, \(X\) is uniform on \([0,V)\).  Before a nontrivial choice, while \(V<K\) replace the state by \((2X+\mathrm{bit},2V)\) with a fresh fair bit.  This preserves the invariant and leaves \(V<2K\).  Write \(V=q_0(a+b)+r_0\), \(0\le r_0<a+b\), and use
+\[
+\begin{array}{c|c|c}
+ \text{interval for }X & \text{action} & \text{new state}\\ \hline
+ {[0,q_0a)} & \text{left} & (X,q_0a)\\
+ {[q_0a,q_0(a+b))} & \text{right} & (X-q_0a,q_0b)\\
+ {[q_0(a+b),V)} & \text{refill and retry} & (X-q_0(a+b),r_0).
+\end{array}
+\]
+Every nonempty interval maps bijectively to the new range.  The retry probability is \(\rho=r_0/V\le k/K\); a retry consumes no letter.  Conditional on success the probabilities are the required ones.  This proves almost sure termination and the invariant, even across branches.  Only \(O(\log(k+1))\)-bit integers are needed.
+
+Each fresh bit raises \(\log V\) by one.  A left choice decreases it by \(\log((a+b)/a)-\log(1-\rho)\), and similarly for a right choice.  A retry decreases it by \(-\log\rho\).  The first terms on all successes sum to \(\log M\) on every completed history.  The extra conditional expected loss per attempt is
+\[
+ -(1-\rho)\log(1-\rho)-\rho\log\rho
+ \le (k/K)\log(\mathrm e K/k),
+\]
+using \(-(1-x)\ln(1-x)\le x\) and monotonicity of \(x\ln(\mathrm e/x)\), with zero loss at \(\rho=0\).  There are at most \(k(k-1)/(1-k/K)\) attempts in expectation, so the expected extra loss totals \(O(1)\).  The unused \(\log V\) is less than \(\log(2K)\).  Telescoping and adding \(R\) proves the upper bit bound; the stopping-string argument in the proof of \Cref{prop:connected-access} proves the lower one.  One type uses only \(R\) bits, and with at least two types \(M\ge k\) by choosing the positions of one type.  For time use \(\log T\le2L\), the merge bound \(2L\) and the bounded retry expectation.  The trie and lists take linear space.  The sampler computes no factorials.
+
+Padding all stopping strings to a finite bound would make every output probability dyadic, so \(T\), equivalently \(M\), must be a power of two.  With zero or one type the \(R\) orientation bits suffice.  By the power-of-two criterion following the trimmed component count in \cite{Shields2026SkewExistenceAyb}, the only other case is two types with counts \(1,k-1\) and \(k\) a power of two.  Choose the singleton position with \(\log k\) bits, fixing which type to place when \(k=2\), and add the \(R\) orientation bits.  This achieves the stated worst-case bounds.
+\end{proof}
+
+\subsection{Two index orders}\label{subsec:indices}
+The index of a trimmed diagram can require linearly many bits: \(k\) copies of the corner class alone give \(k\) bits.  We use bit costs for this arithmetic.
+
+\begin{proposition}\label{prop:component-index}
+After normalization, ranking and unranking in \([0,T)\) take
+\[
+ O((1+L)^2\log^2(2+L))\quad\text{or}\quad O((1+L)^3\log^2(2+L))
+\]
+bit operations, respectively in the interleaving order below or in boundary-word order, apart from reading a supplied integer.
+\end{proposition}
+\begin{proof}
+Reject out-of-range indices and, for ranking, compare the canonical component words and their multiplicities first.  Require a trimmed candidate unless ranking modulo empty lines, in which case trim explicitly.  Charge the candidate scan separately.  A valid index has at most \(2L\) significant bits; zero indexes the unique empty object.
+
+\emph{Interleaving order.}  In branch preorder, left before right, use the lexicographic indices of the projection words of \Cref{subsec:sample} as digits.  With \(a,b\) symbols remaining let \(C=\binom{a+b}a\).  The zero block has size \(C_0=Ca/(a+b)\).  For zero retain \(C_0\) and decrement \(a\); for one add \(C_0\) to the index, retain \(C-C_0\) and decrement \(b\).  Stop when both counts vanish, before dividing.  To invert, compare with \(C_0\), subtracting it in the one branch.  This includes forced symbols.  Build the initial binomials by \(\binom nj=\binom n{j-1}(n-j+1)/j\).
+
+Read the digits with radices the initial branch binomials, most significant first.  Append the \(R\) orientation bits in component order.  Invert by splitting off the low bits and dividing by the radices in reverse preorder.  Merge bottom-up, split the low bits according to the now known lengths \(r_i\), and apply \Cref{prop:connected-access}.  The bijection in the proof of \Cref{prop:sample} gives every index exactly once.
+
+There are \(O(1+L)\) digit updates on \(O(1+L)\)-bit integers, with word-sized multipliers and divisors.  The sum of the radix bit lengths is \(O(1+L)\) by their product \(M\) and the number of branches.  Successive schoolbook multiplications or divisions by the radices thus cost \(O((1+L)^2)\) bit operations, giving the first bound with the digit updates.  This order need not be the boundary order: the column domino lies between the two corner words.
+
+\emph{Boundary order.}  With \(t>0\) slots remaining, total count \(T_0\) and current masses \(m_i\), fixing one particular next oriented word of type \(i\) leaves
+\[
+                         W_i=T_0m_i/(t c_i)
+\]
+completions by deleting that occurrence.  For ranking a next word \(v\), sum \(W_i\) times the number of type-\(i\) words below \(v\) over available types.  Find these numbers by binary search on connected indices, constructing midpoint words as needed.  Add the sum to the rank, replace \(T_0\) by the chosen \(W_i\), decrement that mass and repeat.  Prefix-freeness ensures that all skipped blocks precede the chosen one regardless of the suffix.
+
+For unranking, refine a prefix of the next component by each possible next symbol in order.  Within each type, the interval of words beginning with a nonempty prefix has endpoints the lower bounds at the prefix and at that string with its last symbol increased by one, allowing a sentinel 4 above symbol 3.  If the lengths are \(l_i\), the block size is \(\sum_i W_i l_i\).  Subtract earlier blocks and retain the selected prefix.  When only one candidate word remains, emit it and update as above.  No connected code is a proper prefix of another or belongs to two different types.  This proves the inverse with at most \(L\) refinements.  For one type simply concatenate equal-length connected indices.
+
+There are \(O(\log(2+L))\) connected evaluations per type search, each linear in the type's boundary length; a comparison need not read past the candidate's end.  The distinct lengths counted once per type sum to at most \(L\).  Each refinement has \(O(L)\) arithmetic contributions on \(O(1+L)\)-bit totals with polynomially bounded multipliers and divisors, since \(c_i\le2N_i\).  Schoolbook arithmetic, including the initial count as above, gives the second bound.
+\end{proof}
+
+The conventions matter in \Cref{prop:component-index}.  If order and placement are forgotten, distribute \(m_i\) indistinguishable occurrences among \(c_i\) words independently for each type, giving \(\prod_i\binom{m_i+c_i-1}{m_i}\) choices.  Sample uniform strings of \(m_i\) stars and \(c_i-1\) bars by the direct rational comparisons above, or index by the binary digits of \Cref{subsec:indices}.  Their total length is \(O(1+L)\) since \(c_i\le2N_i\).  Emit words only for positive multiplicities.  This gives expected linear sampling time and polynomial bit cost for indexing.  Forgetting order after ordered sampling is not generally uniform: with two corners in different orientations both orders give the same unordered pair.
+
+With only global translation removed and \(k>1\), the \(a=2(k-1)\) row and column gaps are arbitrary nonnegative integers.  There is no uniform law on this countably infinite set.  Order cell sets by total gap \(g\), then lexicographically by gap vector, then by trimmed index.  The shell size and cumulative count through it are \(T\binom{g+a-1}{a-1}\) and \(T\binom{g+a}a\).  Doubling and binary search find the shell.  For \(a\ge2\) remaining gaps of sum \(g\), the number of vectors with first gap at least \(j\le g\) is \(\binom{g-j+a-1}{a-1}\).  This gives each gap by search down to the forced last one.  Since \(g\) is at most the index and \(a=O(L)\), compressed gaps take polynomial bit cost in \(L\) and the index length.  Writing blank rows also costs their number.  Connected and empty diagrams have no internal gaps.
+
+\section{The product at a cut}\label{sec:cut-product}
 
 A literal factor of some member of a class need not range over its own Schur class.  Even the two possible orientations of one specified marked inner need not exhaust the literals at a nonminimal cut.
 
-\subsection{The product at a cut}
-Write \(O_pF,I_pF\) for the ordered outer and literal inner as in \Cref{cor:transpose}.  At a proper pitch \(p\), let \(k_p\) be the number of active levels of \(O_pF\) and put \(\mathcal I_p(F)=\{I_pH:H\in\mathcal C(F)\}\).  For mates let \(\Delta\) be the vector of differences of their normalized orientation bits in factor order.
+In this section let \(F\) be nonempty and connected, of span \(N\), with the oriented record, rank \(r\) and active levels of \Cref{sec:depth}.  Write \(O_pF,I_pF\) for the ordered outer and literal inner as in \Cref{cor:transpose}.  At a proper pitch \(p\), let \(k_p\) be the number of active levels of \(O_pF\) and put \(\mathcal I_p(F)=\{I_pG:G\in\mathcal C(F)\}\).  For mates let \(\Delta\) be the vector of differences of their normalized orientation bits in factor order.
 
 \begin{proposition}\label{prop:cut-product}
 At every proper pitch \(p\), the ordered cut gives a bijection
 \begin{equation}\label{eq:cut-product}
  \begin{aligned}
        \mathcal C(F)&\longrightarrow\mathcal C(O_pF)\times\mathcal I_p(F),
-                 & H&\longmapsto(O_pH,I_pH),\\
-       \Delta(O_pF,O_pH)&=\Delta(F,H)_{1:k_p},
+                 & G&\longmapsto(O_pG,I_pG),\\
+       \Delta(O_pF,O_pG)&=\Delta(F,G)_{1:k_p},
                  & |\mathcal I_p(F)|&=2^{r-k_p}.
  \end{aligned}
 \end{equation}
@@ -690,14 +715,167 @@ A proper divisor of \(q\) would have width at most \(N\bmod q\) and a strictly b
 
 Now fix any occurring literal.  By that same prefix-coordinate formula, substitution of the entire ordered outer class gives exactly a face varying the first \(k_p\) coordinates: the injection gives \(2^{k_p}\) words with all these relative vectors.  Every member with that literal belongs to the face by the outer-class assertion and recovery.  Thus the faces are precisely the sets with fixed suffix, proving the bijection and count in \eqref{eq:cut-product}.
 
-For equality of the inner functions, the minimum gives at most a turn pair and the coprime case gives a fixed line.  For \(p=aq\) one has
+For equality of the inner functions, the minimum gives at most a turn pair and the coprime case gives a fixed line.  For \(p=aq>q\) the template identity in the folding lemma cited above gives
 \begin{equation}\label{eq:fold-inner}
-                  I_{aq}F=I_{q,I_qF}\bigl(I_a(O_qF)\bigr),
+                  I_{aq}F=\Phi_{q,I_qF}\bigl(I_a(O_qF)\bigr),
 \end{equation}
-where the right side uses the ordered insertion of \Cref{subsec:insertion}.  Indeed write \(N=qM+w\), \(M=am+z\), \(0\le z<a\).  The windows at \(aq\) take the first \(a\) full \(q\)-blocks and the final \(z\) full blocks plus the terminal fragment.  The visits at the two ports give exactly the two windows at \(a\) of the smaller outer, including their caps.  All other slots repeat the same template.  Its new outer has span \(a+z\ge2\), so this is a proper insertion by \Cref{lem:template}.  Induction gives equality of the functions of these smaller literal outers.  The minimum template and its transported turn give equal products by the forward composition result in \cite{Shields2026SkewExistenceAyb}.  This proves the assertion without assuming associativity of arbitrary marked products.
+where the right side uses the ordered insertion of \Cref{subsec:insertion}.  Writing \(N_{O_qF}=am+z\), \(0\le z<a\), we see that the new outer \(I_a(O_qF)\) has span \(a+z\ge2\), so this is a proper insertion by \Cref{lem:template}.  Induction gives equality of the functions of these smaller literal outers.  The minimum template and its transported turn give equal products by the forward composition result in \cite{Shields2026SkewExistenceAyb}.  This proves the assertion without assuming associativity of arbitrary marked products.
 \end{proof}
 
 For instance, let \(E\) be two corners joined at a singleton, of span seven and rank two.  Insert a horizontal domino through \(E\) at empty pitch seven.  At this prime pitch the prescribed marked fiber is the whole class \cite{Shields2026SkewRestorationClock}, so only \(E,E^*\) occur, not the other two words of \(\mathcal C(E)\).  Conversely three corners with empty overlaps have spans \(3,9,27\) and rank three: pitch three has least score at both products.  At pitch nine the ordered outer is the first corner by folding, so \eqref{eq:cut-product} gives four literal inners.
+
+\section{Two changing boundary words}\label{sec:changing}
+
+The structure in \Cref{prop:fixed-class} has a fixed source.  If the source too can change, there need not be a single occurrence tree on which to keep the query.  For example, the ribbon interiors \(1112121\) and \(1121121\) have the same populations.  Interchanging the two neighboring unequal steps changes the minimizing pitch from two to three, by \Cref{lem:decoder}.  Thus the functions differ even though the areas agree.
+
+Let \(n\ge2\) bound the two current word lengths, with word size a sufficiently large constant times \(\log(2+n)\).  An edit of a connected word replaces a constant number of disjoint intervals of bounded length by strings of bounded length, at the old indices.  Either length can be zero.  On general trimmed words take a constant number of symbol substitutions at distinct positions, keeping the two lengths fixed.  Accept an edit only if the result belongs to the specified domain, without imposing this requirement on individual operations within the edit.  Either word may be edited, or both in one transaction.  The empty word belongs only to the trimmed domain.  A rejected edit leaves the structure unchanged.
+
+\begin{theorem}\label{thm:changing}
+Equality of the current functions can be queried in constant time with the following bounds.  Time is in word operations, space in auxiliary words and updates are worst-case.  Put \(D(n)=\max_{1\le a\le n}\tau(a)\), where \(\tau\) counts divisors; \(\widetilde O\) suppresses only powers of \(\log(2+n)\).
+\[
+\begin{array}{lccc}
+ &\text{preprocessing}&\text{space}&\text{update}\\ \hline
+ \text{connected, exact}&O(n\log^3(2+n))&O(n\log^2(2+n))&\widetilde O(\sqrt n D(n))\\
+ \text{trimmed, exact}&\widetilde O(n^{1.185})&O(n\log^2(2+n))&\widetilde O(n^{0.993})\\
+ \text{trimmed, randomized}&n^{1+o(1)}&O(n\log^3(2+n))&n^{2/3+o(1)}
+\end{array}
+\]
+The last algorithm never rejects a true equality.  For any prescribed polynomial horizon \(U\) and positive integer \(q=O(\log(2+n))\), the probability of any erroneous answer through \(U\) edits is at most \(2^{-q}\), with private randomness and only the legality and equality answers exposed.
+\end{theorem}
+
+The first bound is \(n^{1/2+o(1)}\).  Indeed, for any \(\varepsilon>0\), \(a+1\le 2^a\le p^{\varepsilon a}\) at primes \(p\ge2^{1/\varepsilon}\), and \((a+1)p^{-\varepsilon a}\) is bounded at each of the finitely many smaller primes.  Multiplication gives \(D(n)=O_\varepsilon(n^\varepsilon)\).  For connected inputs, doubling the capacity as needed and decreasing it at one-quarter occupancy gives amortized bounds relative to the larger current length, since a bounded edit changes that length by a bounded amount.  We use the fixed capacity for the worst-case assertion.
+
+\subsection{Finding a cut from three positions}
+
+\begin{lemma}\label{lem:common-cut}
+For connected words of common span, at any common proper pitch with the same literal inner in the ordered reading,
+\begin{equation}\label{eq:common-cut}
+           s_F=s_G\quad\Longleftrightarrow\quad s_{O_pF}=s_{O_pG}.
+\end{equation}
+If \(F,G\) are equivalent and neither equal nor turns, such a cut exists for \((F,G)\) or \((F,G^*)\).  In the successful orientation, among any three distinct differing bits two on the same label are at positive distance divisible by the pitch.
+\end{lemma}
+\begin{proof}
+The inner and pitch recover the same ordered ports.  Apply \Cref{prop:cut-product} in the forward direction and substitute the other outer with this literal in the reverse direction.  Equivalently one can use fixed-mark faithfulness \cite{Shields2026SkewRestorationClock} and forward composition \cite{OlsonHarris2024HopfApplications}.  For existence use the minimum in \Cref{prop:record} and \eqref{eq:transport}, turning the second word if necessary.  Every disagreement then lies in one of the two slots.  Two bits of the same slot cannot differ at a single position.
+\end{proof}
+
+Equality of the inner \emph{functions} is insufficient in \eqref{eq:common-cut}.  The words \(31213020\) and \(31302120\) are nonturned members of the two-corner class of span seven.  Inserting a horizontal domino through them at empty pitch seven gives different functions by the prime-pitch fiber theorem \cite{Shields2026SkewRestorationClock}, as in the example following \eqref{eq:fold-inner}.
+
+Reject unequal lengths.  For each relative orientation obtain up to three differing labeled bits.  Zero differences give equality.  One or two exclude equality in that orientation: populations must agree, and moving a single one within one stream changes the area
+\(\sum_{j<N}(N-j)(Y(j)+Z(j)-1)\).  Otherwise try the divisors of the at most three positive same-label distances, keeping the range in \Cref{lem:decoder}.  Trial division through the square root gives both factors at a hit.  For each candidate test the two varying slots on both words and compare the two windows in \eqref{eq:decode}.  At the first success recurse on the ordered outers.  If neither orientation gives a success or equality, reject.  By \Cref{lem:common-cut} every successful cut is safe even if another pitch is better.  In particular one need not return to a previous choice if a shorter comparison fails.  The span at least halves.  On a coequal nonturn pair one can also recover the current minimizing pitch at the same order of cost by minimizing the score over all successes in both orientations, since one success is the common minimum.  This last assertion does not apply to an identical or turned pair.
+
+\subsection{An index for connected substrings}\label{subsec:slab-index}
+
+Fix \(1\le B\le n\).  Divide each word into slabs of lengths in \([B,2B)\), or a single shorter slab for a word of length below \(B\).  Use a directory of their initial positions, renewed by a scan in \(O(1+n/B)\) operations.  For a splice, group the affected slabs with an adjacent one when short and split the resulting pieces into the indicated sizes.  A short tail can be joined to a length-\(B\) piece.  Only constantly many slabs and adjacencies change.  Store the net charge and minimum relative prefix height, also the minimum over the nonempty proper prefixes.  A scan with the charges of preceding slabs tests positivity at all required boundaries, including the joins, and zero at the end.  Thus one can test the proposed change before committing it.
+
+For every slab read also the first \(B\) symbols on its right, clipped to the actual word.  For each shift \(1\le d\le B\), compare the starts in the slab with their successors at distance \(d\), as long as the successor exists.  Store the at most two differing slots relative to the slab origin, or an overflow indication at the third.  Use \Cref{lem:index} on the extended slab.  At most \(2\lceil 2B/d\rceil\) mismatching positions precede the third slot.  Thus all scans take \(O(B\log(2+B))\) time.  For each nonoverflow entry store the progressions in the slab proper at its recorded slots, in both forward and reverse complemented form.  The unrecorded progressions are constant within the slab by the comparisons, so two global constant strings suffice for them.  The stored strings have total length \(O(B\log(2+B))\) per slab.  Shift one cannot overflow.
+
+For each string name every fitting block of length \(2^j\) at every start.  The two bit names are distinct.  For longer blocks use the name assigned to the ordered pair of half names by one balanced dictionary shared by both inputs, with new names distinct from bit names.  Equal names are equivalent to equal strings by induction.  Count the occurrences of each name and remove the old occurrences from long to short.  The halves of a surviving block still have occurrences, so an identifier whose count falls to zero can be reused.  A slab uses \(O(B\log^2(2+B))\) words and takes \(O(B\log^2(2+B)\log(2+n))\) time to build or retire.  Rebuild also the left neighbor if its read-ahead changed.
+
+Two substrings of stored strings admit a bounded common-extension query by descending powers of two in \(O(\log(2+B))\) time.  To compare two lists of pieces, clip at the next end on either list.  A full match consumes a piece; a shorter match finds a mismatch.  Thus up to \(k\) mismatches on lists with \(a\) pieces in all cost \(O((1+a+k)\log(2+B))\), including the initial clipping.
+
+\begin{lemma}\label{lem:slice-query}
+On the two indexed arrays, any two specified connected substrings of lengths at most \(l\ge2\) can be compared for skew Schur equality in \(\widetilde O((B+l/B+\sqrt l)D(l))\) time.  The arrays themselves need not encode connected shapes.
+\end{lemma}
+\begin{proof}
+Run the recursion following \Cref{lem:common-cut}, which makes every successful cut safe.  Consider a substring \([u,v)\) of span \(N=v-u-1\).  After successive cuts its two current streams are paths of stride \(d\), of span \(M=\lfloor N/d\rfloor\).  Store a first address and physical label for each path, with a common signed step \(\pm d\); complement on a negative step.  Initially both addresses are \(u\) and the step is one.  Turning interchanges the paths, starts each at its old last address and negates the step.  Restricting to a port of phase \(i\) starts at visit \(i\) of its indicated path and multiplies the step by the pitch.
+
+In increasing physical order both paths start within \(N\bmod d\) of \(u\).  At a cut of pitch \(p\) the offset increases by \(di\), using \(M\bmod p-i\) for the phase on a reversed path.  This proves the bound since
+\[
+           N\bmod(dp)=(N\bmod d)+d(M\bmod p).
+\]
+For \(d>1\) the current word is the ordered outer of the original substring at pitch \(d\), or its turn, by folding and \eqref{eq:transport}.  The \(d\)-slots outside the two paths are constant.  Testing a further pitch \(p\) is therefore equivalent to testing \(Q=dp\) on the original substring.  A local labeled progression lifts to one physical labeled residue modulo \(Q\), including its true last visit.  To read it back, identify the path by label and residue modulo \(d\), then divide the offset difference by the signed stride and reduce modulo \(p\).  Distinct paths occupy distinct slots even on a common carrier.  Order the recovered ports in the current word, and compare the literal windows on the current paths.
+
+For \(d\le B\), use the stored progressions on all slabs whose starts and \(d\)-successors are wholly inside the substring.  None can overflow by the invariant, or because \(d=1\).  A left partial slab and the constantly many slabs at the right without this guarantee contribute individual sampled bits.  Reverse the order and use the complemented strings on a negative path.  This gives \(O(1+l/B+B/d)\) pieces after one directory search.
+
+For \(Q\le B\), partition \([u,v-Q)\) by slabs and translate their entries to residues modulo \(Q\) relative to \(u\).  A full start slab permits rejection on overflow; a partial one must be tested literally.  For \(Q>B\), compare the two clipped stride-one lists at the shift \(Q\).  At most \(2\lceil l/Q\rceil+1\) mismatches are seen before overflow or exhaustion.  Thus finding three differences, testing one proposed shift, and checking both windows each cost \(O((1+l/B+B)\log(2+n))\).  For \(d>B\) materialize the \(O(1+l/B)\) remaining symbols by directory lookups and apply the static test.  There are logarithmically many stages, each with trial division through \(\sqrt l\) and at most \(3D(l)\) proposals per orientation.
+\end{proof}
+
+Taking \(B=\lceil\sqrt n\rceil\) and caching the answer after each accepted transaction gives the connected assertion of \Cref{thm:changing}.  The initial comparison fits the preprocessing bound by \(D(n)\le2\sqrt n\) and the explicit logarithmic factors in the proof.  Neither a projected outer nor its factorization needs to be updated between queries.
+
+\subsection{Arbitrary component boundaries}
+
+In the word \((30)^k\), change the first fall to a rise and the last rise to a fall.  The result has a single component.  Thus even with fixed length an update cannot be charged once per changed component.
+
+For any interval include both endpoint boundaries in its relative prefix heights.  Record the net charge, minimum, first and last minimum boundaries, and whether any two successive minima are at distance one.  Between successive minima at distance at least two is a connected word.  Make a sparse vector of the counts of their least words, using \Cref{thm:linear} and a common trie with end markers and reference counts.  A name is a one-word handle as long as it is used.  The gap lengths sum to at most the interval length, so both construction and retirement cost linear time up to dictionary factors.
+
+Use fixed large intervals of length \(A=\lceil n^{0.800}\rceil\), each subdivided into small ones of length \(B_0=\lceil n^{0.792}\rceil\), with short last intervals allowed.  Across both inputs there are \(k=O(n^{0.200})\) large and \(d=O(n^{0.208})\) small intervals.  In a scan of the large intervals, reject a negative absolute minimum, a nonzero final height or a distance-one defect at height zero.  Indeed the only forbidden step of a nonnegative bridge in the trimmed model is a neutral at zero, and both boundaries of this step lie in one closed interval.  Select the intervals with absolute minimum zero.  Their counts, with the nonempty gaps from the last minimum of each selected interval to the first of the next, comprise all components.  Coincident boundaries contribute nothing.  An empty array needs no selected interval.
+
+Any extra gap of length at most \(A\) is between adjacent intervals: it would otherwise contain a full intervening interval, with equality forcing a zero boundary there.  Cache this gap when the adjacent minima agree in common coordinates and the gap has length from two to \(A\).  Only constantly many such names change.  Match the \(O(k)\) longer gaps directly by length and \Cref{lem:slice-query}, deleting each match once.  They cannot match any short name by span invariance.  This takes \(n^{0.900+o(1)}\) time with the connected index at \(B=\lceil\sqrt n\rceil\).
+
+Write \(v_i\) for the large count vectors, \(e_i=0\) for an unselected interval, \(+1,-1\) respectively on selected intervals of the two words, and \(b\) for the signed sum of short extra unit vectors.  For \(G_{ij}=v_i\cdot v_j\), equality of short multiplicities means
+\begin{equation}\label{eq:catalog-norm}
+             e^{\mathsf t}Ge+2\sum_i e_i(v_i\cdot b)+b\cdot b=0.
+\end{equation}
+This squared norm is exact over the integers.  Given \(G\), even a complete change of selectors costs only \(\widetilde O(k^2)\) by the sparsity of \(b\).
+
+\begin{proof}[Proof of the exact trimmed bound in \Cref{thm:changing}]
+Freeze the large vectors for an epoch of \(E\) edits, with \(E\) the least even integer at least \(n^{0.192}\).  Compute all small-against-frozen dot products.  Each side has \(O(n)\) nonzero incidences.  A key in at most \(R=\lceil n^{0.185}\rceil\) large vectors uses at most \(R\) contributions per small incidence, costing \(O(nR)\).  The remaining \(O(n/R)\) keys give a rectangular matrix product with \(d\) rows and \(k\) columns.
+
+Split the product into squares of side \(t\), the least power of two at least \(\max(k,1)\), with zero padding.  For blocks \((a,b;c,d')\), \((e,f;g,h)\), Strassen's products \cite{Strassen1969GaussianElimination} are
+\[
+  (a+d')(e+h),\ (c+d')e,\ a(f-h),\ d'(g-e),\ (a+b)h,\ (c-a)(e+f),\ (b-d')(g+h).
+\]
+In this order \(u_1,\ldots,u_7\), the four output blocks are \(u_1+u_4-u_5+u_7, u_3+u_5, u_2+u_4, u_1-u_2+u_3+u_6\) by expansion.  Depth-first recursion uses \(O(t^2)\) workspace and \(O(t^\omega)\) operations, \(\omega=\log_2 7<2.81\).  Magnitudes grow by constant factors per level on each side of the scalar products and stay polynomial.  Form blocks as needed by dictionary lookup.  The time up to logarithms is bounded by
+\[
+      O\big(nR+(d+t)(n/R+t)t^{\omega-2}\big)=O(n^{1.185}),
+\]
+since \(0.208+0.815+0.200(0.81)=1.185\).  The cutoffs balance the bounds for \(nR\) and the matrix product at \(n^{1.185}\) per epoch, and those for \(kB_0\) and \(EA\) at \(n^{0.992}\) per edit.  The output rectangle fits in linear space.  All powers used to choose integer cutoffs have fixed rational exponents, so powering and binary search on a constant number of words suffice.
+
+Each large vector is a sum of the small vectors selected at its own minimum and at most one extra unit vector per intervening gap.  Omit gaps of size zero or one.  This follows by the same minimum-boundary decomposition, regardless of the absolute height.  Thus the initial \(G\) follows from the rectangle and sparse lookups in \(\widetilde O(dk+n)\).
+
+Rescan the constantly many changed intervals of both sizes, retaining the frozen names independently.  Price each changed small vector against all frozen ones by direct lookup.  Sum these rows and the extra contributions for each changed large vector, then correct the entries against the \(O(E)\) large vectors touched since freezing by direct current-current products.  Use the completed state on both sides and copy symmetrically.  All other entries remain correct.  The online cost including \eqref{eq:catalog-norm} is
+\[
+     \widetilde O\big(A+kB_0+k(1+A/B_0)+EA\big)=\widetilde O(n^{0.992});
+\]
+the long-gap comparisons fit this bound, for example using \(D(n)=O(n^{0.09})\).
+
+A frozen table can serve \(2E\) updates at this online price.  Keep two copies.  During the first \(E/2\) accepted edits of an epoch, construct the second copy on the starting input in equal rounded quotas of the known construction bound, saving the interrupted state.  On first overwrite of an input position save its old value for this construction; the lookup costs at most a dictionary logarithm.  Queue every accepted edit.  In the second half, append one and replay two per accepted edit.  At the switch the backlog is zero and the new table has age \(E\), so it serves the next epoch.  Reset the retired arena or charge its dismantling to the next construction.  Rejected edits stop at the legality check.  The quota costs \(\widetilde O(n^{1.185-0.192})\) per update and the two copies and queue preserve the space bound.
+\end{proof}
+
+\subsection{A private sum of class counts}
+
+\begin{proof}[Proof of the randomized bound in \Cref{thm:changing}]
+Build a balanced binary interval tree on each fixed-length word, with the same relative minimum data.  If the child minima differ in common coordinates, the lower child alone supplies the minima of their union.  At a tie take both and add the bridge between their adjacent extreme minima if nonempty.  The two boundaries then coincide at the split or lie strictly on opposite sides, so any nonempty bridge is connected.  A neutral leaf supplies a distance-one defect when selected.  The root checks legality and a legal root uses exactly the component multiset.
+
+Name the extra bridge of every node where present, whether or not selected at the root.  Assign each distinct live class an independent uniform integer in \([0,2^\lambda)\), retaining it until the last occurrence retires.  Store the corresponding sums by the same merge rule.  Only the final comparison of the two integers is probabilistic.  Sets alone would equate two row dominoes and one column domino to one row and two columns.  Nor may one add modulo \(2^\lambda\): at \(\lambda=3\), eight copies of any one class would always give zero.  Integer addition takes \(O(\lambda+\log n)\) bits.
+
+Up to length \(s=\lceil n^{2/3}\rceil\) use the trie on static least words.  For length \(l>s\) compare to a live representative of each same-length class.  There are only \(O(n/l)\) nodes of interval length at least \(l\) over the two trees by summing the level sizes.  Use lists of occurrences to replace retired representatives.  Keep the substring indices on the entire arrays at the scales \(s<2^j<2n\) with \(B_j=\lceil\sqrt{2^j}\rceil\).  The first scale at least \(l\) gives comparison time \(\widetilde O(\sqrt l D(l))\) by \Cref{lem:slice-query}.  Naming costs at most \(n^{2/3+o(1)}\) per long bridge.  Renewing all indices costs \(\widetilde O(\sum_j(B_j+n/B_j))=\widetilde O(n^{2/3})\).
+
+Preview the affected nodes for legality.  On acceptance retire all their old occurrences before changing symbols.  Every surviving representative is then on an unchanged interval.  Update the indices and restore the nodes bottom-up.  Only \(O(\log n)\) nodes change.  The initial short keys cost \(\widetilde O(n)\) by summing lengths per level, and there are \(O(n/s)\) long keys, giving the stated preprocessing.  The scale indices give the additional space logarithm.
+
+For a fixed input history the exact name changes are independent of the tags.  At a false equality some type has a nonzero signed multiplicity; conditional on all other tags at most one value of its tag gives a collision.  For an adaptive caller fix its coins and take the path with truthful answers.  A first error occurs on this path.  The union bound, with \(\lambda=q+\lceil\log_2(U+1)\rceil\), covers initialization and all \(U\) edits, since repeated queries do not resample.  Equal multisets always give the same sum.
+\end{proof}
+
+\begin{question}\label{q:dynamic}
+For two changing boundary words of length \(N+1\), can exact skew Schur equality be maintained with constant query time, \(O((N+1)\operatorname{polylog}(2+N))\) preprocessing and space, and \(\operatorname{polylog}(2+N)\) worst-case time per substitution of one bit pair in either word?  Require an answer whenever both words encode connected diagrams, permitting intermediate words to be invalid.
+\end{question}
+
+Use the same word RAM as in \Cref{thm:changing}.  Even for transactions restricted to valid endpoints that theorem does not give the polylogarithmic bound.  The explicit-word obstruction following \Cref{prop:fixed-class} does not price a structure returning only equality.
+
+\appendix
+\section{Constant-time longest common extensions}\label{app:index}
+
+\begin{proof}[Proof of \Cref{lem:index}]
+Add one to each input letter and pad the text on the right with two zeros.  All alphabets in the construction have maximum \(O(n)\) for the current length \(n\).  A stable counting pass on such keys uses their frequencies and prefix sums to locate the first output position for each key.  Scan the items in order, placing each in the next free position for its key.  This costs linear time and space.
+
+\emph{Suffix order.}  Use DC3 of K\"arkk\"ainen, Sanders and Burkhardt \cite{Karkkainen2006SuffixArray}.  The difference cover consists of positions congruent to one or two modulo three.  Sort the initial triples at these sample positions by three stable counting passes from the last letter to the first.  Give distinct triples increasing names starting at two.  If no triple occurs twice, this orders the sample suffixes.  Otherwise form the reduced text by listing the names at positions \(1,4,\ldots\), a single separator 1, and the names at positions \(2,5,\ldots\).  Sort its suffixes recursively and discard the separator position.
+
+Successive names in each run give disjoint successive triples of the corresponding original suffix.  Different triples decide the order, with zero padding for a final partial triple.  If a run ends at an exact triple boundary first, the separator or the true end sorts below every remaining triple.  Distinct original suffixes cannot exhaust equal complete triples simultaneously, since their lengths differ.  Thus the continuation after the separator cannot affect the comparison.
+
+Number the sample suffixes in order starting at one, with rank zero beyond the text.  Sort the residue-zero suffixes by the first letter and the following sample rank, using two stable passes.  Merge the two lists.  To compare a residue-zero suffix with a residue-one suffix compare one letter and then sample ranks; against residue two compare two letters and then sample ranks.  Both tails in each comparison are sampled or exhausted.  The merge is linear.  The reduced length is at most \(2n/3+1\), and its letters have maximum at most its length plus one.  Direct suffix comparison for \(n\le5\) leaves geometric decrease at all larger sizes.  The suffix order and its inverse therefore take linear time and space.
+
+\emph{Adjacent prefix lengths.}  Use the text-order computation of Kasai, Lee, Arimura, Arikawa and Park \cite{Kasai2001LongestCommonPrefix}.  In order of increasing start compare each suffix to its immediate lexicographic predecessor.  Write the common-prefix length at the rank of the current suffix, zero if there is no predecessor.  If the previous comparison matched \(k\) letters, begin at length \(\max(0,k-1)\).  For \(k\ge2\), deleting the common first letter from the preceding pair preserves strict order and leaves a common prefix of length \(k-1\).  The new predecessor is between the shortened pair, possibly equal to the smaller one, and shares that prefix.  The running length thus drops by at most one per start, so its total increase is linear.  There is at most one failed character comparison per start.
+
+For equal starting positions the LCE is the suffix length.  For ranks \(a<b\) it is the minimum of the adjacent lengths at ranks \(a+1,\ldots,b\).  Indeed a common prefix determines an interval in the suffix order, and a prefix shared by successive pairs is shared throughout the interval.
+
+\emph{Range minima.}  Split the adjacent array into blocks of length \(B=\max(1,\lfloor\log_2 n\rfloor)\), allowing a shorter last block.  Within a block scan from left to right, keeping a stack of indices.  Before pushing an index, pop those at the top whose values are at least the incoming value.  Every index is pushed and popped at most once.  At each right endpoint store the mask of surviving local positions in one word.  For a query within the block, discard from this mask the positions before the left endpoint.  The first remaining set bit gives a minimum: every discarded stack value has a later no-larger replacement, the right endpoint survives, and surviving values increase.  For a nonzero mask \(m\), isolate its lowest bit by \(m\mathbin{\&}(-m)\) in word arithmetic and take its base-two logarithm.  Floor logarithms through \(n\) are tabulated in linear time, starting at one with value zero and using the value at \(\lfloor i/2\rfloor\) plus one for \(i\ge2\).
+
+For an interval meeting several blocks, handle the two end pieces by these masks.  On the array of block minima store the minimum for each interval of power-of-two length by combining adjacent half-length intervals.  The cost is \(O((n/B+1)\log(2+n/B))=O(n)\) in time and space.  If complete blocks remain between the two end pieces, use two intervals of the largest power-of-two length that fits, one at either end of the remaining range.  They cover it, so the least of the available minima answers the query in constant time.
+\end{proof}
+
+\section{Prescribed factors and attachments}\label{sec:patterns}
+
+In this appendix let \(F\) be nonempty and connected, of span \(N=L-1\), with class size \(T\) and the oriented record and irreducible factorizations of \Cref{sec:depth}.  The time bounds are for boundary words; for row input add the scan and trimming of \Cref{thm:linear}.  Use \(J\), \(O_p\), \(I_p\) and tied ports as in \Cref{cor:transpose}, and \(k_p\) as in \Cref{sec:cut-product}.
 
 \subsection{Local tests and readings}\label{subsec:factor-tokens}
 A pattern is a finite automaton reading from the last factor back to the base.  Reverse an automaton given in factor order by reversing the arrows and interchanging the initial and final sets.  A transition can test prescribed values of any subset of the following fields: literal word up to translation, pitch, width, attachment (empty, HH, VV, HV or VH), tiedness and availability of two readings.  There is a separate unmarked base token of pitch zero without overlap fields.  A wildcard sequence may have length zero; the presentation must include its base.
@@ -730,11 +908,11 @@ A tie has no intermediate heights to test.  At width zero use only the horizonta
 \]
 For the alternative ordinary reading switch to the other ordinary row and interchange the phase parameters, by the same two-mark criterion.  Thus one can check supplied copies of an exact marked literal once in time linear in its description: their displacement fixes the pitch, and for an empty mark the pitch is the literal span.
 
-Let the raw parent be \(J^\delta H\) relative to an ordered representative \(H\), and let \(e=1\) for the alternative mark, zero for the ordered reading.  If \(\tau\) indicates a tie, the child exponent is
+Let the raw parent be \(J^\delta G\) relative to an ordered representative \(G\), and let \(e=1\) for the alternative mark, zero for the ordered reading.  If \(\tau\) indicates a tie, the child exponent is
 \begin{equation}\label{eq:child-gauge}
                    \delta'=(\delta\tau)\mathbin{\mathrm{xor}}e .
 \end{equation}
-Indeed \(J\) exchanges labels, reversing slot order only at a tie, so \(I_p(JH)=JI_pH\) and \(O_p(JH)=J^\tau O_pH\).  The other ordinary reading changes the outer once more by \(J\) \cite{Shields2026SkewGluing}.  At an empty mark \(e=0\), but the tie still transmits \(J\).
+Indeed \(J\) exchanges labels, reversing slot order only at a tie, so \(I_p(JG)=JI_pG\) and \(O_p(JG)=J^\tau O_pG\).  The other ordinary reading changes the outer once more by \(J\) \cite{Shields2026SkewGluing}.  At an empty mark \(e=0\), but the tie still transmits \(J\).
 
 For \(E=(4,4,2)/(2)\) at pitch four and width two the phases tie at one and \eqref{eq:second-mark} holds.  The same parent has a row domino with HH and a column domino with VV.  At span ten both labels vary on both residues at pitch two, and pitches three and five would force line inners.  Thus pitch four minimizes.  Both the domino and \(E\) are self-turned, so the class is a singleton.  Requiring the row domino with VV fails.
 
@@ -753,7 +931,7 @@ At a step choose any literal available at \(a\) in the raw class and a legal rea
 At a fixed proper pitch, tiedness and the availability of two readings are constant on the class.  The ordered type is fixed ordinary, empty, or ranges over exactly both mixed types.
 \end{lemma}
 \begin{proof}
-Induct on span as in \Cref{prop:cut-product}.  At a minimum the templates are at most a turn pair.  Turning reflects phases and exchanges labels in reverse port order, preserving ties, ordinary type and \eqref{eq:second-mark}, and exchanging mixed types.  The coprime alternative gives a fixed line.  For a multiple use \eqref{eq:fold-inner}.  Suppose the smaller template \(E\) at pitch \(p\) has width \(w\), phases \(u_c\) and carriers \(f(c)\).  Let the earlier template \(V\) have pitch \(a\), width \(z\) and ordered ports \((x,c),(y,d)\).  Comparing the head and fragment of the folded template \(I_{p,E}(V)\) gives the ordered ports
+Induct on span as in \Cref{prop:cut-product}.  At a minimum the templates are at most a turn pair.  Turning reflects phases and exchanges labels in reverse port order, preserving ties, ordinary type and \eqref{eq:second-mark}, and exchanging mixed types.  The coprime alternative gives a fixed line.  For a multiple use \eqref{eq:fold-inner}.  Suppose the smaller template \(E\) at pitch \(p\) has width \(w\), phases \(u_c\) and carriers \(f(c)\).  Let the earlier template \(V\) have pitch \(a\), width \(z\) and ordered ports \((x,c),(y,d)\).  Comparing the head and fragment of the folded template \(\Phi_{p,E}(V)\) gives the ordered ports
 \[
                    (px+u_c,f(c)),\qquad (py+u_d,f(d))
 \]
@@ -794,155 +972,6 @@ Compute \(k_p\) by decoding each outer, in at most quadratic total time per node
 
 The slower bound of \Cref{prop:local-predicates} concerns one factor at a time, not relations between different unknown factors.
 
-\section{Two changing boundary words}\label{sec:changing}
-
-The structure in \Cref{prop:fixed-class} has a fixed source.  If the source too can change, there need not be a single occurrence tree on which to keep the query.  For example, the ribbon interiors \(1112121\) and \(1121121\) have the same populations.  Interchanging the two neighboring unequal steps changes the minimizing pitch from two to three, by \Cref{lem:decoder}.  Thus the functions differ even though the areas agree.
-
-Let \(n\ge2\) bound the two current word lengths, with word size a sufficiently large constant times \(\log(2+n)\).  An edit of a connected word replaces a constant number of disjoint intervals of bounded length by strings of bounded length, at the old indices.  Either length can be zero.  On general trimmed words take a constant number of symbol substitutions at distinct positions, keeping the two lengths fixed.  Accept an edit only if the result belongs to the specified domain, without imposing this requirement on individual operations within the edit.  Either word may be edited, or both in one transaction.  The empty word belongs only to the trimmed domain.  A rejected edit leaves the structure unchanged.
-
-\begin{theorem}\label{thm:changing}
-Equality of the current functions can be queried in constant time with the following bounds.  Time is in word operations, space in auxiliary words and updates are worst-case.  Put \(D(n)=\max_{1\le a\le n}\tau(a)\), where \(\tau\) counts divisors; \(\widetilde O\) suppresses only powers of \(\log(2+n)\).
-\[
-\begin{array}{lccc}
- &\text{preprocessing}&\text{space}&\text{update}\\ \hline
- \text{connected, exact}&O(n\log^3(2+n))&O(n\log^2(2+n))&\widetilde O(\sqrt n D(n))\\
- \text{trimmed, exact}&\widetilde O(n^{1.185})&O(n\log^2(2+n))&\widetilde O(n^{0.993})\\
- \text{trimmed, randomized}&n^{1+o(1)}&O(n\log^3(2+n))&n^{2/3+o(1)}
-\end{array}
-\]
-The last algorithm never rejects a true equality.  For any prescribed polynomial horizon \(U\) and positive integer \(q=O(\log(2+n))\), the probability of any erroneous answer through \(U\) edits is at most \(2^{-q}\), with private randomness and only the legality and equality answers exposed.
-\end{theorem}
-
-The first bound is \(n^{1/2+o(1)}\).  Indeed, for any \(\varepsilon>0\), \(a+1\le 2^a\le p^{\varepsilon a}\) at primes \(p\ge2^{1/\varepsilon}\), and \((a+1)p^{-\varepsilon a}\) is bounded at each of the finitely many smaller primes.  Multiplication gives \(D(n)=O_\varepsilon(n^\varepsilon)\).  For connected inputs, doubling the capacity as needed and decreasing it at one-quarter occupancy gives amortized bounds relative to the larger current length, since a bounded edit changes that length by a bounded amount.  We use the fixed capacity for the worst-case assertion.
-
-\subsection{Finding a cut from three positions}
-
-\begin{lemma}\label{lem:common-cut}
-For connected words of common span, at any common proper pitch with the same literal inner in the ordered reading,
-\begin{equation}\label{eq:common-cut}
-           s_F=s_G\quad\Longleftrightarrow\quad s_{O_pF}=s_{O_pG}.
-\end{equation}
-If \(F,G\) are equivalent and neither equal nor turns, such a cut exists for \((F,G)\) or \((F,G^*)\).  In the successful orientation, among any three distinct differing bits two on the same label are at positive distance divisible by the pitch.
-\end{lemma}
-\begin{proof}
-The inner and pitch recover the same ordered ports.  Apply \Cref{prop:cut-product} in the forward direction and substitute the other outer with this literal in the reverse direction.  Equivalently one can use fixed-mark faithfulness \cite{Shields2026SkewRestorationClock} and forward composition \cite{OlsonHarris2024HopfApplications}.  For existence use the minimum in \Cref{prop:record} and \eqref{eq:transport}, turning the second word if necessary.  Every disagreement then lies in one of the two slots.  Two bits of the same slot cannot differ at a single position.
-\end{proof}
-
-Equality of the inner \emph{functions} is insufficient in \eqref{eq:common-cut}.  In digits \(2Y+Z\), the words \(31213020\) and \(31302120\) are nonturned members of the two-corner class of span seven.  Inserting a horizontal domino through them at empty pitch seven gives different functions by the prime-pitch fiber theorem \cite{Shields2026SkewRestorationClock}, as in the example following \eqref{eq:fold-inner}.
-
-Reject unequal lengths.  For each relative orientation obtain up to three differing labeled bits.  Zero differences give equality.  One or two exclude equality in that orientation: populations must agree, and moving a single one within one stream changes the area
-\(\sum_{j<N}(N-j)(Y(j)+Z(j)-1)\).  Otherwise try the divisors of the at most three positive same-label distances, keeping the range in \Cref{lem:decoder}.  Trial division through the square root gives both factors at a hit.  For each candidate test the two varying slots on both words and compare the two windows in \eqref{eq:decode}.  At the first success recurse on the ordered outers.  If neither orientation gives a success or equality, reject.  By \Cref{lem:common-cut} every successful cut is safe even if another pitch is better.  In particular one need not return to a previous choice if a shorter comparison fails.  The span at least halves.  On a coequal nonturn pair one can also recover the current minimizing pitch at the same order of cost by minimizing the score over all successes in both orientations, since one success is the common minimum.  This last assertion does not apply to an identical or turned pair.
-
-\subsection{An index for connected substrings}\label{subsec:slab-index}
-
-Fix \(1\le B\le n\).  Divide each word into slabs of lengths in \([B,2B)\), or a single shorter slab for a word of length below \(B\).  Use a directory of their initial positions, renewed by a scan in \(O(1+n/B)\) operations.  For a splice, group the affected slabs with an adjacent one when short and split the resulting pieces into the indicated sizes.  A short tail can be joined to a length-\(B\) piece.  Only constantly many slabs and adjacencies change.  Store the net charge and minimum relative prefix height, also the minimum over the nonempty proper prefixes.  A scan with the charges of preceding slabs tests positivity at all required boundaries, including the joins, and zero at the end.  Thus one can test the proposed change before committing it.
-
-For every slab read also the first \(B\) symbols on its right, clipped to the actual word.  For each shift \(1\le d\le B\), compare the starts in the slab with their successors at distance \(d\), as long as the successor exists.  Store the at most two differing slots relative to the slab origin, or an overflow indication at the third.  Use \Cref{lem:index} on the extended slab.  At most \(2\lceil 2B/d\rceil\) mismatching positions precede the third slot.  Thus all scans take \(O(B\log(2+B))\) time.  For each nonoverflow entry store the progressions in the slab proper at its recorded slots, in both forward and reverse complemented form.  The unrecorded progressions are constant within the slab by the comparisons, so two global constant strings suffice for them.  The stored strings have total length \(O(B\log(2+B))\) per slab.  Shift one cannot overflow.
-
-For each string name every fitting block of length \(2^j\) at every start.  The two bit names are distinct.  For longer blocks use the name assigned to the ordered pair of half names by one balanced dictionary shared by both inputs, with new names distinct from bit names.  Equal names are equivalent to equal strings by induction.  Count the occurrences of each name and remove the old occurrences from long to short.  The halves of a surviving block still have occurrences, so an identifier whose count falls to zero can be reused.  A slab uses \(O(B\log^2(2+B))\) words and takes \(O(B\log^2(2+B)\log(2+n))\) time to build or retire.  Rebuild also the left neighbor if its read-ahead changed.
-
-Two substrings of stored strings admit a bounded common-extension query by descending powers of two in \(O(\log(2+B))\) time.  To compare two lists of pieces, clip at the next end on either list.  A full match consumes a piece; a shorter match finds a mismatch.  Thus up to \(k\) mismatches on lists with \(a\) pieces in all cost \(O((1+a+k)\log(2+B))\), including the initial clipping.
-
-\begin{lemma}\label{lem:slice-query}
-On the two indexed arrays, any two specified connected substrings of lengths at most \(l\ge2\) can be compared for skew Schur equality in \(\widetilde O((B+l/B+\sqrt l)D(l))\) time.  The arrays themselves need not encode connected shapes.
-\end{lemma}
-\begin{proof}
-Consider a substring \([u,v)\) of span \(N=v-u-1\).  After successive cuts its two current streams are paths of stride \(d\), of span \(M=\lfloor N/d\rfloor\).  Store a first address and physical label for each path, with a common signed step \(\pm d\); complement on a negative step.  Initially both addresses are \(u\) and the step is one.  Turning interchanges the paths, starts each at its old last address and negates the step.  Restricting to a port of phase \(i\) starts at visit \(i\) of its indicated path and multiplies the step by the pitch.
-
-In increasing physical order both paths start within \(N\bmod d\) of \(u\).  At a cut of pitch \(p\) the offset increases by \(di\), using \(M\bmod p-i\) for the phase on a reversed path.  This proves the bound since
-\[
-           N\bmod(dp)=(N\bmod d)+d(M\bmod p).
-\]
-For \(d>1\) the current word is the ordered outer of the original substring at pitch \(d\), or its turn, by folding and \eqref{eq:transport}.  The \(d\)-slots outside the two paths are constant.  Testing a further pitch \(p\) is therefore equivalent to testing \(Q=dp\) on the original substring.  A local labeled progression lifts to one physical labeled residue modulo \(Q\), including its true last visit.  To read it back, identify the path by label and residue modulo \(d\), then divide the offset difference by the signed stride and reduce modulo \(p\).  Distinct paths occupy distinct slots even on a common carrier.  Order the recovered ports in the current word, and compare the literal windows on the current paths.
-
-For \(d\le B\), use the stored progressions on all slabs whose starts and \(d\)-successors are wholly inside the substring.  None can overflow by the invariant, or because \(d=1\).  A left partial slab and the constantly many slabs at the right without this guarantee contribute individual sampled bits.  Reverse the order and use the complemented strings on a negative path.  This gives \(O(1+l/B+B/d)\) pieces after one directory search.
-
-For \(Q\le B\), partition \([u,v-Q)\) by slabs and translate their entries to residues modulo \(Q\) relative to \(u\).  A full start slab permits rejection on overflow; a partial one must be tested literally.  For \(Q>B\), compare the two clipped stride-one lists at the shift \(Q\).  At most \(2\lceil l/Q\rceil+1\) mismatches are seen before overflow or exhaustion.  Thus finding three differences, testing one proposed shift, and checking both windows each cost \(O((1+l/B+B)\log(2+n))\).  For \(d>B\) materialize the \(O(1+l/B)\) remaining symbols by directory lookups and apply the static test.  There are logarithmically many stages, each with trial division through \(\sqrt l\) and at most \(3D(l)\) proposals per orientation.
-\end{proof}
-
-Taking \(B=\lceil\sqrt n\rceil\) and caching the answer after each accepted transaction gives the connected assertion of \Cref{thm:changing}.  The initial comparison fits the preprocessing bound by \(D(n)\le2\sqrt n\) and the explicit logarithmic factors in the proof.  Neither a projected outer nor its factorization needs to be updated between queries.
-
-\subsection{Arbitrary component boundaries}
-
-In the word \((11\,00)^k\), change the first fall to a rise and the last rise to a fall.  The result has a single component.  Thus even with fixed length an update cannot be charged once per changed component.
-
-For any interval include both endpoint boundaries in its relative prefix heights.  Record the net charge, minimum, first and last minimum boundaries, and whether any two successive minima are at distance one.  Between successive minima at distance at least two is a connected word.  Make a sparse vector of the counts of their least words, using \Cref{thm:linear} and a common trie with end markers and reference counts.  A name is a one-word handle as long as it is used.  The gap lengths sum to at most the interval length, so both construction and retirement cost linear time up to dictionary factors.
-
-Use fixed large intervals of length \(A=\lceil n^{0.800}\rceil\), each subdivided into small ones of length \(B_0=\lceil n^{0.792}\rceil\), with short last intervals allowed.  Across both inputs there are \(k=O(n^{0.200})\) large and \(d=O(n^{0.208})\) small intervals.  In a scan of the large intervals, reject a negative absolute minimum, a nonzero final height or a distance-one defect at height zero.  Indeed the only forbidden step of a nonnegative bridge in the trimmed model is a neutral at zero, and both boundaries of this step lie in one closed interval.  Select the intervals with absolute minimum zero.  Their counts, with the nonempty gaps from the last minimum of each selected interval to the first of the next, comprise all components.  Coincident boundaries contribute nothing.  An empty array needs no selected interval.
-
-Any extra gap of length at most \(A\) is between adjacent intervals: it would otherwise contain a full intervening interval, with equality forcing a zero boundary there.  Cache this gap when the adjacent minima agree in common coordinates and the gap has length from two to \(A\).  Only constantly many such names change.  Match the \(O(k)\) longer gaps directly by length and \Cref{lem:slice-query}, deleting each match once.  They cannot match any short name by span invariance.  This takes \(n^{0.900+o(1)}\) time with the connected index at \(B=\lceil\sqrt n\rceil\).
-
-Write \(v_i\) for the large count vectors, \(e_i=0\) for an unselected interval, \(+1,-1\) respectively on selected intervals of the two words, and \(b\) for the signed sum of short extra unit vectors.  For \(G_{ij}=v_i\cdot v_j\), equality of short multiplicities means
-\begin{equation}\label{eq:catalog-norm}
-             e^{\mathsf t}Ge+2\sum_i e_i(v_i\cdot b)+b\cdot b=0.
-\end{equation}
-This squared norm is exact over the integers.  Given \(G\), even a complete change of selectors costs only \(\widetilde O(k^2)\) by the sparsity of \(b\).
-
-\begin{proof}[Proof of the exact trimmed bound in \Cref{thm:changing}]
-Freeze the large vectors for an epoch of \(E\) edits, with \(E\) the least even integer at least \(n^{0.192}\).  Compute all small-against-frozen dot products.  Each side has \(O(n)\) nonzero incidences.  A key in at most \(R=\lceil n^{0.185}\rceil\) large vectors uses at most \(R\) contributions per small incidence, costing \(O(nR)\).  The remaining \(O(n/R)\) keys give a rectangular matrix product with \(d\) rows and \(k\) columns.
-
-Split the product into squares of side \(t\), the least power of two at least \(\max(k,1)\), with zero padding.  For blocks \((a,b;c,d')\), \((e,f;g,h)\), Strassen's products \cite{Strassen1969GaussianElimination} are
-\[
-  (a+d')(e+h),\ (c+d')e,\ a(f-h),\ d'(g-e),\ (a+b)h,\ (c-a)(e+f),\ (b-d')(g+h).
-\]
-In this order \(u_1,\ldots,u_7\), the four output blocks are \(u_1+u_4-u_5+u_7, u_3+u_5, u_2+u_4, u_1-u_2+u_3+u_6\) by expansion.  Depth-first recursion uses \(O(t^2)\) workspace and \(O(t^\omega)\) operations, \(\omega=\log_2 7<2.81\).  Magnitudes grow by constant factors per level on each side of the scalar products and stay polynomial.  Form blocks as needed by dictionary lookup.  The time up to logarithms is bounded by
-\[
-      O\big(nR+(d+t)(n/R+t)t^{\omega-2}\big)=O(n^{1.185}),
-\]
-since \(0.208+0.815+0.200(0.81)=1.185\).  The output rectangle fits in linear space.  All powers used to choose integer cutoffs have fixed rational exponents, so powering and binary search on a constant number of words suffice.
-
-Each large vector is a sum of the small vectors selected at its own minimum and at most one extra unit vector per intervening gap.  Omit gaps of size zero or one.  This follows by the same minimum-boundary decomposition, regardless of the absolute height.  Thus the initial \(G\) follows from the rectangle and sparse lookups in \(\widetilde O(dk+n)\).
-
-Rescan the constantly many changed intervals of both sizes, retaining the frozen names independently.  Price each changed small vector against all frozen ones by direct lookup.  Sum these rows and the extra contributions for each changed large vector, then correct the entries against the \(O(E)\) large vectors touched since freezing by direct current-current products.  Use the completed state on both sides and copy symmetrically.  All other entries remain correct.  The online cost including \eqref{eq:catalog-norm} is
-\[
-     \widetilde O\big(A+kB_0+k(1+A/B_0)+EA\big)=\widetilde O(n^{0.992});
-\]
-the long-gap comparisons fit this bound, for example using \(D(n)=O(n^{0.09})\).
-
-A frozen table can serve \(2E\) updates at this online price.  Keep two copies.  During the first \(E/2\) accepted edits of an epoch, construct the second copy on the starting input in equal rounded quotas of the known construction bound, saving the interrupted state.  On first overwrite of an input position save its old value for this construction; the lookup costs at most a dictionary logarithm.  Queue every accepted edit.  In the second half, append one and replay two per accepted edit.  At the switch the backlog is zero and the new table has age \(E\), so it serves the next epoch.  Reset the retired arena or charge its dismantling to the next construction.  Rejected edits stop at the legality check.  The quota costs \(\widetilde O(n^{1.185-0.192})\) per update and the two copies and queue preserve the space bound.
-\end{proof}
-
-\subsection{A private sum of class counts}
-
-\begin{proof}[Proof of the randomized bound in \Cref{thm:changing}]
-Build a balanced binary interval tree on each fixed-length word, with the same relative minimum data.  If the child minima differ in common coordinates, the lower child alone supplies the minima of their union.  At a tie take both and add the bridge between their adjacent extreme minima if nonempty.  The two boundaries then coincide at the split or lie strictly on opposite sides, so any nonempty bridge is connected.  A neutral leaf supplies a distance-one defect when selected.  The root checks legality and a legal root uses exactly the component multiset.
-
-Name the extra bridge of every node where present, whether or not selected at the root.  Assign each distinct live class an independent uniform integer in \([0,2^\lambda)\), retaining it until the last occurrence retires.  Store the corresponding sums by the same merge rule.  Only the final comparison of the two integers is probabilistic.  Sets alone would equate two row dominoes and one column domino to one row and two columns.  Nor may one add modulo \(2^\lambda\): at \(\lambda=3\), eight copies of any one class would always give zero.  Integer addition takes \(O(\lambda+\log n)\) bits.
-
-Up to length \(s=\lceil n^{2/3}\rceil\) use the trie on static least words.  For length \(l>s\) compare to a live representative of each same-length class.  There are only \(O(n/l)\) nodes of interval length at least \(l\) over the two trees by summing the level sizes.  Use lists of occurrences to replace retired representatives.  Keep the substring indices on the entire arrays at the scales \(s<2^j<2n\) with \(B_j=\lceil\sqrt{2^j}\rceil\).  The first scale at least \(l\) gives comparison time \(\widetilde O(\sqrt l D(l))\) by \Cref{lem:slice-query}.  Naming costs at most \(n^{2/3+o(1)}\) per long bridge.  Renewing all indices costs \(\widetilde O(\sum_j(B_j+n/B_j))=\widetilde O(n^{2/3})\).
-
-Preview the affected nodes for legality.  On acceptance retire all their old occurrences before changing symbols.  Every surviving representative is then on an unchanged interval.  Update the indices and restore the nodes bottom-up.  Only \(O(\log n)\) nodes change.  The initial short keys cost \(\widetilde O(n)\) by summing lengths per level, and there are \(O(n/s)\) long keys, giving the stated preprocessing.  The scale indices give the additional space logarithm.
-
-For a fixed input history the exact name changes are independent of the tags.  At a false equality some type has a nonzero signed multiplicity; conditional on all other tags at most one value of its tag gives a collision.  For an adaptive caller fix its coins and take the path with truthful answers.  A first error occurs on this path.  The union bound, with \(\lambda=q+\lceil\log_2(U+1)\rceil\), covers initialization and all \(U\) edits, since repeated queries do not resample.  Equal multisets always give the same sum.
-\end{proof}
-
-\begin{question}\label{q:dynamic}
-For two changing boundary words of length \(N+1\), can exact skew Schur equality be maintained with constant query time, \(O((N+1)\operatorname{polylog}(2+N))\) preprocessing and space, and \(\operatorname{polylog}(2+N)\) worst-case time per substitution of one bit pair in either word?  Require an answer whenever both words encode connected diagrams, permitting intermediate words to be invalid.
-\end{question}
-
-Use the same word RAM as in \Cref{thm:changing}.  Even for transactions restricted to valid endpoints that theorem does not give the polylogarithmic bound.  The explicit-word obstruction following \Cref{prop:fixed-class} does not price a structure returning only equality.
-
-\appendix
-\section{Constant-time longest common extensions}\label{app:index}
-
-\begin{proof}[Proof of \Cref{lem:index}]
-Encode the symbols by positive integers and pad the text on the right with two zeros.  All alphabets in the construction have maximum \(O(n)\) for the current length \(n\).  A stable counting pass on such keys uses their frequencies and prefix sums to locate the first output position for each key.  Scan the items in order, placing each in the next free position for its key.  This costs linear time and space.
-
-\emph{Suffix order.}  Use DC3 of K\"arkk\"ainen, Sanders and Burkhardt \cite{Karkkainen2006SuffixArray}.  The difference cover consists of positions congruent to one or two modulo three.  Sort the initial triples at these sample positions by three stable counting passes from the last letter to the first.  Give distinct triples increasing names starting at two.  If no triple occurs twice, this orders the sample suffixes.  Otherwise form the reduced text by listing the names at positions \(1,4,\ldots\), a single separator 1, and the names at positions \(2,5,\ldots\).  Sort its suffixes recursively and discard the separator position.
-
-Successive names in each run give disjoint successive triples of the corresponding original suffix.  Different triples decide the order, with zero padding for a final partial triple.  If a run ends at an exact triple boundary first, the separator or the true end sorts below every remaining triple.  Distinct original suffixes cannot exhaust equal complete triples simultaneously, since their lengths differ.  Thus the continuation after the separator cannot affect the comparison.
-
-Number the sample suffixes in order starting at one, with rank zero beyond the text.  Sort the residue-zero suffixes by the first letter and the following sample rank, using two stable passes.  Merge the two lists.  To compare a residue-zero suffix with a residue-one suffix compare one letter and then sample ranks; against residue two compare two letters and then sample ranks.  Both tails in each comparison are sampled or exhausted.  The merge is linear.  The reduced length is at most \(2n/3+1\), and its letters have maximum at most its length plus one.  Direct suffix comparison for \(n\le5\) leaves geometric decrease at all larger sizes.  The suffix order and its inverse therefore take linear time and space.
-
-\emph{Adjacent prefix lengths.}  Use the text-order computation of Kasai, Lee, Arimura, Arikawa and Park \cite{Kasai2001LongestCommonPrefix}.  In order of increasing start compare each suffix to its immediate lexicographic predecessor.  Write the common-prefix length at the rank of the current suffix, zero if there is no predecessor.  If the previous comparison matched \(k\) letters, begin at length \(\max(0,k-1)\).  For \(k\ge2\), deleting the common first letter from the preceding pair preserves strict order and leaves a common prefix of length \(k-1\).  The new predecessor is between the shortened pair, possibly equal to the smaller one, and shares that prefix.  The running length thus drops by at most one per start, so its total increase is linear.  There is at most one failed character comparison per start.
-
-For equal starting positions the LCE is the suffix length.  For ranks \(a<b\) it is the minimum of the adjacent lengths at ranks \(a+1,\ldots,b\).  Indeed a common prefix determines an interval in the suffix order, and a prefix shared by successive pairs is shared throughout the interval.
-
-\emph{Range minima.}  Split the adjacent array into blocks of length \(B=\max(1,\lfloor\log_2 n\rfloor)\), allowing a shorter last block.  Within a block scan from left to right, keeping a stack of indices.  Before pushing an index, pop those at the top whose values are at least the incoming value.  Every index is pushed and popped at most once.  At each right endpoint store the mask of surviving local positions in one word.  For a query within the block, discard from this mask the positions before the left endpoint.  The first remaining set bit gives a minimum: every discarded stack value has a later no-larger replacement, the right endpoint survives, and surviving values increase.  For a nonzero mask \(m\), isolate its lowest bit by \(m\mathbin{\&}(-m)\) in word arithmetic and take its base-two logarithm.  Floor logarithms through \(n\) are tabulated in linear time, starting at one with value zero and using the value at \(\lfloor i/2\rfloor\) plus one for \(i\ge2\).
-
-For an interval meeting several blocks, handle the two end pieces by these masks.  On the array of block minima store the minimum for each interval of power-of-two length by combining adjacent half-length intervals.  The cost is \(O((n/B+1)\log(2+n/B))=O(n)\) in time and space.  If complete blocks remain between the two end pieces, use two intervals of the largest power-of-two length that fits, one at either end of the remaining range.  They cover it, so the least of the available minima answers the query in constant time.
-\end{proof}
-
 \section*{Declarations}
 {\footnotesize
 
@@ -955,7 +984,7 @@ For an interval meeting several blocks, handle the two end pieces by these masks
 \noindent\textbf{Data availability.} No datasets were generated or analyzed.
 
 \smallskip
-\noindent\textbf{Computational verification.} Finite examples use the exact counting procedures and integer comparisons specified in the text.  The proofs do not depend on numerical approximation.
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/math}.
 
 \smallskip
 \noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6.3 Astra) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
@@ -974,6 +1003,12 @@ O.~Bodini and F.~Durand,
 \emph{First-Order Entropic Sampling of Words with Prescribed Letter Counts in Linear Time},
 \href{https://arxiv.org/abs/2611.30332v3}{arXiv:2611.30332v3}, 2026,
 DOI: \href{https://doi.org/10.48550/arXiv.2611.30332}{10.48550/\allowbreak arXiv.2611.30332}.
+
+\bibitem{Chan2026EqualityConditions}
+S.~H.~Chan and I.~Pak,
+\emph{Equality conditions for correlation inequalities},
+\href{https://arxiv.org/abs/2607.06275}{arXiv:2607.06275}, 2026,
+DOI: \href{https://doi.org/10.48550/arXiv.2607.06275}{10.48550/\allowbreak arXiv.2607.06275}.
 
 \bibitem{Draper2026RandomnessRecycling}
 T.~L.~Draper and F.~A.~Saad,
@@ -998,6 +1033,12 @@ T.~Kasai, G.~Lee, H.~Arimura, S.~Arikawa and K.~Park,
 \emph{Linear-Time Longest-Common-Prefix Computation in Suffix Arrays and Its Applications},
 in \emph{Combinatorial Pattern Matching}, Lecture Notes in Comput. Sci. \textbf{2089}, Springer, Berlin, 2001, 181--192,
 DOI: \href{https://doi.org/10.1007/3-540-48194-X_17}{10.1007/\allowbreak 3-540-48194-X\_17}.
+
+\bibitem{Liu2026Richardson}
+Y.~Liu, A.~Sheshmani and S.-T.~Yau,
+\emph{Flexibility of Richardson varieties and cycle-theoretic stability conditions in the Chow group},
+\href{https://arxiv.org/abs/2612.19914v1}{arXiv:2612.19914v1}, 2026,
+DOI: \href{https://doi.org/10.48550/arXiv.2612.19914}{10.48550/\allowbreak arXiv.2612.19914}.
 
 \bibitem{McNamara2009Classification}
 P.~R.~W.~McNamara and S.~van Willigenburg,
@@ -1026,7 +1067,7 @@ preprint DOI: \href{https://doi.org/10.48550/arXiv.1008.2501}{10.48550/\allowbre
 
 \bibitem{Shields2026SkewExistenceAyb}
 J.~Shields,
-\emph{Schur equivalence of skew diagrams: classification, structure, and rigidity},
+\emph{A classification of skew diagrams up to Schur equivalence},
 preprint, 2026,
 DOI: \href{https://doi.org/10.5281/zenodo.25473680}{10.5281/\allowbreak zenodo.25473680}.
 

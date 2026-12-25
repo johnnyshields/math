@@ -1,0 +1,173 @@
+/-
+Copyright (c) 2026 Johnny Shields. All rights reserved.
+Released under the MIT license as described in the file LICENSE.txt.
+Authors: Johnny Shields
+-/
+-- TODO-COPIED: skew-restoration-clock/lean/SkewRestorationClock/Operators/Tied2UniqueIncl.lean (cited clock)
+import SkewRestorationClock.Operators.UniqueEndSign
+import SkewRestorationClock.Operators.HeadsLowerEntry
+import SkewRestorationClock.Operators.RibbonJoin
+
+/-!
+# `lem:unique-end`, `lem:lower-entry`, `lem:include`: the inclusion at an internal head
+
+Formalizes `shields-2026-skew-restoration-clock.tex`, «The end inclusions for ribbon outers»
+(`sec:heads`): "For distinct top signatures \(D e_w\) indeed starts at \(c\) by the reflected first
+signatures at the opposite index.  Thus `lem:unique-end`, `lem:lower-entry`, `lem:include` give the
+result."
+
+`incl_of_unique_end_window` is the chain at one internal window `s ≥ 1` of the mate `(L, antiT L)`:
+`lem_enter_mate` gives the deviation `Y`; `upper_zero_above` removes the entries above the
+displacement `d`; `unique_end_diag_zero_enter` removes the `d`-diagonal from the equal start
+indicators at the colors of span `d` (`hst`); `lem_lower_entry` makes `Y` strictly lower from the
+order of the last column of `D = B^+ - B^-` (`hrd`, `hD0`, `hD1`); `incl_of_lower` gives the
+inclusion of the selection of the initial window in that of the window `s`, in the plus reading and
+(with `-Y`) in the turned reading.
+
+Inputs not derived here: `hst` (equal start indicators of the head and the initial head at every
+color of span `d`: the conclusion of the loss path of `lem:unique-end`), `hrd`, `hD0`, `hD1` (the
+order of the last column of `D`, from the reflected first signatures at the opposite index), the
+vanishing of the bare first rows above `d`, the cuts and the source inclusions at the window.
+
+Sorry-free.
+-/
+
+namespace SkewRestorationClock.Operators
+
+open SkewGluing SkewRestorationClock.Ribbon PowerSeries Matrix Finset
+
+/-- **The inclusion of both readings at an internal window from the unique-end chain.** -/
+theorem incl_of_unique_end_window {m w s d : ℕ} {C I CF IF : Finset (Fin (m + 1))}
+    {L LF : Matrix (Fin (m + 1)) (Fin (m + 1)) LambdaField} {e : C ≃ I}
+    (he : ∀ c d : C, ((c : Fin (m + 1)) : ℕ) < (d : Fin (m + 1)) →
+      ((e c : Fin (m + 1)) : ℕ) < ((e d : Fin (m + 1)) : ℕ))
+    (hweak : ∀ c : C, ((c : Fin (m + 1)) : ℕ) ≤ ((e c : Fin (m + 1)) : ℕ))
+    (hL : IsPaddedInverse (mulMat m jtSeries) L C I) (h0 : (0 : Fin (m + 1)) ∉ C)
+    (hlast : Fin.last m ∉ I)
+    (hF : IsPaddedInverse (mulMat m jtSeries) LF CF IF) (h0F : (0 : Fin (m + 1)) ∉ CF)
+    (hlastF : Fin.last m ∉ IF)
+    (hχ : coeff m (valueV m LF jtSeries) = coeff m (valueV m L jtSeries))
+    (hws : s + (w + 1) ≤ m + 1)
+    (cF1 : IsCut LF s) (cF2 : IsCut LF (s + (w + 1))) (cF0 : IsCut LF (w + 1))
+    (cG1 : IsCut (antiT LF) s) (cG2 : IsCut (antiT LF) (s + (w + 1)))
+    (cG0 : IsCut (antiT LF) (w + 1))
+    (cH1 : IsCut L s) (cH2 : IsCut L (s + (w + 1))) (cH0 : IsCut L (w + 1))
+    (cK1 : IsCut (antiT L) s) (cK2 : IsCut (antiT L) (s + (w + 1)))
+    (cK0 : IsCut (antiT L) (w + 1))
+    (hIp : (Finset.univ.filter fun j => winEmb 0 w (by omega) j ∈ IF) ⊆
+      Finset.univ.filter fun j => winEmb s w hws j ∈ IF)
+    (hCp : (Finset.univ.filter fun j => winEmb s w hws j ∈ CF) ⊆
+      insert 0 (Finset.univ.filter fun j => winEmb 0 w (by omega) j ∈ CF))
+    (hIm : (Finset.univ.filter fun j => winEmb 0 w (by omega) j ∈ CF.map Fin.revPerm.toEmbedding) ⊆
+      Finset.univ.filter fun j => winEmb s w hws j ∈ CF.map Fin.revPerm.toEmbedding)
+    (hCm : (Finset.univ.filter fun j => winEmb s w hws j ∈ IF.map Fin.revPerm.toEmbedding) ⊆
+      insert 0 (Finset.univ.filter fun j => winEmb 0 w (by omega) j ∈
+        IF.map Fin.revPerm.toEmbedding))
+    (hs1 : 1 ≤ s)
+    (hvar : ∀ k, 1 ≤ k → k ≤ m → ∃ D : DerL, IsVariation D m jtSeries ((X : LambdaField⟦X⟧) ^ k))
+    (hd : 0 < d) (hdw : d ≤ w)
+    (hrP : ∀ y : Fin (w + 1), d < (y : ℕ) →
+      (HeadBoard.ofWindow he hweak hL hws cH1 cH2).L 0 y = 0)
+    (hrM : ∀ y : Fin (w + 1), d < (y : ℕ) →
+      (HeadBoard.ofWindow (turnPair_mono e he) (turnPair_weak e hweak)
+        (board_antiT hL h0 hlast).1 hws cK1 cK2).L 0 y = 0)
+    (hst : ∀ E : PoleExp, (E.b : ℕ) = d → ∀ l,
+      (HeadBoard.ofWindow he hweak hL hws cH1 cH2).start E.s l =
+        (HeadBoard.ofWindow he hweak hL (by omega : 0 + (w + 1) ≤ m + 1) (isCut_zero L)
+          (by simpa using cH0)).start E.s l)
+    (hrd : (blk (projOp m L jtSeries) s s (w + 1) 0 -
+      blk (projOp m (antiT L) jtSeries) s s (w + 1) 0) ⟨d, by omega⟩ ≠ 0)
+    (hD0 : ∀ i : Fin (w + 1), (i : ℕ) < w - d →
+      (blk (projOp m L jtSeries) s s (w + 1) - blk (projOp m (antiT L) jtSeries) s s (w + 1))
+        i (Fin.last w) = 0)
+    (hD1 : (blk (projOp m L jtSeries) s s (w + 1) - blk (projOp m (antiT L) jtSeries) s s (w + 1))
+      ⟨w - d, by omega⟩ (Fin.last w) ≠ 0) :
+    Incl w s (by omega) hws C I ∧
+      Incl w s (by omega) hws (I.map Fin.revPerm.toEmbedding) (C.map Fin.revPerm.toEmbedding) := by
+  classical
+  obtain ⟨hL', h0', hl'⟩ := board_antiT hL h0 hlast
+  have he' := turnPair_mono e he
+  have hw' := turnPair_weak e hweak
+  have hwm : 0 + (w + 1) ≤ m + 1 := by omega
+  have c0 : IsCut L 0 := isCut_zero L
+  have cH0z : IsCut L (0 + (w + 1)) := by simpa using cH0
+  have c0' : IsCut (antiT L) 0 := isCut_zero _
+  have cK0z : IsCut (antiT L) (0 + (w + 1)) := by simpa using cK0
+  obtain ⟨Y, hY0, hp, hm, hcomm, hpolar⟩ := lem_enter_mate hF hL h0F h0 hlastF hlast hχ hws cF1 cF2
+    cF0 cG1 cG2 cG0 cH1 cH2 cH0 cK1 cK2 cK0 hIp hCp hIm hCm hs1 hvar
+  have hz1 := proj_blk_first_row_zero (w := w) hL h0 hwm cH0
+  have hz1' := proj_blk_first_row_zero (w := w) hL' h0' hwm cK0
+  have r1 := gauged_row0_zero (unitU m L jtSeries)⁻¹ (valueV m L jtSeries)
+    (HeadBoard.ofWindow he hweak hL hws cH1 cH2).L d hrP
+  have r2 := gauged_row0_zero (unitU m (antiT L) jtSeries)⁻¹ (valueV m (antiT L) jtSeries)
+    (HeadBoard.ofWindow he' hw' hL' hws cK1 cK2).L d hrM
+  have eP := projOp_head he hweak hL h0 hws cH1 cH2
+  have eP0 := projOp_head he hweak hL h0 hwm c0 cH0z
+  have eM := projOp_head he' hw' hL' h0' hws cK1 cK2
+  rw [← eP] at r1
+  rw [← eM] at r2
+  have hz : ∀ k : Fin (w + 1), d < (k : ℕ) →
+      (blk (projOp m L jtSeries) s s (w + 1) - blk (projOp m (antiT L) jtSeries) s s (w + 1)) 0 k
+        = 0 := by
+    intro k hk
+    rw [Matrix.sub_apply, r1 k hk, r2 k hk, sub_zero]
+  have hY : ∀ x y : Fin (w + 1), x ≠ 0 →
+      Y x y = (blk (projOp m L jtSeries) s s (w + 1) - blk (projOp m L jtSeries) 0 0 (w + 1)) x y := by
+    intro x y hx
+    have := congrFun (congrFun hp x) y
+    rw [Matrix.add_apply, Matrix.smul_apply, one_smul] at this
+    have hv : (Matrix.vecMulVec (coeffVec w (1 : LambdaField⟦X⟧))
+        (blk (projOp m L jtSeries) s s (w + 1) 0)) x y = 0 := by
+      simp [Matrix.vecMulVec_apply, coeffVec_one_eq_single, hx]
+    rw [hv, zero_add] at this
+    exact this.symm
+  have hup := upper_zero_above (blk (projOp m L jtSeries) s s (w + 1) -
+    blk (projOp m (antiT L) jtSeries) s s (w + 1)) Y hdw hz hY0 hpolar
+  -- the vanishing of the gauged change above the displacement
+  have hvan : ∀ a c : Fin (w + 1), (a : ℕ) + d < (c : ℕ) →
+      (mulMat w (unitU m L jtSeries)⁻¹ *
+        ((HeadBoard.ofWindow he hweak hL hws cH1 cH2).L -
+          (HeadBoard.ofWindow he hweak hL hwm c0 cH0z).L) * mulMat w (valueV m L jtSeries)) a c
+        = 0 := by
+    intro a c hac
+    have e1 : mulMat w (unitU m L jtSeries)⁻¹ *
+        ((HeadBoard.ofWindow he hweak hL hws cH1 cH2).L -
+          (HeadBoard.ofWindow he hweak hL hwm c0 cH0z).L) * mulMat w (valueV m L jtSeries) =
+        blk (projOp m L jtSeries) s s (w + 1) - blk (projOp m L jtSeries) 0 0 (w + 1) := by
+      rw [eP, eP0, Matrix.mul_sub, Matrix.sub_mul]
+    rw [e1]
+    by_cases hx : a = 0
+    · subst hx
+      rw [Matrix.sub_apply, hz1 c]
+      have := r1 c (by omega)
+      rw [this]; simp
+    · rw [← hY a c hx]; exact hup a c hac
+  have hdiag := unique_end_diag_zero_enter (HeadBoard.ofWindow he hweak hL hws cH1 cH2)
+    (HeadBoard.ofWindow he' hw' hL' hws cK1 cK2) (HeadBoard.ofWindow he hweak hL hwm c0 cH0z)
+    (unitU m L jtSeries)⁻¹ (valueV m L jtSeries) (unitU m (antiT L) jtSeries)⁻¹
+    (valueV m (antiT L) jtSeries) (gauge_inv_const hL h0) (valueV_const hL h0)
+    (gauge_inv_const hL' h0') (valueV_const hL' h0') d hd (by omega) hrP hrM hvan Y hY0
+    (by rw [← eP, ← eP0]; exact hp)
+    (by rw [← eP, ← eM]; exact hpolar) hst
+  have hXup : ∀ i j : Fin (w + 1), (i : ℕ) + d ≤ (j : ℕ) → Y i j = 0 := by
+    intro i j h
+    rcases Nat.lt_or_ge ((i : ℕ) + d) j with h' | h'
+    · exact hup i j h'
+    · have := hdiag i
+      unfold dDiag at this
+      rw [dif_pos (by have := j.2; omega)] at this
+      have hj : (⟨i + d, by have := j.2; omega⟩ : Fin (w + 1)) = j := Fin.ext (by simp; omega)
+      rw [hj] at this
+      exact this
+  have hlow := lem_lower_entry (K := LambdaField)
+    (blk (projOp m L jtSeries) s s (w + 1) - blk (projOp m (antiT L) jtSeries) s s (w + 1)) Y
+    (blk (projOp m L jtSeries) s s (w + 1) 0 - blk (projOp m (antiT L) jtSeries) s s (w + 1) 0)
+    d hd hdw (fun j => by simp [Matrix.sub_apply]) hrd
+    (fun k hk => by have := hz k hk; simpa [Matrix.sub_apply] using this) hD0 hD1 hY0 hXup
+    hcomm hpolar
+  refine ⟨incl_of_lower he hweak hL h0 hwm hws c0 cH0z cH1 cH2 Y hp
+    (fun x y h => hlow x y h), ?_⟩
+  exact incl_of_lower he' hw' hL' h0' hwm hws c0' cK0z cK1 cK2 (-Y)
+    (by rw [hm]; simp) (fun x y h => by simp [hlow x y h])
+
+end SkewRestorationClock.Operators

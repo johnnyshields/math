@@ -1,0 +1,21 @@
+Title
+-----
+Recognition of connected skew diagrams from the normalized Jack first jet
+
+Keywords
+--------
+skew Jack function
+skew Schur function
+first jet
+skew diagram
+marked composition
+Jacobi–Trudi determinant
+ribbon
+
+Abstract (Plain)
+----------------
+The value and first derivative at α = 1 of a normalized stable skew Jack symmetric function determine every nonempty connected skew diagram up to translation and a half-turn. We normalize by the coefficient of the lexicographically leading monomial, obtaining the same function in either standard convention. Consequently two such diagrams have proportional skew Jack functions at generic parameter exactly when they agree up to these motions. The value at one is the skew Schur function, which permits independent half-turns of factors in a marked composition. For diagrams with the same Schur function we express the difference of their derivatives, modulo scalar multiples of that function, by transfers between two boundary positions in the Jacobi–Trudi determinant. In a fixed ordered marked composition with asymmetric connected inner diagram, the normalized derivative distinguishes distinct connected Schur-equivalent outers, even opposite orientations of one outer.
+
+Abstract (Rich Text)
+--------------------
+The value and first derivative at \(\alpha=1\) of a normalized stable skew Jack symmetric function determine every nonempty connected skew diagram up to translation and a half-turn. We normalize by the coefficient of the lexicographically leading monomial, obtaining the same function in either standard convention. Consequently two such diagrams have proportional skew Jack functions at generic parameter exactly when they agree up to these motions. The value at one is the skew Schur function, which permits independent half-turns of factors in a marked composition. For diagrams with the same Schur function we express the difference of their derivatives, modulo scalar multiples of that function, by transfers between two boundary positions in the Jacobi–Trudi determinant. In a fixed ordered marked composition with asymmetric connected inner diagram, the normalized derivative distinguishes distinct connected Schur-equivalent outers, even opposite orientations of one outer.

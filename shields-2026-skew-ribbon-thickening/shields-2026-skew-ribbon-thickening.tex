@@ -19,7 +19,7 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Cuts}{\mathcal C}
 \newcommand{\Ecal}{\mathcal E}
-\title[Ribbon Schur equivalence under uniform thickening]
+\title[Which ribbon Schur equivalences survive uniform thickening?]
 {Which ribbon Schur equivalences\\
 survive uniform thickening?}
 \author{Johnny Shields}
@@ -72,7 +72,7 @@ The ordered row lengths of \(T_w\delta\) recover \(\delta\) at each fixed width.
 A one-part word gives a single row and a singleton class; without adjacent rows there is no intrinsic overlap parameter.  For \(q\ge2\), the theorem includes internal parts smaller than either end.  Only the end lengths govern the transition.  At positive width below the threshold, \cref{prop:marked-fiber} gives more than a count: whenever the class is larger than the rotation orbit, a single marked diagram and its turn realize the entire class with both factors of strictly smaller occupied area.
 
 \begin{remark}\label{rem:scope}
-Jin and Li \cite{Jin2024ThickenedRibbon} classify diagrams with a single maximal \(2\times m\) or \(m\times2\) block, with class sizes one, two, or four.  At \(q=2\) and \(w\ge1\), \(T_w\alpha\) has exactly one such block, and \cref{thm:threshold} is then a special case of their classification.  They ask whether replacing the last marked product of a presented ribbon factorization by ordinary ribbon composition preserves class size.  On our explicit marked products, erasing the added cells gives that ordinary product.  Constant overlap can occur at many seams, however, and even a \(3\times2\) block is possible, unlike the horizontal \(m\)-regular case.  Jin and Li's closing remarks name several blocks as the case in which the possible cancellation patterns in their \(h\)-expansion grow; \cref{thm:threshold} classifies one such family.  Row erosion here does not decide their question for a general presented factorization.  Nor does the existence of our marked products decide the general necessity conjecture of McNamara and van Willigenburg \cite[Conj.~5.7]{McNamara2009Classification}.
+Jin and Li \cite{Jin2024ThickenedRibbon} classify diagrams with a single maximal \(2\times m\) or \(m\times2\) block, with class sizes one, two, or four.  At \(q=2\) and \(w\ge1\), \(T_w\alpha\) has exactly one such block, and \cref{thm:threshold} is then a special case of their classification.  Constant overlap can occur at many seams, however, and even a \(3\times2\) block is possible, unlike the horizontal \(m\)-regular case.  Jin and Li ask whether replacing the last marked product in an irreducible factorization into ribbons by ordinary composition is well defined and preserves class size.  The replacement is well defined but can double the size even with a single square (\cref{prop:ribbonization}).  This comparison uses the prescribed marked-fiber theorem of \cite{Shields2026SkewRestorationTensor}.  The row erosion proof of \cref{thm:threshold} does not use that theorem.
 \end{remark}
 
 \Cref{sec:lifts} admits arbitrary mates and constructs all lifts below the threshold.  At the boundary the resulting problem is to recover an outer ribbon when the inner word and its orientation have been fixed.  \Cref{sec:boundary} expresses its cuts in a determinant, and \cref{sec:distinct} recovers them when the ends or their component spans differ.  For equal ends, \cref{sec:caps} distinguishes connected end components by extending one row.  When even these components agree in reflection, \cref{sec:reflection} detects an asymmetric cut farther inside and completes the proof at the original width.
@@ -143,6 +143,27 @@ Here both \(d,m>1\).  The difference from \(|B|\) is \((m-1)(d+rw)+(\ell-1)w>0\)
 \end{proof}
 
 This proves the classification for \(w<b\).  At zero width it is the ribbon theorem itself, with no positive mark asserted.  A class consisting only of the rotation orbit need not be without a proper marked presentation.
+
+Erasing the added cells in \eqref{eq:lift} gives the ordinary product \(\gamma\circ\rho\).  In the question of Jin and Li \cite{Jin2024ThickenedRibbon} the last inner is itself a ribbon, and only the operation changes.
+
+\begin{proposition}\label{prop:ribbonization}
+Suppose \(F=D\circ_W E\) is the last step of an irreducible factorization in the sense of \cite[Def.~5.5]{McNamara2009Classification}, with an ordinary ribbon prefix \(D\), a ribbon \(E\) and a nonempty row \(W\).  Then \(D\circ E\) is independent of the choice of such a factorization, and
+\[
+ |[F]|=|[D]|\,|\{E,E^*\}|,\qquad |[D\circ E]|=|[D]|\,|[E]|.
+\]
+Thus the sizes agree exactly when \(E\) has no mate outside its rotation orbit.
+\end{proposition}
+\begin{proof}
+Write \(N_A\) for the number of occupied diagonals of \(A\).  Minimality fixes first \(N_W\), then \(N_E\), hence the pitch \(p=N_E-N_W\).  The boundary formulas in \cite{Shields2026SkewRestorationTensor} recover \(E\) from the first \(p\) and last \(N_W+1\) positions of the closed boundary word of \(F\).  The ribbon has one cell per diagonal, so the end copies of \(W\) are forced.  The two varying boundary entries in each period now read off the two boundaries of \(D\).
+
+Connected skew Schur irreducibility rules out disconnected mates of \(F\) and \(D\) \cite[Thm.~1]{Barekat2009CoincidencesCorrigendum}.  Since the last chart is source-minimal, the prescribed marked-fiber theorem of \cite{Shields2026SkewRestorationTensor} gives the first count.  For the second, concatenate the canonical ribbon factorizations.  Apart from omitting the identity, the only possible reduction at the junction merges two rows or two columns.  Neither changes the number of nonselfreflecting factors, so the ribbon theorem gives the product.
+\end{proof}
+
+For example, take \(D=(1,1)\), \(E=(1,2)\circ(1,2)=(1,2,1,3,2)\) and \(W=(1)\).  The two end cells attach vertically and horizontally, respectively, and the ribbon has no pair of cells on one diagonal, so the mark satisfies I--IV.  The two copies with the supplementary cell give \(18\) cells and one \(2\times2\) square.  To check minimality, encode the steps of the upper and lower row endpoints of successive diagonals by \(u,v\), respectively (one for a step up).  Write \(2u+1-v\) at each step, adjoining \(3,0\) at the two ends.  The word is
+\[
+ 321221123012211210.
+\]
+At any proper pitch only two pairs of a bit and a residue can vary, by the same boundary formulas.  The span \(17=N_Dp+N_W\) is prime, excluding empty overlap.  With one marked diagonal the only smaller pitches than \(8\) are \(2,4\), since \(p>1\) divides \(16\).  At both, positions \(0,4,16\) and \(1,5\), numbered from zero, show variation of both bits in each of two residues.  The domino admits only trivial factorizations.  Thus the presentation is irreducible, although \(E\) is reducible as a ribbon.  The two class sizes are \(2\) and \(4\).
 
 \section{The determinant at the first excluded width}\label{sec:boundary}
 
@@ -470,7 +491,7 @@ Adv. Math. \textbf{204} (2006), no.~1, 204--240.
 \bibitem{Jin2024ThickenedRibbon}
 E.~Y.~Jin and S.~X.~Li,
 \emph{Towards equivalent thickened ribbon Schur functions},
-preprint, 2024; version~3, 2026.  \url{https://arxiv.org/abs/2403.01843}.
+preprint, 2024; version~4, 2026.  \url{https://arxiv.org/abs/2403.01843v4}.
 
 \bibitem{Macdonald1995SymmetricFunctions}
 I.~G.~Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed.,
@@ -500,6 +521,12 @@ J.~Shields,
 \emph{Local common-factor gluing and reduction of composition necessity for skew Schur functions},
 preprint, 2026.
 \href{https://doi.org/10.5281/zenodo.23133702}{doi:10.5281/zenodo.23133702}.
+
+\bibitem{Shields2026SkewRestorationTensor}
+J.~Shields,
+\emph{Common divisors and restoration at a given pitch for skew Schur functions},
+preprint, 2026.
+\href{https://doi.org/10.5281/zenodo.25297319}{doi:10.5281/zenodo.25297319}.
 
 \bibitem{Shields2026SkewRibbonCoarsenings}
 J.~Shields,

@@ -1,0 +1,21 @@
+Title
+-----
+Recovering connected skew diagrams from Macdonald and Hall–Littlewood coefficients
+
+Keywords
+--------
+skew Macdonald function
+skew Hall–Littlewood function
+monomial coefficient
+reconstruction
+query complexity
+ribbon
+skew Schur function
+
+Abstract (Plain)
+----------------
+We recover a tight connected skew diagram of known area n up to translation and a half-turn from monomial coefficients of its stable Macdonald function at unknown common scale. If one dimension is at most b, without specifying which, exp(O(b log(b+1))) fixed queries suffice independently of area. Without a dimension bound, O(n) adaptive queries test constant positive overlap of adjacent columns and recover the diagram on acceptance, in particular for every ribbon. Both results use only the first transverse jet on the generic diagonal with a unit multiplier. For generic Hall–Littlewood functions O(n^2) adaptive queries suffice under the same overlap and specified unimodal, rectangular or nested height conditions. Both adaptive algorithms take polynomial bit time apart from oracle and input costs. For width at most two and n ≥ 4, two generic queries in either family are optimal.
+
+Abstract (Rich Text)
+--------------------
+We recover a tight connected skew diagram of known area \(n\) up to translation and a half-turn from monomial coefficients of its stable Macdonald function at unknown common scale. If one dimension is at most \(b\), without specifying which, \(\exp(O(b\log(b+1)))\) fixed queries suffice independently of area. Without a dimension bound, \(O(n)\) adaptive queries test constant positive overlap of adjacent columns and recover the diagram on acceptance, in particular for every ribbon. Both results use only the first transverse jet on the generic diagonal with a unit multiplier. For generic Hall–Littlewood functions \(O(n^2)\) adaptive queries suffice under the same overlap and specified unimodal, rectangular or nested height conditions. Both adaptive algorithms take polynomial bit time apart from oracle and input costs. For width at most two and \(n\ge4\), two generic queries in either family are optimal.

@@ -40,7 +40,7 @@ factorization, halved cube, cell distance, connectivity}
 \begin{document}
 
 \begin{abstract}
-For connected skew diagrams up to translation, the operation of turning the factor at a fixed index is independent of the irreducible factorization.  The nontrivial turns make each skew Schur equivalence class an ordered cube.  Over all left-associated presentations with proper steps, including length one, the nontrivial single turns flip precisely the nonempty intervals of coordinates.  If two vertices last differ at coordinate \(i\), at least \(2^{i-1}\) cells of one lie outside every translate of the other.  For each cube dimension and each prescribed coordinate some pair attains this bound.  In each dimension a unique class minimizes both area and diagonal span.  We determine its least cell budget per step for connectivity in aligned boxes and under translation.  Even in dimension two, the translated threshold can exceed the cheapest last-coordinate crossing by an arbitrarily large factor.
+For connected skew diagrams up to translation, the operation of turning the factor at a fixed index is independent of the irreducible factorization.  The nontrivial turns make each skew Schur equivalence class an ordered cube.  Over all left-associated presentations with proper steps, including length one, the nontrivial single turns flip precisely the nonempty intervals of coordinates.  If two vertices last differ at coordinate \(i\), at least \(2^{i-1}\) cells of one lie outside every translate of the other.  For each cube dimension and each prescribed coordinate some pair attains this bound.  In each dimension a unique class minimizes both area and diagonal span.  We determine its least cell budget per step for connectivity in aligned boxes and under translation.  Even in dimension two, the translated threshold can exceed the cheapest last-coordinate crossing by an arbitrarily large factor.  We also give a counterexample to McNamara and van Willigenburg's conjecture on transposition.
 \end{abstract}
 
 \maketitle
@@ -60,6 +60,8 @@ Throughout a connected class all irreducible factorizations have the same length
 \end{theorem}
 
 The cube has ordered axes but no specified origin.  Call its dimension \(r=r(F)\) the \emph{rank} of the class and put \(T=2^r\).  Number just the active factors from \(1\) to \(r\), in order.  For two members \(F,G\) write \(\Delta(F,G)\) for the unique group element taking \(F\) to \(G\).  If one also allows nonminimal presentations, a single turn can change a whole interval of coordinates (\Cref{thm:interval-turns}).
+
+If \(s_F=s_{F^{\mathsf t}}\), transposition acts on this cube by adding a fixed vector (\Cref{thm:transpose-action}).  McNamara and van Willigenburg conjectured that if also \(F\ne F^{\mathsf t}\), then \(F=D\circ_W E\) for some \(D\) and \(E\) under I--IV with \(E^{\mathsf t}=E\), \(W^{\mathsf t}=W\) and \(W\ne\varnothing\) \cite[Conjecture~5.2]{McNamara2009Classification}.  This is false: the connected diagram \(F=(4,4,3,3)/(2)\) has \(s_F=s_{F^{\mathsf t}}\) and \(F\ne F^{\mathsf t}\) but admits no proper presentation at all.  A second counterexample has a transpose different from both the diagram and its half-turn (\Cref{ex:transpose-conjecture}).  \Cref{prop:transpose-presentation} determines when the proposed presentation exists for connected \(F\ne F^{\mathsf t}\).  In the ordered factorization of \Cref{subsec:factor-reading}, some factor after the first must have its two variable positions at distinct residues modulo its pitch, and the last such factor and all later ones must be fixed by transposition.  This condition is also sufficient.
 
 Equal skew Schur functions give equal areas and equal numbers of occupied rows and columns \cite[Thm.~3.3 and proof]{McNamara2009Classification}.  Align the southwest cells of two members of area \(A\), using rows increasing downwards.  For integers \(d,s\) put
 \[
@@ -99,13 +101,13 @@ At every rank a single class \(K_r\) minimizes both area and span.  For \(r\ge2\
 
 For ribbons, Billera, Thomas and van Willigenburg proved uniqueness of the irreducible composition factorization and characterized equality by independent reversals \cite[Def.~3.5, Thms.~3.6 and~4.1, Cor.~4.2]{Billera2006DecomposableCompositions}.  Their convention excludes certain products of lines.  In the convention here even a row of four cells splits into two dominoes.  McNamara and van Willigenburg introduced the more general operation and gave iterated examples \cite[Defs.~3.11 and~5.5, Rems.~5.6 and~5.8]{McNamara2009Classification}.  Their Theorem~5.3 assumes I--V.  Olson-Harris proved sufficiency under I--IV \cite[Rem.~5.3.6, Thms.~5.3.9 and~5.3.10]{OlsonHarris2024HopfApplications}.  The connected classification and size theorem of \cite{Shields2026SkewExistenceAyb} proves the two assertions of \cite[Conjecture~5.7]{McNamara2009Classification}.  For the one-block thickened ribbon case see Jin and Li \cite{Jin2024ThickenedRibbon}.
 
-Reconstruction at a given pitch and the prescribed marked fiber at a minimum are proved in \cite{Shields2026SkewRestorationClock}; the divisor criterion of \cite{Shields2026SkewRestorationTensor} also applies at nonminimal pitches.  Comparing the two actual markings of a single inner uses the ordinary change of outer in \cite{Shields2026SkewGluing}.  For the transpose question, Reiner, Shaw and van Willigenburg gave staircase families \cite[Cor.~7.31 and~7.32]{Reiner2007Coincidences}.  We give a test on the factors and a counterexample to the converse proposed in \cite[Conjecture~5.2]{McNamara2009Classification}.
+Reconstruction at a given pitch and the prescribed marked fiber at a minimum are proved in \cite{Shields2026SkewRestorationClock}; the divisor criterion of \cite{Shields2026SkewRestorationTensor} also applies at nonminimal pitches.  Comparing the two actual markings of a single inner uses the ordinary change of outer in \cite{Shields2026SkewGluing}.  For the transpose question, Reiner, Shaw and van Willigenburg gave staircase families \cite[Cor.~7.31 and~7.32]{Reiner2007Coincidences}.
 
 \subsection{Proof strategy and organization}\label{subsec:organization}
 
 In a periodic description of the two boundaries, two labeled positions carry the successive choices of the outer diagram.  A change of mark can interchange these streams without changing the relative orientations of two members.  For the displacement bound, combine the highest differing insertion and the common subsequent ones into a single period.  Filling its two variable positions with ones gives a distinguished starting point: no other cyclic start has strictly positive partial sums.  Thus even a translation that fails to line up the periods must pay for discrepancies of boundary steps.
 
-\Cref{sec:composition} gives the two positions and their geometric interpretation.  \Cref{sec:factor-turns} proves \Cref{thm:factor-cube} and determines the additional moves allowed by nonminimal factorizations.  \Cref{sec:sign-action} treats reflections and components.  \Cref{sec:extremal-classes} gives the extremal classes, with two proofs in \Cref{app:refinements}.  \Cref{sec:cell-moves} proves \Cref{thm:translated-floor} and determines how the aligned prices depend on the factors.  \Cref{sec:translations} treats optimal placements and the effect of common exterior choices.  \Cref{sec:corner-prices} computes the connectivity thresholds for \(K_r\) and gives the rank-two separation.  \Cref{sec:open} poses three questions.
+\Cref{sec:composition} gives the two positions and their geometric interpretation.  \Cref{sec:factor-turns} proves \Cref{thm:factor-cube} and determines the additional moves allowed by nonminimal factorizations.  \Cref{sec:sign-action} answers the transpose question.  \Cref{sec:extremal-classes} gives the extremal classes; \Cref{app:refinements} proves \Cref{thm:second-extrema} and treats the minimum of a single dimension.  \Cref{sec:cell-moves} proves \Cref{thm:translated-floor} and determines how the aligned prices depend on the factors.  \Cref{sec:translations} shows the effect of common exterior choices under translation, then computes optimal placements and budget graphs.  \Cref{sec:corner-prices} computes the connectivity thresholds for \(K_r\) and gives the rank-two separation.  \Cref{sec:open} poses three questions, and \Cref{app:components} treats diagrams with several components.
 
 \section{Marked compositions in boundary coordinates}\label{sec:composition}
 
@@ -127,7 +129,7 @@ In the box with top row and leftmost column numbered zero, row \(i\) is the half
 \end{equation}
 Conversely a word with positive heights before a final zero defines such a diagram.  Its caps are forced, and the two lists have equal length.  Positivity at \(v_i-1\) gives \(u_i<v_i\), and at \(v_{i+1}\) gives \(u_i\le v_{i+1}\).  The resulting rows are nonempty and overlap their neighbors; the strict decrease of the lists gives weak decrease of the row endpoints.  The populations of \(Y,Z\) are \(h,b\), respectively.  The cell has word \(30\).
 
-A half-turn reverses the pairs, exchanges their labels and complements both bits.  In digits it reverses the word and interchanges just \(0,3\).  Antitransposition \(J(i,j)=(-j,-i)\) sends the interval on content \(v\) to \([-b_v-v,-a_v-v]\).  It exchanges the two support labels at fixed positions.  The ordinary transpose is \(F'=J(F^*)\).
+A half-turn reverses the pairs, exchanges their labels and complements both bits.  In digits it reverses the word and interchanges just \(0,3\).  Antitransposition \(J(i,j)=(-j,-i)\) sends the interval on content \(v\) to \([-b_v-v,-a_v-v]\).  It exchanges the two support labels at fixed positions.  The ordinary transpose is \(F^{\mathsf t}=J(F^*)\).
 
 \subsection{End pieces and attachments}\label{subsec:chart-inputs}
 
@@ -144,11 +146,11 @@ Let the lower and upper copies of a nonempty connected overlap be \(W_-\) and \(
 \end{enumerate}
 The letters H and V record horizontal and vertical attachment, in lower then upper order.  The lower end attaches from the west or south and the upper from the east or north.  The types HH and VV are \emph{ordinary}, HV and VH \emph{mixed}.  For empty overlap we use only the horizontal edge displacement \(v=\operatorname{ne}(E)-\operatorname{sw}(E)+(0,1)\), where \(\operatorname{ne},\operatorname{sw}\) denote the extreme cells.
 
-In either convention write \(v=(d,d+p)\), \(M=N_D\).  For the outer cell \((i,i+j)\) on a diagonal with row interval \([l_j,d_j]\), place the origin of the copy of \(E\) at \(jv\) plus the following offset, in the order HH, VV, HV, VH:
+In either convention write \(v=(d,d+p)\), \(M=N_D\).  For the outer cell \((i,i+j)\) on a diagonal with row interval \([l_j,r_j]\), place the origin of the copy of \(E\) at \(jv\) plus the following offset, in the order HH, VV, HV, VH:
 \[
-                 ie,\qquad -ie,\qquad(i-l_j)e,\qquad -(d_j-i)e.
+                 ie,\qquad -ie,\qquad(i-l_j)e,\qquad -(r_j-i)e.
 \]
-Use HH at empty overlap.  In HV a vertical pair with equal northwest ranks \(i-l_j+1\) contributes also the upper mark of the lower cell's copy shifted by \(e\).  In VH use equal southeast ranks \(d_j-i+1\) and shift by \(-e\).  These are the placement formulas of \cite{Shields2026SkewGluing}.  Taking the union gives \(D\circ_\omega E\).  The copies for diagonal \(j\) occupy contents \(jp+[0,p+w-1]\), and supplements lie on common end bands.  Thus a proper chart satisfies
+Use HH at empty overlap.  In HV a vertical pair with equal northwest ranks \(i-l_j+1\) contributes also the upper mark of the lower cell's copy shifted by \(e\).  In VH use equal southeast ranks \(r_j-i+1\) and shift by \(-e\).  These are the placement formulas of \cite{Shields2026SkewGluing}.  Taking the union gives \(D\circ_\omega E\).  The copies for diagonal \(j\) occupy contents \(jp+[0,p+w-1]\), and supplements lie on common end bands.  Thus a proper chart satisfies
 \[
                    N=Mp+w,\qquad M,p\ge2,\quad 0\le w<p,
 \]
@@ -156,29 +158,29 @@ where the strict inequality is (II) at positive width.  A \emph{proper pitch} of
 
 \subsection{The two variable positions}\label{subsec:ports}
 
-At positive width the middle has contents \([s,p+t-1]\), with \(0\le t<w\), \(1\le s\le w\), and \(t<s\) in the mixed cases.  We use the local geometry of \cite{Shields2026SkewGluing}: the copies are full intersections with translates, the tails of the middle on marked contents have at most one cell per diagonal, and the private interval \([w,p-1]\) has singleton ends.  Write a position as \(jp+u\), with visit \(j\) and phase \(0\le u<p\).  The last visit \(j=M\) stops at \(u=w\).  With \(y_j=Y_D(j)\), \(x_j=X_D(j)\), the variable steps occur at the subscripted phases:
+At positive width the middle has contents \([t_Z,p+t_Y-1]\), with \(0\le t_Y<w\), \(1\le t_Z\le w\), and \(t_Y<t_Z\) in the mixed cases.  We use the local geometry of \cite{Shields2026SkewGluing}: the copies are full intersections with translates, the tails of the middle on marked contents have at most one cell per diagonal, and the private interval \([w,p-1]\) has singleton ends.  Write a position as \(jp+u\), with visit \(j\) and phase \(0\le u<p\).  The last visit \(j=M\) stops at \(u=w\).  With \(y_j=Y_D(j)\), \(x_j=X_D(j)\), the variable steps occur at the subscripted phases:
 \begin{equation}\label{eq:ports}
 \begin{array}{c|cc}
- \mathrm{HH}&Y_t=y_j& X_s=x_j\\
- \mathrm{VV}&X_t=1-y_j&Y_s=1-x_j\\
- \mathrm{HV}&X_t=1-y_j&X_s=x_j\\
- \mathrm{VH}&Y_t=y_j&Y_s=1-x_j\\
+ \mathrm{HH}&Y_{t_Y}=y_j& X_{t_Z}=x_j\\
+ \mathrm{VV}&X_{t_Y}=1-y_j&Y_{t_Z}=1-x_j\\
+ \mathrm{HV}&X_{t_Y}=1-y_j&X_{t_Z}=x_j\\
+ \mathrm{VH}&Y_{t_Y}=y_j&Y_{t_Z}=1-x_j\\
  \text{empty}&Y_0=y_j&X_0=x_j.
 \end{array}
 \end{equation}
-The other bits repeat the inner bits.  In support labels the first and second entries carry \(Y_D(j)\) and \(Z_D(j)\), respectively.  This is the order of the two outer bits, not necessarily the order of their phases in the product.
+The other bits repeat the inner bits.  In support labels the first and second entries carry \(Y_D(j)\) and \(Z_D(j)\), respectively.
 
-For the calculation let \([a_u,b_u]\) be the intervals of \(E\) and omit the translation \(jd\) in visit \(j\).  In HH the private interval at phase \(u\ge w\) is \([a_u+l_j,b_u+d_j]\).  At \(u<w\) the preceding end has relative endpoints \(a_u-[u<t],b_u-[u\ge s]\), where brackets denote indicators.  Taking the extremes of both families of copies gives
+For the calculation let \([a_u,b_u]\) be the intervals of \(E\) and omit the translation \(jd\) in visit \(j\).  In HH the private interval at phase \(u\ge w\) is \([a_u+l_j,b_u+r_j]\).  At \(u<w\) the preceding end has relative endpoints \(a_u-[u<t_Y],b_u-[u\ge t_Z]\), where brackets denote indicators.  Taking the extremes of both families of copies gives
 \[
- [a_u+l_{j-1}-[u<t]-[u\ge t]y_j,\quad b_u+d_{j-1}-[u\ge s]x_j].
+ [a_u+l_{j-1}-[u<t_Y]-[u\ge t_Y]y_j,\quad b_u+r_{j-1}-[u\ge t_Z]x_j].
 \]
-Indeed \(l_j=l_{j-1}-y_j\) and \(d_j=d_{j-1}-x_j\), so the same expression gives the private interval as well.  The two variable steps are at \(t,s\).  At \(t=0\) use \(a_{p-1}=a_0+d\); at \(s=w\) take the transition into the private interval.  At empty overlap the private formula alone applies.  The displaced copy starts one content beyond the preceding one at the same relative row, so both varying steps have phase zero.
+Indeed \(l_j=l_{j-1}-y_j\) and \(r_j=r_{j-1}-x_j\), so the same expression gives the private interval as well.  The two variable steps are at \(t_Y,t_Z\).  At \(t_Y=0\) use \(a_{p-1}=a_0+d\); at \(t_Z=w\) take the transition into the private interval.  At empty overlap the private formula alone applies.  The displaced copy starts one content beyond the preceding one at the same relative row, so both varying steps have phase zero.
 
-In HV let \(m_j=d_j-l_j+1\), with \(m_{-1}=m_M=0\).  The north endpoint is \(a_u\), and the south endpoint in a full visit is
+In HV let \(m_j=r_j-l_j+1\), with \(m_{-1}=m_M=0\).  The north endpoint is \(a_u\), and the south endpoint in a full visit is
 \[
- b_u+m_{j-1}-1+[u<t]+[u\ge t]y_j-[u\ge s]x_j.
+ b_u+m_{j-1}-1+[u<t_Y]+[u\ge t_Y]y_j-[u\ge t_Z]x_j.
 \]
-Before \(t\) the preceding tail extends by one.  From \(t\) to \(s-1\) the ends coincide; a vertical equal-rank pair reaches the last preceding rank exactly when \(y_j=1\), adding the supplement.  From \(s\) on the current last rank is \(m_j-1\).  At phase zero the preceding singleton satisfies \(a_{p-1}=b_{p-1}=a_0+d+1\).  Taking decreases gives the HV row.  At the first visit only the current family occurs and at the last only the preceding one.  The cap bits give these two cases, taking \(l_{-1}=l_0+1,d_{-1}=d_0\) in HH and using the terminal cap at phase \(w\) of visit \(M\).
+Before \(t_Y\) the preceding tail extends by one.  From \(t_Y\) to \(t_Z-1\) the ends coincide; a vertical equal-rank pair reaches the last preceding rank exactly when \(y_j=1\), adding the supplement.  From \(t_Z\) on the current last rank is \(m_j-1\).  At phase zero the preceding singleton satisfies \(a_{p-1}=b_{p-1}=a_0+d+1\).  Taking decreases gives the HV row.  At the first visit only the current family occurs and at the last only the preceding one.  The cap bits give these two cases, taking \(l_{-1}=l_0+1,r_{-1}=r_0\) in HH and using the terminal cap at phase \(w\) of visit \(M\).
 
 Applying \(J\) exchanges the labels and takes HH to VV and HV to VH with the same outer.  In (IV) both sets transform by \(x\mapsto Jx-e\).  For a mixed attachment it is the unions that correspond.  On an interior visit the two rank intervals of the end copies begin at zero and have lengths \(m_{j-1},m_j\).  In the reflected reading, counting from the southeast, the supplement extends beyond both intervals just when \(x_j=y_j=1\).  In either reading their union with the supplement ends at \(m_{j-1}-1+y_j\), since \(m_j=m_{j-1}+y_j-x_j\).  The tails reflect with the copies.  This gives the remaining rows of \eqref{eq:ports}.
 
@@ -211,10 +213,10 @@ An additional point in the end intersection would require \(s\le u<t\).  Enlargi
 
 \subsection{Templates}\label{subsec:slot-templates}
 
-For \(0\le w<p\) a \emph{template} of type \((p,w)\) is a connected word \(E=UQV\) of span \(p+w\) in which the two heads \(U,V\) of length \(w+1\) pairs agree except for two bits, one in \(U\) and zero in \(V\) at each of those positions.  The middle word \(Q\) has length \(p-w-1\).  The two drops specify the ordered slots, called the \emph{ports}.  For \(D\) of span \(M\), form \(\Phi_E(D)\) from \((UQ)^M V\) by substituting the ordered bits of \(P_D(j)\) at the two ports of each visit \(0\le j\le M\).  The type, in particular \(p\), is understood in \(\Phi_E\).
+For \(0\le w<p\) a \emph{template} of type \((p,w)\) is a connected word \(E=UQV\) of span \(p+w\) in which the two heads \(U,V\) of length \(w+1\) pairs agree except for two bits, one in \(U\) and zero in \(V\) at each of those positions.  The middle word \(Q\) has length \(p-w-1\).  The two drops specify the ordered slots, called the \emph{ports}.  For \(D\) of span \(M\), form \(\Phi_{p,E}(D)\) from \((UQ)^M V\) by substituting the ordered bits of \(P_D(j)\) at the two ports of each visit \(0\le j\le M\).
 
 \begin{lemma}\label{lem:template-inventory}
-For \(M,p\ge2\) and \(0\le w<p\), this substitution bijects pairs \((E,D)\) of a template of type \((p,w)\) and a connected outer of span \(M\) with the diagrams of span \(Mp+w\) admitting pitch \(p\).  One has \(H_E(w)=H_E(p-1)=1\), and for \(F=\Phi_E(D)\), \(j<M\), \(0\le u<p\),
+For \(M,p\ge2\) and \(0\le w<p\), this substitution bijects pairs \((E,D)\) of a template of type \((p,w)\) and a connected outer of span \(M\) with the diagrams of span \(Mp+w\) admitting pitch \(p\).  One has \(H_E(w)=H_E(p-1)=1\), and for \(F=\Phi_{p,E}(D)\), \(j<M\), \(0\le u<p\),
 \begin{equation}\label{eq:template-height}
  H_F(jp+u)=H_D(j)+H_E(u)-1+[u<t](1-Y_D(j))+[u<s](1-Z_D(j)),
 \end{equation}
@@ -224,9 +226,9 @@ where \(t\le s\) are the ordered phases.
 The charge of \(V\) is that of \(U\) minus two, and the whole word has charge zero.  Thus \(H_E(w)+H_E(p-1)=2\) with both terms positive.  Block \(j\) ends at height \(H_D(j)\) by its charge.  Counting back to \(u\) restores just the losses from the ports still ahead, both of them if the phases tie and \(u<t\).  This gives \eqref{eq:template-height}.  The final fragment starts at height one and has the terminal heights of \(E\).  All heights before the last are positive.  Both ports vary by the outer caps, so \Cref{lem:two-positions} applies, recovering the two words.  Conversely the two windows of a diagram admitting \(p\) give this template, even when there are two physical readings.
 \end{proof}
 
-Denote the recovered inner and outer by \(I_pF,O_pF\) and write \(\Phi_p^F=\Phi_{I_pF}\).  A cell as outer returns the template itself, and the template of type \((1,0)\) acts as the identity.  Neither is a proper step.  The half-turn sends port \((u,a)\) at visit \(j\) to \((w-u,\bar a)\) at visit \(M-j\), where the bar exchanges labels.  This reverses the sorted order even at a tie.  The two complements cancel on replacing the outer by its turn, so for every connected \(B\)
+Denote the recovered inner and outer by \(I_pF,O_pF\) and write \(\Phi_p^F=\Phi_{p,I_pF}\).  A cell as outer returns the template itself, and the template of type \((1,0)\) acts as the identity.  Neither is a proper step.  The half-turn sends port \((u,a)\) at visit \(j\) to \((w-u,\bar a)\) at visit \(M-j\), where the bar exchanges labels.  This reverses the sorted order even at a tie.  The two complements cancel on replacing the outer by its turn, so for every connected \(B\)
 \begin{equation}\label{eq:turned-substitution}
-                    \Phi_{E^*}(B)=(\Phi_E(B^*))^*.
+                    \Phi_{p,E^*}(B)=(\Phi_{p,E}(B^*))^*.
 \end{equation}
 
 \section{Factor turns and their graphs}\label{sec:factor-turns}
@@ -245,7 +247,7 @@ Reconstruction from literals follows from \Cref{lem:template-inventory}.  Induct
 
 Put \(D=O_pF\), \(E=I_pF\) at the minimum.  The prescribed marked fiber theorem of \cite{Shields2026SkewRestorationClock} at this minimum, with \eqref{eq:turned-substitution}, gives
 \[
-               \mathcal C(F)=\Phi_E(\mathcal C(D))\cup\Phi_{E^*}(\mathcal C(D)).
+               \mathcal C(F)=\Phi_{p,E}(\mathcal C(D))\cup\Phi_{p,E^*}(\mathcal C(D)).
 \]
 Every member in either image still has the two varying slots, and the two end windows recover its literal inner.  Thus the images agree for \(E=E^*\) and are disjoint otherwise.  The record of the outer is determined by induction since \(N_D<N_F\).  This gives exactly the independent choices stated, and the reconstruction of all these choices depends only on the class record.
 \end{proof}
@@ -257,15 +259,15 @@ The label exchange by \(J\) preserves every pitch test and score.  With \(\tau_p
 \begin{equation}\label{eq:outer-antitranspose}
               I_p(JF)=JI_pF,\qquad O_p(JF)=J^{\tau_p}O_pF.
 \end{equation}
-Indeed the exchange reverses the sorted order only at a tie.  Also \(J\) commutes with the half-turn and preserves Schur equality by the symmetric-function involution \(s_F\mapsto s_{F'}\) \cite{Macdonald1995SymmetricFunctions}, followed by half-turn invariance.  It need not fix a function.  At the minimum of two mates the tie indicators agree because the two literal inners differ at most by a turn.  Induction down their records gives
+Indeed the exchange reverses the sorted order only at a tie.  Also \(J\) commutes with the half-turn and preserves Schur equality by the symmetric-function involution \(s_F\mapsto s_{F^{\mathsf t}}\) \cite{Macdonald1995SymmetricFunctions}, followed by half-turn invariance.  It need not fix a function.  At the minimum of two mates the tie indicators agree because the two literal inners differ at most by a turn.  Induction down their records gives
 \[
                         \Delta(JF,JG)=\Delta(F,G).
 \]
 
 Now compare two actual irreducible factorizations of a member.  The minimizing pitch is fixed.  The equal-period comparison of \cite{Shields2026SkewGluing} gives at most two readings at positive width, both ordinary if there are two.  In this case their displacements differ by \(e\), and
-\[
+\begin{equation}\label{eq:change-of-outer}
              B\circ_{\omega_{\mathrm{HH}}}E=(JB)\circ_{\omega_{\mathrm{VV}}}E.
-\]
+\end{equation}
 In fact the two offsets are \(jv+ie\) and \(j(v-e)-(-i-j)e\).  The identity holds also for the transported marks on \(E^*\).  Hence turning the last factor gives the same diagram in either reading.  At width zero we count only the horizontal reading.
 
 For a turn in the preceding prefix, the smaller-span assertion identifies the changed coordinate in either outer; the identity for \(\Delta\) identifies those two changes under \(J\).  Inserting again preserves the change and gives the same parent in both readings.  The induction starts with the first half-turn orbit.  By \eqref{eq:outer-antitranspose}, an incoming antitransposition preserves all pitches, widths and activity indicators, since each literal is then unchanged or antitransposed.  Corresponding ordered prefixes of mates are mates, and antitransposition only exchanges dimensions.  This proves also the asserted independence of \(m_i\).
@@ -290,7 +292,7 @@ Let \((u,u+p)\) be the HH displacement.  For \(0\le j<w\) its lower mark occupie
 \[
        a_{p+j}=a_j+u-[j<t],\qquad b_{p+j}=b_j+u-[j\ge s].
 \]
-A VV reading interchanges \(t,s\) in \eqref{eq:ports}.  It requires \(t>0,s<w\), and its lower intervals must be \([a_j+[j\ge t],b_j]\).  This gives the height test in \eqref{eq:second-mark}.
+A VV reading has \((t_Y,t_Z)=(s,t)\) in \eqref{eq:ports}.  It requires \(t>0,s<w\), and its lower intervals must be \([a_j+[j\ge t],b_j]\).  This gives the height test in \eqref{eq:second-mark}.
 
 Conversely these intervals are nonempty: from \(s\) onwards the HH mark itself requires two cells.  Translation by \((u-1,u+p-1)\) takes them to \([a_{p+j},b_{p+j}-[j<s]]\).  The endpoint identities show that these are full intersections.  The lower copy has singleton extremes, and the changed north step \(Y_E(t)=1\) becomes zero.  Both copies are connected skew diagrams.  A larger common end on the same diagonals would still have to take the last lower singleton to the northeast cell, fixing the displacement.
 
@@ -301,7 +303,7 @@ The new middle tails consist of rows \(a_j\) for \(j\ge t\) and \(b_{p+j}\) for 
 If \(d\) stages of the ordered record have two marks, there are \(2^d\) marked irreducible presentations per member and \(2^{r+d}\) in the class.
 \end{corollary}
 \begin{proof}
-The number of marks is unchanged by a half-turn or by \(J\).  On entering a prefix as \(J^\delta F\), the inner acquires \(J^\delta\) and the outer acquires \(J^{\delta\tau_p+u}\), with exponents modulo two and \(u=1\) for the alternative reading, zero for the ordered one.  This follows from \eqref{eq:outer-antitranspose} and the change of outer in the proof of \Cref{thm:factor-cube}.  Every choice determines its outer uniquely.  The choices multiply down to the unique presentation of the first factor.
+The number of marks is unchanged by a half-turn or by \(J\).  On entering a prefix as \(J^\delta F\), the inner acquires \(J^\delta\) and the outer acquires \(J^{\delta\tau_p+u}\), with exponents modulo two and \(u=1\) for the alternative reading, zero for the ordered one.  This follows from \eqref{eq:outer-antitranspose} and \eqref{eq:change-of-outer}.  Every choice determines its outer uniquely.  The choices multiply down to the unique presentation of the first factor.
 \end{proof}
 
 A positive-width tie is internal by \Cref{lem:two-positions}, so it always gives two marks.  For instance \((4,4,2)/(2)\), with word \(3301300\), has \(p=4,w=2,t=s=1\).  The displacements are \((-1,3)\) and \((-2,2)\).  The horizontal domino with the first mark and the vertical domino with the second give the same diagram \cite{Shields2026SkewGluing}, though the outer functions are \(h_2\) and \(e_2\).  A tie is not necessary: \(331023100\) is a template of pitch five and width three with drops on \(Y\) at one and \(Z\) at two, and height two at one.
@@ -317,7 +319,7 @@ Suppose that \(q\) is proper at \(F\), let \(D=O_qF\) and take \(p=aq\), \(a\ge2
 \end{equation}
 on the class of \(O_aD\), and
 \begin{equation}\label{eq:template-composition}
-                      I_pF=\Phi_{I_qF}(I_aD).
+                      I_pF=\Phi_{q,I_qF}(I_aD).
 \end{equation}
 \end{lemma}
 \begin{proof}
@@ -326,7 +328,7 @@ On a port of phase \(s\), the visits \(j\equiv i\bmod a\) are exactly the entrie
 Write \(N_F\bmod p=qv+u\), \(0\le u<q\).  The first window for \(p\) consists of \(a\) full \(q\)-blocks.  The last consists of \(v\) full blocks and the fragment of length \(u+1\).  Their port streams are the first \(a\) and last \(v+1\) pairs of \(D\), giving \eqref{eq:template-composition}.
 \end{proof}
 
-More generally, take templates \(E,B\) of types \((q,u),(a,v)\), respectively.  In \(\Phi_E(B)\) the two heads of length \(qv+u+1\) compare the initial and final \(v+1\) visits to the ports of \(E\).  Each drop of \(B\) at phase \(i\) carried at phase \(s\) lifts to \(iq+s\), and no other bit changes.  The resulting type is \((aq,qv+u)\).  Substitution into this template agrees with applying \(\Phi_B\) and then \(\Phi_E\).
+More generally, take templates \(E,B\) of types \((q,u),(a,v)\), respectively.  In \(\Phi_{q,E}(B)\) the two heads of length \(qv+u+1\) compare the initial and final \(v+1\) visits to the ports of \(E\).  Each drop of \(B\) at phase \(i\) carried at phase \(s\) lifts to \(iq+s\), and no other bit changes.  The resulting type is \((aq,qv+u)\).  Substitution into this template agrees with applying \(\Phi_{a,B}\) and then \(\Phi_{q,E}\).
 
 Conversely, if a pitch-\(aq\) template admits pitch \(q\), both drops are on its varying \(q\)-slots.  Reading these slots gives a connected word of span \(a+v\) with exactly the two drops between its first and last \(v+1\) pairs, hence a template of type \((a,v)\).  For a product at \(p=aq\), restriction to its two end windows preserves the residue classes modulo \(q\), since the skipped length is a multiple of \(q\).  Its inner has span at least \(2q\).  Thus the product admits \(q\) if and only if this literal inner does, with the same \(q\)-inner in both, as in the divisor test of \cite{Shields2026SkewRestorationTensor}.  These folds do not require associativity for freely chosen marks.
 
@@ -343,6 +345,15 @@ where \(S\) is the product of its pitches.  This injection preserves the order o
 The involution \((u,a)\mapsto(w-u,\bar a)\) on possible ports has no fixed point.  If a two-element set meets its image, it consists of one orbit, so the sorted orders agree.  Otherwise each port list is constant in the other orientation, including the caps.  For \eqref{eq:address} start with the identity.  Prepending an insertion of pitch \(p\) changes \(S\) to \(pS\); a port \((u,b)\) now gives offset \(Su+c_b\) and label \(d_b\).  Each insertion orders the visits, then the two slots even when carried on the same label.
 \end{proof}
 
+\begin{lemma}\label{lem:pitch-comparison}
+For two proper pitches \(p,q\) of \(F\) with neither dividing the other, their gcd \(g\) is a proper pitch if \(g>1\), and both inners are lines if \(g=1\).  Whenever \(F\) admits a proper pitch, each proper pitch is a multiple of the minimizing pitch or coprime to it.
+\end{lemma}
+\begin{proof}
+For \(g>1\) use the small-overlap lemma of \cite{Shields2026SkewGluing} if either width is at most one.  Otherwise the ordinary and same-type mixed folds there give the chart at \(g\), and the mixed/ordinary and opposite-mixed comparisons exclude the other cases.  For \(g=1\) apply the line-inner lemma of the same paper.
+
+If \(q\) minimizes the score, no strict divisor of \(q\) can be a proper pitch: its remainder cannot exceed \(N_F\bmod q\), and its inner span is smaller.  This excludes both a smaller divisor pitch and an incomparable pitch with \(g>1\).
+\end{proof}
+
 At the minimizing pitch the choice of outer changes just the initial coordinates.  A nonminimal pitch can group several factors into one inner.  Which coordinates can still be varied by changing the outer alone?
 
 \begin{proposition}\label{prop:pitch-axes}
@@ -353,11 +364,9 @@ For every proper pitch \(p\), \(k_p=r(O_pF)\) depends only on the class and \(p\
 The numbers \(k_p\) are nonincreasing in \(p\), and a strict drop is possible only between dividing pitches.  Their set is the set of ranks of the nonempty proper prefixes of the ordered record.
 \end{proposition}
 \begin{proof}
-Induct on span, writing \(q\) for the minimizing pitch.  At \(q\) the coordinate formula is the definition of the record.  For a larger multiple apply \eqref{eq:fold-pitches} and induction on the preceding class.  A strict divisor of \(q\) would give a smaller score, since its remainder cannot exceed \(N_F\bmod q\).
+Induct on span, writing \(q\) for the minimizing pitch.  At \(q\) the coordinate formula is the definition of the record.  For a larger multiple apply \eqref{eq:fold-pitches} and induction on the preceding class.
 
-For two incomparable pitches of gcd greater than one, a proper chart exists at their gcd \cite{Shields2026SkewGluing}.  Here one uses the small-overlap lemma if either width is at most one; otherwise the ordinary and same-type mixed folds give the charts, and the mixed/ordinary and opposite-mixed comparisons exclude the other cases.  Applied to \(p,q\), such a chart would again improve the score.
-
-Suppose \(p,q\) are coprime.  The line-inner lemma of \cite{Shields2026SkewGluing} forces both inners to be lines.  Their directions agree: a row inner at \(p\) gives at most \(\lfloor N_F/p\rfloor\) rows and a column inner at \(q\) at most \(\lfloor N_F/q\rfloor\) columns, too few in sum.  A line parent and its outers have rank zero.  Otherwise assume row inners, applying \(J\) if needed.  By \eqref{eq:outer-antitranspose} this reduction also accounts for the horizontal reading of an empty overlap on columns: it may replace the outer by its antitranspose, preserving all relative coordinates.
+In the remaining case \(p,q\) are coprime and both inners are lines by \Cref{lem:pitch-comparison}.  Their directions agree: a row inner at \(p\) gives at most \(\lfloor N_F/p\rfloor\) rows and a column inner at \(q\) at most \(\lfloor N_F/q\rfloor\) columns, too few in sum.  A line parent and its outers have rank zero.  Otherwise assume row inners, applying \(J\) if needed.  By \eqref{eq:outer-antitranspose} this reduction also accounts for the horizontal reading of an empty overlap on columns: it may replace the outer by its antitranspose, preserving all relative coordinates.
 
 The row action of \cite{Shields2026SkewGluing} sends each row length and each adjacent overlap minus one, say \(x\), to \(px+(N_F\bmod p)\).  Thus every such parameter of \(F\) is congruent to \(N_F\) modulo \(L=pq\).  Subtract \(N_F\bmod L\) and divide by \(L\).  Each divided overlap parameter is nonnegative and less than the two divided neighboring lengths, since the original differences were positive multiples of \(L\).  These data give a connected shape: the prescribed positive overlaps determine successive row offsets.  It has at least two rows, so the row insertion at \(L\) is proper.
 
@@ -394,7 +403,7 @@ For \(r>0\), relative to any vertex the bijection
 onto even binary strings of length \(r+1\) takes intervals to all changes of weight two.  This is the halved cube.  Rank zero gives one vertex.
 \end{proof}
 
-If at least one proper step is required, all shorter intervals remain available.  At positive rank the antipode can then be reached in one turn exactly when there is a proper split and the first or last factor of the ordered record is self-turned.  Indeed a final cut of rank zero or \(r\) is necessary and sufficient, so apply \Cref{prop:pitch-axes}.  For three copies of \((2,1)\) joined with empty overlaps \cite[Rem.~5.8]{McNamara2009Classification}, the successive spans are \(3,9,27\).  Pitch three minimizes at both steps since the spans are odd.  Either adjacent pair can be grouped to give a two-coordinate turn.  The pitch-nine fiber contains just four of the eight diagrams.
+If at least one proper step is required, all shorter intervals remain available.  At positive rank the antipode can then be reached in one turn exactly when there is a proper split and the first or last factor of the ordered record is self-turned.  Indeed a final cut of rank zero or \(r\) is necessary and sufficient, so apply \Cref{prop:pitch-axes}.  For three copies of \((2,1)\) joined with empty overlaps the successive spans are \(3,9,27\).  Pitch three minimizes at both steps since the spans are odd.  Either adjacent pair can be grouped to give a two-coordinate turn.  The pitch-nine fiber contains just four of the eight diagrams.  The eight-diagram example of \cite[Rem.~5.8]{McNamara2009Classification} uses singleton overlaps instead.
 
 \begin{corollary}\label{cor:turn-distances}
 The graphs of single irreducible turns and of all single turns have degrees \(r,\binom{r+1}2\), diameters \(r,\lfloor(r+1)/2\rfloor\) and distance enumerators from any vertex
@@ -409,14 +418,14 @@ For irreducible turns the distance is the Hamming weight of \(\Delta\), and its 
 
 Division by \(2^r\) gives the distance laws for a uniform mate.  Both graphs have one empty path from a vertex to itself, and at rank one each graph is a single edge.
 
-\section{Reflections and components}\label{sec:sign-action}
+\section{The transpose question}\label{sec:sign-action}
 
-Call \(F\) \emph{sign-invariant} if \(s_F=s_{F'}\).  Transposition need not test every factor of a connected diagram.  In the ordered record \(E_1,(p_2,E_2),\ldots,(p_l,E_l)\), let \(a\) be the last index \(j\ge2\) with unequal port phases, or \(a=1\) if there is no such index.
+Call \(F\) \emph{sign-invariant} if \(s_F=s_{F^{\mathsf t}}\).  Transposition need not test every factor of a connected diagram.  In the ordered record \(E_1,(p_2,E_2),\ldots,(p_l,E_l)\), let \(a\) be the last index \(j\ge2\) with unequal port phases, or \(a=1\) if there is no such index.
 
 \begin{theorem}[Transpose action]\label{thm:transpose-action}
 The diagram \(F\) is sign-invariant if and only if
 \[
-                 E_j'=E_j\quad\text{or}\quad JE_j=E_j
+                 E_j^{\mathsf t}=E_j\quad\text{or}\quad JE_j=E_j
                  \qquad(a\le j\le l).
 \]
 In this case transposition acts by addition of a fixed vector on the ordered cube.  On active positions before \(a\) the entry is one.  At the remaining active positions it is zero and one in the two respective cases of the test.
@@ -424,9 +433,9 @@ In this case transposition acts by addition of a fixed vector on the ordered cub
 \begin{proof}
 At every proper pitch, without any assumption of sign invariance, \eqref{eq:turned-substitution} and \eqref{eq:outer-antitranspose} give
 \begin{equation}\label{eq:transpose-reading}
- I_p(F')=(I_pF)',\qquad O_p(F')=
+ I_p(F^{\mathsf t})=(I_pF)^{\mathsf t},\qquad O_p(F^{\mathsf t})=
  \begin{cases}
-  (O_pF)'&\text{at equal phases},\\
+  (O_pF)^{\mathsf t}&\text{at equal phases},\\
   (O_pF)^*&\text{at distinct phases}.
  \end{cases}
 \end{equation}
@@ -437,81 +446,64 @@ Call the vector the \emph{transpose mask}.  Antitransposition adds its complemen
 
 For example, insert the corner \(3210\) over \(32110\) at pitch two.  The parent passes, although the outer has unequal dimensions.  The same corner over \(321120\) at empty pitch three fails even with equal dimensions.  In increasing candidate-pitch order starting at two, the varying-slot counts of the two parents are \((2,6,4)\) and \((4,2,8,10,4,10)\), respectively, by comparing bits at \(j,j+p\) and counting each differing label and residue once.  Only the second test reaches the base.  Its outer is self-turned but not transpose-fixed and at its only candidate pitch two both labels vary on both phases.
 
-\begin{example}\label{ex:transpose-conjecture}
-McNamara and van Willigenburg \cite[Prop.~5.1]{McNamara2009Classification} give a sufficient condition for sign invariance.  Their Conjecture~5.2 asks whether every \(F\) with \(s_F=s_{F'}\) and \(F\ne F'\) has a presentation \(D\circ_W E\) under I--IV with \(E'=E\), \(W'=W\) and \(W\ne\varnothing\).  As stated the answer is no.
+McNamara and van Willigenburg \cite[Prop.~5.1]{McNamara2009Classification} give a sufficient condition for sign invariance.  Their Conjecture~5.2 asks whether every \(F\) with \(s_F=s_{F^{\mathsf t}}\) and \(F\ne F^{\mathsf t}\) has a presentation \(D\circ_W E\) under I--IV with \(E^{\mathsf t}=E\), \(W^{\mathsf t}=W\) and \(W\ne\varnothing\).
 
+\begin{proposition}\label{prop:transpose-presentation}
+For connected \(F\ne F^{\mathsf t}\) such a presentation exists exactly when \(a\ge2\) and \(E_j^{\mathsf t}=E_j\) for \(a\le j\le l\).
+\end{proposition}
+\begin{proof}
+A cell or empty outer would make \(F=E\) or \(F=W\), respectively \cite[Lem.~3.25 and Def.~5.5]{McNamara2009Classification}.  The outer \(D\) is connected by the standing convention following \cite[Prop.~3.2]{McNamara2009Classification}.  Thus the presentation is proper and the attachment is mixed, as in the proof of \cite[Prop.~5.1]{McNamara2009Classification}.  Conversely at an untied pitch with transpose-fixed inner, the two drops are on one label.  The mark is mixed and unique by \Cref{lem:two-marks}.  Transposition exchanges the ends and gives another legal mark of the same type, so \(W^{\mathsf t}=W\); unequal phases imply positive width.
+
+Suppose then that a proper pitch \(p\) is untied with \(I_pF\) transpose-fixed.  We show the record condition by induction on span, without assuming \(F\ne F^{\mathsf t}\).  By \Cref{lem:pitch-comparison} the minimizing pitch \(q\) divides \(p\), since a line of span at least two cannot be transpose-fixed.  If \(p=q\) we are done.  Otherwise put \(D=O_qF\), \(b=p/q\).  By \Cref{lem:fold-pitches}, \(b\) is proper at \(D\) and \(I_pF=\Phi_{q,I_qF}(I_bD)\).  Reading its transpose at \(q\) by \eqref{eq:transpose-reading} forces \(I_qF\) to be transpose-fixed.  If \(q\) is untied this suffices.  At a tie the same reading fixes \(I_bD\), and \(b\) is untied since both phases \(i\) lift by the same rule \(i\mapsto qi+t\), with \(t\) the common phase at \(q\).  Apply induction to \(D\).
+
+Conversely fold the stages from \(a\) through \(l\) by \Cref{lem:fold-pitches}.  The first inner is transpose-fixed, and each subsequent tied substitution preserves this property by \eqref{eq:transpose-reading}.  The same phase rule keeps the two phases distinct, giving the required pitch.
+\end{proof}
+
+\begin{example}\label{ex:transpose-conjecture}
 Take \(F=(4,4,3,3)/(2)\).  Its rows in zero-based columns are
 \[
                    [2,4),[0,4),[0,3),[0,3).
 \]
 Both transposition and the half-turn give \([1,4),[1,4),[0,4),[0,2)\), the diagram \((4,4,4,2)/(1,1)\), distinct from \(F\).  Thus \(JF=F\).  By \eqref{eq:rows} both support labels have ones at \(\{0,1,2,5\}\), giving \(33300300\).  At each possible pitch two or three, both labels vary on residues zero and one.  This excludes every proper presentation by \eqref{eq:ports}.
 
-The convention after \cite[Prop.~3.2]{McNamara2009Classification} is connectedness.  A cell outer would give \(F=E\), and an empty outer gives \(F=W\) in their convention \cite[Lem.~3.25 and Def.~5.5]{McNamara2009Classification}.  Both are impossible here.  A cell inner has no separated nonempty ends.  This example uses \(F'=F^*\); it does not decide the assertion with the additional condition \(F'\notin\{F,F^*\}\).  The classification in Conjecture~5.7 of the same paper is a different assertion.
+Even requiring the transpose to differ from the half-turn does not suffice.  Insert the transpose-fixed corner \(E=3210\) over this \(F\) at empty pitch three, obtaining \(G=\Phi_{3,E}(F)\) of span \(21\).  By \eqref{eq:transpose-reading} and \eqref{eq:turned-substitution}, the readings of \(G^{\mathsf t}\) and \(G^*\) at three are \((F^*,E)\) and \((F^*,E^*)\), respectively.  Hence \(G^{\mathsf t}\notin\{G,G^*\}\).  Three minimizes the score since it is the least nontrivial divisor of \(21\).  Thus \(JF=F\) and \(E^{\mathsf t}=E\) give \(s_G=s_{G^{\mathsf t}}\) by \Cref{thm:transpose-action}, but there is no untied stage, so \Cref{prop:transpose-presentation} excludes the proposed presentation.  In fact three is the only proper pitch: a coprime competitor would make the corner a line, and a larger multiple would give a proper pitch of \(F\) by \Cref{lem:fold-pitches}.
 \end{example}
-
-\subsection{Component records}\label{subsec:components}
-
-Allow arbitrary finite skew diagrams, including the empty diagram.  Edge components occupy disjoint row and column intervals.  Trimming all empty lines leaves an ordered list of connected diagrams from southwest to northeast.  One can instead forget all relative positions and keep an unordered multiset.
-
-The ordinary component criterion \cite{Shields2026SkewExistenceAyb} matches the connected Schur classes with multiplicity.  It uses the reduction of Reiner, Shaw and van Willigenburg \cite[\S6, reduction~(B), Cor.~6.3]{Reiner2007Coincidences} and the corrected proof of irreducibility in the complete generators \cite[Thm.~1]{Barekat2009CoincidencesCorrigendum}.  This ring irreducibility is distinct from absence of a proper chart.
-
-Write \(m_C\) for the multiplicity of class \(C\), \(c_C=2^{r_C}\) for its size, \(k=\sum_Cm_C\) and \(R=\sum_Cm_Cr_C\).  The ordinary ordered and unordered counts \cite{Shields2026SkewExistenceAyb} are, respectively,
-\[
-          T_{\mathrm{ord}}=\frac{k!}{\prod_C m_C!}\,2^R,
-          \qquad T_{\mathrm{un}}=\prod_C\binom{m_C+c_C-1}{m_C}.
-\]
-At fixed order of the class symbols and prescribed row and column gaps there are \(2^R\) choices.  Permitting arbitrary gaps and factoring out only translation gives countably infinitely many placements for \(k>1\).
-
-\begin{proposition}\label{prop:component-records}
-Two diagrams are equivalent if and only if the multisets of their connected class records agree.  Sign invariance is equivalent to equality of the multiplicities of each record and its transpose.  If every component also carries a marked irreducible factorization, the ordered and unordered counts are
-\[
-      T_{\mathrm{ord}}\,2^{\sum_Cm_Cd_C},\qquad
-      \prod_C\binom{m_C+2^{r_C+d_C}-1}{m_C},
-\]
-where \(d_C\) is the number of doubled stages of class \(C\).
-\end{proposition}
-\begin{proof}
-Apply \Cref{prop:factor-record} in the ordinary matching criterion.  By \eqref{eq:transpose-reading}, transpose each record from the end through its last untied stage inclusive, or down to the first diagram if all phases tie.  Earlier literals turn and hence their orbits stay unchanged.  This computes the transposed record even when it differs from the original one.  Transposition permutes the components, so compare the two multisets.
-
-By \Cref{cor:marked-presentations} each ordered position of type \(C\) now admits \(2^{r_C+d_C}\) choices.  Choose independently at the ordered positions, or distribute \(m_C\) among these choices by weak compositions.  Bijections matching repeated types are not additional diagrams.
-\end{proof}
-
-A row domino and a column domino together pass the sign test.  Adding another row domino gives the same support of types but fails the test.  The empty multiset passes.  The same test detects invariance of the exact standard-tableau descent counts under complementation and isomorphism of the skew Specht module to its sign twist in characteristic zero or greater than the area \cite{Shields2026SkewExistenceAyb}.  In characteristic zero it is also equivalent to vanishing of the character on odd permutations.  In characteristic two even a row domino is isomorphic to its sign twist.
-
-Return to unmarked components and identify diagrams under the \emph{global} half-turn.  In ordered lists this reverses the order and turns each entry.  A fixed list requires at most one odd multiplicity, and its type, if present, must be a singleton by \Cref{thm:factor-cube}.  Under this condition the first half is free and the fixed count is
-\[
-       F_{\mathrm{ord}}=\frac{\lfloor k/2\rfloor!}{\prod_C\lfloor m_C/2\rfloor!}
-                                \prod_Cc_C^{\lfloor m_C/2\rfloor}.
-\]
-For multisets every nonsingleton type must occur evenly.  Under this condition put equal multiplicities on each opposite pair to obtain
-\[
-       F_{\mathrm{un}}=\prod_{C:c_C>1}\binom{m_C/2+c_C/2-1}{m_C/2}.
-\]
-Each fixed count is zero if its condition fails.  The orbit counts are \((T_{\mathrm{ord}}+F_{\mathrm{ord}})/2\) and \((T_{\mathrm{un}}+F_{\mathrm{un}})/2\), not quotients by independent turns.  All six counts are one for the empty diagram.  For two copies of the three-cell corner class the ordinary counts are \(4,3\), the fixed counts \(2,1\) and the orbit counts \(3,2\).  Adding a cell component gives ordinary counts \(12,3\) with the same fixed counts.
 
 \section{Dimensions, area and the smallest classes}\label{sec:extremal-classes}
 
-For a connected diagram \(D\) write \(R_D,C_D\) for its numbers of occupied rows and columns and \(A_D=|D|\).  Each is constant on a class.  The smaller dimension of \(D\) is also the least number of occurrences of either bit in either of its two support streams: their populations are \(R_D,C_D\) and their common length is \(R_D+C_D\).  This is the quantity \(m_i\) in \Cref{thm:translated-floor} when \(D\) is the outer at active index \(i\).
+For a connected diagram \(D\) write \(R_D,B_D\) for its numbers of occupied rows and columns and \(A_D=|D|\).  Each is constant on a class.  The smaller dimension of \(D\) is also the least number of occurrences of either bit in either of its two support streams: their populations are \(R_D,B_D\) and their common length is \(R_D+B_D\).  This is the quantity \(m_i\) in \Cref{thm:translated-floor} when \(D\) is the outer at active index \(i\).
 
 \begin{lemma}\label{lem:area-step}
-Let \(F=\Phi_E(D)\) with \(N_D=M\), type \((p,w)\) and ordered phases \(t\le s\).  The smaller dimension cannot decrease from \(D\) to \(F\).  If \(E\ne E^*\), both dimensions of \(F\) are at least \(M+1=R_D+C_D\).  Moreover
+Let \(F=\Phi_{p,E}(D)\) with \(N_D=M\), type \((p,w)\) and ordered phases \(t\le s\).  The smaller dimension cannot decrease from \(D\) to \(F\).  If \(E\ne E^*\), both dimensions of \(F\) are at least \(M+1=R_D+B_D\).  Moreover
 \begin{equation}\label{eq:area-increment}
 \begin{split}
  A_F={}&pA_D+M\sum_{u=0}^{p-1}(H_E(u)-1)\\
-       &+t(C_D-1)+s(R_D-1)+\sum_{u=p}^{p+w-1}H_E(u).
+       &+t(B_D-1)+s(R_D-1)+\sum_{u=p}^{p+w-1}H_E(u).
 \end{split}
 \end{equation}
 \end{lemma}
 \begin{proof}
 Each port contributes its full outer population.  A fixed one contributes \(M\) copies plus another if in the final fragment.  Two ports on one label give \(M+1\) ones, and a label with neither has at least its fixed initial one, also in the fragment.  A single port contributes at least the smaller dimension.  If \(E\) is asymmetric it is not a line, so both its populations are at least two.  A single port has only its initial one in \(E\); hence its label also has a fixed one and contributes at least \(M+1\) in \(F\).
 
-Sum \eqref{eq:template-height}.  Over the full visits \(j<M\), the sums of \(1-Y_D(j),1-Z_D(j)\) are \(M-R_D=C_D-1\) and \(M-C_D=R_D-1\).  The last \(w\) occupied contents have the heights of the terminal fragment of \(E\).
+Sum \eqref{eq:template-height}.  Over the full visits \(j<M\), the sums of \(1-Y_D(j),1-Z_D(j)\) are \(M-R_D=B_D-1\) and \(M-B_D=R_D-1\).  The last \(w\) occupied contents have the heights of the terminal fragment of \(E\).
+\end{proof}
+
+\begin{lemma}\label{lem:corner-step}
+For every connected outer \(D\) of span \(M\ge2\), inserting either orientation of the three-cell corner with singleton overlap gives a minimizing chart.  The two orientations over \(\mathcal C(D)\) exhaust the parent class, and each product \(F\) satisfies
+\[
+                   R_F=B_F=M+1,\qquad A_F=2A_D+R_D .
+\]
+\end{lemma}
+\begin{proof}
+Take \(L=(2,1)\), with extreme cells \((2,1),(1,2)\) in one-based coordinates.  Their singleton diagonals make the ends maximal, and \((1,1)\) is private.  Either deletion leaves a domino and the middle has no pair at displacement \((1,1)\).  The attachments are VH, or HV on \(L^*\).  The ports have phases zero and one on the same label, the first label for \(L\), the second for \(L^*\).  The other label alternates through the final fragment.
+
+A better score would require a pitch \(q\ge2\) dividing \(2M+1\).  It is odd and at least three, and \(2q\le2M+1\), so every residue varies on the alternating label, contrary to \Cref{lem:two-positions}.  Thus the two orientations exhaust the class by \Cref{prop:factor-record}.  Each label has \(M+1\) ones, and \eqref{eq:area-increment} gives the area in either orientation.
 \end{proof}
 
 \begin{theorem}[Minimum area and span]\label{thm:class-minimum}
 In a connected class of rank \(r\) and size \(T=2^r\),
 \[
-    R_F,C_F\ge T,\qquad N_F\ge2T-1,\qquad A_F\ge f(r):=(r+2)2^{r-1}.
+    R_F,B_F\ge T,\qquad N_F\ge2T-1,\qquad A_F\ge f(r):=(r+2)2^{r-1}.
 \]
 Equality in area, in span or in both dimensions together characterizes the same unique class \(K_r\).  It consists of the cell at rank zero.  At positive rank its members are products of \(r\) three-cell corners with singleton overlaps and arbitrary orientations.
 \end{theorem}
@@ -524,38 +516,12 @@ At a minimizing chart write \(j=r(D)\), so \(r=j+[E\ne E^*]\).  The dimension bo
 \]
 Equality forces \(A_D=f(j)\), \(R_D=2^j\), \(p=2,w=1\), and \(j>0\) since \(D\) is proper.  The asymmetric inner of span three must be a corner.
 
-Span equality requires both dimensions \(T\).  A self-turned insertion would at least double the minimum span at the same rank.  Otherwise \(T\ge R_D+C_D\ge T\), so both outer dimensions equal \(T/2\) and \(M=T-1\).  Now \(Mp+w=2M+1\) forces \(p=2,w=1\) since \(M\ge2\).
+Span equality requires both dimensions \(T\).  A self-turned insertion would at least double the minimum span at the same rank.  Otherwise \(T\ge R_D+B_D\ge T\), so both outer dimensions equal \(T/2\) and \(M=T-1\).  Now \(Mp+w=2M+1\) forces \(p=2,w=1\) since \(M\ge2\).
 
-For the converse take \(L=(2,1)\), with extreme cells \((2,1),(1,2)\) in one-based coordinates.  Their singleton diagonals make the ends maximal, and \((1,1)\) is private.  Either deletion leaves a domino and the middle has no pair at displacement \((1,1)\).  The attachments are VH, or HV on \(L^*\).  The ports have phases zero and one on the same label, the first label for \(L\), the second for \(L^*\).  The other label alternates through the final fragment.
-
-For \emph{every} connected outer of span \(M\ge2\) this chart minimizes.  A better score would require a pitch \(q\ge2\) dividing \(2M+1\).  It is odd and at least three, and \(2q\le2M+1\), so every residue varies on the alternating label, contrary to \Cref{lem:two-positions}.  Thus the two orientations over all members of the outer class exhaust the parent class.  Both dimensions are \(M+1\) and \eqref{eq:area-increment} gives \(A_F=2A_D+R_D\) in either orientation.  Beginning with a corner, which admits no proper chart, the dimensions double and the area follows the recurrence for \(f\).  All choices form one class by \Cref{prop:factor-record}.  The equality conditions force exactly these choices.
+Conversely, begin with a corner, which admits no proper chart, and apply \Cref{lem:corner-step} repeatedly.  The dimensions double and the area follows the recurrence for \(f\).  All choices form one class by \Cref{prop:factor-record}.  The equality conditions force exactly these choices.
 \end{proof}
 
 In the area-eight class the numbers of differing support bits from one vertex to the two neighbors and the antipode are \(4,8,8\), by inserting \(3210\) and its turn.  A neighbor can thus differ in as many bits as the antipode.  No stage of \(K_r\) is doubled.  Appending the self-turned pitch-four template of \Cref{subsec:double-marks} repeatedly to a positive-rank minimizer, or to a domino at rank zero, realizes every pair \((r,d)\) of nonnegative rank and number of doubled stages.
-
-\subsection{A single minimum dimension}\label{subsec:single-dimension}
-
-At rank zero the height-one classes are rows.  At rank one, height two is attained by all asymmetric two-row shapes, by \Cref{thm:factor-cube,thm:class-minimum}.  Write \(x,y\) for the bottom left and top right overhangs and \(d\ge1\) for the row overlap.  The width is \(b=x+y+d\) and the half-turn exchanges \(x,y\).  Thus the number of such classes is
-\[
-               \sum_{0\le x<y,\ x+y<b}1=\lfloor b^2/4\rfloor .
-\]
-
-\begin{proposition}\label{prop:minimum-height}
-For \(r\ge2\) the classes of height \(T=2^r\) are indexed without repetition by triples \(p>w\ge d\ge1\).  Over \(D\in K_{r-1}\) take the two-row inner of bottom length \(w\), row overlap \(d\) and top right overhang \(p-1\), marking the entire bottom row and the final \(w\) top cells.  The width and area are
-\[
-          b=(T-1)(p-1)+w,\qquad A=pf(r-1)+\tfrac T2(w+d-1).
-\]
-\end{proposition}
-
-The proof in \Cref{app:refinements} allows a self-turned suffix.  At width \(b\) the count is
-\[
-               \sum_{\substack{j\ge1\\1\le b-(T-1)j\le j}}(b-(T-1)j),
-\]
-by setting \(j=p-1\).  At rank two and height four this gives five classes of width sixteen and none of widths five and six.  With \(a=f(r-1)\), \(l=T/2\), the generating function with weight \(z^bu^A\) is
-\[
- \frac{z^T u^{f(r)}}{(1-z^{T-1}u^a)(1-z^Tu^{a+l})(1-z^Tu^{a+2l})},
-\]
-by summing over the independent nonnegative parameters \(p-1-w,w-d,d-1\).  At \(u=1\) this becomes \(z^T/((1-z^{T-1})(1-z^T)^2)\).  Transpose gives the corresponding results for minimum width.
 
 \subsection{Second extrema}\label{subsec:next-extrema}
 
@@ -585,7 +551,7 @@ Any nonempty selection of the bounds suffices, omitting the other terms.  The sa
 Apply \Cref{thm:class-minimum}; \(K_j\) attains all the required inequalities.  The cell is fixed by both reflections, and each corner is transpose-fixed.  As the singleton-overlap phases are distinct, \Cref{thm:transpose-action} gives mask \(1^{r-1}0\) for every positive rank minimizer.
 \end{proof}
 
-At rank one both minimizing diagrams are transpose-fixed.  For \(r\ge2\) neither reflection fixes a vertex of \(K_r\); their two masks are independent, giving \(2^{r-2}\) joint orbits of size four.  In contrast, \Cref{ex:transpose-conjecture} gives an antitranspose-fixed member of a two-element class.
+At rank one both minimizing diagrams are transpose-fixed.  For \(r\ge2\) neither reflection fixes a vertex of \(K_r\); their two masks are independent, giving \(2^{r-2}\) joint orbits of size four.  In contrast, the first diagram in \Cref{ex:transpose-conjecture} is an antitranspose-fixed member of a two-element class.
 
 For area alone, let \(W_0\) invert \(x\mapsto xe^x\) on \([0,\infty)\).  Inverting \(f\) gives
 \[
@@ -593,18 +559,6 @@ For area alone, let \(W_0\) invert \(x\mapsto xe^x\) on \([0,\infty)\).  Inverti
         =\log_2 n-\log_2\log_2 n+O(1),
 \]
 where the estimate follows by taking logarithms in \(f(j)\le n<f(j+1)\).  At the two ends of these intervals \(2^j\log_2 n/n\) has limsup two and liminf one.  At \emph{exact} area 21 or 22 a class of eight is impossible by \Cref{thm:second-extrema}, though eight is the maximum under either cutoff.  At exact span eight the maximum is two, even with four rows and five columns prescribed: the second span at rank two is nine and the ribbon with three north steps followed by four east steps is asymmetric.
-
-\begin{corollary}\label{cor:balanced-components}
-For \(k\ge1\) components of total rank \(R=ak+b\), \(0\le b<k\), the least area is \((k-b)f(a)+bf(a+1)\), attained by a unique function.  Its ordered and unordered counts are
-\[
-       \binom{k}{b}2^R,\qquad
-       \binom{k-b+2^a-1}{k-b}\binom{b+2^{a+1}-1}{b}.
-\]
-In particular area is at least \(k+2R\), attainable precisely for \(R\le k\).
-\end{corollary}
-\begin{proof}
-The differences \(f(j+1)-f(j)=(j+4)2^{j-1}\) strictly increase.  Moving two ranks differing by at least two one step closer decreases the sum of their minimum areas.  Thus the ranks must be balanced and each component must lie in its unique minimizing class.  Apply the two ordinary counts of \Cref{subsec:components}.  Finally \(f(j)\ge1+2j\) with equality just at zero and one.
-\end{proof}
 
 \section{Cell moves and the highest differing coordinate}\label{sec:cell-moves}
 
@@ -654,20 +608,13 @@ For any nonempty connected skew sets \(C\subseteq F\) there is a connected delet
 
 \subsection{The highest changed coordinate}\label{subsec:highest-change}
 
-\begin{proof}[Proof of \Cref{thm:translated-floor}]
-Return to two different members of one class.  Each active insertion gives both dimensions at least the sum of the two preceding dimensions, while an inactive step cannot decrease their minimum, by \Cref{lem:area-step}.  An asymmetric base has both dimensions at least two.  This proves \(m_{i+1}\ge2m_i\) when defined and \(m_i\ge2^{i-1}\).  The last two inequalities among the prices follow from alignment and \eqref{eq:young-gap}.  Distinct vertices have \(k_*\ge1\), sufficient when the last change is at the base.
-
-At a nonbase change, fold its insertion and all the common subsequent ones by \Cref{lem:fold-pitches}.  Put \(N=MP+w\), \(0\le w<P\), and \(m=m_i\).  The outers at this pitch have span \(M\) and the same two dimensions, but need not be identical.  The two folded templates are distinct since the common suffix injects the two differing literals by \eqref{eq:template-composition}.  Their port sets are identical or disjoint: the two possible sets at the changed step have this property by \Cref{lem:ports}, and the common suffix lifts both by the same injection \eqref{eq:address}.
-
-For an overlapping placement the unshared rows, columns and contents give
-\[
-                 k(d,s)\ge\max(|s|,|s+d|,|d|).
-\]
-A disjoint placement costs \(A\).  Exchanging the two diagrams negates both offsets, so for a nonzero content shift it suffices to take \(0<d<N\); at \(|d|\ge N\) all cells are lost.  Put \(z=\lceil d/P\rceil\), \(k=k(d,s)\).  Let \(S\) count the unequal individual bits at positions \(j,j-d\) of the two words, \(d\le j\le N\), including both cap comparisons.  We claim
+\begin{lemma}\label{lem:lag-count}
+Let \(F=\Phi_{P,E}(D)\) and \(G=\Phi_{P,E'}(D')\) have equal area and occupied dimensions.  Suppose \(E,E'\) are distinct templates of type \((P,w)\), \(P\ge2\), with identical or disjoint port sets.  Let the outers \(D,D'\) have the same dimensions and span \(M\ge2\), and put \(m=\min(R_D,B_D)\), \(N=MP+w\).  For \(0<d<N\) and any \(s\), put \(z=\lceil d/P\rceil\), \(k=k(d,s)\).  Let \(S\) count the unequal individual bits at positions \(j,j-d\) of the two words, \(d\le j\le N\), including both cap comparisons.  Then
 \begin{equation}\label{eq:lag-count}
                          4(m-z)\le S\le4(k-d)+2.
 \end{equation}
-
+\end{lemma}
+\begin{proof}
 On common contents the number of unequal endpoints is at most the size of the interval symmetric difference, even for disjoint intervals.  Every unequal internal step requires an unequal endpoint on at least one neighboring diagonal.  Thus if the two outside tails have total mass \(L_0\), the internal steps contribute at most \(2(2k-L_0)\).  The first comparison against \(11\) costs at most \(H_F(d-1)\): two missing ones require a fall from at least two.  The other end costs at most \(H_G(N-d)\) by reflection.  These heights sum to at most \(L_0-2(d-1)\) and \(L_0\ge2d\).  This proves the upper bound.
 
 For the lower bound superimpose the two periods cyclically at this lag, with all ports vacant.  Count \(f\) differences of fixed bits and \(u\) ports of the first facing fixed bits of the second.  The reverse count is also \(u\).  We show \(f+u\ge2\).  Each period has \(P-1\) fixed ones since the first block ends at height one with two initial port ones.  This excludes \((f,u)=(1,0)\).  For \((0,0)\) fill every vacancy with one.  For \((0,1)\) the unmatched fixed bits agree by population; fill every vacancy with their common bit.  Either would give coincident cyclic words.
@@ -678,31 +625,48 @@ Clipping \(d\) positions at one end deletes at most \(z\) visits to any slot.  E
 \[
                  S\ge f(M-z)+2u(m-z)\ge2(f+u)(m-z)\ge4(m-z).
 \]
-For \(m<z\) this last bound is automatic.  By \eqref{eq:lag-count}, the integer \(k-d\) is at least \(m-z-\tfrac12\), giving \eqref{eq:lag-floor}.
+For \(m<z\) this last bound is automatic.
+\end{proof}
 
-At zero lag count \(S\) on the entire words.  The caps agree and \(S\le4k\).  Disjoint ports give four whole lists facing constant bits, hence at least \(4m\) differences.  For identical ports the distinct literals have the same total number of fixed ones, so they differ at two or more fixed slots.  This gives at least \(2M\ge4m-2\) differences.  In either case \(k\ge m\).
+\begin{proof}[Proof of \Cref{thm:translated-floor}]
+Return to two different members of one class.  Each active insertion gives both dimensions at least the sum of the two preceding dimensions, while an inactive step cannot decrease their minimum, by \Cref{lem:area-step}.  An asymmetric base has both dimensions at least two.  This proves \(m_{i+1}\ge2m_i\) when defined and \(m_i\ge2^{i-1}\).  The last two inequalities among the prices follow from alignment and \eqref{eq:young-gap}.  Distinct vertices have \(k_*\ge1\), sufficient when the last change is at the base.
 
-For sharpness at \(i=r=1\) take the two corners.  At \(i=r\ge2\) use the two orientations of \(312300\) at pitch three and width two over one member of \(K_{r-1}\).  The insertion minimizes: any nonmultiple pitch would force a line inner by the coprime comparison, while no larger multiple improves the score.  At a visit with outer bits \(Y,Z\), including the last, the respective triples of pairs are
+At a nonbase change, fold its insertion and all the common subsequent ones by \Cref{lem:fold-pitches}.  Put \(N=MP+w\), \(0\le w<P\), and \(m=m_i\).  The outers at this pitch have span \(M\) and the same two dimensions, but need not be identical.  The two folded templates are distinct since the common suffix injects the two differing literals by \eqref{eq:template-composition}.  Their port sets are identical or disjoint: the two possible sets at the changed step have this property by \Cref{lem:ports}, and the common suffix lifts both by the same injection \eqref{eq:address}.
+
+For an overlapping placement the unshared rows, columns and contents give
+\[
+                 k(d,s)\ge\max(|s|,|s+d|,|d|).
+\]
+A disjoint placement costs \(A\).  Exchanging the two diagrams negates both offsets, so for a nonzero content shift it suffices to take \(0<d<N\); at \(|d|\ge N\) all cells are lost.  With \(z=\lceil d/P\rceil\), \eqref{eq:lag-count} gives \(k(d,s)-d\ge m-z-\tfrac12\), hence \eqref{eq:lag-floor} by integrality.
+
+At zero lag put \(k=k(0,s)\) and count \(S\) on the entire words.  The caps agree, so the endpoint count in the proof of \Cref{lem:lag-count} gives \(S\le4k\).  Disjoint ports give four whole lists facing constant bits, hence at least \(4m\) differences.  For identical ports the distinct literals have the same total number of fixed ones, so they differ at two or more fixed slots.  This gives at least \(2M\ge4m-2\) differences.  In either case \(k\ge m\).
+
+For sharpness at \(i=r=1\) take the two corners.  At \(i=r\ge2\) use the two orientations of \(312300\) at pitch three and width two over one member of \(K_{r-1}\).  The insertion minimizes: any nonmultiple pitch would force a line inner by \Cref{lem:pitch-comparison}, while no larger multiple improves the score.  At a visit with outer bits \(Y,Z\), including the last, the respective triples of pairs are
 \begin{equation}\label{eq:three-cells}
                        (11,0Y,Z0),\qquad (1Y,Z1,00).
 \end{equation}
 Both prefix differences return to zero at the block end.  The two intervening cuts have single-label differences of magnitudes \(1-Y,Z\).  The outer dimensions are both \(2^{r-1}\), giving \(k_Y=2^{r-1}\) by \eqref{eq:aligned-costs}, hence equality in all three prices.
 
-For \(i<r\) change the last choice of \(K_i\).  This exchanges the two streams.  They differ at \(2^i\) paired positions: two at the base and thereafter the first-label zeros plus the second-label ones of the preceding word, by comparison with the alternating stream.  Make \(r-i-1\) common insertions of \(32303200\) at pitch four and width three.  The two ports have the same phase two.  This template fails the pitch-two test on at least three slots, so its parent cannot have pitch two by the divisor test.  Any incomparable even pitch would force that divisor and any odd one a line inner.  Thus every such insertion minimizes and is active.  Each unequal pair still consists of two opposite differences at a single position.  A final common singleton-overlap corner puts them on consecutive positions of one label.  Now \(2k_Y=2^i\), as required.
+For \(i<r\) change the last choice of \(K_i\).  This exchanges the two streams.  They differ at \(2^i\) paired positions: two at the base and thereafter the first-label zeros plus the second-label ones of the preceding word, by comparison with the alternating stream.  Make \(r-i-1\) common insertions of \(32303200\) at pitch four and width three.  The two ports have the same phase two.  This template fails the pitch-two test on at least three slots, so its parent cannot have pitch two by the divisor test.  By \Cref{lem:pitch-comparison} any incomparable even pitch would force that divisor and any odd one a line inner.  Thus every such insertion minimizes and is active.  Each unequal pair still consists of two opposite differences at a single position.  A final common singleton-overlap corner puts them on consecutive positions of one label and minimizes by \Cref{lem:corner-step}.  Now \(2k_Y=2^i\), as required.
 \end{proof}
 
 \subsection{Dependence on the differing interval}\label{subsec:locality}
+
+\begin{lemma}\label{lem:visit-states}
+For any connected diagram \(D\), the multiset of triples
+\begin{equation}\label{eq:visit-states}
+           \big\{(H_D(j-1),Y_D(j),Z_D(j)):0\le j\le N_D\big\}
+\end{equation}
+is invariant in its class.
+\end{lemma}
+\begin{proof}
+In a whole turn, upward and downward crossings of each level exchange, and they occur equally often.  Neutral steps stay at their heights with their labels.  At a fixed insertion the triples produced during a full visit depend only on its triple by \eqref{eq:template-height}.  Only the terminal visit has triple \((1,0,0)\), and it produces the fixed terminal fragment.  Induction on the record, using \eqref{eq:turned-substitution} for the other orientation, proves invariance.
+\end{proof}
 
 \begin{proposition}\label{prop:aligned-locality}
 For two distinct members of a fixed connected class let \([l,i]\) be the smallest interval of active coordinates containing all their disagreements.  The two orientation strings on this interval determine \(k_0,k_Y\) and the profile \(s\mapsto k(0,s)\) up to replacing \(s\) by \(-s\).
 \end{proposition}
 \begin{proof}
-For any connected diagram \(D\), the multiset of triples
-\begin{equation}\label{eq:visit-states}
-           \big\{(H_D(j-1),Y_D(j),Z_D(j)):0\le j\le N_D\big\}
-\end{equation}
-is invariant in its class.  In a whole turn, upward and downward crossings of each level exchange, and they occur equally often.  Neutral steps stay at their heights with their labels.  At a fixed insertion the triples produced during a visit depend only on its triple, by \eqref{eq:template-height}; the shorter terminal visit has the unique triple \((1,0,0)\).  Induction on the record, using \eqref{eq:turned-substitution} for the other orientation, proves invariance.
-
 First change the common choices before \(l\).  Unless the first difference is already at the base, fold from that insertion onwards.  The two templates \(R,S\) now carry the same earlier word \(D\).  For a template \(E\) of pitch \(p\), let \(L_E\) send the two standard basis vectors to the basis vectors of the corresponding port labels.  Let \(c_E\) count the fixed ones on each label in the period and put \(b_E=c_E+L_E\mathbf1_2/2\).  These centered counts are unchanged by turning.  Indeed if \(n_a\) counts ports on label \(a\), then
 \[
                 c_{E^*,a}=p-n_{\bar a}-c_{E,\bar a}=1-n_{\bar a}+c_{E,a},
@@ -715,7 +679,7 @@ Let \(v\) be the vector of outer populations before visit \(j\).  At the start o
 \[
                      (L_R-L_S)(v-j\mathbf1_2/2).
 \]
-This is zero or \(\pm(H_D(j-1),-H_D(j-1))^{\mathsf t}\).  The two starting heights are \(H_D(j-1)\).  Thus the pair of heights and the signed differences at each cut within the block depend only on the two templates and the triple in \eqref{eq:visit-states}.  Formula \eqref{eq:aligned-costs} proves independence of the earlier choices.
+This is zero or \(\pm(H_D(j-1),-H_D(j-1))^{\mathsf t}\).  The two starting heights are \(H_D(j-1)\).  Thus the pair of heights and the signed differences at each cut within the block depend only on the two templates and the triple in \eqref{eq:visit-states}.  By \Cref{lem:visit-states} the sums in \eqref{eq:aligned-costs} are independent of the earlier choices.
 
 Now vary the common suffix.  Flatten each word in \(Y,Z\) order.  At a cut before a bit, retain parity, the two binary walk heights \(h,h'\) with steps \(+1,-1\), and the vector \(d\) of signed label-count differences.  At even cuts the heights are twice the diagram heights.  Identify the two end cuts, both zero.  Thus the multiset of cut data determines \eqref{eq:aligned-costs}.
 
@@ -723,9 +687,9 @@ In a common insertion by \(E\) let \(z\) be the number of bits passed in the cur
 \[
     L_Ed,\qquad h+e(z),\qquad h'+e(z),\qquad e(z)=h_E(z)-a(z),
 \]
-where \(h_E(z)\) is the binary height after \(z\) bits of the first block.  The subtracted port bits there were ones.  For fixed \(z\) this uses each old cut of parity \(a(z)\bmod2\) once, except that for \(z\ge H=2(w+1)\) the last visit is absent and the zero cut is omitted.
+where \(h_E(z)\) is the binary height after \(z\) bits of the first block.  The subtracted port bits there were ones.  For fixed \(z\) this uses each old cut of parity \(a(z)\bmod2\) once, except that for \(z\ge\ell=2(w+1)\) the last visit is absent and the zero cut is omitted.
 
-For the turned insertion the cut at \(z\le H\) has passed \(2-a(H-z)\) ports.  Its first-block height is \(2+h_E(H-z)-2a(H-z)\) by reflecting and complementing the final fragment, with its two drops.  Pairing with \(H-z\) thus preserves both parities and the height increment.  Above \(H\) pair with \(2p+H-z\), with both counts two and equal heights.  Exchanging \(0,H\) exchanges a retained and an omitted zero cut of increment zero; if \(H=2p\) use only the representative zero.  This preserves the multiset up to a common interchange of the entries of \(d\).  An ordinary insertion transmits such an interchange and a mixed insertion forgets it by placing the sum on one label.  In \eqref{eq:aligned-costs} the interchange replaces \(s\) by \(-s\).
+For the turned insertion the cut at \(z\le\ell\) has passed \(2-a(\ell-z)\) ports.  Its first-block height is \(2+h_E(\ell-z)-2a(\ell-z)\) by reflecting and complementing the final fragment, with its two drops.  Pairing with \(\ell-z\) thus preserves both parities and the height increment.  Above \(\ell\) pair with \(2p+\ell-z\), with both counts two and equal heights.  Exchanging \(0,\ell\) exchanges a retained and an omitted zero cut of increment zero; if \(\ell=2p\) use only the representative zero.  This preserves the multiset up to a common interchange of the entries of \(d\).  An ordinary insertion transmits such an interchange and a mixed insertion forgets it by placing the sum on one label.  In \eqref{eq:aligned-costs} the interchange replaces \(s\) by \(-s\).
 \end{proof}
 
 \subsection{The one-cell graph}\label{subsec:unit-graph}
@@ -757,9 +721,61 @@ The budget graph allows any price at most \(k\) at each step.  In an \emph{exact
 
 Use directly addressable boundary pairs or the equivalent row lists of \eqref{eq:rows}, convertible in linear time.  A machine word contains a sufficiently large constant times \(\log_2(2+N)\) bits.  Random access, comparison, addition, multiplication, integer quotient and remainder, Boolean operations and shifts on words cost one operation.  In particular areas, displacements with overlapping boxes and member indices fit words since \(A\le hb\) and \(T\le(N+1)/2\) by \Cref{thm:class-minimum}.  Charge separately the length of arbitrary supplied integer data.
 
-For examples number the members from zero.  Put the lesser of the two literals first in each active orbit, in lexicographic order of the digits \(0,1,2,3\), and number a choice \(x\) by \(\sum_{i=1}^r 2^{i-1}x_i\).  This gives increasing boundary words.  Indeed a template and its distinct turn must differ in the first full block: agreement would also give agreement in the last \(p\) pairs, and the two windows cover the word.  The first block is unchanged on substitution because of the initial cap.  With the block fixed the ports preserve order by \Cref{lem:ports}.  This convention chooses an origin for numbering, not for the action.
+For examples number the members from zero.  Put the lesser of the two literals first in each active orbit, in lexicographic order of the digits \(0,1,2,3\), and number a choice \(x\) by \(\sum_{i=1}^r 2^{i-1}x_i\).  This gives increasing boundary words.  Indeed a template and its distinct turn must differ in the first full block: agreement would also give agreement in the last \(p\) pairs, and the two windows cover the word.  The first block is unchanged on substitution because of the initial cap.  With the block fixed the ports preserve order by \Cref{lem:ports}.  This convention chooses an origin for numbering, not for the action.  Display a record by its base and the successive pairs of pitch and lesser literal.
 
 For a class given by its ordered record, one member takes \(O(N)\) time and space to construct.  Substitute the two streams at each step; the preceding spans at least halve in reverse.  If only a boundary word is given, an additional \(O(N^2)\) time and \(O(N)\) auxiliary words suffice to obtain its record.  Compare bits at \(j,j+p\) for each candidate \(2\le p\le N/2\), retaining the distinct slots where they disagree.  Choose the best score with two varying slots and recurse on the ordered outer by \Cref{lem:two-positions}.  Again the spans at least halve.
+
+\subsection{A common exterior can change the minimum}\label{subsec:exterior}
+
+Even when the optimum agrees, common exterior choices can change the attainable sizes.  For \((3120;(2,3120),(3,31120))\), the pairs \((0,1)\) and \((2,3)\) both have minimum three, but the translated size nine occurs only for the first pair, by the calculation in \Cref{subsec:cell-search}.
+
+\begin{proposition}\label{prop:exterior-effect}
+At rank four there are two pairs with the same two orientation strings on their differing interval whose translated minima differ by an arbitrarily large amount.
+\end{proposition}
+\begin{proof}
+Start with
+\[
+                   (31121220;(4,31120),(3,312300),(3,312300)).
+\]
+The first two words are ribbons.  At pitch four replace each nonterminal digit by itself followed by \(112\) or \(211\), restoring the final zero.  The two pitch-three insertions replace every pair, including both caps, by its triple in \eqref{eq:three-cells}.  The first orientation has VV ports \((1,Z),(2,Y)\), with end row dominoes displaced by \((-2,1)\).  The phase at the end of the head excludes a second mark by \eqref{eq:second-mark}; the turned template has a port at zero.  In order, the proper pitches of the four prefixes are
+\[
+                  \varnothing,\qquad \{4\},\qquad\{3,12\},\qquad\{3,9,36\}.
+\]
+Shifts two and three on either base orientation exhibit three varying slots at positions \(0,1\) and \(0,2\), respectively.  The first block \(3112\) or \(3211\) also excludes pitch two.  By \Cref{lem:pitch-comparison}, a coprime pitch would force a line inner, and at pitch four an incomparable even pitch would force pitch two.  The multiples follow from \Cref{lem:fold-pitches}.  Thus each insertion minimizes.  All four positions are active.  Reading the bits of each \(x=0,\ldots,15\) from low to high gives first the base orientation and then the three template orientations.  The final span is 260, the dimensions are \(127,134\), and the area is 506.
+
+Compare \((4,1)\) and \((12,9)\).  In factor order the low three choices are \(001\) versus \(100\); only the common fourth bit changes.  The following integer calculation gives every displacement with positive intersection.  Start a table \(C\) at zero.  For \(0\le j,k<260\) and every integer \(a_j\le u\le b_j\), \(a'_k\le v\le b'_k\) from \eqref{eq:diagonal-ends}, increment
+\[
+                          C(u-v,u-v+j-k)
+\]
+by one.  Each entry counts retained cells after shifting the second diagram by those row and column displacements.  The sum of the table is \(506^2\).  Taking the two largest entries at distinct addresses gives
+\[
+\begin{array}{c|r|r|c|r|r|r}
+ (x,y)&\#\{C>0\}&C(0,0)&\text{maximizer}&\max C&\text{next}&k_*\\ \hline
+ (4,1)&2882&220&(-13,17)&351&348&155\\
+ (12,9)&2882&220&(-13,17)&350&348&156.
+\end{array}
+\]
+Both pairs have \(k_Y=306\), \(\min_s k(0,s)=170\) and overlap 348 at \((22,-20)\).  For comparison the entire tables agree for \((0,7)\) and \((8,15)\): turning both diagrams and exchanging them preserves the displacement counts, since their boxes agree.
+
+The difference at any content shift divisible by three is an end term.  Write \(U,V\) for the inputs to the final insertion, of span \(M=86\).  For \(JU\) take diagonal intervals \([a_j,b_j]\), adjoining virtual empty intervals \([1,0],[1-h,-h]\) at \(-1,M\), where \(h=40\).  Put
+\[
+ \begin{aligned}
+ A_j&=[a_{j-1}-j-1,b_{j-1}-j],\\
+ B_j&=[a_{j-1}-j-1,b_j-j],& C_j&=[a_j-j-1,b_j-j-1].
+ \end{aligned}
+\]
+Use the same notation for \(JV\).  Substitution of \eqref{eq:three-cells} in \eqref{eq:diagonal-ends} gives the two triples \((A_j,B_j,C_j)\) and \((B_j,A_{j+1}+1,C_j)\), with \(C_M\) empty.  At content shift \(3q\), \(0\le q\le M\), write \(I_s(A,B)=|A\cap(B+s)|\).  The \(B\) and \(C\) terms cancel, and the shifted \(A\)-sums telescope to
+\[
+             I_s(A_q^U,A_0^V)-I_s(A_{M+1}^U,A_{M+1-q}^V).
+\]
+For negative \(q\) interchange \(U,V\) and negate \(q,s\); for \(|q|>M\) both overlaps vanish.  Since \(A_0=[0,0]\) and \(A_{M+1}=[-127,-127]\), the overlaps differ by at most one.  At the common maximizer \(q=10,s=-13\) we have \(A_{10}^U=[-15,-13]\) and \(A_{77}^V=[-113,-112]\), so the intersections have sizes one and zero.  The three phase contributions are \((155,118,78)\) and \((118,154,78)\).
+
+Finally append \(j\) common horizontal dominoes at empty pitch two, each inactive with least score \((0,2)\).  For \(L=2^j\), the row action of \cite{Shields2026SkewGluing} takes a row \([a,b)\) of index \(i\) to
+\[
+                 [La+(1-L)i,Lb+(1-L)i)
+\]
+up to a common translation, using top-down row indices.  For row shift \(s\) write the horizontal shift uniquely as \(Lc+(1-L)s+\rho\), \(0\le\rho<L\).  The overlap is \((L-\rho)C(s,c)+\rho C(s,c+1)\): each translated block meets the grid of the first diagram in pieces of lengths \(L-\rho,\rho\) at these two offsets.  Uniqueness of the original maximum forces \(\rho=0\) at the new one.  Both maximizers are now \((-13,30L-13)\), and the prices are \(155L,156L\) with rank unchanged.
+\end{proof}
 
 \subsection{All placements}\label{subsec:cell-search}
 
@@ -780,7 +796,7 @@ Only \(|d|<N\) can give positive overlap, and disjoint placement always realizes
 
 Alternatively, encode each cell in the common box by a power of a base larger than \(A\), using stride \(2b-1\) between rows for box width \(b\).  Reverse both coordinates of the second diagram.  The digits of the product count the displacements, without collisions of different coordinate sums or carries.  This multiplication does not have unit word cost.
 
-For \(31112110\) and its turn the attainable sizes are \(1,3,4,5,6,7\).  Thus exact-size graphs need not be nested.  Nor can an optimal lag be rounded to a period or restricted to less than one period.  Displaying a record by its base and the successive pairs of pitch and lesser literal, the four contributions above give the following unique maximizing offsets from index zero:
+For \(31112110\) and its turn the attainable sizes are \(1,3,4,5,6,7\).  Thus exact-size graphs need not be nested.  Nor can an optimal lag be rounded to a period or restricted to less than one period.  For the records below, the four contributions above give the following unique maximizing offsets from index zero:
 \[
 \begin{array}{c|c|c}
 \text{record}&\text{second index}&(d,s)\\ \hline
@@ -788,7 +804,7 @@ For \(31112110\) and its turn the attainable sizes are \(1,3,4,5,6,7\).  Thus ex
  (331122100;(5,322213200))&2&(5,-5).
 \end{array}
 \]
-For these finite comparisons one can run \(1-N\le d\le N-1\) and read the two prefix sums at every row shift \(1-h\le s\le h-1\).  One relocation does not imply equivalence: the ribbons \(31120,31210\) have that distance but sorted row lengths \((3,1)\) and \((2,2)\), respectively.  These lengths are invariant by the unitriangular expansion in \cite[\S6, Prop.~6.2(ii) and reduction~(A)]{Reiner2007Coincidences}.
+For these finite comparisons one can run \(1-N\le d\le N-1\) and read the two prefix sums at every row shift \(1-h\le s\le h-1\).  One relocation does not imply equivalence: the ribbons \(31120,31210\) have that distance but sorted row lengths \((3,1)\) and \((2,2)\), respectively.  These lengths are invariant by the unitriangular expansion in \cite[Prop.~6.2(ii)]{Reiner2007Coincidences}.
 
 \subsection{Budget graphs}\label{subsec:budget-graph}
 
@@ -811,71 +827,19 @@ For a lower bound take the maximum, over the coordinates, of the cheapest price 
 \]
 In the empty-overlap product of two corners, changing both bits costs four or five in \(k_0\), four or six in \(k_Y\), according to the starting bits.  Thus \(\Delta\) alone does not determine either price.  In \((31320120;(2,3120),(3,311210))\), the translated prices from zero to three and to one are ten and eleven.  A two-axis change can be cheaper than changing one of those axes alone.
 
-\subsection{A common exterior can change the minimum}\label{subsec:exterior}
-
-Even when the optimum agrees, common exterior choices can change the attainable sizes.  For \((3120;(2,3120),(3,31120))\), the pairs \((0,1)\) and \((2,3)\) both have minimum three, but the translated size nine occurs only for the first pair, by the same lag calculation.
-
-\begin{proposition}\label{prop:exterior-effect}
-At rank four there are two pairs with the same two orientation strings on their differing interval whose translated minima differ by an arbitrarily large amount.
-\end{proposition}
-\begin{proof}
-Start with
-\[
-                   (31121220;(4,31120),(3,312300),(3,312300)).
-\]
-The first two words are ribbons.  At pitch four replace each nonterminal digit by itself followed by \(112\) or \(211\), restoring the final zero.  The two pitch-three insertions replace every pair, including both caps, by its triple in \eqref{eq:three-cells}.  The first orientation has VV ports \((1,Z),(2,Y)\), with end row dominoes displaced by \((-2,1)\).  The phase at the end of the head excludes a second mark by \eqref{eq:second-mark}; the turned template has a port at zero.  In order, the proper pitches of the four prefixes are
-\[
-                  \varnothing,\qquad \{4\},\qquad\{3,12\},\qquad\{3,9,36\}.
-\]
-For each prefix these lists are obtained by retaining count two in the slot comparison of \Cref{subsec:input-costs}.  Thus the indicated pitches minimize.  All four positions are active.  Reading the bits of each \(x=0,\ldots,15\) from low to high gives first the base orientation and then the three template orientations.  The final span is 260, the dimensions are \(127,134\), and the area is 506.
-
-Compare \((4,1)\) and \((12,9)\).  In factor order the low three choices are \(001\) versus \(100\); only the common fourth bit changes.  The following integer calculation gives every displacement with positive intersection.  Start a table \(C\) at zero.  For \(0\le j,k<260\) and every integer \(a_j\le u\le b_j\), \(a'_k\le v\le b'_k\) from \eqref{eq:diagonal-ends}, increment
-\[
-                          C(u-v,u-v+j-k)
-\]
-by one.  Each entry counts retained cells after shifting the second diagram by those row and column displacements.  The sum of the table is \(506^2\).  Taking the two largest entries at distinct addresses gives
-\[
-\begin{array}{c|r|r|c|r|r|r}
- (x,y)&\#\{C>0\}&C(0,0)&\text{maximizer}&\max C&\text{next}&k_*\\ \hline
- (4,1)&2882&220&(-13,17)&351&348&155\\
- (12,9)&2882&220&(-13,17)&350&348&156.
-\end{array}
-\]
-Both pairs have \(k_Y=306\), \(\min_s k(0,s)=170\) and overlap 348 at \((22,-20)\).  For comparison the entire tables agree for \((0,7)\) and \((8,15)\): turning both diagrams and exchanging them preserves the displacement counts, since their boxes agree.
-
-The difference at the maximizing displacement is an end term.  Write \(U,V\) for the inputs to the final insertion, of span \(M=86\).  For \(JU\) take diagonal intervals \([a_j,b_j]\), adjoining virtual empty intervals \([1,0],[1-h,-h]\) at \(-1,M\), where \(h=40\).  Put
-\[
- \begin{aligned}
- A_j&=[a_{j-1}-j-1,b_{j-1}-j],\\
- B_j&=[a_{j-1}-j-1,b_j-j],& C_j&=[a_j-j-1,b_j-j-1].
- \end{aligned}
-\]
-Use the same notation for \(JV\).  Substitution of \eqref{eq:three-cells} in \eqref{eq:diagonal-ends} gives the two triples \((A_j,B_j,C_j)\) and \((B_j,A_{j+1}+1,C_j)\), with \(C_M\) empty.  At content shift \(3q\), \(0\le q\le M\), write \(I_s(A,B)=|A\cap(B+s)|\).  The \(B\) and \(C\) terms cancel, and the shifted \(A\)-sums telescope to
-\[
-             I_s(A_q^U,A_0^V)-I_s(A_{M+1}^U,A_{M+1-q}^V).
-\]
-At \(q=10,s=-13\) the four intervals are \([-15,-13],[0,0],[-127,-127],[-113,-112]\).  The intersections have sizes one and zero.  The three phase contributions are \((155,118,78)\) and \((118,154,78)\).
-
-Finally append \(j\) common horizontal dominoes at empty pitch two, each inactive with least score \((0,2)\).  For \(L=2^j\), the row action of \cite{Shields2026SkewGluing} takes a row \([a,b)\) of index \(i\) to
-\[
-                 [La+(1-L)i,Lb+(1-L)i)
-\]
-up to a common translation, using top-down row indices.  At fixed row shift \(s\) the overlap as a continuous piecewise linear function of horizontal displacement has breakpoints only at endpoint coincidences.  All are congruent to \((1-L)s\) modulo \(L\).  At \(Lc+(1-L)s\) the overlap is \(L\) times the original one at displacement \((s,c)\).  A maximum occurs at a breakpoint, so the integer maximum scales exactly.  The prices are now \(155L,156L\) with rank unchanged.
-\end{proof}
-
 \section{Connectivity of corner products}\label{sec:corner-prices}
 
 Append a three-cell corner with singleton overlap to any connected outer \(D\).  A cell outer means taking the corner itself.  In the flattened support word of \(D\), read in \(Y,Z\) order, let a one be an up-step and a zero a down-step.  The walk is positive except at the two ends, by positivity at interior even cuts and parity at odd cuts.  Put \(L=N_D+1\).  Let \(u_j,d_j\) denote the positions of the up- and down-steps, numbering positions and ranks from zero.  Their upper heights are
 \[
                   U_j=2j+1-u_j,\qquad R_j=d_j-2j,\qquad 0\le j<L.
 \]
-These lists have the same multiset \(\nu\), by counting crossings of each level.  It is invariant in the outer class by \eqref{eq:visit-states}.
+These lists have the same multiset \(\nu\), by counting crossings of each level.  It is invariant in the outer class by \Cref{lem:visit-states}, since each triple determines the two successive steps starting at height \(2H_D(j-1)\).
 
 The parent streams are the alternating string \(10\cdots10\) and this walk, in either order.  Thus the bottom-up row intervals on the two sides of the last coordinate are respectively
 \begin{equation}\label{eq:corner-rows}
                     [j,j+R_j),\qquad [j+1-U_j,j+1).
 \end{equation}
-Indeed the starts and finishes occur at \(2j,d_j\) in the first case and \(u_j,2j+1\) in the second, so use \eqref{eq:rows}.  These sides exhaust the class by the minimizing property proved in \Cref{thm:class-minimum}.  Its area is \(A=\sum_{x\in\nu}x\), with multiplicities.
+Indeed the starts and finishes occur at \(2j,d_j\) in the first case and \(u_j,2j+1\) in the second, so use \eqref{eq:rows}.  These sides exhaust the class by \Cref{lem:corner-step}, or directly for a cell outer since the corner is chartless.  Its area is \(A=\sum_{x\in\nu}x\), with multiplicities.
 
 For two members on one side, let \(x,y\) be their lists of row lengths, padded by zeros.  At row shift \(s\) the horizontal shift \(-s\) aligns every corresponding pair of fixed ends, so
 \begin{equation}\label{eq:anchored-rows}
@@ -1000,6 +964,30 @@ Can the connectivity threshold of a class be determined from its ordered factors
 \appendix
 \section{One-sided minima and second extrema}\label{app:refinements}
 
+\subsection{A single minimum dimension}\label{subsec:single-dimension}
+
+At rank zero the height-one classes are rows.  At rank one, height two is attained by all asymmetric two-row shapes, by \Cref{thm:factor-cube,thm:class-minimum}.  Write \(x,y\) for the bottom left and top right overhangs and \(d\ge1\) for the row overlap.  The width is \(b=x+y+d\) and the half-turn exchanges \(x,y\).  Thus the number of such classes is
+\[
+               \sum_{0\le x<y,\ x+y<b}1=\lfloor b^2/4\rfloor .
+\]
+
+\begin{proposition}\label{prop:minimum-height}
+For \(r\ge2\) the classes of height \(T=2^r\) are indexed without repetition by triples \(p>w\ge d\ge1\).  Over \(D\in K_{r-1}\) take the two-row inner of bottom length \(w\), row overlap \(d\) and top right overhang \(p-1\), marking the entire bottom row and the final \(w\) top cells.  The width and area are
+\[
+          b=(T-1)(p-1)+w,\qquad A=pf(r-1)+\tfrac T2(w+d-1).
+\]
+\end{proposition}
+
+The proof below allows a self-turned suffix.  At width \(b\) the count is
+\[
+               \sum_{\substack{j\ge1\\1\le b-(T-1)j\le j}}(b-(T-1)j),
+\]
+by setting \(j=p-1\).  At rank two and height four this gives five classes of width sixteen and none of widths five and six.  With \(a=f(r-1)\), \(l=T/2\), the generating function with weight \(z^bu^A\) is
+\[
+ \frac{z^T u^{f(r)}}{(1-z^{T-1}u^a)(1-z^Tu^{a+l})(1-z^Tu^{a+2l})},
+\]
+by summing over the independent nonnegative parameters \(p-1-w,w-d,d-1\).  At \(u=1\) this becomes \(z^T/((1-z^{T-1})(1-z^T)^2)\).  Transpose gives the corresponding results for minimum width.
+
 \begin{proof}[Proof of \Cref{prop:minimum-height}]
 Immediately before the last active step both dimensions are at least \(T/2\).  The smaller dimension after that step is at least their sum and cannot subsequently decrease, by \Cref{lem:area-step}.  Height \(T\) thus forces both preceding dimensions to be \(T/2\).  The preceding member \(D\) lies in \(K_{r-1}\) and has span \(M=T-1\).  Fold the entire remaining suffix by \Cref{lem:fold-pitches}, including any terminal inactive factors.
 
@@ -1011,8 +999,10 @@ Conversely take any \(p>w\ge d\ge1\) and use columns \(1,\ldots,w\) in the botto
 
 The height is \(T\).  The two end windows and streams distinguish all \(2^{r-1}\) outer choices and the two orientations of the inner since \(y>x\).  The diagrams are mates by composition, and the height bound precludes any further member.  This did not require minimality of the folded chart.  In VH the product has \(X\) positions \(w+jp\), \(0\le j\le M\), and first two \(Y\) positions \(0,w-d+1\).  These recover the triple.  An HV description from a different triple would make the \(Y\) positions start \(0,p'\) with \(p'=w-d+1\le w\); its span would be less than \((M+1)p'\), contrary to \(Mp+w\).  Thus different triples yield different classes.
 
-The span gives the width.  In \eqref{eq:area-increment} the first-period sum of excesses over one is \(d-1\), the area of the two rows minus their span, since all terminal \(w\) heights are one.  Substituting the phases and \(R_D=C_D=T/2\) gives the stated area.
+The span gives the width.  In \eqref{eq:area-increment} the first-period sum of excesses over one is \(d-1\), the area of the two rows minus their span, since all terminal \(w\) heights are one.  Substituting the phases and \(R_D=B_D=T/2\) gives the stated area.
 \end{proof}
+
+\subsection{Proof for the second extrema}\label{subsec:second-extrema-proof}
 
 \begin{proof}[Proof of \Cref{thm:second-extrema}]
 A final inactive step gives span at least \(2(2T-1)\).  A final active pitch \(p\ge3\) gives excess over the minimum at least
@@ -1023,7 +1013,7 @@ with equality only at rank two for two empty-overlap corners.  The only other ac
 
 For the area comparison put
 \[
-  a=A-f(r),\qquad z=N-(2T-1),\qquad l=\min(R_F,C_F)-T,\qquad g(r)=r2^{r-3}.
+  a=A-f(r),\qquad z=N-(2T-1),\qquad l=\min(R_F,B_F)-T,\qquad g(r)=r2^{r-3}.
 \]
 For nonminimizers of rank \(r\ge2\) prove simultaneously
 \[
@@ -1035,7 +1025,7 @@ with equality in either precisely for the stated family.  An inactive last step 
 \]
 This exceeds \(g(r)\) for \(r>2\), and twice it exceeds \(g(r+1)\) for \(r\ge4\).  At rank three equality in the estimate requires empty pitch three over a minimizing outer, with a corner inner.  Then both dimensions are \(7+4>8\), so the second inequality is strict.  At rank two either \(a\ge2\), strict in both, or equality forces the empty-overlap corners with \(a=1,z=2,l=1\).
 
-For a singleton-overlap corner the outer cannot be a minimizer.  At rank two that outer has area and span at least four, giving \(a\ge2\).  For \(r\ge3\) write \(a_D,z_D,l_D\) for the outer excesses at rank \(r-1\).  The corner identities give
+For a singleton-overlap corner the outer cannot be a minimizer.  At rank two that outer has area and span at least four, giving \(a\ge2\).  For \(r\ge3\) write \(a_D,z_D,l_D\) for the outer excesses at rank \(r-1\).  By \Cref{lem:corner-step},
 \[
      a=2a_D+R_D-2^{r-1}\ge2a_D+l_D,\qquad z=2z_D,\qquad l=z_D.
 \]
@@ -1047,6 +1037,64 @@ More explicitly, strip \(k\ge1\) terminal singleton-overlap corners from a nonmi
                 2^k B+2^{k-1}(R_D-2^j)+(k-1)2^{k-2}Z.
 \]
 Indeed the first increment to twice the area excess is \(R_D-2^j\).  At the subsequent steps it is the dimension excess, first \(Z\) and then doubling.
+
+\section{Several components}\label{app:components}
+
+\subsection{Component records}\label{subsec:components}
+
+Allow arbitrary finite skew diagrams, including the empty diagram.  Edge components occupy disjoint row and column intervals.  Trimming all empty lines leaves an ordered list of connected diagrams from southwest to northeast.  One can instead forget all relative positions and keep an unordered multiset.
+
+The ordinary component criterion \cite{Shields2026SkewExistenceAyb} matches the connected Schur classes with multiplicity.  It uses the reduction of Reiner, Shaw and van Willigenburg \cite[\S6, reduction~(B), Cor.~6.3]{Reiner2007Coincidences} and the corrected proof of irreducibility in the complete generators \cite[Thm.~1]{Barekat2009CoincidencesCorrigendum}.  This ring irreducibility is distinct from absence of a proper chart.
+
+Write \(m_C\) for the multiplicity of class \(C\), \(c_C=2^{r_C}\) for its size, \(k=\sum_Cm_C\) and \(R=\sum_Cm_Cr_C\).  The ordinary ordered and unordered counts \cite{Shields2026SkewExistenceAyb} are, respectively,
+\[
+          T_{\mathrm{ord}}=\frac{k!}{\prod_C m_C!}\,2^R,
+          \qquad T_{\mathrm{un}}=\prod_C\binom{m_C+c_C-1}{m_C}.
+\]
+At fixed order of the class symbols and prescribed row and column gaps there are \(2^R\) choices.  Permitting arbitrary gaps and factoring out only translation gives countably infinitely many placements for \(k>1\).
+
+\begin{proposition}\label{prop:component-records}
+Two diagrams are equivalent if and only if the multisets of their connected class records agree.  Sign invariance is equivalent to equality of the multiplicities of each record and its transpose.  If every component also carries a marked irreducible factorization, the ordered and unordered counts are
+\[
+      T_{\mathrm{ord}}\,2^{\sum_Cm_Cd_C},\qquad
+      \prod_C\binom{m_C+2^{r_C+d_C}-1}{m_C},
+\]
+where \(d_C\) is the number of doubled stages of class \(C\).
+\end{proposition}
+\begin{proof}
+Apply \Cref{prop:factor-record} in the ordinary matching criterion.  By \eqref{eq:transpose-reading}, transpose each record from the end through its last untied stage inclusive, or down to the first diagram if all phases tie.  Earlier literals turn and hence their orbits stay unchanged.  This computes the transposed record even when it differs from the original one.  Transposition permutes the components, so compare the two multisets.
+
+By \Cref{cor:marked-presentations} each ordered position of type \(C\) now admits \(2^{r_C+d_C}\) choices.  Choose independently at the ordered positions, or distribute \(m_C\) among these choices by weak compositions.  Bijections matching repeated types are not additional diagrams.
+\end{proof}
+
+A row domino and a column domino together pass the sign test.  Adding another row domino gives the same support of types but fails the test.  The empty multiset passes.  The same test detects invariance of the exact standard-tableau descent counts under complementation and isomorphism of the skew Specht module to its sign twist in characteristic zero or greater than the area \cite{Shields2026SkewExistenceAyb}.  In characteristic zero it is also equivalent to vanishing of the character on odd permutations.  In characteristic two even a row domino is isomorphic to its sign twist.
+
+Return to unmarked components and identify diagrams under the \emph{global} half-turn.  In ordered lists this reverses the order and turns each entry.  A fixed list requires at most one odd multiplicity, and its type, if present, must be a singleton by \Cref{thm:factor-cube}.  Under this condition the first half is free and the fixed count is
+\[
+       F_{\mathrm{ord}}=\frac{\lfloor k/2\rfloor!}{\prod_C\lfloor m_C/2\rfloor!}
+                                \prod_Cc_C^{\lfloor m_C/2\rfloor}.
+\]
+For multisets every nonsingleton type must occur evenly.  Under this condition put equal multiplicities on each opposite pair to obtain
+\[
+       F_{\mathrm{un}}=\prod_{C:c_C>1}\binom{m_C/2+c_C/2-1}{m_C/2}.
+\]
+Each fixed count is zero if its condition fails.  The orbit counts are \((T_{\mathrm{ord}}+F_{\mathrm{ord}})/2\) and \((T_{\mathrm{un}}+F_{\mathrm{un}})/2\), not quotients by independent turns.  All six counts are one for the empty diagram.  For two copies of the three-cell corner class the ordinary counts are \(4,3\), the fixed counts \(2,1\) and the orbit counts \(3,2\).  Adding a cell component gives ordinary counts \(12,3\) with the same fixed counts.
+
+\subsection{Least area at given total rank}\label{subsec:balanced-components}
+
+Recall from \Cref{thm:class-minimum} that \(f(j)=(j+2)2^{j-1}\) is the least area of a connected diagram of rank \(j\).
+
+\begin{corollary}\label{cor:balanced-components}
+For \(k\ge1\) components of total rank \(R=ak+b\), \(0\le b<k\), the least area is \((k-b)f(a)+bf(a+1)\), attained by a unique function.  Its ordered and unordered counts are
+\[
+       \binom{k}{b}2^R,\qquad
+       \binom{k-b+2^a-1}{k-b}\binom{b+2^{a+1}-1}{b}.
+\]
+In particular area is at least \(k+2R\), attainable precisely for \(R\le k\).
+\end{corollary}
+\begin{proof}
+The differences \(f(j+1)-f(j)=(j+4)2^{j-1}\) strictly increase.  Moving two ranks differing by at least two one step closer decreases the sum of their minimum areas.  Thus the ranks must be balanced and each component must lie in its unique minimizing class.  Apply the two ordinary counts of \Cref{subsec:components}.  Finally \(f(j)\ge1+2j\) with equality just at zero and one.
+\end{proof}
 
 \section*{Declarations}
 {\footnotesize
@@ -1060,7 +1108,7 @@ Indeed the first increment to twice the area excess is \(R_D-2^j\).  At the subs
 \noindent\textbf{Data availability.} No datasets were generated or analyzed.
 
 \smallskip
-\noindent\textbf{Computational verification.} Finite examples use the exact counting procedures and integer comparisons specified in the text.  The proofs do not depend on numerical approximation.
+\noindent\textbf{Computational verification.} The proof of \Cref{prop:exterior-effect} uses an exact finite displacement calculation specified in the text.  No proof depends on numerical approximation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/math}.
 
 \smallskip
 \noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6.3 Astra, GPT-6.2 Sol) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
@@ -1110,7 +1158,7 @@ Adv. Math. \textbf{216} (2007), 118--152,
 DOI: \href{https://doi.org/10.1016/j.aim.2007.05.006}{10.1016/j.aim.2007.05.006}.
 
 \bibitem{Shields2026SkewExistenceAyb}
-J.~Shields, \emph{Schur equivalence of skew diagrams: classification, structure, and rigidity},
+J.~Shields, \emph{A classification of skew diagrams up to Schur equivalence},
 preprint, 2026, DOI: \href{https://doi.org/10.5281/zenodo.25473680}{10.5281/zenodo.25473680}.
 
 \bibitem{Shields2026SkewGluing}

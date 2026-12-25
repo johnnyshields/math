@@ -1,0 +1,21 @@
+Title
+-----
+Separating skew Schur functions by coefficients and finite alphabets
+
+Keywords
+--------
+skew Schur function
+skew-equivalence
+separating coefficient
+finite alphabet
+descent set
+ribbon Schur function
+polynomial identity testing
+
+Abstract (Plain)
+----------------
+Deciding whether a given number of variables distinguishes one target diagram from every stably inequivalent same-area rival is coNP-hard, although an earlier algorithm decides stable equality of two skew Schur functions in deterministic linear word-RAM time from row intervals. Connectedness and row bounds are independent optional restrictions on rivals; the target may be disconnected. For both explicit binary column input and area complexity, deciding sufficiency and finding the least sufficient length each admit deterministic polynomial time exactly when P = NP, and bounded-error polynomial time exactly when NP = RP. For unequal functions of equal positive degree, a bounded-error algorithm finds a common signed discrepancy in elementary, ordinary monomial, Schur and exact descent-set coordinates in polynomial bit time after trimming. For diagrams with at most s ≥ 3 occupied rows and columns in total, one positive integer alphabet of sharp length s−2 separates every inequivalent pair. Deterministic construction takes singly exponential time and polynomial space.
+
+Abstract (Rich Text)
+--------------------
+Deciding whether a given number of variables distinguishes one target diagram from every stably inequivalent same-area rival is coNP-hard, although an earlier algorithm decides stable equality of two skew Schur functions in deterministic linear word-RAM time from row intervals. Connectedness and row bounds are independent optional restrictions on rivals; the target may be disconnected. For both explicit binary column input and area complexity, deciding sufficiency and finding the least sufficient length each admit deterministic polynomial time exactly when \(\mathrm P=\mathrm{NP}\), and bounded-error polynomial time exactly when \(\mathrm{NP}=\mathrm{RP}\). For unequal functions of equal positive degree, a bounded-error algorithm finds a common signed discrepancy in elementary, ordinary monomial, Schur and exact descent-set coordinates in polynomial bit time after trimming. For diagrams with at most \(s\ge3\) occupied rows and columns in total, one positive integer alphabet of sharp length \(s-2\) separates every inequivalent pair. Deterministic construction takes singly exponential time and polynomial space.

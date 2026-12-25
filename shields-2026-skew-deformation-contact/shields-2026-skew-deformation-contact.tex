@@ -7,7 +7,7 @@
 \hypersetup{
   pdftitle={Orders of contact in deformations of skew Schur functions},
   pdfauthor={Johnny Shields},
-  pdfkeywords={skew Macdonald function, order of contact, skew Hall-Littlewood function, skew Jack function, horizontal strip, ribbon, skew Schur function}
+  pdfkeywords={skew Macdonald function, order of contact, skew Hall--Littlewood function, skew Jack function, horizontal strip, ribbon, skew Schur function}
 }
 \pdfinfo{/ORCID (https://orcid.org/0009-0004-3882-4571)}
 \numberwithin{equation}{section}
@@ -29,7 +29,7 @@ of skew Schur functions}
 \raggedbottom
 \begin{document}
 \begin{abstract}
-We compute exact orders of contact for skew Hall--Littlewood functions at zero, skew Macdonald functions at the origin and transversely to the generic diagonal, and skew Jack functions at one.  At each precision the arithmetic cost is polynomial in the size of the explicit weighted strip graphs and the dimension of the jet space.  For tight connected diagrams, degree bounds in the area certify identities.  For each integer \(n\ge1\) we construct a four-member ribbon Schur class of separating order \(n+1\) at both origins in each raw convention and after normalization.  At either of the other two germs the normalized first jet determines a nonempty connected diagram up to translation and a half-turn.  On prime-area ribbons finite contact with a half-turn can be arbitrarily high in both raw Jack conventions simultaneously.  For tight connected diagrams this order is bounded cubically in height for \(Q\) and in width for \(P\).
+We compute exact orders of contact for skew Hall--Littlewood functions at zero, skew Macdonald functions at the origin and transversely to the generic diagonal, and skew Jack functions at one.  At each precision the arithmetic cost is polynomial in the explicit weighted strip graph size and the jet space dimension.  For tight connected diagrams, degree bounds in the area certify identities.  For each integer \(n\ge1\) we construct a four-member ribbon Schur class of separating order \(n+1\) at both origins in each raw convention and after normalization.  By a known Jack recognition theorem the normalized first jet at either of the other two germs determines a nonempty connected diagram up to translation and a half-turn.  For each \(L\), every sufficiently large prime area admits a ribbon with finite turn contact exceeding \(L\) in both raw Jack conventions.  Such orders obey cubic height (\(Q\)) and width (\(P\)) bounds on tight connected diagrams.
 \end{abstract}
 \maketitle
 
@@ -60,18 +60,18 @@ have Schur class \(\{F,G,F^*,G^*\}\) of size four.  Its separating order is \(n+
 For these same three comparisons the separating order drops to one both transversely to the Macdonald diagonal and at the Jack point.  At either germ two connected Schur mates in different turn orbits already differ to first order, even after normalization.  Higher finite orders on tight connected diagrams can therefore occur only in a raw comparison with the whole turn.
 
 \begin{theorem}[Prime area]\label{thm:jack-contact}
-For every integer \(L\ge1\) there is a ribbon of prime area with a distinct turn such that the two raw Jack functions agree with those of the turn through order \(L\) at one, but neither raw equality holds identically.  These two diagrams exhaust the Schur class and their normalized Jack functions are identical.
+Fix an integer \(L\ge1\).  For every sufficiently large prime \(N\) (with threshold depending on \(L\)), there is a ribbon of area \(N\) with a distinct turn such that the two raw Jack functions agree with those of the turn through order \(L\) at one, but neither raw equality holds identically.  These two diagrams exhaust the Schur class and their normalized Jack functions are identical.
 \end{theorem}
 
 In \Cref{thm:origin-orders} the only surviving terms after interchanging the joins contain the same difference of two local factors.  In a finite scalar product these factors agree to increasing precision as the number of variables grows.  This gives the vanishing of all lower mixed terms.  In \Cref{thm:jack-contact} it is the multiplier under turning that has high contact with one.  We cancel its first logarithmic coefficients simultaneously in the two conventions, without canceling all its linear factors.
 
 Both dimensions must grow in the prime-area construction.  For a tight connected diagram of height \(h\ge2\), the finite order of raw Jack \(Q\) against its turn is at most \(2(h^3-h)/3\), independently of the width (\Cref{thm:jack-cubic}).  The transposed bound holds for \(P\) at fixed width.  The proof replaces the individual linear factors by a polynomial whose coefficients depend only on the endpoints of the rank intervals.
 
-Billera, Thomas and van Willigenburg classified ribbon Schur equality by independent reversals of composition factors \cite[Thms.~3.6 and~4.1, Cor.~4.2]{Billera2006DecomposableCompositions}.  The connected classification in \cite{Shields2026SkewExistenceAyb} uses marked compositions.  Bravi and Gandini proved translation and rotation formulas for the integral forms of skew Jack and Macdonald functions \cite[Thms.~10 and~15, Rems.~13 and~21]{Bravi2022SkewJack}.  For connected diagrams generic Hall--Littlewood and generic Macdonald proportionality each reduce to equality up to translation and whole turn, by the connected rigidity theorem of \cite{Shields2026SkewDeformationClassification}.  The ribbon order rule there gives the normalized Hall--Littlewood order between distinct turn orbits in a ribbon Schur class.  The recognition theorem of \cite{Shields2026SkewJackRigidity} gives first-order normalized Jack separation between distinct turn orbits throughout each connected Schur class.  An order on the Hall--Littlewood axis bounds the order at the Macdonald origin from above, not from below.
+Billera, Thomas and van Willigenburg classified ribbon Schur equality by independent reversals of composition factors \cite[Thms.~3.6 and~4.1, Cor.~4.2]{Billera2006DecomposableCompositions}.  The connected classification in \cite{Shields2026SkewExistenceAyb} uses marked compositions.  Bravi and Gandini proved translation and rotation formulas for the integral forms of skew Jack and Macdonald functions \cite[Thms.~10 and~15, Rems.~13 and~21]{Bravi2022SkewJack}.  For connected diagrams generic Hall--Littlewood and generic Macdonald proportionality each reduce to equality up to translation and whole turn, by the connected rigidity theorem of \cite{Shields2026SkewDeformationClassification}.  The ribbon order rule there gives the normalized Hall--Littlewood order between distinct turn orbits in a ribbon Schur class.  The recognition theorem of \cite{Shields2026SkewJackRigidity} gives first-order normalized Jack separation between distinct turn orbits throughout each connected Schur class.  An order on the Hall--Littlewood axis bounds the order at the Macdonald origin from above, not from below.  For Schur mates, if the smaller of the orders on \(q=0\) and \(t=0\) is at most three, it equals the total order (\Cref{sec:origin}).
 
-The two ways of composing two three-cell corners illustrate the distinction.  With a singleton overlap the first raw Hall--Littlewood jets separate the class.  With empty overlap two members in different turn orbits agree to first order, and even their values at three ones agree identically in the parameter.  A single stable coefficient separates them to second order.  For Jack functions the corresponding separation is of first order, and one can exclude all other connected rivals at a fixed parameter outside a finite set.
+The two ways of composing two three-cell corners illustrate the distinction.  With a singleton overlap the first raw Hall--Littlewood jets separate the class.  With empty overlap two members in different turn orbits agree to first order, and even their values at three ones agree identically in the parameter.  A single stable coefficient separates them to second order.  For Jack functions the corresponding separation is of first order, and one can exclude all other connected rivals at a fixed parameter outside a finite set (\Cref{thm:jack-corners}).
 
-\Cref{sec:comparison,sec:bounds} prove \Cref{thm:contact} and bound the exceptional loci.  \Cref{sec:corners} treats the two corner products.  \Cref{sec:origin} proves \Cref{thm:origin-orders}.  \Cref{sec:turns} gives the connected order rule at the other two specializations, bounds raw Jack contact at fixed height or width and returns to the three hooks.  \Cref{sec:prime} proves \Cref{thm:jack-contact}.  \Cref{app:nine} gives the finite Jack calculation at area nine.
+\Cref{sec:comparison,sec:bounds} prove \Cref{thm:contact}.  \Cref{sec:corners} treats the two corner products.  \Cref{sec:origin} proves \Cref{thm:origin-orders}.  \Cref{sec:turns} gives the connected order rule at the other two specializations, returns to the three hooks and bounds raw Jack contact at fixed height or width.  \Cref{sec:prime} proves \Cref{thm:jack-contact}.  \Cref{app:minimal-comparison} gives the minimal comparison spaces, \Cref{subsec:exceptions} bounds the exceptional loci and \Cref{app:nine} gives the finite Jack calculation at area nine.
 
 \section{Strip graphs and orders of contact}\label{sec:comparison}
 
@@ -160,6 +160,8 @@ A failed test gives a word.  At a vector failing a retained constraint, some row
 
 With \(v_i=\dim V_i\), at most \(b v_i\) independent rows survive at level \(i\), and the stack there has at most \(b\sum_{j>i}v_j\) rows.  Thus composition and elimination require polynomially many \(K\)-operations in \(b\) and the number of vertices and edges of the two explicit weighted graphs.  The local matrices can be formed by truncated multiplication and inversion of series with nonzero constant term, at polynomial cost in \(b\) and the displayed partition diagrams.  This is neither a bound on bit complexity in \(\mathbb Q(z)\) nor a polynomial bound in the span.  Even intervals between successive staircases, whose difference has one independent cell in each row, can have exponentially many vertices.
 
+\Cref{app:minimal-comparison} finds the least dimensions that a linear comparison of this kind can use at each degree.
+
 \begin{example}\label{ex:terminal-lines}
 For \(L=(2,1)\) the Hall--Littlewood functions satisfy \(Q_{L^*}=(1+t)Q_L\) by the whole-turn formula of \cite{Shields2026SkewDeformationClassification}.  Modulo \(t^2\) the raw row rejects, since the leading coefficient is a unit.  The normalized row, up to multiplication by a common unit, is \((1+t,-1)\) and accepts at every precision.
 The empty-overlap comparison of \Cref{prop:hall-corners} gives a word rejected even after normalization.
@@ -171,7 +173,7 @@ Outside the four germs, regularity of the sum does not ensure regularity of the 
        \frac{2(2\alpha+1)}{(\alpha+1)(\alpha+2)}.
 \]
 Their sum is \(6/(\alpha+2)\).  At \(-1\) one must first cancel in the sum or use another regular presentation.  A leading coefficient which vanishes likewise cannot be inverted in \eqref{eq:terminal}.
-\section{Stopping bounds and exceptional parameters}\label{sec:bounds}
+\section{Stopping bounds}\label{sec:bounds}
 
 The row calculation tests a prescribed precision.  To recognize an identity it suffices to bound the degrees of cleared coefficients, without reducing their individual denominators.
 
@@ -226,43 +228,56 @@ Use \Cref{lem:strip-preimages} over the field, and \Cref{prop:jet-preimages} at 
 A nonzero polynomial of degree at most \(D\) has order at most \(D\) at the origin or after translation to the Jack point.  The substitution \((q,t)=(z+\varepsilon,z)\) is injective and the degree in \(\varepsilon\) is at most the total degree.  Hence acceptance through \(D_Z\) for raw equality or \(2D_Z\) for normalized equality implies an identity.  For the normalized test one may always use the \(P\) bound.  Otherwise the first rejected precision is the order, and the rejecting word gives the monomial.  Rejection persists with increasing precision, so binary search suffices.  Taking the maximum of the finite answers gives the separating order of a specified finite list.
 \end{proof}
 
-\subsection{Regular coincidences}\label{subsec:exceptions}
+For Hall--Littlewood functions the first row of \eqref{eq:degree-table} admits an exact calculation.  For any presentation \(D=\lambda/\mu\) put
+\[
+ c_j=\lambda'_j-\mu'_j,\qquad x_j=m_j(\lambda),\qquad y_j=m_j(\mu),
+ \qquad s_j=\min(c_j,c_{j+1}),
+\]
+where \(1\le j\le w\) and \(c_{w+1}=0\).  Thus \(x_j-y_j=c_j-c_{j+1}\).  Write \(B_k=k(k+1)/2\).
 
-The qualitative exceptional-locus result in \cite{Shields2026SkewDeformationClassification} excludes coincidences between different Schur functions outside a proper algebraic subset missing the Schur point.  For a pair already equal at that point the relevant witness can vanish there.
-
-\begin{proposition}\label{prop:exception-bounds}
-Fix two tight connected diagrams of the same area and one of the conventions \(Z\).  On the common regular domain, if the raw functions are generically distinct, their equality locus lies in the zero set of a nonzero polynomial of degree at most \(D_Z\).  For generically nonproportional functions the analogous bound for nonzero proportional values is \(2D_Z\).  In one parameter these bound the numbers of exceptional complex values.
+\begin{proposition}[Hall--Littlewood degrees]\label{prop:hall-degrees}
+The leading coefficients
+\begin{equation}\label{eq:hall-obligatory}
+ a_Q(D)=\prod_j\prod_{y_j<r\le x_j}(1-t^r),\qquad
+ a_P(D)=\prod_j\prod_{x_j<r\le y_j}(1-t^r)
+\end{equation}
+are the respective vector gcds up to units.  The raw vectors and their common leading normalization are polynomial.  Their degrees, the maxima over monomial coefficients, are
+\begin{equation}\label{eq:hall-degrees}
+\begin{gathered}
+ \deg_t Q_D=\sum_{j=1}^w(B_{c_j}+c_jy_j),\qquad
+ \deg_t P_D=\sum_{j=2}^w(B_{c_j}+c_jx_{j-1}),\\
+ R(D)=\sum_{j<w}\big(B_{s_j}+s_j\max(x_j,y_j)\big)
+       =\deg_t Z_D-\deg_t a_Z(D).
+\end{gathered}
+\end{equation}
+All three degrees are attained at the squarefree monomial.  Over tight connected diagrams of area \(A\) the respective maxima are
+\[
+             B_A,\qquad B_A-A,\qquad
+ R_A^{\max}=\lfloor A^2/4\rfloor+\binom{\lfloor A/2\rfloor}{2}.
+\]
 \end{proposition}
 \begin{proof}
-Take a nonzero cleared difference or minor.  Its polynomial identity with the original rational functions holds in the local ring at any common regular point, including one where the clearing factor vanishes.  The degree bounds follow from \Cref{lem:denominators}.  For different Schur values one can choose the witness nonzero at the Schur point since the leading coefficients there are one.
+Follow the multiplicity of part \(j\) from \(y_j\) to \(x_j\) along a strip chain.  By \eqref{eq:runs} an upward crossing from \(r-1\) to \(r\) contributes \(1-t^r\) to \(Q\), and a downward crossing contributes the same factor to \(P\).  After removing the obligatory crossings between the endpoints, those at each level pair off, leaving one factor per pair in either convention.  In the depth filling, columns \(j,j+1\) advance on initial intervals of dates, so the multiplicity moves monotonically.  This proves \eqref{eq:hall-obligatory} and the gcd assertion, since the quotient has leading coordinate one.
+
+The \(k\)-th addition to column \(j\) contributes exponent at most \(y_j+k\) to \(Q\), counting a missing run end as zero.  For \(P\) with \(j>1\) the corresponding bound is \(x_{j-1}+c_j-k+1\), since the preceding column can have reached at most its final height.  Singleton additions in increasing column order attain both bounds.  At squarefree content all maximizing terms have the same top sign, \((-1)^A\) for \(Q\) and \((-1)^{A-c_1}\) for \(P\).  In fact equality forces every occupied column to precede its occupied right neighbor.  Across vacant columns the orders interleave freely since the intervening heights are fixed.  Thus the absolute top coefficient is \(A!/\prod_I A_I!\), where \(I\) runs over maximal intervals of occupied columns of areas \(A_I\).
+
+From the \(j\)-th term of \(\deg_t Q_D\) subtract nothing if \(c_j\le c_{j+1}\), and \(B_e+ey_j\) if \(e=c_j-c_{j+1}>0\), by \eqref{eq:hall-obligatory}.  Either way the remainder is \(B_{s_j}+s_j\max(x_j,y_j)\), zero at \(j=w\).  This proves \eqref{eq:hall-degrees}.
+
+Now assume tightness and connectivity.  For consecutive heights \(c,d\) with overlap \(o=\lambda'_{j+1}-\mu'_j\ge1\), we have \(x_j=c-o,\ y_j=d-o\), and \(y_w=0\).  The sum of the \(B_{c_j}\) plus the adjacent products is at most \(B_A\), bounding \(\deg_t Q_D\).  For \(P\) subtract at least \(B_{c_1}+\sum_{j>1}c_j\ge A\).  A single column attains the first bound and the columns \((1,A-1)\) of overlap one attain the second for \(A\ge2\).  At \(A=1\) the three degrees are \(1,0,0\).
+
+The contribution of this edge to \(R(D)\) is
+\[
+                    cd+\binom{s_j}2-s_j(o-1).
+\]
+The adjacent products sum to at most the product of the odd- and even-position masses, hence at most \(\lfloor A^2/4\rfloor\).  Root the path at a largest column of height \(u\).  Charge each binomial to the child, bounding it by the binomial of that child's height.  Put \(m=\lfloor A/2\rfloor\).  If \(u\ge\lceil A/2\rceil\), merging the remaining heights bounds the charge by \(\binom m2\).
+
+For \(u\le A/3\) the charge is at most \((A-u)(u-1)/2\le A(A-3)/9\).  For \(A/3<u<\lceil A/2\rceil\), transfer units from smaller to larger remaining heights up to the cap \(u\).  This gives the bound \(\binom u2+\binom{A-2u}2\), convex on \([A/3,m]\) with endpoint values \(A(A-3)/9,\binom m2\).  The second minus the first is \(A(A+6)/72\) for even \(A\) and \((A-3)(A-9)/72\) for odd \(A\).  At \(A=3,5,7\) the intermediate range contains only \(m\) if nonempty.  In the range \(u\le A/3\) one has only ones at \(3,5\), and at \(7\) at most two further twos after removing a largest column.  This proves the bound, attained by columns \((m,A-m)\) of overlap one for \(A\ge2\).
 \end{proof}
 
-For the exact locus take all the reduced numerators of the differences or minors on the common regular domain, excluding zero vectors in the projective comparison.  In one parameter this amounts to a polynomial gcd.  In two parameters a single witness gives only a containing zero set.  At fixed area there are finitely many tight connected diagrams.  Multiplying one witness per generically distinct pair and excluding poles and leading zeros gives a nonempty open set preserving all generic distinctions simultaneously.  It need not contain a Schur point.
+These maxima concern coefficient degrees, not the largest finite orders of contact.  For any presentations \(D,E\) the finite normalized Hall--Littlewood order is at most \(\max(R(D),R(E))\).  With a common leading index the raw order is the minimum of the normalized order and the order of the difference of the leading coefficients: compare that coordinate first, then subtract the scalar difference times one normalized vector.  In \eqref{eq:hall-obligatory} the first exponent with unequal factor counts gives the scalar order, at most the larger outer height, or infinity if none exists.  Different leading indices give order zero.
 
-The denominators \(L^Z\) do not vanish on \(q=0\) or in the open unit bidisk.  The Schur specialization on the diagonal \cite[Ch.~VI, (4.14)(i)]{Macdonald1995SymmetricFunctions} is a rational identity, not necessarily a regular evaluation at every point: \(Q_{(1)}=(1-t)m_{(1)}/(1-q)\) is not regular at \((1,1)\).
+For tight connected inputs \(R_A^{\max}\) bounds finite normalized contact also at the Macdonald origin.  The leading coefficients are units there, so restriction to \(q=0\) commutes with normalization and cannot decrease the order.  If the normalized Macdonald vectors differ generically, their restrictions still differ as polynomials in \(t\) by the connected rigidity theorem of \cite{Shields2026SkewDeformationClassification}.  This argument does not divide by a leading coefficient at a zero elsewhere on the axis.  \Cref{subsec:exceptions} treats the parameters at which generically distinct functions coincide.
 
-Even if exterior padding varies with the parameter, the tight projective obstruction remains necessary for a nonzero coincidence.  Indeed every padded vector is generically proportional to its tight one by the exterior-padding rule of \cite{Shields2026SkewDeformationClassification}.  Its minors with the cleared tight vector vanish identically.  At a regular nonzero coincidence the two cleared tight vectors therefore lie in the same line, possibly as zero vectors.
-
-If common zeros count, the conclusion fails.  Replace each boundary \(B\) of a tight diagram by
-\[
-                  ((w+1)^M,B_1+1,\ldots,B_h+1,1^M).
-\]
-The first addition in the last column is a run end increasing its multiplicity from \(M\) to \(M+1\).  At the last addition in column two the old multiplicity of one is \(M+1\), since column one is untouched and the final multiplicity is \(M\).  This is a run start.  The zero-arm factors in the two conventions therefore both contain \(1-t^{M+1}\), with remaining denominators nonzero for \(|q|<1,\ |t|=1\).  By choosing \(M\) both diagrams can be made zero at every root of unity in \(t\).  The union is Zariski dense even in two parameters, since a polynomial vanishing there vanishes identically in \(q\) for infinitely many \(t\).
-
-\begin{example}\label{ex:exceptional-hall}
-Nonzero exceptions occur without padding.  At \(q=0,t=1\) a nonempty strip survives in \(P\) precisely when its columns are an initial interval \(1,\ldots,k\).  Its weight is one and its effect is to insert a part \(k\), as is seen on the column heights.  Thus the value is \(m_{\lambda\setminus\mu}\) if the positive parts of \(\mu\) form a submultiset of those of \(\lambda\), and zero otherwise.  In particular \((2,2)\) and \((2,2,1)/(1)\) both give \(m_{22}\), although their numbers of rows differ.  Here and below a string of digits in a content denotes the list of its digits.  All nonempty \(Q\)'s vanish at this point.
-
-At \(q=0,t=-1\) the shapes \((3,1)\) and \((3,2)/(1)\) both give
-\[
-                 Q=4m_{31}+8m_{22}+16m_{211}+32m_{1111}.
-\]
-Indeed every run end of multiplicity two kills a chain, and each surviving end contributes two.  In the order of the four displayed contents, \eqref{eq:strip-recurrence} gives the following numbers of ends, one entry per surviving chain:
-\[
-          (2),(3),(3,3),(4,4)\qquad\text{and}\qquad
-          (2),(2,2),(3,3),(4,4).
-\]
-Neither shape permits a strip of size four.  At \(t=0\) the two \(m_{22}\) coefficients are one and two.
-\end{example}
 \section{Two ways of joining corners}\label{sec:corners}
 
 For this section read rows from top to bottom.  Write \(C\) for the proper partial sums of the row lengths of a ribbon of area \(M\).  Reversal replaces \(C\) by \(M-C\).  These partial sums record the steps between rows on the path from northeast to southwest.
@@ -398,7 +413,7 @@ Take the four outer choices themselves, now without the final singleton mark.  T
  G&=L^*\circ_{\varnothing}L=(5,4,4,3,1)/(3,3,2).
 \end{aligned}
 \]
-Their top-down row lists are \(23121,21231\) and both diagrams are self-transpose.  Both corner factors are irreducible of prime size and neither is a line.  Thus independent reversals give just these two diagrams and their turns.
+Their top-down row lists are \(23121,21231\) and both diagrams are self-transpose.  Here and below a string of digits in a list of lengths or in a content denotes the list of its digits.  Both corner factors are irreducible of prime size and neither is a line.  Thus independent reversals give just these two diagrams and their turns.
 
 \begin{proposition}\label{prop:hall-corners}
 The two raw Hall--Littlewood first jets agree between \(F\) and \(G\) in each convention, but
@@ -408,30 +423,38 @@ The two raw Hall--Littlewood first jets agree between \(F\) and \(G\) in each co
 The Hall--Littlewood separating order is two in all three comparisons.  Generically, for both Hall--Littlewood and Macdonald functions each raw class is a singleton and each projective class is a turn orbit.
 \end{proposition}
 \begin{proof}
-The raw ribbon first-jet theorem of \cite{Shields2026SkewDeformationClassification} gives equality: just one end column is a singleton, at the same end in both diagrams.  Put \(a=1-t,\ b=1-t^2,\ c=1-t^3\).  The leading content is \(531\); the leading \(P\) weight in each case is \(ab\), by the two start multiplicities one and two in \eqref{eq:runs}.  Group the terms of \eqref{eq:strip-recurrence} for \(4221\) according to the column omitted at the first strip.  Adding two distinct column tops twice, retaining weakly decreasing heights subject to the outer bounds, and then the final cell gives the following sums divided by \(ab\):
+The raw ribbon first-jet theorem of \cite{Shields2026SkewDeformationClassification} gives equality: in each diagram the right end column is a singleton and the left is not.  Put \(a=1-t,\ b=1-t^2,\ c=1-t^3\).  For a tight ribbon with column lengths \(d_1,\ldots,d_w\) the multiplicities \((m_j(\lambda),m_j(\mu))\) are \((d_j-1,d_{j+1}-1)\) for \(j<w\) and \((d_w,0)\) at \(w\).  The leading content is \(531\), and \eqref{eq:hall-obligatory} gives weights \((a_P,a_Q)=(ab,a^3b)\) for \(F,G\) and \((a^2b,a^2b^2)\) for their turns.  In particular \(Q=a^2P\) for both originals.
+
+Identify each strictly increasing column with its set of entries and write \(x_I=\prod_{i\in I}x_i\).  On a finite alphabet the increasing-column factor for \(P\) in \cite{Shields2026SkewDeformationClassification}, specialized to overlap one, gives the following matrix for successive columns \(I,J\) of sizes \(i,j\):
 \[
-\begin{array}{c|c|l}
-  &\text{omitted}&\text{sum}\\ \hline
- F&1&2a+1+2b\\
-  &3&a^2+a^2c+3a+ab+b\\
-  &5&a^2+2a+2ab+ac+2+2b+b^2+bc\\
- G&2&a^3+a^2+2a^2b+a+ac+b^2\\
-  &3&2ab+b+2b^2\\
-  &5&3a+ac+2+2b+b^2+3c .
+ M_{ij}(I,J)=x_J\prod_{r\in J\setminus I}
+       (1-t^{|\{s\in I:s<r\}|+|\{s\in J:s>r\}|}).
+\]
+Indeed the overlap is one, so the initial multiplicity at the left column is \(j-1\).  Just before \(r\) it has increased by the number of earlier entries of \(I\) minus those of \(J\), giving the exponent in \eqref{eq:runs}.  If \(\min I>\max J\) the factor at \(\max J\) vanishes.  The first column contributes only its monomial.
+
+Put \(U=M_{23},\ V=M_{31},\ S=M_{12},\ T=M_{21}\) and let \(\rho=(x_I)_{|I|=2}\) be a row.  Splitting the column words \(23121,21231\) at the unique triple \(J\) gives the respective contributions to \(P_F,P_G\):
+\[
+ F_J=(\rho U)_J(VST\mathbf1)_J,\qquad
+ G_J=(\rho TSU)_J(V\mathbf1)_J.
+\]
+On four letters put \(X=x_1^4x_2^2x_3^2x_4\).  The last two columns of the product table record the constant, linear and quadratic coefficients at four ones.
+\[
+\begin{array}{c|l|c|r|r}
+ J &[X]F_J/(ab)&[X](F_J-G_J)/(ab)& F_J(1^4)&G_J(1^4)\\ \hline
+ 123&12-11t-t^2+t^3&b^2-1&(390,-765,-9)&(384,-800,68)\\
+ 124&6-2t-6t^2+2t^3+t^4&1-b^2&(390,-635,-425)&(384,-640,-400)\\
+ 134&6-4t-t^2-3t^3+3t^4&t^2&(390,-690,-232)&(384,-656,-284)\\
+ 234&0&0&(270,-426,-126)&(288,-420,-216)
 \end{array}
 \]
-The totals are \(4t^4-8t^2-17t+24\) and \(4t^4-9t^2-17t+24\).  Also \(Q/P=(1-t)^2\) for both shapes, in the sense of the ratio of the two normalizations.  Thus the word \(4221\) witnesses failure of both tests in \eqref{eq:terminal} at precision two, whereas both pass at precision one.
+For instance, after removing \(x_{134}\) from \((\rho U)_{134}\) and discarding terms containing another \(x_4\), one has \(bcx_{12}+bx_{13}+b^2x_{23}\).  The complementary coefficients in \((VST\mathbf1)_{134}\) are \(ab+a^2+a^3,\ a+a^2,\ a\), respectively.  To obtain \(X\) with \(J=234\) every other column would need a one, impossible in the singleton just to its right.
 
-For a tight diagram \(D=\lambda/\mu\), write \(Z_{D^*}=c_Z(D)Z_D\).  The Hall--Littlewood turn formulas in \cite{Shields2026SkewDeformationClassification} are
-\[
- c_Q=\prod_{j=0}^{w}\frac{v_{m_j(\mu)}}{v_{m_j(\lambda)}},\qquad
- c_P=\prod_{0<j<w}\frac{v_{m_j(\lambda)}}{v_{m_j(\mu)}},
- \qquad v_i=\prod_{l=1}^i(1-t^l),
-\]
-with partitions padded to height \(h\).  They give \(c_P=1-t,\ c_Q=1+t\) for both \(F,G\).  This gives all pair orders and the raw distinctions.  Specializing raw differences and projective minors at \(q=0\) proves the corresponding generic Macdonald distinctions, and whole turns are proportional.  Generic equality cannot bring in another Schur class.
+The first two differences cancel.  The normalized coefficients are \(4t^4-8t^2-17t+24\) and \(4t^4-9t^2-17t+24\).  Thus \(4221\) witnesses failure of both tests in \eqref{eq:terminal} at precision two, whereas both pass at precision one.
+
+Write \(Z_{D^*}=c_Z(D)Z_D\) by the whole-turn theorem of \cite{Shields2026SkewDeformationClassification}.  Comparing leading weights gives \(c_P=a,\ c_Q=b/a=1+t\) for both \(F,G\).  Thus the turned pair also has raw order two, while each original and each turn differ to first order in either raw convention.  Normalization identifies each diagram with its turn.  Specializing raw differences and projective minors at \(q=0\) proves the corresponding generic Macdonald distinctions, and whole turns are proportional.  Generic equality cannot bring in another Schur class.
 \end{proof}
 
-For completeness the two raw vectors \(u,v\) for \(F,G\) give the monic gcds
+The same witness gives both monic gcds for the raw vectors \(u,v\) of \(F,G\):
 \begin{equation}\label{eq:hall-gcd}
 \begin{aligned}
  \gcd_i(u_i-v_i)&=t^2(t-1)^j(t+1),\\
@@ -439,18 +462,27 @@ For completeness the two raw vectors \(u,v\) for \(F,G\) give the monic gcds
  \qquad j=\begin{cases}2& (P),\\4& (Q).\end{cases}
 \end{aligned}
 \end{equation}
-Here are finite instructions for \eqref{eq:hall-gcd}.  Starting from remainder nine and cap nine, choose each next part from one to the smaller of the cap and the remainder.  Subtract the part and make it the new cap; output the list at zero remainder.  At each of the 30 contents use \eqref{eq:strip-recurrence} with \eqref{eq:runs} for the two vectors, including zero coordinates.  Start each gcd at zero, updating by Euclidean division in \(\mathbb Q[t]\) with the new difference and, for the second gcd, with the minors against every earlier coordinate.
+Indeed write \(u=sf,\ v=sg\) with \(s=ab\) or \(a^3b\).  By \Cref{prop:hall-degrees} the normalized vectors \(f,g\) are polynomial.  Since \(s(0)=1\), first-jet equality gives \(t^2\mid f_i-g_i\) for every \(i\), and \(f_{4221}-g_{4221}=t^2\).  All minors of \(f,g\) are likewise divisible by \(t^2\), and those against \(531\) are the differences up to sign since \(f_{531}=g_{531}=1\).  Restoring \(s\) and \(s^2\) gives \eqref{eq:hall-gcd}.  Here the parameters \(t=\pm1\) of \Cref{ex:exceptional-hall} are precisely the zeros of both raw vectors.  The only nonzero projective coincidence is at zero.
 
-At one both vectors vanish by \Cref{ex:exceptional-hall}.  At minus one a run end must raise a multiplicity from one to two, in column two for \(F\) and column four for \(G\).  Thus both \(Q\)'s vanish, and so do both \(P\)'s since the conversion factor is nonzero.  The only nonzero projective coincidence of \(F,G\) on the Hall axis is at zero.
-
-The same coefficient calculation, summing with multipliers \(m_\nu(1^j)\), gives identical \(P\) values at three ones,
+At three ones, in the orders \(1,2,3\) and \(12,13,23\), we have \(U=b\mathbf1,\ V=\mathbf1^{\mathsf t}\) and
 \[
-                   63-81t-54t^2+90t^3-9t^4-9t^5 .
+ S=aT,\qquad T=\begin{pmatrix}1&1&b\\1&a&1\\0&1&1\end{pmatrix}.
 \]
-At four ones both begin \(1440-2516t\), with quadratic coefficients \(-792,-832\) respectively.  The equality at three ones misses even the distinction of the full polynomial functions.
+Thus both \(P\) values are
+\[
+ 3ab\,\mathbf1^{\mathsf t}T^2\mathbf1
+ =3ab\bigl(4(2+b)+(2+a)^2\bigr)
+ =63-81t-54t^2+90t^3-9t^4-9t^5 .
+\]
+At four ones the last two columns of the table give \(1440-2516t\) through first order, with quadratic coefficients \(-792,-832\) respectively.
 
 \begin{proposition}\label{prop:jack-corner-ratio}
-For Jack functions of diagrams with sorted column lengths \((3,2,2,1,1)\), put \(\theta_D=[m_{522}]P_D^{(\alpha)}/[m_{531}]P_D^{(\alpha)}\).  Then
+For Jack functions of diagrams with sorted column lengths \((3,2,2,1,1)\), put \(\theta_D=[m_{522}]P_D^{(\alpha)}/[m_{531}]P_D^{(\alpha)}\).  If \(D\) is a tight ribbon with column lengths \(d_1,\ldots,d_5\) from left to right and \(d_j=d_k=2\) with \(j<k\), then in \(\mathbb Q(\alpha)\)
+\[
+ \theta_D=2-\frac{2\alpha(\alpha-1)}{z_D(z_D+2)},\qquad
+ z_D=\alpha(k-j)+\sum_{j<s<k}(d_s-1).
+\]
+For the two corner products,
 \begin{equation}\label{eq:jack-difference}
  \theta_F-\theta_G=\frac{(\alpha-1)(\alpha+2)(5\alpha+4)}
                          {2(\alpha+1)(3\alpha+2)(3\alpha+4)}.
@@ -458,21 +490,28 @@ For Jack functions of diagrams with sorted column lengths \((3,2,2,1,1)\), put \
 In particular the normalized derivative difference on this coordinate is \(27/140\) at one.
 \end{proposition}
 \begin{proof}
-Both contents first force all five column tops, reaching \((5,3,1,1,0)\) and \((5,3,3,2,0)\) respectively.  The remaining positive column lengths are \(2,1,1\) in some order.  For \(531\) take all three tops and then the last cell.  For \(522\) take the top in the doubled column and one other top, then the last two cells.  Cancel the first strip against its own leading factor.  The last two weights in \eqref{eq:weights}, divided by the corresponding leading weights, give
+For a new cell \((i,v)\) and an untouched column \(u<v\) of height \(h_u\), put \(z=\alpha(v-u)+h_u-i\).  The arm of \((i,u)\) increases from \(v-u-1\) to \(v-u\) as the new cells of row \(i\) are added from left to right.  Its factor in the Jack \(P\) weight is
 \[
-\begin{array}{c|c|l}
- &\text{column omitted at the second strip}&\text{ratio}\\ \hline
- F&1&2(2\alpha+1)(2\alpha+3)/(3(\alpha+1)(3\alpha+2))\\
- F&4&2(\alpha+2)(4\alpha+3)/(3(\alpha+1)(3\alpha+4))\\
- G&1&3(\alpha+1)/(2(2\alpha+1))\\
- G&3&(\alpha+2)(3\alpha+1)/(2(\alpha+1)(2\alpha+1)).
-\end{array}
+ g(z)=\frac{(z+1-\alpha)(z+\alpha)}{z(z+1)}
+     =1-\alpha(\alpha-1)\left(\frac1z-\frac1{z+1}\right).
 \]
-Summing in pairs and subtracting proves \eqref{eq:jack-difference}.
+The increments telescope to \eqref{eq:weights}.
+
+Both contents first take all five tops, giving heights \(H_s=\mu'_s+1\).  The overlap of one gives \(H_s=\lambda'_{s+1}\) for \(s<5\), so the columns can now grow independently.  The column of length three grows in both remaining strips.  For \(531\) columns \(j,k\) both grow in the second strip; for \(522\) postpone either one to the third.
+
+Columns of length one stay fixed, so their factors cancel.  If the postponed column lies to the left of the length-three column, it contributes a factor there in the second strip instead of the third.  Both \(h_u\) and \(i\) drop by one, leaving \(g(z)\) unchanged.  The length-three column is touched in both strips and supplies no factor to \(j,k\).
+
+Thus the only extra factor comes from \(j\) when \(k\) grows.  Since \(H_j-H_k-1=\sum_{j<s<k}(d_s-1)\), this factor is \(g(z_D)\) on postponing \(j\) and \(g(z_D+1)\) on postponing \(k\).  Their sum gives the formula.  Substituting \(z_F=3\alpha+2\) and \(z_G=2\alpha\) gives \eqref{eq:jack-difference}.
 \end{proof}
 
-In particular the two turn orbits are distinguished for every positive \(\alpha\ne1\).  In \Cref{app:nine} the same ratio and one more exclude all other connected rivals for these two shapes and for every shape with the same two sorted length lists, outside a specified finite set.
+In particular the two turn orbits are distinguished for every positive \(\alpha\ne1\).  In \Cref{app:nine} the normalized coefficients of \(m_{522}\) and \(m_{441}\), also taken on the transposes, distinguish all turn orbits with these two sorted length lists outside a specified finite set.
 \section{Total degree at the Macdonald origin}\label{sec:origin}
+
+For two skew diagrams with equal Schur functions, let \(k\) be the smaller of the orders on \(q=0\) and \(t=0\), in a fixed raw convention or after leading normalization.  Both are Hall--Littlewood orders: on \(t=0\) use skew duality \cite[Ch.~VI, (7.16), \((7.16')\)]{Macdonald1995SymmetricFunctions}, transposing both diagrams and exchanging \(P,Q\) and \(q,t\).  The common alphabet map \(p_j\mapsto(-1)^{j-1}(1-q^j)p_j/(1-t^j)\) is regular and invertible at the origin, so it preserves the order of the raw difference and, by its exterior square, the least order of the minors.  The latter is the normalized order since the leading coefficients are units.
+
+If \(k\le3\), the total order is exactly \(k\).  Restriction gives the upper bound and excludes all pure terms below \(k\).  The only possible lower mixed term is a multiple of \(qt\), and this vanishes since the differences or minors vanish on the Schur diagonal \(q=t\).  When both axis orders are at least four, this argument does not exclude a mixed cubic proportional to \(qt(q-t)\).
+
+Up to turning, the two diagrams of \Cref{subsec:empty} are those of \eqref{eq:long-hooks} at \(m=2,\ n=1\).  This case lies outside the range \(m\ge2n+4\), so \Cref{thm:origin-orders} does not include \Cref{prop:hall-corners}.
 
 Return to the bottom-to-top convention in \eqref{eq:long-hooks} and put \(p=m+n\).  The two outer compositions are \((2,1),(1,2)\).  The cuts of \(B=(m,1^n)\) form a nonempty final interval not containing one.  If \(B\) had a proper composition factorization with suffix of size \(d\), then \(1<d<p\), \(d\mid p\), and the cut bits at \(1,p-d+1\) would be equal, as would those at \(d-1,p-1\).  Since \(p-d+1>d-1\) this contradicts monotonicity.  Thus \(B\) is irreducible.  The outer corner has prime size, neither factor is a line and both are asymmetric.  Independent reversals give exactly the four members of \Cref{thm:origin-orders}, by \cite[Thms.~3.6 and~4.1, Cor.~4.2]{Billera2006DecomposableCompositions}.
 
@@ -556,7 +595,7 @@ For the output choices alternate the consecutive exponents \(0,-1,\ldots,-r+1\) 
 To evaluate the last two factors write
 \[
  b_j=b_{(1^j)}=\frac{(t;t)_j}{(q;t)_j},\qquad
- \gamma_j=D_j b_j,\qquad D(s)=\frac{(s;t)_\infty}{(qs;t)_\infty},
+ \gamma_j=D_j b_j,\qquad \Omega(s)=\frac{(s;t)_\infty}{(qs;t)_\infty},
 \]
 with \(D_0=\gamma_0=1\).  For a series \(f(v)\) with constant term one put
 \[
@@ -567,46 +606,46 @@ with \(D_0=\gamma_0=1\).  For a series \(f(v)\) with constant term one put
 In particular \(B_j=(-1)^j e_j(X)\) at the origin.  We claim
 \begin{equation}\label{eq:column-extraction}
  \frac1{r!}\operatorname{CT}_x\Delta_r(x)\prod_{i=1}^r f(x_i)(1-u/x_i)
-          =\gamma_r[s^r]\frac{\mathcal B(f)(us)}{D(s)}.
+          =\gamma_r[s^r]\frac{\mathcal B(f)(us)}{\Omega(s)}.
 \end{equation}
 Indeed specialize the elementary series of an alphabet \(Y\) to \(f(v)\).  Dual Cauchy \cite[Ch.~VI, (5.4)]{Macdonald1995SymmetricFunctions} gives
 \[
             \prod_i f(x_i)=\sum_\nu P_\nu(x;q,t)P_{\nu'}(Y;t,q).
 \]
-Pairing with \(\sum_j(-u)^j e_j(x^{-1})\) retains just columns, since \(e_j=P_{(1^j)}\).  The one-row Cauchy formula gives \(P_{(j)}(Y;t,q)=(-1)^j b_j[s^j]\mathcal B(f)(s)\): use \([v^l]\log f=(-1)^{l-1}p_l(Y)/l\) and \(b_{(j)}(t,q)=1/b_j\).  The finite norm of the column of length \(j\le r\) in \eqref{eq:norm} is \(b_r/(b_j b_{r-j})\).  Finally \(1/D(s)=\sum_{a\ge0}s^a/b_a\) by comparing coefficients under \(s\mapsto ts\).  Multiplication proves \eqref{eq:column-extraction}.
+Pairing with \(\sum_j(-u)^j e_j(x^{-1})\) retains just columns, since \(e_j=P_{(1^j)}\).  The one-row Cauchy formula gives \(P_{(j)}(Y;t,q)=(-1)^j b_j[s^j]\mathcal B(f)(s)\): use \([v^l]\log f=(-1)^{l-1}p_l(Y)/l\) and \(b_{(j)}(t,q)=1/b_j\).  The finite norm of the column of length \(j\le r\) in \eqref{eq:norm} is \(b_r/(b_j b_{r-j})\).  Finally \(1/\Omega(s)=\sum_{a\ge0}s^a/b_a\) by comparing coefficients under \(s\mapsto ts\).  Multiplication proves \eqref{eq:column-extraction}.
 
-Taking logarithms yields \(\mathcal B(\theta)(s)=D(s)/(1-s)\) and \(\mathcal B((1-v)\theta(v))(s)=1/(1-s)\).  By \eqref{eq:column-extraction},
+Taking logarithms yields \(\mathcal B(\theta)(s)=\Omega(s)/(1-s)\) and \(\mathcal B((1-v)\theta(v))(s)=1/(1-s)\).  By \eqref{eq:column-extraction},
 \begin{equation}\label{eq:hook-cut}
  S(u):=\frac{T_n(u)}{\gamma_n}=\sum_{i=0}^n B_i u^i,\qquad
  \frac{L_r(u,v)}{\gamma_{r-1}}=\sum_{i+j\le r-1}B_i u^i(u/v)^j.
 \end{equation}
-In fact the factor \(\theta(x_i/u)\) cancels \(D(s)\) and leaves \((1-s)^{-1}\); at a cut the remaining factor contributes \((1-us/v)^{-1}\).
+In fact the factor \(\theta(x_i/u)\) cancels \(\Omega(s)\) and leaves \((1-s)^{-1}\); at a cut the remaining factor contributes \((1-us/v)^{-1}\).
 
 At a merged join the greatest seat is \(jp-1\), not \(jp\).  To extract at \(jp\) in both cases multiply the merged cut factor by \(u/v\).  Put
 \[
  J(u,v)=(u/v)L_n(u,v)/\gamma_{n-1},\qquad
  K(v)=K_n(v)/\gamma_{n-1},\qquad
- \Delta(v)=K_{n+1}(v)/\gamma_n-K(v).
+ \Phi(v)=K_{n+1}(v)/\gamma_n-K(v).
 \]
 After dividing out the common unit \(\gamma_{n-1}\gamma_n^2\) from the two joins and the termination, the two choices (continue, cut) are
 \begin{equation}\label{eq:two-seams}
    (K,-J)\quad\text{at a merger},\qquad
-   (K+\Delta,-J-S(u))\quad\text{at a split}.
+   (K+\Phi,-J-S(u))\quad\text{at a split}.
 \end{equation}
 The difference of the cut factors is independent of the outgoing variable.
 
 \subsection{Stability of continuation}\label{subsec:stability}
 
 \begin{lemma}\label{lem:continuing-order}
-We have \(\Delta(v)\in O_{n+1}\), and on the Hall--Littlewood axis
+We have \(\Phi(v)\in O_{n+1}\), and on the Hall--Littlewood axis
 \begin{equation}\label{eq:axis}
-                  \Delta(v)=(1-t)t^{n+1}\sum_{a=0}^{n+1}B_a v^a.
+                  \Phi(v)=(1-t)t^{n+1}\sum_{a=0}^{n+1}B_a v^a.
 \end{equation}
 \end{lemma}
 \begin{proof}
-First compare \(D_r/\gamma_{r-1}\) for consecutive numbers of variables.  At fixed \(r\) let all lengths and gaps of a partition tend to infinity coefficientwise in the parameter degree.  In its squared norm including \(D_r\), insert \eqref{eq:blocked-alternant} at each fixed precision.  Only the identity matching survives: any other has a backward link between widely separated positions.  The pair factors cancel, so this norm tends to one.
+First compare \(D_r/\gamma_{r-1}\) for consecutive numbers of variables.  At fixed \(r\) let all lengths and gaps of a partition \(\beta\) with \(r\) parts tend to infinity coefficientwise in the parameter degree.  In its squared norm including \(D_r\), insert \eqref{eq:blocked-alternant} at each fixed precision.  Only the identity matching survives: any other has a backward link between widely separated positions.  The pair factors cancel, so this norm tends to one.
 
-The hook product tends to \(W^r\), where \(W=(t;q)_\infty/(q;q)_\infty\), since every cell of bounded arm has leg zero.  The box product in \eqref{eq:norm} tends to
+The hook product \(b_\beta\) tends to \(W^r\), where \(W=(t;q)_\infty/(q;q)_\infty\), since every cell of bounded arm has leg zero.  The box product in \eqref{eq:norm} tends to
 \[
  \prod_{l=0}^{r-1}\frac{(t^{l+1};q)_\infty}{(qt^l;q)_\infty}
             =(t;t)_r\frac{(qt^r;q)_\infty}{(q;q)_\infty}.
@@ -639,23 +678,23 @@ Interchange the two joins of \eqref{eq:two-seams}.  With no cut the factors comm
 \]
 Both terms give \(\langle J(u,w)S(w)\rangle_{p,p}\langle S(v)\rangle_p\).  With just one cut the terms in \(K,J\) at the same join cancel.  Cutting at the first join gives the difference
 \[
-  \left\langle\big(S(u)K(v)-J(u,v)\Delta(v)\big)S(v)\right\rangle_{p,2p},
+  \left\langle\big(S(u)K(v)-J(u,v)\Phi(v)\big)S(v)\right\rangle_{p,2p},
 \]
 and cutting at the second gives
 \[
-  \left\langle\big(\Delta(u)J(u,v)-K(u)S(u)\big)S(v)\right\rangle_{2p,p}.
+  \left\langle\big(\Phi(u)J(u,v)-K(u)S(u)\big)S(v)\right\rangle_{2p,p}.
 \]
 The two terms containing \(K\) cancel after exchanging the variables.  What remains is
 \begin{equation}\label{eq:hook-commutator}
 \begin{aligned}
  \frac{I_F-I_G}{(-1)^{h-1}\gamma_{n-1}\gamma_n^2}
- &\equiv \langle\Delta(u)J(u,v)S(v)\rangle_{2p,p}\\
- &\quad-\langle J(u,v)\Delta(v)S(v)\rangle_{p,2p}\pmod{O_{n+2}}.
+ &\equiv \langle\Phi(u)J(u,v)S(v)\rangle_{2p,p}\\
+ &\quad-\langle J(u,v)\Phi(v)S(v)\rangle_{p,2p}\pmod{O_{n+2}}.
 \end{aligned}
 \end{equation}
 By \Cref{lem:continuing-order} both terms on the right of \eqref{eq:hook-commutator} vanish through total degree \(n\).
 
-At \(q=0\) the coefficient of \(t^{n+1}\) in \(\Delta(v)\) is \(\sum_{a=0}^{n+1}(-1)^a e_a v^a\).  Take the Schur values of the other factors.  In the independent generators \(h_j\), the letter \(h_{2p+n}\) occurs only in the second extraction, from \((u/v)^n\) in \(J\) and the constant terms of the two polynomials on the second link.  Its coefficient before the common sign is \(-h_{p-n}\).  Indeed \eqref{eq:hook-cut} permits no higher negative power of \(v\), and the elementary functions inside the factors have indices at most \(n+1\).  There is no \(h_{3p}\), whereas the one-block coarsening of the ordinary ribbon gives \((-1)^{h-1}h_{3p}\).  Thus this leading difference is not a scalar multiple of the Schur value.
+At \(q=0\) the coefficient of \(t^{n+1}\) in \(\Phi(v)\) is \(\sum_{a=0}^{n+1}(-1)^a e_a v^a\).  Take the Schur values of the other factors.  In the independent generators \(h_j\), the letter \(h_{2p+n}\) occurs only in the second extraction, from \((u/v)^n\) in \(J\) and the constant terms of the two polynomials on the second link.  Its coefficient before the common sign is \(-h_{p-n}\).  Indeed \eqref{eq:hook-cut} permits no higher negative power of \(v\), and the elementary functions inside the factors have indices at most \(n+1\).  There is no \(h_{3p}\), whereas the one-block coarsening of the ordinary ribbon gives \((-1)^{h-1}h_{3p}\).  Thus this leading difference is not a scalar multiple of the Schur value.
 
 In \eqref{eq:hook-product} the alphabet change is common and invertible, and the norm factors agree through degree \(n+1\) by the block comparison following \Cref{lem:blocked-alternant}.  This transfers the first difference to raw \(Q\), and the matching \(b_\lambda/b_\mu\) to raw \(P\).  Leading normalization can only subtract a scalar multiple of the Schur value at this first degree.  The surviving coefficient on the axis therefore proves sharpness there and in two variables.
 
@@ -694,6 +733,10 @@ Under \(q=1-\alpha u,\ t=1-u\) each hook quotient is regular near \((\alpha,u)=(
 For Schur mates the leading monomial is common.  If the raw functions agreed through degree one, so would the two leading units, and division would give normalized agreement through that degree by \Cref{subsec:weights}.  Hence Schur mates in distinct turn orbits have raw order one as well.  For a tight turn the raw difference is \((c_Z(D)-1)Z_D\) by \eqref{eq:turn-norm} and its Jack limit.  Some coefficient of \(Z_D\) is a unit since the Schur value is nonzero.  This gives the asserted order, including infinity for an identity.
 \end{proof}
 
+Fix a tight connected diagram \(D\) whose connected Schur class has rank \(r\).  At \(\alpha=1\) and transversely to the generic Macdonald diagonal, the least jet order distinguishing \(D\) from every tight connected rival with a different generic normalized function is \(\mathbf1_{r\ge2}\) after leading normalization.  Indeed the whole turn complements the \(r\) binary choices in the ordered record of \cite{Shields2026SkewDeformationClassification}, so the \(2^r\) members form a singleton at rank zero, a turn pair at rank one and more than one turn orbit thereafter.
+
+For generic distinctions in a fixed raw convention \(Z\), only \(D^*\) can raise the required order by \Cref{prop:connected-orders}.  Take the maximum of \(\mathbf1_{r\ge2}\) and \(\operatorname{ord}(c_Z(D)-1)\) at the given germ, counting the turn as zero if \(c_Z(D)\equiv1\) since it is then not a rival.  Otherwise use \Cref{prop:transverse-turn} for the transverse order or the first nonzero moment in \eqref{eq:jack-moments} at the Jack point, transposing for \(P\).
+
 \subsection{Rank lags on the diagonal}\label{subsec:transverse}
 
 \begin{proposition}\label{prop:transverse-turn}
@@ -723,7 +766,7 @@ For either decreasing position list \(\lambda_i+h-i,\ \mu_i+h-i\), a pair at dis
 \[
              40+2(0,1,4,10,12,17),\qquad 2(0,1,8,11,13,17).
 \]
-These give \((69,60,57,46,41,40)/(29,22,19,14,1)\).  The positive distances divided by two in each list are \(1,\ldots,13,16,17\), each once, but distance eight has lag two on the output side and one on the input side.  The raw \(Q\) order is two.
+These give \((69,60,57,46,41,40)/(29,22,19,14,1)\).  The positive distances divided by two in each list are \(1,\ldots,13,16,17\), each once, but the actual distance eight has lag two on the output side and one on the input side.  The raw \(Q\) order is two.
 
 For ribbons, equality of the distance multisets would force a self-turn: cancel the distances between the common internal positions, leaving the distances from the two endpoints.  This is the raw transverse ribbon test following the transverse-to-Jack corollary in \cite{Shields2026SkewDeformationClassification}.  Applied also to the transpose, it gives raw separating order one in both conventions on each class of \Cref{thm:origin-orders}.
 
@@ -790,6 +833,27 @@ Each preceding join subtracts one in passing from the row sums to these position
 \]
 At \(z=1-35m\) the first denominator for \(j=1\) vanishes.  The four first numerators there are \(14m,-19m,-49m,-57m\); the second numerators are \(-27m,-35m,-65m,-98m\).  Thus neither raw convention gives an identity with the turn.
 
+\subsection{The three hooks at the Jack point}\label{subsec:jack-hooks}
+
+\begin{proposition}\label{prop:jack-long-hooks}
+For the classes of \Cref{thm:origin-orders} the separating order at \(\alpha=1\) is one for each raw Jack convention and for the leading normalization.  The two turn orbits are projectively distinct at every positive \(\alpha\ne1\).
+\end{proposition}
+\begin{proof}
+Pass to the transpose at \(\beta=1/\alpha\) by Jack duality.  On power sums the map is \(p_i\mapsto(-1)^{i-1}\alpha p_i\), regular and invertible for positive \(\alpha\), exchanging the conventions \cite[Ch.~VI, \S\S7, 10]{Macdonald1995SymmetricFunctions}.  Both original diagrams have exactly two rows of length \(m\), since one join merges a singleton and a length-\(m\) row.  Their input positions differ by \(2p\) in \(F\) and \(p\) in \(G\), with rank lags \(d_2=2n+1,d_1=n+1\), respectively.
+
+In the leading content of the transpose move one unit from position \(m\) to position \(m+1\).  The one-date coefficient formula in the equal-length calculation of \cite{Shields2026SkewDeformationClassification} gives the ratio to the leading term in Macdonald \(Q\) as \(g(v)+g(1/v)\), where
+\[
+ g(v)=\frac{(1-qv)(1-tv/q)}{(1-v)(1-tv)},\qquad
+ v=q^{d_j}t^{jp-d_j}.
+\]
+Both choices are legal: the two rows have distinct starts and nonconsecutive positions.  With \(q=1-\beta u,t=1-u\) put \(L_j=d_j\beta+jp-d_j\).  In the limit the two summands are \(1+\beta(1-\beta)/(L_j(L_j\pm1))\), so the Jack ratio is
+\[
+                         2+\frac{2\beta(1-\beta)}{L_j^2-1}.
+\]
+As \(L_2>L_1>1\) on the positive axis, the ratios differ off one and have different derivatives at one.  The reciprocal change of parameter is invertible there, and the coefficient ratios test proportionality independently of scale.
+
+For whole turns use \eqref{eq:ribbon-harmonic} with the sign reversed for bottom-up cuts.  The \(Q\) slope is the sum of \(1/c-1/(3p-c)\) over \(c=jp-i\), \(1\le j\le3,\ 1\le i\le n\), and one of \(p,2p\).  For fixed \(i\) the three cuts in increasing order strictly exceed their three reflections in increasing order, since \(p>2i\).  Already the first reciprocal difference \(1/(p-1)-1\) for \(i=1\) exceeds the possible positive seam term \(1/(2p)\) in magnitude.  Thus both \(Q\) slopes are strictly negative and the \(P\) slopes are their negatives.  This distinguishes the remaining pairs in each raw convention.
+\end{proof}
 \subsection{A bound at fixed height}\label{subsec:jack-height}
 
 At fixed height the number of rank pairs in \eqref{eq:jack-lags} is fixed, but each \(U_d\) may contain arbitrarily many linear factors as the width grows.  The logarithmic coefficients of the turn multiplier are signed moments of their slopes.  A geometric sum reduces the estimate for these moments to the two ends of each product.
@@ -858,6 +922,43 @@ The coefficients of \(E_D/(1-x)\) are the running sums of the coefficients of \(
 Finally \(c_P(D;\alpha)=c_Q(D';1/\alpha)\) gives the width assertion.
 \end{proof}
 
+\begin{proposition}\label{prop:jack-small-heights}
+Among tight connected diagrams of height two the largest finite order of contact of raw Jack \(Q\) with its turn at one is one.  At height three it is two, attained at unbounded areas.  The same assertions hold for raw \(P\) at widths two and three.
+\end{proposition}
+\begin{proof}
+In the reciprocal parameter the first two logarithmic coefficients are \(M_1,-M_2/2\).  By \eqref{eq:jack-moments} a distance \(s\) at lag \(j\) contributes to the two moments
+\[
+             1/s,\qquad B_j(s)=(2j+1)/s^2+2H_{s-1}^{(2)},
+\]
+with the inner boundary subtracted.  At height two the single distances either agree, giving identical norms by \eqref{eq:jack-lags}, or differ, giving order one as for \(D=(2,1)\) with distances \(2,1\).
+
+At height three sort the successive gaps of the two boundaries as \(a\le b\) and \(c\le d\).  For the first boundary the sums are
+\[
+       \frac1a+\frac1b+\frac1{a+b},\qquad B_1(a)+B_1(b)+B_2(a+b).
+\]
+Equal sorted pairs give identical norms since the lag-two distances also agree.  Suppose instead that distinct pairs have equal first sums.  Interchanging boundaries if necessary, take \(a<c\); then \(b>d\) by strict decrease in each entry.  Also \(a+b>c+d\): at \(b=c+d-a\) the more unequal pair has strictly larger reciprocal sum.  Thus
+\[
+       \frac1a-\frac1c=\left(\frac1d-\frac1b\right)
+                          +\left(\frac1{c+d}-\frac1{a+b}\right)
+\]
+has two positive summands on the right.  The discrete slope
+\[
+ S_j(s)=\frac{B_j(s)-B_j(s+1)}{1/s-1/(s+1)}
+              =-2+\frac{2j-1}{s}+\frac{2j+1}{s+1}
+\]
+decreases strictly in \(s\).  On \([a,c)\) the minimum \(S_1(c-1)\) exceeds both \(S_1(d)\) and \(S_2(c+d)\), since \(d\ge c\) and
+\[
+       \frac1{c-1}+\frac3c>\frac4c>\frac3{2c}+\frac5{2c+1}.
+\]
+Weighting the reciprocal increments on \([a,c),[d,b),[c+d,a+b)\) by \(S_1,S_1,S_2\), respectively, therefore makes the left side strictly larger.  Hence the first boundary has the larger second sum.
+
+For any integer \(m\ge1\) take \((a,b)=m(22,44)\), \((c,d)=m(19,57)\).  Both first sums are \(1/(12m)\), so the order is two.  With \(L=c+d-1\) the boundaries
+\[
+      \lambda=(L+a+b-2,L+b-1,L),\qquad \mu=(c+d-2,d-1,0)
+\]
+realize these gaps in a tight diagram whose three rows all contain column \(L\).  Transposition and inversion of the parameter give the assertions for \(P\).
+\end{proof}
+
 \begin{example}\label{ex:height-four}
 Take \(D=(17,14,12,8)/(12,8,7)\).  It is tight of area \(24\), and adjacent rows overlap in \(2,4,1\) cells, respectively.  Its two gap lists are \((4,3,5)\) and \((5,2,8)\).  The distances in \eqref{eq:jack-moments} are
 \[
@@ -881,39 +982,18 @@ Thus \(D,D^*\) have raw \(Q\) order two.
 
 Let \(k_{\max}\) be the largest finite raw Jack \(Q\) order between tight connected diagrams of height four, with no restriction on width.  Then \(2\le k_{\max}\le40\).  Indeed \Cref{ex:height-four} gives the lower bound, \Cref{thm:jack-cubic} gives the upper bound for turns and \Cref{prop:connected-orders} gives at most one off the turn orbit.  The same bounds hold for raw \(P\) at width four.  These estimates do not determine the maximum.
 
-\subsection{The three hooks at the Jack point}\label{subsec:jack-hooks}
-
-\begin{proposition}\label{prop:jack-long-hooks}
-For the classes of \Cref{thm:origin-orders} the separating order at \(\alpha=1\) is one for each raw Jack convention and for the leading normalization.  The two turn orbits are projectively distinct at every positive \(\alpha\ne1\).
-\end{proposition}
-\begin{proof}
-Pass to the transpose at \(\beta=1/\alpha\) by Jack duality.  On power sums the map is \(p_i\mapsto(-1)^{i-1}\alpha p_i\), regular and invertible for positive \(\alpha\), exchanging the conventions \cite[Ch.~VI, \S\S7, 10]{Macdonald1995SymmetricFunctions}.  Both original diagrams have exactly two rows of length \(m\), since one join merges a singleton and a length-\(m\) row.  Their input positions differ by \(2p\) in \(F\) and \(p\) in \(G\), with rank lags \(d_2=2n+1,d_1=n+1\), respectively.
-
-In the leading content of the transpose move one unit from position \(m\) to position \(m+1\).  The one-date coefficient formula in the equal-length calculation of \cite{Shields2026SkewDeformationClassification} gives the ratio to the leading term in Macdonald \(Q\) as \(g(v)+g(1/v)\), where
-\[
- g(v)=\frac{(1-qv)(1-tv/q)}{(1-v)(1-tv)},\qquad
- v=q^{d_j}t^{jp-d_j}.
-\]
-Both choices are legal: the two rows have distinct starts and nonconsecutive positions.  With \(q=1-\beta u,t=1-u\) put \(L_j=d_j\beta+jp-d_j\).  In the limit the two summands are \(1+\beta(1-\beta)/(L_j(L_j\pm1))\), so the Jack ratio is
-\[
-                         2+\frac{2\beta(1-\beta)}{L_j^2-1}.
-\]
-As \(L_2>L_1>1\) on the positive axis, the ratios differ off one and have different derivatives at one.  The reciprocal change of parameter is invertible there, and the coefficient ratios test proportionality independently of scale.
-
-For whole turns use \eqref{eq:ribbon-harmonic} with the sign reversed for bottom-up cuts.  The \(Q\) slope is the sum of \(1/c-1/(3p-c)\) over \(c=jp-i\), \(1\le j\le3,\ 1\le i\le n\), and one of \(p,2p\).  For fixed \(i\) the three cuts in increasing order strictly exceed their three reflections in increasing order, since \(p>2i\).  Already the first reciprocal difference \(1/(p-1)-1\) for \(i=1\) exceeds the possible positive seam term \(1/(2p)\) in magnitude.  Thus both \(Q\) slopes are strictly negative and the \(P\) slopes are their negatives.  This distinguishes the remaining pairs in each raw convention.
-\end{proof}
 \section{Prime-area ribbons with high Jack contact}\label{sec:prime}
 
 The vanishing harmonic sum in \Cref{subsec:jack-turns} cancels one derivative.  For higher orders the horizontal steps of the ribbon give a product whose logarithmic coefficients are power sums.
 
-Number the steps from northeast to southwest by \(1,\ldots,N-1\), where \(N\) is the ribbon area.  In this section \(C=\{p_1<\cdots<p_s\}\) denotes the horizontal steps, the \emph{complement} of the top-down row cuts.  Write \(C^*=N-C\) and \(V=\{1,\ldots,N-1\}\setminus C\).  The horizontal set of the transpose is \(V^*\).  For \(\varepsilon=\alpha-1\) put
+Number the steps from northeast to southwest by \(1,\ldots,N-1\), where \(N\) is the ribbon area.  Let \(H=\{p_1<\cdots<p_s\}\) be the set of horizontal steps, the \emph{complement} of the top-down row cuts.  Write \(H^*=N-H\) and \(V=\{1,\ldots,N-1\}\setminus H\).  The horizontal set of the transpose is \(V^*\).  For \(\delta=\alpha-1\) put
 \[
-                J(C;\varepsilon)=\prod_{j=1}^s
-                     \frac{1+j\varepsilon/p_j}{1+(j-1)\varepsilon/p_j}.
+                J(H;\delta)=\prod_{j=1}^s
+                     \frac{1+j\delta/p_j}{1+(j-1)\delta/p_j}.
 \]
 Then
 \begin{equation}\label{eq:jack-step-product}
- c_Q(D;1+\varepsilon)=\frac{J(C;\varepsilon)}{J(C^*;\varepsilon)},\qquad
+ c_Q(D;1+\delta)=\frac{J(H;\delta)}{J(H^*;\delta)},\qquad
  c_P(D;\alpha)=\frac{J(V^*;1/\alpha-1)}{J(V;1/\alpha-1)}.
 \end{equation}
 In fact the numerator of \eqref{eq:ribbon-scalar} first uses arm index \(j-1\) at lag \(d_0=p_j-j+1\), the row of the \(j\)-th horizontal step.  Formula \eqref{eq:lag-factors} gives
@@ -922,32 +1002,32 @@ In fact the numerator of \eqref{eq:ribbon-scalar} first uses arm index \(j-1\) a
    =\frac{(j-1)\alpha+h}{j\alpha+h-1}
      \frac{j\alpha+d_0-1}{(j-1)\alpha+d_0}.
 \]
-The formula includes the empty range \(d_0=h\).  The first factor cancels against the same endpoint for the reflected set.  The second is \((p_j+j\varepsilon)/(p_j+(j-1)\varepsilon)\).  Transposition and parameter inversion give the second identity.
+The formula includes the empty range \(d_0=h\).  The first factor cancels against the same endpoint for the reflected set.  The second is \((p_j+j\delta)/(p_j+(j-1)\delta)\).  Transposition and parameter inversion give the second identity.
 
-Give each linear factor \(1+a\varepsilon\) a positive or negative sign according as it occurs above or below the fraction bar.  The coefficient of order \(l\ge1\) in the logarithm of the product is \((-1)^{l+1}/l\) times the signed sum of the \(l\)-th powers of the slopes \(a\).  Thus the product agrees with one through order \(L\) precisely when its first \(L\) signed moments vanish.  An uncanceled nonzero slope makes it nonconstant by unique factorization.  For \(P\) these statements use \(1/\alpha-1\), a change of variable with nonzero linear coefficient at one.
+Give each linear factor \(1+a\delta\) a positive or negative sign according as it occurs above or below the fraction bar.  The coefficient of order \(l\ge1\) in the logarithm of the product is \((-1)^{l+1}/l\) times the signed sum of the \(l\)-th powers of the slopes \(a\).  Thus the product agrees with one through order \(L\) precisely when its first \(L\) signed moments vanish.  An uncanceled nonzero slope makes it nonconstant by unique factorization.  For \(P\) these statements use \(1/\alpha-1\), a change of variable with nonzero linear coefficient at one.
 
 \begin{proof}[Proof of \Cref{thm:jack-contact}]
 Fix \(L\) and take \(N\) through large primes.  We first arrange many independent choices of steps with a common denominator of small logarithm.  Set \(Y=\lfloor N/\log N\rfloor\).  The number of integers through \(N\) with a prime factor exceeding \(Y\) is at most
 \[
         \sum_{j\le N/Y}\pi(N/j)=O(N\log\log N/\log N)=o(N),
 \]
-where \(\pi(x)\) counts primes through \(x\).  Indeed primes in \((a,2a]\) divide \(\binom{2a}a\le4^a\) for integer \(a\).  Summing on dyadic intervals gives \(\sum_{p\le x,\ p\text{ prime}}\log p=O(x)\), and splitting at \(\sqrt x\) gives \(\pi(x)=O(x/\log x)\).  In the displayed sum \(N/j\ge Y\), so the estimate follows from the harmonic sum.  The least common multiple \(D\) of the remaining integers satisfies \(\log D\le\pi(Y)\log N=o(N)\).
+where \(\pi(x)\) counts primes through \(x\).  Indeed primes in \((a,2a]\) divide \(\binom{2a}a\le4^a\) for integer \(a\).  Summing on dyadic intervals gives \(\sum_{p\le x,\ p\text{ prime}}\log p=O(x)\), and splitting at \(\sqrt x\) gives \(\pi(x)=O(x/\log x)\).  In the displayed sum \(N/j\ge Y\), so the estimate follows from the harmonic sum.  The least common multiple \(\Lambda\) of the remaining integers satisfies \(\log\Lambda\le\pi(Y)\log N=o(N)\).
 
-Choose starts \(p_i\) in increasing order in \([N/4,N/3)\), spaced by at least 100, such that
+Choose pair starts \(\sigma_i\) in increasing order in \([N/4,N/3)\), spaced by at least 100, such that
 \[
-                       p_i,\quad p_i+1,\quad N-p_i,\quad N-p_i-1
+                       \sigma_i,\quad \sigma_i+1,\quad N-\sigma_i,\quad N-\sigma_i-1
 \]
-all divide \(D\).  We now use \(p_i\) for pair starts, not for the entire horizontal list.  The four exclusions remove only \(o(N)\) possibilities.  Greedy selection leaves \(k\ge cN\) pairs for some absolute \(c>0\); also \(k\le N/1200+1\) by the spacing.
+all divide \(\Lambda\).  The four exclusions remove only \(o(N)\) possibilities.  Greedy selection leaves \(k\ge cN\) pairs for some absolute \(c>0\); also \(k\le N/1200+1\) by the spacing.
 
-Make the first \(j_0=\lfloor N/10\rfloor\) steps and their reflections horizontal.  In each left pair \(p_i,p_i+1\) choose one horizontal step, and in each reflected pair choose one independently.  All other steps are vertical.  Index the choices on the right by the reflected offsets.  Reflection of the whole ribbon now interchanges two binary vectors \(u,v\) of length \(k\).
+Make the first \(j_0=\lfloor N/10\rfloor\) steps and their reflections horizontal.  In each left pair \(\sigma_i,\sigma_i+1\) choose one horizontal step, and in each reflected pair choose one independently.  All other steps are vertical.  Index the choices on the right by the reflected offsets.  Reflection of the whole ribbon now interchanges two binary vectors \(u,v\) of length \(k\).
 
-Every moving pair contributes one horizontal and one vertical step.  Changing the choice within the pair changes neither of their ranks nor any rank outside the pair.  By \eqref{eq:jack-step-product} the vector of the first \(L\) signed moments for both multipliers is therefore a sum of a function of \(u\) and a function of \(v\).  Reflection negates it, so it has the form \(f(u)-f(v)\), with \(f(0)=0\) after subtracting a constant.  Fixed positions have canceled.  In particular the denominators of the \(2L\) coordinates of \(f\) divide \(D^L\), even though the fixed positions had no such restriction.  The slopes lie in \([0,1]\), so each coordinate is \(O_L(N)\) in absolute value.  The number of possible vectors is at most
+Every moving pair contributes one horizontal and one vertical step.  Changing the choice within the pair changes neither of their ranks nor any rank outside the pair.  By \eqref{eq:jack-step-product} the vector of the first \(L\) signed moments for both multipliers is therefore a sum of a function of \(u\) and a function of \(v\).  Reflection negates it, so it has the form \(f(u)-f(v)\), with \(f(0)=0\) after subtracting a constant.  Fixed positions have canceled.  In particular the denominators of the \(2L\) coordinates of \(f\) divide \(\Lambda^L\), even though the fixed positions had no such restriction.  The slopes lie in \([0,1]\), so each coordinate is \(O_L(N)\) in absolute value.  The number of possible vectors is at most
 \[
-                         (1+O_L(N)D^L)^{2L}=\exp(o(N)).
+                         (1+O_L(N)\Lambda^L)^{2L}=\exp(o(N)).
 \]
 There are \(2^k\) choices, giving distinct \(u,v\) with \(f(u)=f(v)\).  Use \(u\) on the left and the reflection of \(v\) on the right.  The turn is distinct, and the two multipliers agree with one through order \(L\).
 
-It remains to show that neither multiplier is identically one.  In comparing this choice with its reflection, only unequal bits can contribute.  At a differing bit on the left put \(p=p_i,\ j=j_0+i\).  The four horizontal slopes
+It remains to show that neither multiplier is identically one.  In comparing this choice with its reflection, only unequal bits can contribute.  At a differing bit on the left put \(p=\sigma_i,\ j=j_0+i\).  The four horizontal slopes
 \[
              \frac{j}{p},\quad\frac{j-1}{p},\quad
              \frac{j}{p+1},\quad\frac{j-1}{p+1}
@@ -972,37 +1052,148 @@ Both multipliers are nonconstant.  Multiplication by a function with nonzero Sch
 
 The stopping rule in \Cref{thm:contact} computes the actual orders for each chosen pair.  In \Cref{thm:origin-orders} even the normalized order between distinct turn orbits grows without bound.  In \Cref{thm:jack-contact} the finite orders exceed \(L\), not necessarily by one, and the normalized order is infinite.
 \appendix
+\section{Minimal comparison spaces}\label{app:minimal-comparison}
+
+We keep the notation of \Cref{sec:comparison}.  For a specified comparison we need only the states reached from \(x=(1,1)\) in degree zero.  Write \(W_i=V_i\otimes_K E_d\), with each transition acting by the multiplication matrices of \Cref{prop:jet-preimages}, and let \(L\) be \eqref{eq:terminal}.  For a word \(\rho\) of positive strip sizes write \(|\rho|\) for their sum and \(T_\rho\) for the successive transitions from the current degree, with the empty word acting by the identity.  Put
+\[
+ B_i=\operatorname{span}_K\{T_\rho x:|\rho|=i\},\qquad
+ N_i=B_i\cap\bigcap_{|\sigma|=A-i}\ker(LT_\sigma).
+\]
+
+\begin{proposition}\label{prop:minimal-comparison}
+Among graded \(K\)-linear realizations of the outputs \(LT_\nu x\) for \(|\nu|=A\), the spaces \(B_i/N_i\) have minimum dimension at every degree.  With \(p(i)\) the number of partitions of \(i\), \(p(0)=1\), these dimensions satisfy
+\begin{equation}\label{eq:comparison-ranks}
+ r_i=\dim_K(B_i/N_i)\le\min\{b v_i,\,p(i),\,b\,p(A-i)\}.
+\end{equation}
+For both coefficient jets as separate outputs take \(L\) to be the identity on \(E_d^2\) and replace only the last term by \(2b\,p(A-i)\).  For field comparisons take \(b=1\).
+\end{proposition}
+\begin{proof}
+Appending \(k\) takes \(B_i\) into \(B_{i+k}\) and \(N_i\) into \(N_{i+k}\), since \(k\) followed by any suffix is a continuation.  Thus the transitions and terminal map descend, with initial state the class of \(x\).  Form the matrix with columns indexed by prefixes \(\rho\) of weight \(i\) and rows by a suffix \(\sigma\) of weight \(A-i\) and an output coordinate \(l\), with entries
+\[
+                          (LT_\sigma T_\rho x)_l .
+\]
+The columns span the image of \(B_i\) under the stacked suffix tests, with kernel \(N_i\).  Thus the rank is \(r_i\).  In any other realization the same matrix factors through its degree-\(i\) space, proving minimality.
+
+At a vertex \(C\) of either interval the prefix entry is a coefficient on \(C/\mu\), and continuation from that vertex multiplies by a coefficient on \(\lambda/C\) before applying \(L\).  Both skew functions are symmetric with the actual intermediate partition \(C\), also after truncation.  Hence sorting either word leaves the entry unchanged.  Counting columns, rows and the dimension of \(W_i\) proves \eqref{eq:comparison-ranks}.  The output distinction matters already at \(i=A\): for a row and a column of area \(A\ge2\) at Schur, the words \((A),1^A\) give rank two for the pair but one for the difference.
+\end{proof}
+
+Sweep forward, advancing the retained prefix vectors by each possible next letter and keeping an independent subset at each degree.  These actual prefixes span \(B_i\) by induction.  In reverse start with the output rows on \(B_A\), compose retained successor rows with each transition on the reachable spaces and again keep an independent subset.  Record each suffix and output coordinate.  By induction on the first letter the retained tests on \(B_i\) have common kernel \(N_i\).  Choose \(r_i\) pivot prefixes with invertible evaluation matrix \(H_i\) on these rows.  For a pivot prefix followed by \(k\), solve with \(H_{i+k}\) against its successor test values to get its coordinates in the successor pivot basis.  At degree zero any failed test supplies an actual witnessing word and output coordinate.
+
+Both sweeps use polynomially many field operations in \(b\) and the explicit graph size.  Without the graphs one can instead cache the \(p(A)\) complete comparison outputs, or ask for both input jets separately in at most \(2p(A)\) coefficient queries, including the leading jets.  From these tables read each matrix at sorted concatenations and select independent rows and columns directly.  The same pivot solves then cost polynomially many field operations in \(A,b,p(A)\) apart from access.  A difference oracle alone need not supply the pair.  The minimality concerns this word-to-vector map with fixed initial state, not arbitrary vertex operators, a free module over \(E_d\), or a geometric realization.
+
+\section{Regular coincidences}\label{subsec:exceptions}
+
+We keep the notation of \Cref{sec:bounds}.
+
+The qualitative exceptional-locus result in \cite{Shields2026SkewDeformationClassification} excludes coincidences between different Schur functions outside a proper algebraic subset missing the Schur point.  For a pair already equal at that point the relevant witness can vanish there.
+
+\begin{proposition}\label{prop:exception-bounds}
+Fix two tight connected diagrams of the same area and one of the conventions \(Z\).  On the common regular domain, if the raw functions are generically distinct, their equality locus lies in the zero set of a nonzero polynomial of degree at most \(D_Z\).  For generically nonproportional functions the analogous bound for nonzero proportional values is \(2D_Z\).  In one parameter these bound the numbers of exceptional complex values.
+\end{proposition}
+\begin{proof}
+Take a nonzero cleared difference or minor.  Its polynomial identity with the original rational functions holds in the local ring at any common regular point, including one where the clearing factor vanishes.  The degree bounds follow from \Cref{lem:denominators}.  For different Schur values one can choose the witness nonzero at the Schur point since the leading coefficients there are one.
+\end{proof}
+
+For the exact locus take all the reduced numerators of the differences or minors on the common regular domain, excluding zero vectors in the projective comparison.  In one parameter this amounts to a polynomial gcd.  In two parameters a single witness gives only a containing zero set.  At fixed area there are finitely many tight connected diagrams.  Multiplying one witness per generically distinct pair and excluding poles and leading zeros gives a nonempty open set preserving all generic distinctions simultaneously.  It need not contain a Schur point.
+
+For Hall--Littlewood functions \Cref{prop:hall-degrees} replaces the doubled projective bound by \(\max(R(D),R(E))\), even for arbitrary presentations.  Indeed the raw vector vanishes precisely when its leading factor vanishes.  At nonzero values the leading indices must agree for proportionality, since each polynomial normalized vector has leading coordinate one.  With equal indices one nonzero normalized coordinate difference therefore bounds the number of coincidences for a generically nonproportional pair.  Raw equality holds exactly for two zero vectors or for equal normalized vectors with equal nonzero leading factors.  A vanishing leading factor cannot be used as a pivot, and common zeros give no evidence of Schur equality.
+
+There is also a single rational test independent of the padding.  Put \(H_A=A!\binom A{\lfloor A/2\rfloor}\).  At any nonzero reduced rational \(t=a/b\), \(b>0\), with \(\max(|a|,b)>2H_A\), every generic raw and projective Hall--Littlewood distinction at area \(A\) persists.  Indeed \(t\ne\pm1\), so no leading factor vanishes.  A prescribed monomial has at most \(A!\) fillings.  Each weight, even after removing the obligatory factors, is a product of \(k\le A\) factors \(1-t^r\) with \(r>0\).  Subsets giving the same exponent form an antichain.  Each subset of size \(l\) begins \(l!(k-l)!\) permutations, and no permutation is counted twice.  Thus there are at most \(\binom k{\lfloor k/2\rfloor}\) such subsets, and each integer coefficient of a raw or normalized coordinate has absolute value at most \(H_A\).  Take a nonzero coordinate difference, normalized for the projective test, and remove its initial power of \(t\).  At a rational root the first and last coefficients would bound \(|a|\) and \(b\), respectively, by \(2H_A\).
+
+The denominators \(L^Z\) do not vanish on \(q=0\) or in the open unit bidisk.  The Schur specialization on the diagonal \cite[Ch.~VI, (4.14)(i)]{Macdonald1995SymmetricFunctions} is a rational identity, not necessarily a regular evaluation at every point: \(Q_{(1)}=(1-t)m_{(1)}/(1-q)\) is not regular at \((1,1)\).
+
+Even if exterior padding varies with the parameter, the tight projective obstruction remains necessary for a nonzero coincidence.  Indeed every padded vector is generically proportional to its tight one by the exterior-padding rule of \cite{Shields2026SkewDeformationClassification}.  Its minors with the cleared tight vector vanish identically.  At a regular nonzero coincidence the two cleared tight vectors therefore lie in the same line, possibly as zero vectors.
+
+If common zeros count, the conclusion fails.  Replace each boundary \(B\) of a tight diagram by
+\[
+                  ((w+1)^M,B_1+1,\ldots,B_h+1,1^M).
+\]
+The first addition in the last column is a run end increasing its multiplicity from \(M\) to \(M+1\).  At the last addition in column two the old multiplicity of one is \(M+1\), since column one is untouched and the final multiplicity is \(M\).  This is a run start.  The zero-arm factors in the two conventions therefore both contain \(1-t^{M+1}\), with remaining denominators nonzero for \(|q|<1,\ |t|=1\).  By choosing \(M\) both diagrams can be made zero at every root of unity in \(t\).  The union is Zariski dense even in two parameters, since a polynomial vanishing there vanishes identically in \(q\) for infinitely many \(t\).
+
+We can decide which vectors vanish on these fibers and give a sufficient condition for coincidence.  Write \(a_Z^0(D)\) for the Hall--Littlewood product in \eqref{eq:hall-obligatory}, even when \(q\ne0\).
+
+\begin{proposition}[Row packets]\label{prop:root-packets}
+Let \(t=\zeta\) have finite order \(e\ge1\), with \(q=0\) or \(q\) not a root of unity.  Put \(K_j(B)=\lfloor m_j(B)/e\rfloor\) for \(j>0\).  For any presentation \(D=\lambda/\mu\), the raw Macdonald vectors, the quotients \(Z_D/a_Z^0(D)\) and the leading normalization are regular here, and
+\[
+ \begin{aligned}
+ P_D\ne0 &\quad\Longleftrightarrow\quad K_j(\lambda)\ge K_j(\mu)\quad\text{for all }j>0,\\
+ Q_D\ne0 &\quad\Longleftrightarrow\quad K_j(\lambda)\le K_j(\mu)\quad\text{for all }j>0.
+ \end{aligned}
+\]
+The column lengths \(c_j\) in order and the residues of \(y_j=m_j(\mu)\) modulo \(e\) determine both raw values and the normalized continuation.  In particular a packet of \(e\) equal positive parts common to both boundaries may be removed from both.
+\end{proposition}
+\begin{proof}
+In the cell factor of \Cref{subsec:weights} remove the numerator \(1-t^{l+1}\) whenever the arm is zero.  The remaining factor \(\bar b(a,l)\) is a unit: a positive power of \(q\) cannot equal a power of \(\zeta\).  The removed part is exactly the cell factor at \(q=0\).  Thus each strip weight is its Hall--Littlewood weight times the weight obtained with \(\bar b\).  By \Cref{prop:hall-degrees}, after dividing by \(a_Z^0(D)\) each tableau retains just the matched Hall factors and the stripped weights.  The depth tableau has no matched factors, so the leading coefficient of this quotient is a unit.  Dividing by that unit gives the regular normalized continuation.  The raw vector vanishes exactly when an obligatory crossing passes a level divisible by \(e\), giving the displayed inequalities.
+
+Assign to each column \(j\) a set of \(c_j\) distinct dates.  The assignment is legal exactly when all part multiplicities stay nonnegative, since this says that the column heights remain weakly decreasing.  For two presentations with the stated common data, each multiplicity walk changes by a constant multiple of \(e\).  If one walk goes negative it crosses from zero to \(-1\) and back, since its endpoints are nonnegative.  In a legal mate the two crossings are at a positive multiple of \(e\), with both endpoints at least that high.  They therefore give a matched factor zero at \(\zeta\), even after removal of the obligatory factors.  For assignments legal in both, the matched and obligatory products agree separately at \(\zeta\).
+
+For the stripped \(P\) weight, write \(h_j\) for the column heights before a strip.  A new cell in column \(k\) has row \(i=h_k+1\).  For every untouched \(j<k\) the old cell \((i,j)\) exists since row \(i\) reaches \(k\) after the strip.  Its arm increment contributes
+\[
+                  \frac{\bar b(k-j-1,h_j-i)}{\bar b(k-j,h_j-i)} .
+\]
+Successive increments along a row telescope to \eqref{eq:weights} with the stripped factors.  The legs agree modulo \(e\), since the initial heights \(\mu'_j=\sum_{s\ge j}y_s\) agree modulo \(e\) and the dates are fixed.
+
+For \(Q\) the ratio of stripped weights to those for \(P\) telescopes by \eqref{eq:weights} to \(\bar b_\lambda/\bar b_\mu\), using products over the two partitions.  In column \(j\) the rows of length \(s\ge j\) of a partition \(B\) have arm \(s-j\) and consecutive legs in
+\[
+                    [B'_j-B'_s,\ B'_j-B'_{s+1}).
+\]
+The endpoints agree modulo \(e\) between presentations.  The lengths of the intervals for \(\lambda,\mu\) change by the same multiple of \(e\), since \(x_s-y_s=c_s-c_{s+1}\) is fixed.  A full period of stripped factors depends only on the arm, so these changes cancel in the conversion.  This proves equality of the quotients by \(a_Z^0\), hence also of the raw and normalized values, without dividing by a specialized zero.
+
+Erasing a common packet leaves the \(c_j\) unchanged and subtracts \(e\) from one \(y_j\), appending empty columns if necessary.  For a surviving \(P\) this removes all inner packets on iteration, and for a surviving \(Q\) all outer packets.
+\end{proof}
+
+For a projective comparison a surviving \(Q\) can also be replaced by \(P\) of the whole turn in \(w^h\).  Complementing both boundaries and interchanging them reflects the interior multiplicities and swaps the inequalities in \Cref{prop:root-packets}.  At part \(w\) the new inner multiplicity is zero, since \(\lambda\) has \(h\) positive parts.  Thus the turned \(P\) survives.  The minors expressing generic proportionality by the whole-turn law of \cite{Shields2026SkewDeformationClassification} specialize to zero.  Raw equality still requires comparing the original leading coefficients.
+
+For each \(e\ge2\) take column lengths \((e+1,e+1,e,e-1,\ldots,1)\).  Use \(\mu=\varnothing\) or \(\mu=(1^e)\), setting \(\lambda'_j=\mu'_j+c_j\).  The first overlap is \(e+1\) or \(1\), respectively, and each later overlap is the shorter height.  These tight connected diagrams have heights \(e+1,2e+1\), so their Schur functions differ by the leading contents after transposition.  Only \(y_1\) changes, by \(e\), and \(a_P^0=1,\ a_Q^0=(1-t)^{e+1}\).  Thus in each raw convention the two values agree and are nonzero throughout the indicated fiber.
+
+\begin{example}\label{ex:exceptional-hall}
+Nonzero exceptions occur without padding.  At \(q=0,t=1\) a nonempty strip survives in \(P\) precisely when its columns are an initial interval \(1,\ldots,k\).  Its weight is one and its effect is to insert a part \(k\), as is seen on the column heights.  Thus the value is \(m_{\lambda\setminus\mu}\) if the positive parts of \(\mu\) form a submultiset of those of \(\lambda\), and zero otherwise.  In particular \((2,2)\) and \((2,2,1)/(1)\) both give \(m_{22}\), although their numbers of rows differ.  Here and below a string of digits in a content denotes the list of its digits.  All nonempty \(Q\)'s vanish at this point.
+
+At \(q=0,t=-1\) the shapes \((3,1)\) and \((3,2)/(1)\) both give
+\[
+                 Q=4m_{31}+8m_{22}+16m_{211}+32m_{1111}.
+\]
+Indeed every run end of multiplicity two kills a chain, and each surviving end contributes two.  In the order of the four displayed contents, \eqref{eq:strip-recurrence} gives the following numbers of ends, one entry per surviving chain:
+\[
+          (2),(3),(3,3),(4,4)\qquad\text{and}\qquad
+          (2),(2,2),(3,3),(4,4).
+\]
+Neither shape permits a strip of size four.  At \(t=0\) the two \(m_{22}\) coefficients are one and two.
+\end{example}
 \section{The Jack comparison at area nine}\label{app:nine}
 
 A Jack coincidence at one fixed parameter need not start from a Schur coincidence.  To restrict the list of rivals we use the overlap proposition in \cite{Shields2026SkewDeformationClassification}.  Put
 \[
  \mathcal R_N=\{0\}\cup\{-v/u:u,v\in\mathbb Z_{>0},\ u+v\le N\}.
 \]
-For two tight connected shapes of spans \(N_1,N_2\), proportionality outside \(\mathcal R_{N_1}\cup\mathcal R_{N_2}\) implies equality of all successive row and column overlap partitions.  We need only the sorted length lists.  In this range the hook factors are finite and nonzero, the leading coefficient gives the sorted column lengths, and conjugate duality at the reciprocal parameter gives the sorted row lengths.
+For two tight connected shapes of spans \(N_1,N_2\), proportionality outside \(\mathcal R_{N_1}\cup\mathcal R_{N_2}\) implies equality of all successive row and column overlap partitions.  We need only the sorted length lists.  In this range the hook factors are finite and nonzero, and the leading content gives the sorted column lengths.  Jack duality preserves proportionality on transposing at the reciprocal parameter, giving the sorted row lengths as well.
 
 \begin{theorem}\label{thm:jack-corners}
 Let a tight connected diagram have both sorted length lists \((3,2,2,1,1)\).  For every complex \(\alpha\notin\mathcal R_9\cup\{1\}\) its connected projective Jack class is its turn orbit.  For positive \(\alpha\ne1\) each raw class is a singleton.  Among the eighteen diagrams with these lists there are eighteen first jets at one in each raw convention and nine after leading normalization.
 \end{theorem}
 \begin{proof}
-A nonzero rival has area nine by homogeneity and hence span at most nine.  The overlap result therefore applies before we restrict the shape.  The two sorted lists give height and width five, so area equals span and the diagram is a ribbon.
+A nonzero connected rival has area nine by homogeneity and hence span at most nine.  The overlap result therefore applies before we restrict the shape.  The two sorted lists give height and width five, so area equals span and the diagram is a ribbon.
 
-For an ordered row list \(r\) from top to bottom form
+On the path from northeast to southwest the nonempty vertical runs have lengths \(2,1,1\) in some order, the column lengths greater than one diminished by one.  Two runs lie between the three nonsingleton rows.  The third is at one end; orient it last.  Thus the top-down row list \(r\) has one of the forms
 \[
-       \mu_i=\sum_{j>i}(r_j-1),\qquad \lambda_i=\mu_i+r_i.
+             abc11,\qquad a1bc1,\qquad ab1c1,
+             \qquad (a,b,c)\text{ a permutation of }(3,2,2).
 \]
-Permute the given multiset of five lengths, retain those for which \(\lambda'-\mu'\) has that same multiset, and keep the lexicographically larger word in each reversal pair.  There are no fixed words.  The table gives the nine representatives, the corresponding representative \(r'\) of the transpose and the ratio \(\theta\) of \Cref{prop:jack-corner-ratio}.  To compute \(\theta\), the first five tops again leave column lengths \(2,1,1\) after discarding zeros.  Use the two choices of second strip in that proof, keeping the actual column positions.
+Conversely each form gives the required runs and determines a unique tight ribbon.  Reversal puts a singleton first, so these are nine distinct turn pairs.  Transposition reverses the path and exchanges horizontal and vertical steps, giving the row list \(r'\) already in the indicated orientation.
+
+Use \(\theta_r\) of \Cref{prop:jack-corner-ratio} and put \(\eta_r=[m_{441}]\widehat P_r^{(\alpha)}\).  The column list of \(r\) is \(r'\).  In the formula for \(\theta\), the arguments \(\alpha,2\alpha+2,2\alpha,3\alpha+2\) give \(A,B,C,D\), respectively.  The last column records the Schur values of the second test.
 \[
-\begin{array}{c|c|c}
- r&r'&\theta\\ \hline
- 32211&32211&A\\
- 32121&23211&B\\
- 31221&22311&A\\
- 23211&32121&C\\
- 23121&23121&D\\
- 22311&31221&A\\
- 22131&21321&D\\
- 21321&22131&A\\
- 21231&21231&C
+\begin{array}{c|c|c|c}
+ r&r'&(\theta_r,\theta_{r'})&(\eta_r(1),\eta_{r'}(1))\\ \hline
+ 32211&32211&(A,A)&(1,1)\\
+ 32121&23211&(B,C)&(1,2)\\
+ 31221&22311&(A,A)&(1,2)\\
+ 23211&32121&(C,B)&(2,1)\\
+ 23121&23121&(D,D)&(2,2)\\
+ 22311&31221&(A,A)&(2,1)\\
+ 22131&21321&(D,A)&(2,2)\\
+ 21321&22131&(A,D)&(2,2)\\
+ 21231&21231&(C,C)&(2,2)
 \end{array}
 \qquad
 \begin{aligned}
@@ -1017,37 +1208,31 @@ At positive \(\alpha\ne1\) these four values are distinct.  In the order \(AB,AC
        3\alpha+4,\quad 3\alpha+2,\quad(\alpha+1)^2,\quad 1,\quad
        \alpha^2(5\alpha+6),\quad(\alpha+2)(5\alpha+4).
 \]
-Taking the same test on the transpose at \(1/\alpha\) distinguishes the two representatives of \Cref{subsec:empty} from all other rows in this range: \((D,D)\) and \((C,C)\) occur just once each.  But \((A,A)\) occurs three times.
+Outside \(\mathcal R_9\cup\{1\}\) the only possible collision is \(B=D\) at \(-6/5\).  The domain is closed under reciprocation.  Evaluate the two letters at \(\alpha,1/\alpha\), respectively.  Even identifying \(B\) with \(D\) in both positions, the only repeated pair is \((A,A)\).
 
-For the full comparison use \(\nu=522,4221\) and set
+For \(441\) the column of length three uses the entire last strip, so both columns of length two grow in the first two strips.  Thus compared to \(531\) one singleton column is postponed from the first strip to the second.  After the second strip the heights agree with those for \(531\).  The first strip fails precisely when the next column to the right of the postponed one is another singleton, since the initial height drop is the next column length minus one.  Thus for singleton positions \(j<k\) one can always postpone \(k\), and one can postpone \(j\) exactly when \(k>j+1\).  This gives the last column of the table, since at one every legal chain has weight one.
+
+Use \(g\) from the proof of \Cref{prop:jack-corner-ratio}.  At each taller column to its right the postponed singleton contributes a factor in the first strip instead of the second.  The factor is unchanged, since both the old height of the singleton and the new row index drop by one.  The taller columns are touched in both strips, and the third strip is unchanged.  Only the interaction between the singletons remains.  With \(d_s\) the column lengths put
 \[
- U_\nu(r)=\frac{f_P(\mu;\nu)}{f_P(\mu;531)},\qquad
- L_\nu(r,s)=\operatorname{num}\big(U_\nu(r)-U_\nu(s)\big),
+       z=\alpha(k-j)+\sum_{j<s<k}(d_s-1)-1 .
 \]
-where the coefficients are taken on the respective ribbons over \(\mathbb Q(\alpha)\), and the numerator is in lowest terms.  For a nonzero polynomial put \(f^\vee(\alpha)=\alpha^{\deg f}f(1/\alpha)\), and set \(0^\vee=0\).  For each unordered pair of rows compute the monic gcd of
-\begin{equation}\label{eq:jack-gcd}
- L_{522}(r,s),\quad L_{4221}(r,s),\quad
- L_{522}(r',s')^\vee,\quad L_{4221}(r',s')^\vee.
-\end{equation}
-The results are
+Indeed the initial heights differ by the sum in this expression.  Postponing \(j\) when legal contributes \(g(z)\); postponing \(k\) contributes \(g(z+1)\).
+
+For \(32211,31221,22311\) the column lists are \(32211,22311,31221\).  The first two have adjacent singletons, so \(\eta=g(\alpha)\); the last has \(z=3\alpha+1\).  The difference
 \[
-\begin{array}{c|c}
- \{r,s\}&\gcd\\ \hline
- \{21321,22131\}&\alpha+1\\
- \{21231,23121\}&\alpha-1\\
- \text{other 34 pairs}&1 .
-\end{array}
+ g(\alpha)-g(3\alpha+1)-g(3\alpha+2)
+       =\frac{-8\alpha(2\alpha+1)}{(3\alpha+1)(3\alpha+3)}
 \]
-Explicitly, to complete the table start each \(4221\) calculation at the five heights \(\mu'_j\) with weight one.  For \(k=4,2,2,1\) replace a height vector by all the vectors obtained by increasing \(k\) distinct entries by one, rejecting any rise from left to right or entry exceeding \(\lambda'_j\).  For each new vector transpose back to rows and multiply the old weight by \(w_P\) of \eqref{eq:weights} for this step.  Add weights at identical vectors.  At \(\lambda'\) divide the total by the weight of the unique \(531\) chain.  Subtract the ratios, cancel the gcd of numerator and denominator before reversal, and starting at zero update the gcd by Euclidean division with the four entries of \eqref{eq:jack-gcd}.
+does not vanish on the stated domain.  Thus \(\eta\) distinguishes \(22311\) from the other two, and the transposed test distinguishes \(31221\) from \(32211\).  Whole turns agree after normalization by the Jack limit of \eqref{eq:turn-norm}, since the leading coefficients are nonzero.
 
-The excluded set \(\mathcal R_9\) is closed under reciprocation away from zero.  Thus outside it the two ratios and their transposed tests are regular with nonzero leading denominators.  Proportionality forces a common root of \eqref{eq:jack-gcd}.  The root \(-1\) is excluded, and at one the two exceptional rows are indeed Schur mates by \Cref{subsec:empty}.  Whole turns are proportional by \eqref{eq:turn-norm} and its Jack limit.
-
-For all representatives except \(21231\), the prefix sums dominate the corresponding suffix sums, with some strict inequality.  By \eqref{eq:ribbon-scalar} the only positive solution of \(c_Q=1\) is then one and it is simple.  For \(21231\) the same product gives
+The first and last parts give strict prefix dominance at length one.  Comparing the first two parts with the last two in the three forms gives weak dominance except for \(21231\); lengths three and four repeat the two comparisons.  Thus by \eqref{eq:ribbon-scalar} the only positive solution of \(c_Q=1\) in the other eight cases is one and it is simple.  For \(21231\) the product is \(u_{1,0}u_{4,3}/(u_{2,1}u_{3,2})\), giving
 \[
  c_Q-1=\frac{(\alpha-1)(36\alpha^3+120\alpha^2+133\alpha+48)}
               {2(\alpha+3)(2\alpha+1)(3\alpha+2)(3\alpha+4)},
 \]
-with the same conclusion.  For \(P\) use the transposed list at the reciprocal parameter, inverting the scalar if the representative reverses.  Hence each raw first jet separates the two orientations.  The Schur terms separate all different rows except \(23121,21231\), which \eqref{eq:jack-difference} separates to first order even after normalization.  This gives both jet counts.
+with the same conclusion.  For \(P\) use the transposed list at the reciprocal parameter.  This proves the raw singleton assertion and separates the two orientations in each raw first jet.
+
+At one the last column of the table is a Schur invariant.  In each of the groups \((1,2),(2,1)\) only one row list has adjacent twos, hence a term \(-h_4h_3h_1^2\) in the coarsening formula of \Cref{sec:corners}.  In the group \((2,2)\) the coefficients of \(h_3h_6\) are \(-1,0,-2,-1\) in table order, by counting cuts at three and six.  The remaining pair \(23121,21231\) consists of Schur mates by \Cref{subsec:empty}, but \eqref{eq:jack-difference} separates their normalized first jets.  Thus there are nine normalized jets and eighteen in each raw convention.
 \end{proof}
 
 \section*{Declarations}
@@ -1062,7 +1247,7 @@ with the same conclusion.  For \(P\) use the transposed list at the reciprocal p
 \noindent\textbf{Data availability.} No datasets were generated or analyzed.
 
 \smallskip
-\noindent\textbf{Computational verification.} The finite comparisons in \Cref{sec:corners,app:nine} use exact polynomial and rational function arithmetic.  The recurrences, enumeration rules and gcd calculations are given in the text.  No proof relies on numerical approximation.
+\noindent\textbf{Computational verification.} The tables in \Cref{sec:corners,app:nine} use exact integer, polynomial and rational function arithmetic.  The Hall--Littlewood evaluations use the displayed column products, and the Jack comparison uses three forms of the row list and two coefficient ratios.  No proof relies on numerical approximation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/math}.
 
 \smallskip
 \noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6 Astra, GPT-5.6 Sol) and Anthropic's Claude (Opus 5) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
@@ -1101,7 +1286,7 @@ DOI: \href{https://doi.org/10.5281/zenodo.25503297}{10.5281/\allowbreak zenodo.2
 
 \bibitem{Shields2026SkewExistenceAyb}
 J.~Shields,
-\emph{Schur equivalence of skew diagrams: classification, structure, and rigidity},
+\emph{A classification of skew diagrams up to Schur equivalence},
 preprint, 2026,
 DOI: \href{https://doi.org/10.5281/zenodo.25473680}{10.5281/\allowbreak zenodo.25473680}.
 
@@ -1114,7 +1299,8 @@ DOI: \href{https://doi.org/10.5281/zenodo.25511971}{10.5281/\allowbreak zenodo.2
 \bibitem{Shields2026SkewJackRigidity}
 J.~Shields,
 \emph{Recognition of connected skew diagrams from the normalized Jack first jet},
-unpublished manuscript, 2026.
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.25574530}{10.5281/\allowbreak zenodo.25574530}.
 
 \end{thebibliography}
 \end{document}

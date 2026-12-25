@@ -1,0 +1,21 @@
+Title
+-----
+Hall–Littlewood orders of contact for connected skew diagrams
+
+Keywords
+--------
+skew Hall–Littlewood function
+order of contact
+skew Schur function
+marked composition
+ribbon
+Jacobi–Trudi determinant
+skew Macdonald function
+
+Abstract (Plain)
+----------------
+We determine the order of contact at zero of the normalized Hall–Littlewood functions of any two finite nonempty connected skew diagrams. We divide by the coefficient of the lexicographically leading monomial. In a skew Schur class the independent factor turns give ordered binary coordinates. Fixing the last active coordinate, when present, selects one representative per half-turn orbit. The classes of agreement through first order are translates of a subcube on an initial segment of the coordinates. Every remaining distinction appears at the same degree, determined by the end columns and their neighbors. Classes with just four orbits exhibit arbitrarily large differences between finite orders. We give the least Hall–Littlewood precision at each shape and sharp maxima at fixed area or span. For tight presentations we include both unnormalized Hall–Littlewood conventions and prove the sharp raw Macdonald maxima at the origin.
+
+Abstract (Rich Text)
+--------------------
+We determine the order of contact at zero of the normalized Hall–Littlewood functions of any two finite nonempty connected skew diagrams. We divide by the coefficient of the lexicographically leading monomial. In a skew Schur class the independent factor turns give ordered binary coordinates. Fixing the last active coordinate, when present, selects one representative per half-turn orbit. The classes of agreement through first order are translates of a subcube on an initial segment of the coordinates. Every remaining distinction appears at the same degree, determined by the end columns and their neighbors. Classes with just four orbits exhibit arbitrarily large differences between finite orders. We give the least Hall–Littlewood precision at each shape and sharp maxima at fixed area or span. For tight presentations we include both unnormalized Hall–Littlewood conventions and prove the sharp raw Macdonald maxima at the origin.

@@ -1,0 +1,1571 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage[nameinlink,capitalize]{cleveref}
+\hypersetup{
+  pdftitle={Hall--Littlewood orders of contact for~connected~skew~diagrams},
+  pdfauthor={Johnny Shields},
+  pdfkeywords={skew Hall--Littlewood function, order of contact, skew Schur function,
+    marked composition, ribbon, Jacobi--Trudi determinant, skew Macdonald function}
+}
+\pdfinfo{
+  /ORCID (https://orcid.org/0009-0004-3882-4571)
+}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title{Hall--Littlewood orders of contact for~connected~skew~diagrams}
+\author{Johnny Shields}
+\date{December 23, 2026}
+\thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
+\hspace*{\parindent}Corresponding author: \href{mailto:math@johnnyshields.com}{math@johnnyshields.com}.  ORCID: \href{https://orcid.org/0009-0004-3882-4571}{0009-0004-3882-4571}.\\
+\hspace*{\parindent}This work is archived at \href{https://doi.org/10.5281/zenodo.25574362}{doi:10.5281/zenodo.25574362}.}
+\subjclass[2020]{Primary 05E05; Secondary 15A15, 15B05}
+\keywords{skew Hall--Littlewood function, order of contact, skew Schur function,
+marked composition, ribbon, Jacobi--Trudi determinant, skew Macdonald function}
+\begin{document}
+\begin{abstract}
+We determine the order of contact at zero of the normalized Hall--Littlewood functions of any two finite nonempty connected skew diagrams.  We divide by the coefficient of the lexicographically leading monomial.  In a skew Schur class the independent factor turns give ordered binary coordinates.  Fixing the last active coordinate, when present, selects one representative per half-turn orbit.  The classes of agreement through first order are translates of a subcube on an initial segment of the coordinates.  Every remaining distinction appears at the same degree, determined by the end columns and their neighbors.  Classes with just four orbits exhibit arbitrarily large differences between finite orders.  We give the least Hall--Littlewood precision at each shape and sharp maxima at fixed area or span.  For tight presentations we include both unnormalized Hall--Littlewood conventions and prove the sharp raw Macdonald maxima at the origin.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+How long do two equal skew Schur functions agree under Hall--Littlewood deformation?  Work over the rationals in the stable alphabet, with finite nonempty edge-connected skew diagrams up to translation.  Divide \(P_F(t)\) or \(Q_F(t)\) by its lexicographically leading monomial coefficient to obtain the same function \(\widehat P_F(t)\).  Write
+\[
+            o(F,G)=\operatorname{ord}_{t=0}(\widehat P_F-\widehat P_G),
+\]
+the first degree with a nonzero coefficient, or infinity for an identity.  The jets through degree \(j\) agree if \(o(F,G)>j\), and only then.  Diagrams with the same skew Schur function are \emph{Schur mates}.  By connected rigidity and the ribbon order rule \cite{Shields2026SkewDeformationClassification}, the infinite orders come precisely from equality and the half-turn \(F\mapsto F^*\), and all finite orders in a ribbon Schur class coincide.  A ribbon has no \(2\times2\) square.  A bound for comparing two given diagrams \cite{Shields2026SkewDeformationContact} does not say how a whole class splits.
+
+\begin{example}\label{ex:two-pairs}
+For each \(b\ge2\) there is a Schur class with at most two cells on each diagonal and four half-turn orbits.  The orbits fall into two pairs.  The order within each pair is \(b\), and every order across the two pairs is one.
+\end{example}
+
+The ordered factor record gives independent binary choices at its asymmetric entries, numbered from the outermost inward \cite{Shields2026SkewSchurOrbits}.  Their number \(r=r(F)\) is the \emph{rank} of the class.  All \(2^r\) choices occur and the whole turn complements them.  Fix the last choice, if present, to obtain the \emph{anchored} representatives.  The span counts occupied diagonals.  In an \emph{empty insertion} of an inner of span \(p\) into an outer of span \(M\), the interior boundary steps are \(M\) copies of the inner steps separated by successive outer steps.  Call \(p\) a proper empty pitch if such a reading exists with \(M,p\ge2\).  The steps at multiples of \(p\) give the outer \(O_p F\) (see \Cref{subsec:words}).
+
+\begin{theorem}[Hall--Littlewood orders]\label{thm:hierarchy}
+Outside the Schur class the order is zero.  Within it equal diagrams and whole turns give infinity.  At rank at most one this exhausts the class.
+
+At higher rank distinct anchored representatives have order one except as follows.  Suppose a proper empty pitch exists and, after a possible turn, the first column has height \(b>1\), its overlap with the next column is \(d<b\), and the last column is a singleton.  Anchor with the tall end first.  Put
+\begin{equation}\label{eq:hk}
+\begin{aligned}
+ k&=\max\big(\{r(O_pF):p\text{ a proper empty pitch},\ O_pF\text{ a ribbon}\}\cup\{0\}\big),\\
+ h&=\begin{cases}b-d+1&\text{if the penultimate column is a singleton},\\
+                  \min(2,b-d+1)&\text{otherwise}.
+    \end{cases}
+\end{aligned}
+\end{equation}
+This condition and these integers are class invariants, with \(k<r\).  Two distinct anchored representatives have order \(h\) if they agree outside the first \(k\) coordinates, and one otherwise.  Thus at every precision from one to \(h-1\) the blocks of agreement are translates of the first \(k\)-coordinate subcube.  At precision \(h\) all blocks are singletons.
+\end{theorem}
+
+In particular, every member requires the same precision to distinguish its orbit.  The classes of \Cref{ex:two-pairs} have \(r=3\), \(k=1\) and \(h=b\) (\Cref{subsec:family}).  Without normalization a turn can itself have high order.  We use tight English presentations (no empty rows or columns in the enclosing rectangle) and one convention, \(P\) or \(Q\), for each such comparison.  We determine the least precision at each diagram and the largest finite order at fixed area and at fixed span.  For the unnormalized functions, called raw below, we obtain sharp maxima also for skew Macdonald functions in total degree at the origin.  After leading normalization, the Macdonald first jets there of two anchored representatives agree exactly when the representatives agree outside an initial set of coordinates.  Its size is the smaller of the values of \(k\) for the class and its transpose, taken as zero outside the exceptional case (\Cref{cor:macdonald-jets}).
+
+For ribbons the independent reversals are those of the composition factorization of Billera, Thomas and van Willigenburg \cite[Thms.~3.6 and~4.1, Cor.~4.2]{Billera2006DecomposableCompositions}.  The marked construction of McNamara and van Willigenburg \cite{McNamara2009Classification}, the connected classification \cite{Shields2026SkewExistenceAyb}, and reconstruction at a given pitch \cite{Shields2026SkewRestorationClock} supply the ordinary equivalences used here.  The difficulty with the first variation is that the same connected piece can occur at many positions.  Its contributions occur in sums, and individual terms can cancel.  The relevant ordinary data turn out to be sums of complementary minors over translations of four ordered positions.
+
+\Cref{sec:preliminaries} gives the boundary words and ordinary identities used throughout.  The two directions of \Cref{thm:hierarchy} have different proofs.  To produce the delayed pairs, \Cref{sec:seams} computes the order when only the joins between copies of a fixed asymmetric inner change and the outers are Schur-equivalent ribbons.  Conversely, what forces a pair that agrees through first order to have such a presentation?  For distinct anchored representatives, \Cref{sec:empty,sec:positive} force an empty mark and the indicated end columns, but the outers need not yet be ribbons.  \Cref{sec:occurrences} characterizes the required further factorization by the ordinary sums, derives their combination in the first variation and treats ribbon inners.  \Cref{sec:thick} handles the remaining inners.  \Cref{sec:partition} assembles the partition, constructs \Cref{ex:two-pairs} and derives the precision and size bounds.  \Cref{sec:extrema} gives the sharp raw orders in \Cref{thm:raw-extrema}.
+
+\section{Boundary words and ordinary values}\label{sec:preliminaries}
+
+We fix the readings of a diagram and collect the ordinary identities used in the rest of the paper.
+
+\subsection{Readings of a diagram}\label{subsec:words}
+
+Write \(F=\lambda/\mu\) with \(a\) rows and \(w\) columns, in English notation, and set \(N=a+w-1\).  The \emph{physical} output and input sets are \(X=\{\lambda_i+a-i\}\) and \(Y=\{\mu_i+a-i\}\), respectively.  Use a set also for its indicator.  The support labels \((Y,1-X)\) at \(0,\ldots,N\) have values
+\[
+\begin{array}{c|cccc}
+ &+&-&\mathrm a&\mathrm b\\ \hline
+(Y,1-X)&11&00&10&01 .
+\end{array}
+\]
+The initial rise and final fall are the caps.  The height \(H_F(i)\) between \(i\) and \(i+1\) is the number of inputs through \(i\) minus the number of outputs through \(i\).  It counts the cells on a diagonal and is positive for \(0\le i<N\).  A turn reverses positions and interchanges inputs and outputs.  The two seat lists recover the row endpoints, so the word including its two caps determines the diagram.  Between the caps, group the letters into \emph{items}: neutral letters at height one and complete excursions from height one above it and back.  The latter are the positive items.  The span of an item opening at \(i\) and closing at \(j\) is \(j-i\).
+
+We use the two-position criterion and template inventory of \cite{Shields2026SkewRestorationClock,Shields2026SkewSchurOrbits}.  For
+\[
+             N=Mp+v,\qquad M,p\ge2,\quad 0\le v<p,
+\]
+write a site as \(jp+u\), with visit \(j\) and phase \(0\le u<p\).  Compare each support label modulo \(p\), including the last fragment \(Mp,\ldots,Mp+v\).  A proper chart of pitch \(p\) and mark span \(v\) exists precisely when at most two labeled residues vary.  Exactly two then vary and both descend from one in the first visit to zero in the last.  The first \(p\) positions followed by the last \(v+1\) give the inner \(E=I_pF\).  Sort the two varying positions, called ports, by phase and then label, \(Y\) first.  Their successive values give the two support labels of \(D=O_pF\).  Substitution of these streams into the repeated word of \(E\), keeping its terminal fragment, gives \(F=\Phi_{p,E}(D)\).  A common \emph{literal} inner means the same oriented word with the same ordered ports and pitch, not just a Schur mate.  Write \(D\circ E\) at \(v=0\); a one-cell inner acts as the identity and is not proper.
+
+For clarity, with \(y=Y_D(j),x=X_D(j)\), the horizontal and vertical attachments before sorting have the following variable bits at visit \(j\), with phase subscripts:
+\[
+\begin{array}{c|cc}
+ \mathrm{HH}&Y_t=y&X_s=x\\
+ \mathrm{VV}&X_t=1-y&Y_s=1-x\\
+ \mathrm{HV}&X_t=1-y&X_s=x\\
+ \mathrm{VH}&Y_t=y&Y_s=1-x .
+\end{array}
+\]
+At empty mark use the first line with \(t=s=0\).  Write \(t_0\le s_0\le v\) for the sorted phases, and use the ordered outer in
+\begin{equation}\label{eq:height}
+ H_F(jp+u)=H_D(j)+H_E(u)-1+[u<t_0](1-Y_D(j))+[u<s_0]X_D(j)
+\end{equation}
+for \(j<M,\ 0\le u<p\); brackets denote indicators.  The heights at \(jp+v,(j+1)p-1\) both equal \(H_D(j)\); the final fragment has the terminal heights of \(E\).  Turning gives \(\Phi_{p,E^*}(D)=(\Phi_{p,E}(D^*))^*\).  Swapping the two support labels antitransposes the word and does the same to the ordered outer exactly at tied phases.  This operation preserves relative factor choices and ordinary equality, not an individual Hall function.
+
+For the ordered record, take the chart minimizing \((v,p+v)\) lexicographically, record its inner with the two marked copies and repeat on its outer.  End with the word admitting no proper chart.  Read the resulting list from this last outer to the first inner.  An entry is active if turning it, transporting and interchanging the two marks when present, changes its literal word.  These are the choices in \Cref{thm:hierarchy}, by the oriented-record proposition of \cite{Shields2026SkewSchurOrbits}.  In particular the order refers to relative choices, without a distinguished zero vertex.
+
+For Hall weights use the increasing \emph{dual} output and input lists
+\begin{equation}\label{eq:dual}
+ x_i=N-(\mu'_i+w-i),\qquad y_i=N-(\lambda'_i+w-i),\quad 1\le i\le w.
+\end{equation}
+Here \(x_i-y_i=c_i\) is column height and \(x_i-y_{i+1}=d_i-1\) for adjacent overlap \(d_i\).  This is the support-label exchange just described.  The physical letter \(\mathrm a\) becomes a dual vacancy \(\mathrm{v}\), with neither seat, and \(\mathrm b\) a dual unit \(\mathrm{u}\), with both.  Rises and falls are unchanged.  We specify the reading whenever both are in use.  An empty insertion with ribbon outer \(A\), written as a list of column heights from left to right, concatenates adjacent copies at the cuts of \(A\) and adds the adjacent end columns elsewhere.  In the dual word these are units and vacancies at multiples of \(p\), called horizontal and vertical seams.
+
+\subsection{Ordinary boundary values}\label{subsec:ordinary}
+
+Use elementary letters \(e_i\), independent for \(i>0\), with \(e_0=1\) and \(e_i=0\) for \(i<0\).  Put \(H=\sum e_i z^i\), write \(f[i]=[z^i]f\) and let \(T_f\) denote truncated multiplication by \(f\), on positions \(0,\ldots,N\) unless indicated otherwise.  We call \(H\) the heat series and two words with the same Schur function coequal.  For a physical reading replace the elementary letters by complete letters.  The two boundary input identities of \cite{Shields2026SkewExistenceAyb} apply in either alphabet by ordinary involution \cite{Macdonald1995SymmetricFunctions}.
+
+In the dual lists the ordinary polynomial is \(s_F=\det(e_{x_i-y_j})_{i,j=1}^w\).  Delete the last row and first column for the proper square.  Its determinant \(R_F\) factors at height-one cuts: each positive item contributes its whole connected Schur determinant and each neutral contributes one.  Indeed an interval with equal numbers of inputs and outputs and all initial input counts at least the output counts gives a feasible sorted matching.  This matching alone minimizes the sum of the squared distances.  At a cut the matrix is block lower triangular.  In particular
+\[
+ \partial_{e_N}s_F=(-1)^{w-1}R_F,\qquad
+ \chi_F=s_F/\partial_{e_N}s_F=e_N+\gamma_F .
+\]
+Schur mates have the same dimensions and span, by the ordinary degree and largest index of the determinant.  Conversely equal monics at the same span imply equality: the connected determinants are prime by \cite[Thm.~1]{Barekat2009CoincidencesCorrigendum} and the sorted term fixes the scalar.  We always compare primes before specialization.
+
+Pad the proper inverse \(L\) by zeros; its rows are inputs, its columns outputs.  Let \(J\) reverse the positions and put
+\begin{equation}\label{eq:border}
+ U=1-LH,\qquad V=HU,\qquad
+ B=L+U(J\bar U)^{\mathsf t}/\chi_F .
+\end{equation}
+A bar denotes the input of the opposite reading, i.e., of the turn.  Series also denote their coefficient columns.  The equations give \(U[0]=V[0]=1,\ U[N]=0,\ V[N]=\chi_F\); \(B\) is the padded whole inverse by elimination of the terminal equation.  On proper sites the two free sets of coefficients of \(U,V\) are the input set and the complement of the output set.  These \(N-1\) coordinates recover the proper letters by \(H=V/U\), so are independent, in particular nonzero.
+
+The paired-input lemma of \cite{Shields2026SkewExistenceAyb} gives invariance of \(U\bar U\) through degree \(N\) on a Schur class.  Indeed \(\partial_{e_{N-j}}\chi_F=(U\bar U)[j]\) for \(0\le j<N\), and \((HU\bar U)[N]=\chi_F\).  Consequently if \(N-j\) exceeds every positive item span then
+\begin{equation}\label{eq:long}
+        \partial_{e_{N-j}}s_F=(-1)^{w-1}R_F(U\bar U)[j].
+\end{equation}
+On changing from one mate to another the same quotient transports \(U,V\), its reciprocal transports \(\bar U,\bar V\).  In a common ordered template this quotient is the outer quotient in \(z^p\) at the normalized port letters, through the true terminal, by the port-quotient lemma there.
+
+At a cut before site \(l\) complete the prefix by a fall at \(l\), obtaining \(P\).  Its proper solution is unaffected by what follows.  At \(l\) the possible input values are
+\begin{equation}\label{eq:opening}
+        0,\quad -\chi_P,\quad - (H U_P U_{C^*})[l+s]/\chi_C
+\end{equation}
+for a vacancy, a unit and a positive item \(C\) of span \(s\), respectively, by the first row of \eqref{eq:border}.  By the first-coefficient and half-span results of \cite{Shields2026SkewExistenceAyb}, first different items give distinct opening values, with \(l<N/2\) for mates.  At a change of positive class the largest participating span \(s\) gives a nonzero slope in \(e_{l+s}\).  Within one positive class let \(a\) be the first unequal opposite input index, so \(2a<s\).  The difference of the two opposite inputs uses no letter above \(e_{s-a}\): up to the cut after \(s-a\) this follows by triangularity, and on subtracting the common tail equations all columns below \(a\) cancel.  Thus the opening contrast has a nonzero slope in \(e_{l+s-a}\) if \(l>a\), and a genuine pole in \(e_s\) otherwise, including equality by the cited first-coefficient lemma.
+
+Two elementary consequences will be useful.  If \(S,T\) are the input and output sets of a weak interval as above, its padded inverse has northeast ranks at rows through \(i\), with columns beginning at \(i\) or strictly after \(i\), respectively
+\begin{equation}\label{eq:ranks}
+             |S_{\le i}|-|T_{<i}|,\qquad |S_{\le i}|-|T_{\le i}| .
+\end{equation}
+This is the rank count for the two supports of a weak square in \cite{Shields2026SkewExistenceAyb}; equivalently set the early outputs to zero and solve their full-rank triangular restrictions on the early inputs.  The ranks recover both masks and are unchanged by lower triangular units on either side.
+
+For mates numbered 1 and 2 set \(W=U_1\bar U_1\), \(c=\log(U_2/U_1)\),
+\begin{equation}\label{eq:log}
+ Q_i=-T_{1/U_i}L_iT_{U_i},\qquad X=(Q_2-Q_1)(JT_W)^{-1}.
+\end{equation}
+Differentiating the proper equations gives \(\partial_{e_j}\log U_i=Q_i z^j\) for proper \(j\).  Each \(Q_i\) kills \(H\) and has zero terminal column.  Thus the paired identity gives equality of the two sums \(Q_i+\bar Q_i\) on all columns.  Since \(\bar L=JL^{\mathsf t}J\), right multiplication by \((JT_W)^{-1}\) takes the two summands to mutually transposed matrices.  Hence \(X\) is skew and
+\begin{equation}\label{eq:log-row}
+        \partial_{e_j} c[i]=\sum_a X_{ia} W[N-j-a].
+\end{equation}
+The skewness in \eqref{eq:log} thus applies also to a pair of turns.  If \(c[i]=0\), the whole row vanishes by triangular inversion and annihilation, hence so does the column.  The variation \(\delta H=z^j/W\) reads column \(N-j\) of \(X\).
+
+\section{Changing the joins between identical copies}\label{sec:seams}
+
+Call the ends of the inner \emph{like} when both end columns are singletons or neither is.  For a fixed asymmetric inner with like ends, the first variation distinguishes distinct Schur-equivalent ribbon outers.  At unlike ends two changes of the column weight can occur at different degrees or contribute at the same degree.
+
+\subsection{The comparison and the seam rule}\label{subsec:law}
+
+Use the strip normalization, whole-turn and dual inversion formulas of \cite{Shields2026SkewDeformationClassification}.  In the chain of horizontal strips of a semistandard tableau, a strip from \(A\) to \(B\) touching columns \(I\) has \(P\) factors \(1-t^{m_{j-1}(A)}\) at \(j\in I\), \(j>1\), \(j-1\notin I\), and \(Q\) factors \(1-t^{m_j(B)}\) at \(j\in I\), \(j+1\notin I\).  Here \(m_j\) counts parts equal to \(j\).  The column-depth filling uniquely gives the leading monomial; its coefficient is a unit at zero with value one.  The leading index is common on a Schur class.  Thus the normalized order is the least order of the two-coordinate minors of the raw pair: take one coordinate to be the leading one.  In particular a normalized first-order tie means that the raw first variations differ by a scalar multiple of the common Schur function.  With \(v_j=\prod_{i=1}^j(1-t^i)\),
+\begin{equation}\label{eq:turn}
+ P_{F^*}=Q_F/v_{c_w},\qquad Q_{F^*}=v_{c_1}P_F .
+\end{equation}
+Also \(Q_F/P_F=\prod_{j\ge1} v_{m_j(\lambda)}/v_{m_j(\mu)}\).  Thus simultaneous reversal with matching end heights exchanges raw conventions up to common units.
+
+\begin{theorem}\label{thm:seam}
+Let \(A,A'\) be distinct Schur-equivalent ribbons, and \(E\) a connected inner different from its turn.  For \(A\circ E,A'\circ E\) the normalized order is one if both or neither of the end columns of \(E\) are singletons.  Otherwise orient \(E\) to have first height \(b>1\), first overlap \(d\), last height one and penultimate height \(b_{\mathrm{pen}}\).  The order is
+\begin{equation}\label{eq:seam}
+          \tau=b-d+1\quad(b_{\mathrm{pen}}=1),\qquad \min(2,\tau)\quad(b_{\mathrm{pen}}>1).
+\end{equation}
+These are also the two raw orders with the same literal inner in the two products.
+\end{theorem}
+
+The ordinary equality of these products follows by forward composition \cite[Thm.~7.6(i)]{Reiner2007Coincidences}.  Let \(m\) be the common area of the outers, \(p\) the inner span, \(N=mp\) and \(w\) the product width.  Write \(R_0=R_{A\circ E}=R_{A'\circ E}\) for their common proper determinant.  The first changed seam address \(h_0\) satisfies \(h_0<N/2\); the changes at \(h_0,N-h_0\) are opposite, say \(\delta,-\delta\).  Indeed the terms of length two in the signed coarsening formula count cuts up to reflection; the total cut count also agrees.  More generally the multiset of unordered coarsenings of each length is common \cite[Cor.~4.2(3)]{Billera2006DecomposableCompositions}.
+
+\subsection{A singleton end}\label{subsec:mixed}
+
+Suppose first that the ends are unlike, with the tall end first.  For either value of the singleton test in \eqref{eq:seam}, \(\tau=b-d+1\) is the first positive input index by \eqref{eq:dual}.  A width-two inner \((b,1)\) is an irreducible ribbon: a proper right period would force a cut one place before its first boundary.  The ribbon order rule and ribbon first-jet theorem of \cite{Shields2026SkewDeformationClassification} give order two and equal raw first jets (the singleton is on the same side).  The two diagrams are not turns, by their literal end windows.  This proves the assertion in width two.
+
+Assume width at least three.  For column sets \(C,D\) of entries put
+\[
+ K_d(C,D)=\prod_{i\in D\setminus C}(1-t^{|D|-d+|C_{<i}|-|D_{<i}|}),\qquad K=K_1.
+\]
+This is the tight \(P\) factor at overlap \(d\), by the strip formula: a new right entry starts a run with the indicated multiplicity.  The first failure of interlacing gives zero.  At a horizontal seam the columns are \(L,z,T,R\), with \(|L|=b_{\mathrm{pen}}\), \(z\) a singleton and \(|T|=b\).  Since
+\(K(z,T)=v_{b-1}(1-[z\notin T]t^{|T_{>z}|})\), separating at the first summand and adjoining \(z\) to \(T\) at the second gives
+\begin{equation}\label{eq:split}
+\begin{aligned}
+ P_{\rm hor}&=v_{b-1}P_-P_+-(P_{\rm vert}-\mathcal W)/(1-t^b),\\
+ W&=K(L,U)K_d(U,R)
+       -v_b\sum_{z\in U}t^{|U_{>z}|}K(L,z)K_d(U\setminus\{z\},R).
+\end{aligned}
+\end{equation}
+Here \(P_-,P_+\) are the separated functions; \(\mathcal W\) uses the vertical word, with the two incident factors at the joined column \(U\) of height \(b+1\) replaced by \(W\).
+
+First use \(K_d(U,R)\) in both terms.  By the left bracket calculation in the proof of the ribbon order rule \cite{Shields2026SkewDeformationClassification}, the result vanishes identically for a singleton \(L\); otherwise its degree-two term, the first possible, imposes overlap two on the left and ordinary \(d\)-admissibility on the right.  Indeed after division by \(v_b\) the left bracket is
+\[
+ K(L,U)/v_b-\sum_{i=0}^b t^i+\sum_{z\in U\setminus L}t^{|U_{>z}|+|L_{<z}|}.
+\]
+The singleton identity cancels it for \(|L|=1\).  If \(\min L>\max U\) it vanishes too.  Otherwise, with \(m_1\) exponents one in the last sum, the constant and linear terms cancel and the quadratic is \(1-m_1+\binom{m_1}2\).  Only the largest two entries can contribute to \(m_1\); neither does precisely when both comparisons at overlap two hold.
+
+Now restore the omitted right change.  Write \(s=|U_{<z}|\), \(r=\max R\).  The marking already costs \(b-s\), greater than \(\tau\) if \(s<d-1\).  For \(s\ge d-1\) only entries of \(R\) at least \(z\) can be affected and their new exponents are at least \(s-d+1\).  Equality requires the last entry \(r\), with \(z\le r\) and no element of \(U\) in \((z,r]\), including the new factor when \(r=z\).  The preceding \(d-1\) comparisons are unchanged at this choice.  If they fail both kernels vanish; otherwise the old minus the new kernel has coefficient one at that degree, also at degree zero.  Thus \(z=\max U_{\le r}\) is forced, and ordinary admissibility gives \(s\ge d-1\).  Including \(K(L,z)\) gives the degree-\(\tau\) predicate
+\begin{equation}\label{eq:hit}
+        [U,R\text{ admissible at }d]\,[U\cap[\min L,r]\ne\varnothing].
+\end{equation}
+
+In iterating \eqref{eq:split}, terms without a marked error cancel between the two outers.  A coarsening of \(A\) into \(j\) parts contributes the product of the corresponding vertical powers with common multiplier \(v_{b-1}^{j-1}(-1/(1-t^b))^{\ell(A)-j}\), where \(\ell(A)\) is its length.  At the first possible error degree all other factors are ordinary.  Summing the earlier splits restores the other horizontal seams: a different merger changes neither neighbor of the marked join.  Also the ratio \(Q/P\) is common, since each vertical join makes the same change to the two lists of adjacent drops and leaves the exterior heights fixed.  At each horizontal address \(a\) let \(T_a,I_a\) be the ordinary sums with the increased left overlap or with \eqref{eq:hit}, respectively, on joining that seam vertically.  We must compare the sums of the terms attaining \eqref{eq:seam}, adding both at equality of costs.
+
+\begin{lemma}\label{lem:avoid}
+Let \(V_a\) be the Schur determinant with just this horizontal seam changed to vertical.  In it \(s=a-1\) is both the last output before \(U\) and the input of \(U\); the next input is \(a+\tau\).  Delete the two seats at \(s\), move the next input to \(a+\tau-u\), and replace each entry crossing from below \(s\) to above \(s\) by \(e_{x-y-u}\).  Denote the result by \(\Psi_{a,u}\).  Then
+\begin{equation}\label{eq:avoid}
+                I_a=V_a-\sum_{u=1}^{\tau}\Psi_{a,u} .
+\end{equation}
+For \(T_a\) move the input of \(U\) from \(s\) to \(s-1\) and all seats later than \(s\) left one place, including the output of \(U\).
+\end{lemma}
+\begin{proof}
+The stated shift increases the overlap with \(L\) by one in \eqref{eq:dual}, leaving the other overlaps fixed.  Work over a finite alphabet of arbitrary size.  Read the dates (letters) in decreasing order, advancing the path of a column one step at each of its entries, beginning at its input.  Strict order after each date is the row condition: at initial clearance \(g\) the left column can have at most \(g-1\) more entries in a top interval.  Cauchy--Binet on the one-date bidiagonal matrices gives the transition determinants with entries \(e_{x-y}\).
+
+Separate the prefix ending with \(L\) from the word beginning with \(U,R\).  Fix the prefix filling, put \(l=\min L\), call dates at least \(l\) high, and translate the starts of \(U,R\) to \(0,g=\tau+1\).  Failure of the intersection in \eqref{eq:hit} means that all \(u\) high advances of \(U\) precede the first advance of \(R\); hence \(0\le u<g\).  Prepend these advances to the high path of \(R\), now starting at \(g-u\) and ending at \(x\ge g\).  They only reach the former start, so do not interfere with paths farther right.  Splitting off the first \(u\) advances inverts this operation.  The low paths start at \(u,x,\ldots\).
+
+In the intermediate sum we can drop \(x\ge g\).  For \(x<g\) just the first high path can reach \(x\).  Its factor \(e_{x+u-g}(\text{high})\) is symmetric in \(x,u\), whereas the low determinant is antisymmetric.  The extra terms cancel, including a zero diagonal.  Cauchy--Binet now leaves a single low-only column from \(u\); the others use all dates, starting with input \(g-u\).  In expansion at the low column the factor to output \(x_i\) is \(e_{x_i-u}(\text{low})\).  Summed with the prefix it extends the last prefix column upwards by \(x_i-u\) distinct entries below \(l\), leaving preceding overlaps unchanged.  This is exactly the crossing entry of \(\Psi_{a,u}\), with the expansion sign of moving that output to the first right position.  There is just one crossing in each matching by the excess of one input on the left.  The failures thus sum to \(\sum_{u=0}^{\tau}\Psi_{a,u}\); at zero the ordinary vertical merger subtracted from the separated product gives \(V_a\).
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:seam} for unlike ends]
+In \eqref{eq:avoid} the sum of the \(V_a\)'s cancels: in the ordinary coarsening expansion each retained subset occurs once per erased seam with sign reversed.  Neither \(T_a\) nor \(\Psi_{a,u}\) for \(u>0\) contains \(e_N\), by shortening the span or the unique crossing.  Since the original Schur function has nonzero through coefficient, a nonzero difference of the remaining sums cannot disappear on normalization.
+
+Differentiate in \(e_{N-t}\) for \(t\le h_0-1\).  At marks \(h_0\le a\le N-h_0\) the selected edge of \(\Psi_{a,u}\) must cross.  After its selection the complementary minor is unchanged from the determinant with the pair deleted and the input moved but no entries shortened.  Use \eqref{eq:long} there at \(j=t-u\), zero for negative indices, and for \(T_a\) at \(j=t-1\).  All changed proper items still have span less than \(p\): they lie within a copy up to the adjoining seam.  At a common exterior mark the selected edge crosses every differing seam, even with the unit shift in \(T_a\).  Counting the endpoints of a matching shows it crosses each open unit interval with the prescribed height.  Thus at those height-one seams all other edges avoid the cut and any unit there must match itself.  The number of such units is unchanged, so the insertion signs agree.  This applies also when the shortened crossing at the common mark is not the selected edge, since all physical lengths are nonnegative.  The exterior marks cancel.
+
+The first proper input of a copy is at \(\tau\).  For \(d=1\) it is a unit, of span \(\ell_R=0\); otherwise it begins a positive item of span \(\ell_R\).  Read the change from the right.  Moving this input extends the item at the far end by \(u\), before reaching the deleted seats in this reading.  At \(u=1\) the old closing becomes a unit and a new closing is appended, or a unit becomes an item of span one.  For \(a=N-h_0\) the first change in the opposite input is at \(h_0-\tau-\ell_R\), nonzero by \eqref{eq:opening}.  For a shift by \(u>1\) the modified item still begins at this same site in reverse; it is read \(u-1\) degrees later because of the shortening.  A forward change at \(a=h_0\) is no earlier than \(h_0-1\), beyond the tested range \(j\le h_0-2\); interior marks act later.  For fixed \(u\) the proper product is independent of the mark, since the same item is extended and deletion of a unit costs one.  The unchanged end series thus cancel by the mark count.  The first surviving derivative has
+\[
+             t_R=h_0-\tau-\ell_R+1
+\]
+from \(u=1\) alone.  This is at most \(h_0-1\), since \(\tau=1\) entails \(d=b>1\).
+
+For \(b_{\mathrm{pen}}>1\) there is no input at \(a-2\).  An output there closes an item of span \(\ell_L>0\); put \(\ell_L=0\) at a vacancy.  The new input extends this item by one or creates an item of span one.  In reverse all later positions shift together, so there is no change through \(h_0-2\).  The first derivative from \(T_a\) is at \(t_L=h_0-1-\ell_L\), from \(a=h_0\).  The earlier inputs coincide because of the cut before each changed item.  This proves nonvanishing unless both terms occur and \(t_L=t_R\), that is, \(\tau=2\) and \(\ell_L=\ell_R=\ell\).
+
+In this case put \(k=h_0-2-\ell\ge2\): the first input is at two, and in the vacancy case \(p\ge4\).  The signs in \eqref{eq:long} for \(T_a\) of width \(w-1\) and for minus \(\Psi_{a,1}\) of width \(w-2\) coincide.  The changes of seam indicator are opposite, so cancellation would equate the two opening differences weighted by their proper-product ratios.  Cap the respective prefixes at \(k\), calling them \(P\).  The coefficients \(U_P[1]\) are zero on the left and \(-e_1\) on the right.  For \(\ell=0\) both new openings are \(-(HU_P)[k+1]/e_1\), with new proper factor \(e_1\); the old values are zero and \(-(HU_P)[k]\).  The weighted slopes in \(e_k\) differ by \(-2e_1\).
+
+Otherwise call the oriented item \(C\) and its extension \(C^+\).  Their own proper determinants coincide and the extra output gives \(s_{C^+}/s_C=-\chi_{C^+}/\chi_C\).  The weighted change is
+\[
+ \frac{(H U_P U_{(C^+)^*})[h_0-1]}{\chi_C}
+ -\frac{\chi_{C^+}}{\chi_C^2}(H U_P U_{C^*})[h_0-2].
+\]
+All proper inputs and monics here use only indices through \(h_0-3\).  The \(e_{h_0-1}\) slopes force equal \(\chi_C\)'s.  The next slopes are \((U_P[1]-e_1)/\chi_C-\chi_{C^+}/\chi_C^2\) by the appended unit.  Thus the two ratios \(\chi_{C^+}/\chi_C\) would differ by \(e_1\).  At \(e_i=1/i!\) a Schur determinant of area \(n\) counts standard tableaux divided by \(n!\), by squarefree extraction.  The appended cell in the new column has a compulsory neighbor.  After deletion and standardization the possible reinsertion ranks form a proper nonempty subset of \(1,\ldots,n+1\) for every old tableau, since the added cell is maximal or minimal.  Both ratios \(s_{C^+}/s_C\) are strictly between zero and one, a contradiction.
+\end{proof}
+
+\subsection{The first variation at like ends}\label{subsec:like}
+
+Put \(k_\lambda=\#\{i<w:\lambda'_i=\lambda'_{i+1}\}\), and similarly \(k_\mu\).  Write \(J_F\) for the following signed sum on the dual determinant.  In each matching choose an inversion \((y,x),(v,u)\), with \(y<v\) and \(x>u\), and replace its two factors by
+\begin{equation}\label{eq:inversion}
+                 e_{x-y-1}e_{u-v+1}-e_{x-y+1}e_{u-v-1}.
+\end{equation}
+Sum with the matching sign and all other factors unchanged.  The dual inversion lemma and turn formulas of \cite{Shields2026SkewDeformationClassification} give
+\begin{equation}\label{eq:variation}
+ [t]P_F=k_\mu s_F+J_F,\qquad [t](P_{F^*}-P_F)=(k_\lambda-k_\mu)s_F .
+\end{equation}
+A single unshifted length \(-1\) can contribute.  The correction in \eqref{eq:variation} is common for the products here, since each selected unit makes the same change to the count of adjacent outputs.
+
+At a horizontal seam \(a\) delete its two seats and shift all seats above it down by one.  Denote the resulting determinant by \(C_a\).  Its span is \(N-1\), width \(w-1\), and proper product the original \(R_0\); the left positions end at most at \(a-1\) and the new right ones start at least at \(a\).  In this subsection \(h_0\) is still the first changed address.
+
+\begin{lemma}\label{lem:compression}
+For singleton ends the first-order contrast is the difference of the sums of \(e_1 C_a\).  For two tall ends it is the difference of the sums of
+\begin{equation}\label{eq:blocked}
+             -e_1 C_a+[\text{first full}]B_a+[\text{last full}]\bar B_a,
+\end{equation}
+where full means that the adjacent overlap equals the end height.  In \(B_a\) move the first right input of \(C_a\) from \(a\) to \(a-1\); in \(\bar B_a\) move its last left output from \(a-1\) to \(a\).  In both retain the zero at their meeting if both ends are full.
+\end{lemma}
+\begin{proof}
+For singletons set \(b=d=1\) in \eqref{eq:split}.  With two entries in \(U\) the left bracket still vanishes through degree one by its displayed expansion.  The defect from product minus vertical is \(I_a-V_a=-\Psi_{a,1}\), the subtracted \(V_a\) coming from the denominator.  Translating the right block by one in \Cref{lem:avoid} identifies \(\Psi_{a,1}\) with the minor of \(C_a\) deleting output \(a-1\) and input \(a\).  For the two separate Schur functions \(S_-,S_+\),
+\begin{equation}\label{eq:compress}
+                  e_1 C_a+\Psi_{a,1}=S_-S_+ .
+\end{equation}
+Indeed eliminate the proper blocks strictly before \(a-1\) and after \(a\).  Their factors are common to each side with the same sign, moving the first input and last output past the same exterior columns and rows.  What remains of \(C_a\) has the form
+\[
+             \begin{pmatrix} c&1&0\\ f&e_1&1\\ g&i&j\end{pmatrix}.
+\]
+The minor is \(fi-ge_1\), and the two other determinants are \(ce_1-f,e_1j-i\), proving \eqref{eq:compress}.  The sum of the separate products cancels since \(S_-S_+=s_F+V_a\).
+
+For tall ends expand \eqref{eq:inversion} at the seam.  First omit negative links incident to it.  If the unit matches itself, erasing it costs a minus sign.  Unmarked inversions give \(-J_{V_a}\); pairing the zero link with the unique through edge gives \(-e_1 C_a\).  Otherwise the assignment splits, since a backward crossing would cost at least two.  An internal negative edge stays in its half.  These terms give \(J_-S_++S_-J_+\).
+
+The link \(a+1\to a\) exists exactly in the full-first case.  Its deletion has even parity: for \(j\) inputs below the seam the ranks are \(j+2,j\).  Two edges now enter right outputs from inputs at most \(a\).  Pairing with the edge from \(a\) restores input \(a+1\), giving \(V_a\).  Pairing with the other shortens its crossing length by one, moving the input to \(a\) in the uncompressed picture.  Shifting the right block left one then gives \(B_a\), with a zero still required at the formerly forbidden meeting.  The link \(a\to a-1\) contributes \(V_a+\bar B_a\) by reflection.  They cannot both occur.
+
+Iterating the product-minus-vertical identity cancels the terms without a correction by signed coarsenings, now with one formal first variation on a vertical power.  At a marked determinant every other double seat either splits the assignment or matches itself with a minus sign.  The shortened crossing stays in the piece with the mark.  Thus the other seams are restored at their ordinary values, without any disjoint-neighbor requirement.  The sums of \(V_a\) cancel as before.  This proves the lemma.
+\end{proof}
+
+No term remaining in \Cref{lem:compression} contains \(e_N\).  If just the first overlap is full, \(B_a\) is an ordinary determinant: the preceding output is at most \(a-2\).  In reverse the first right positive item, of span \(l\ge1\), is extended by one.  The reflected mark at \(N-h_0\) changes the opening at \(h_0-1-l\); the forward mark at \(h_0\) has not yet changed an input.  Thus \(\partial_{e_{N-h_0+l}}\) detects the change by \eqref{eq:opening} and \eqref{eq:long}, with fixed proper product per mark.  All interior \(C_a\)'s have unchanged inputs to that index, and exterior marks cancel by the crossing argument in the proof for unlike ends.  Simultaneous reversal treats the other single full overlap.
+
+\subsection{Two variations of the compressed determinant}\label{subsec:impulses}
+
+Write \(n=p-1\), and work on the proper positions \(1,\ldots,n\) of one copy.  Put \(M=T_U,\ \bar M=T_{\bar U}\), and write \(A^\dagger=JA^{\mathsf t}J\) for reflected transpose on this interval.  With \(L\) the padded proper inverse of the copy, put
+\[
+ K=\bar M L M,\qquad D_0=K-K^\dagger,\qquad Z=T_z .
+\]
+If \(D_0=0\) then \(M^{-1}LM=\bar M^{-1}L^\dagger\bar M\), so \eqref{eq:ranks} gives identical masks on reversal, contrary to \(E\ne E^*\).
+
+\begin{lemma}\label{lem:two-impulses}
+The sums of \(C_a\) over the two sets of horizontal seams differ.
+\end{lemma}
+\begin{proof}
+Take the derivatives in \(e_{N-1-t}\) and \(e_{h_0+v}\), for
+\[
+                t=h_0-1+i,\qquad 1\le i,v\le n.
+\]
+Both indices exceed \(h_0\), since \(2h_0+p\le N\).  Neither occurs in a proper product or a single-period inverse.  Use \eqref{eq:long} after the first differentiation and divide by the common signed proper product.  From every summand subtract the uncompressed input product at \(t\), common by the paired identity.  The second derivative can be in the same letter as the first.
+
+Compression at distance \(jp\) leaves all earlier input coefficients unchanged.  Since \(t\le h_0+p-2\), a mark at least \(h_0+p\) from both ends disappears.  The second variation, called the impulse, cannot affect a solve ending at or before \(h_0\).  Its first possible input is at \(h_0\) after compression and at \(h_0+1\) without it, so the opposite multiplier uses indices at most \(p-2\).  A nearer common mark shifts the start of the block following \(h_0\) to \(h_0-1\) in both diagrams.  The possibly different unit there has zero impulse derivative.  The direct forcing in the block uses only common inputs below \(p\) since its last output is at most \(h_0+p-2\); the uncompressed calculation uses at most \(h_0+p-1\).  Thus nearer marks cancel, without assuming any symmetry of the preceding word.
+
+At distance \(h_0\) the compressed block receives \(U[r-v-1]\) at relative output \(r\), hence its input derivative is minus column \(v+1\) of \(LM\).  The subtracted solution uses column \(v\) one place later.  Convolve with \(\bar U\) and subtract the opposite reading, whose seam change has the other sign.  Equality gives
+\[
+                 (D_0)_{i,v+1}=(D_0)_{i-1,v},
+\]
+with row zero and column \(p\) zero.  Thus \(D_0\) is lower triangular Toeplitz, fixed by reflected transpose.  As \(D_0^\dagger=-D_0\), this is impossible.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \Cref{thm:seam}]
+It remains by \Cref{lem:compression,lem:two-impulses} to consider two full ends.  The first proper input is at one with no output there; the last proper output is at \(n\) with no input there.  The blocked zero of \eqref{eq:blocked} keeps the proper matrix triangular by periods.  Put
+\[
+ G=L[:,n],\quad \bar G=L^\dagger[:,n],\quad F=\bar M G,\quad \bar F=M\bar G,
+ \qquad \alpha=-U[1],\quad \beta=-\bar U[1].
+\]
+Here a colon denotes the entire indicated column.  Cramer's rule gives the ratios \(\alpha,\beta\) of the moved proper determinants to the old one, by replacing input one by zero or output \(n\) by \(p\).  Both are nonzero; so is \(a=\alpha+\beta-e_1\).  In fact a first positive item of span \(s\) gives slope \(1/\chi_C\) in \(e_{s+1}\) in \eqref{eq:opening} after negation.  At equal spans the two slopes cannot sum to zero, by monicity.  The derivative \eqref{eq:long} still applies with the actual blocked solves: the missing entry has index zero, and all proper blocks have span at most \(p-1\).
+
+Suppose the sums of \eqref{eq:blocked} agree.  Differentiate in \(e_{N-1-t}\) at \(t=h_0-p+i,\ 1\le i\le p-2\), and divide by \((-1)^{w-2}R_0\).  The moved first input starts at \(h_0-1\), too late.  Earlier marks agree.  Only the changed last output of the period ending at \(h_0\) can contribute in the forward reading.  Its residual is \(\chi_P\) for the prefix capped at \(h_0\), so the correction to the input in that period is \(-\chi_P G/\beta\) by row replacement.  The reversed correction uses the opposite prefix \(Q\).  Thus \(\chi_P F[i]=\chi_Q\bar F[i]\).  Comparing slopes in \(e_{h_0}\) gives
+\begin{equation}\label{eq:blocked-low}
+ F[i]=\bar F[i]\quad(1\le i\le p-2),\qquad
+ S:=T_{G/U}Z=T_{\bar G/\bar U} Z .
+\end{equation}
+For the second equality divide by \(U\bar U\).  In particular \(S\) starts with at least two shifts.
+
+Apply the two derivatives of \Cref{lem:two-impulses}.  With the same signed proper factor and \(-\delta\) removed the resulting matrix is
+\begin{equation}\label{eq:blocked-comm}
+                    [D_0,a Z-[h_0=p]\chi_E S],\qquad [D_0,T]=D_0T-TD_0 .
+\end{equation}
+To see this, keeping the original solves with the compressed offsets and the three determinant weights gives \(a[D_0,Z]\).  The impulse cannot enter before the period after \(h_0\), even when the previous last row moves to \(h_0\).  The next possible period starts at \(h_0+p-1\), beyond the tested indices.  A moved output can inspect \(h_0+p\), so the forcing uses the initial input only through \(p-1\).  The first responding input is at earliest \(h_0-1\), so the opposite multiplier has the same bound.  Only one block changes per term and the responding block is neither the initial nor the terminal block.  There are three corrections.
+
+At \(h_0\) replace input one by zero.  For forcing \(f\), add \(U(Lf)[1]/\alpha\) to the zero-padded response \(Lf\); this kills coordinate one and preserves all tests.  With forcing column \(v+1\) of \(M\), the added matrix after weighting and convolution has column factor \(U\bar U\) and row \((J\bar F)^{\mathsf t}Z\), since row one of \(LM\) is \((J\bar F)^{\mathsf t}\).  It cancels by \eqref{eq:blocked-low}.
+
+At \(h_0+p\) the last row of the responding period can move.  After multiplication by \(\beta\) its correction is \(G\) times the residual at \(p\), namely \((U\bar U)[p-v]\) by the reversed solve including the terminal forcing.  Convolution and the one-row delay give column factor \(ZF\).  This too cancels by \eqref{eq:blocked-low} and opposite reflected seam differences.
+
+A changed end period matters only if \(h_0=p\); otherwise those marks agree and the impulse uses no intervening seam decision.  At \(p\) replace the first \(U\) by \(U-\chi_E G/\beta\), giving \(-\chi_E\bar M L T_G Z=-\chi_E K S\).  At \(N-p\) the opposite multiplier becomes \(\bar U-\chi_E\bar G/\alpha\); with opposite seam change and the uncompressed delay this adds \(\chi_E ZT_{\bar G}LM=\chi_E S K\).  Subtracting the reversed corrections replaces \(K\) by \(D_0\).  At \(N=3p\) the neighboring and terminal changes at the same mark are in different summands.  The determinant ratios use neither high letter.  This proves \eqref{eq:blocked-comm}.
+
+The second argument of the commutator generates \(Z\) by truncated series inversion since \(a\ne0\).  Thus \(D_0\) commutes with \(Z\), giving the same contradiction as in \Cref{lem:two-impulses}.  Each witness at like ends is nonscalar, so it forces first order in both raw conventions as well.
+\end{proof}
+
+\section{The first exchanged item at an empty mark}\label{sec:empty}
+
+Two Schur mates in distinct turn orbits need not come with ribbon outers.  Their factor records nevertheless give a first exchange visible from both ends.  At an empty mark, agreement through first order forces this exchange to be neutral and the inner to have the exceptional ends of \Cref{thm:hierarchy}.
+
+\subsection{The two cuts}\label{subsec:exchanged}
+
+For two mates that are neither equal nor turns, align the last active choice by turning one diagram if necessary.  The alignment lemma of \cite{Shields2026SkewDeformationClassification} gives a common asymmetric marked inner.  We recall the part of its proof concerning the extent of the exchange.  Fold the common suffix after the last remaining difference.  For successive pitches \(p,a\) the slot of phase \(s\) at visits \(i\bmod a\) goes to \(ip+s\bmod ap\); the old order breaks ties.  This is a composition of the actual templates.  By the folding lemma and pitch-axes proposition of \cite{Shields2026SkewSchurOrbits}, the fixed-inner image varies only initial coordinates.  If the inner equaled its turn the image would contain the whole turn although it omits the aligned choice.
+
+If the outers have no proper chart they are turns.  Otherwise they have opposite last entries: their first full pitch windows exchange on turning the two readings.  These windows depend only on the last entry and initial cap, and end at height one by the sampling rule.  They cannot agree, since they and the reflected final windows recover the last entry.  Thus, on grouping into items, the two inward readings have the same outer prefix up to the first different item and the alternatives there exchange.  This remains true when the first literal mismatch is inside an excursion.  We call this the exchanged-window hypothesis.  For an outer of span \(M\) the first different item opens at \(j<M/2\) by \eqref{eq:opening} and the half-span bound.  The two fine cuts are just before position \(D=jp\) in the two inward readings.  An asymmetric empty inner has \(p\ge3\) since both dominoes are self-turned.
+
+\subsection{An identity before the opening}\label{subsec:pre}
+
+Give \(e_i\) weight \(i\) and use the derivation \(\partial e_i=e_{i-1}\) on positive letters.  For a general pair of mates of span \(N\) suppose that, at each end, the candidates agree up to a cut immediately before site \(D\), where \(3\le D<N/2\).  Write \(P,\bar P\) for the prefixes capped by falls there, \(U,\bar U\) for their proper inputs, and
+\[
+          G=L_P[:,D-1],\qquad \phi=G/U\pmod {z^D}
+\]
+with the corresponding barred notation at the other end.  An absent output gives a zero column.  The proper square has the two fixed exterior blocks and a weak middle block \(B\) on \([D,N-D]\).  Take the inverse row \(w\) of the middle at input \(D\), zero if absent.  It uses just the first item: at a unit \(w_D=1\), and for a positive item \(C\) of span \(s\) it has
+\begin{equation}\label{eq:row}
+                w_{D+s-i}=U_{C^*}[i]/\chi_C,\quad 0\le i\le s,
+\end{equation}
+by \eqref{eq:border}.  Put \(f_x=(HU)[x]\) and
+\[
+        b=\sum_x w_x f_x,\qquad b^-=\sum_x w_x f_{x-1},\qquad
+        c=\sum_x(\partial w_x) f_x .
+\]
+Use \(\Delta\) for first minus second candidate.  The opening input is \(-b\), so \(\Delta(b+\bar b)=0\) by the paired identity.  At a neutral item \(c=0\) and \(\phi b^-=0\), since either the last test is absent or \(f_{D-1}=0\).
+
+\begin{lemma}\label{lem:pre-opening}
+If the normalized first jets agree, put \(\Lambda=\partial\log(R_{\bar P}/R_P)\).  Modulo \(z^D\), the following expression is a multiple of \(z\) over the letter field:
+\begin{equation}\label{eq:pre}
+ \phi\Delta(b^-+zb)+\bar\phi\Delta(\bar b^-+z\bar b)
+       +z^{D-1}\big(\Delta(c+\bar c)+\Lambda\Delta b\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each word form
+\begin{equation}\label{eq:Xi}
+ \Xi_F=\frac{1}{U\bar U}\sum_{t=0}^{D-1}z^t
+                \frac{\partial_{e_{N-t}}J_F}{\partial_{e_N}s_F}\pmod {z^D}.
+\end{equation}
+By \eqref{eq:variation} and \eqref{eq:long} the difference is constant under the hypothesis.  We compute it modulo the constant and linear terms.  A selected long factor from input \(u\) to output \(N-v\) cannot be the inside edge of an inversion: the containing interval would require an excursion of length at least \(N-D\), whereas excursions are confined to the ends or the middle of span at most \(N-2D\).
+
+For \(u,v<D\) deleting the selected edge leaves balanced blocks, except for a possible backward unit step.  In the prefix replace input \(u\) by zero if \(u>0\), and similarly in reverse.  The signed ratios including the cofactor signs are \(U[u],\bar U[v]\) by expansion of the replacement column.  The new last inverse column in the original coordinates is
+\[
+                     G-U G[u]/U[u]
+\]
+since subtracting the null input kills coordinate \(u\).  This includes \(u=0\), and the occupied coefficients used as divisors are nonzero.
+
+If the selected factor is outside the marked pair, \(u+v=t\).  The inversions internal to an end are common, and the middle ones give its inversion quotient times \(U[u]\bar U[v]\).  Crossing the first cut requires \(D\to D-1\) with one returning link from a prefix input \(y\) to a middle output \(x\).  The two local cofactors and one transposition give, apart from the above ratios,
+\[
+           -\sum_{y,x}(G-U G[u]/U[u])_y\,w_x e_{x-y-1} .
+\]
+The term with \(G\) is independent of the selected positions.  Summing the correction gives \(G(z)\bar U(z)b^-\).  There is no second backward edge; the other cut gives the reflected expression.
+
+If the selected edge was shortened, \(u+v=t-1\).  The companion, increased by one, has input \(>u\) and output \(<N-v\).  Internal end terms are common; every middle entry is eligible, including length \(-1\), giving its upward determinant variation times \(zU\bar U\) after summation and division by the middle determinant.  Across a cut only the backward edge can be increased.  The returning entry is now \(e_{x-y}\), giving \(zG\bar U b\) and its reverse modulo a multiple of \(zU\bar U\).
+
+For a lengthened edge \(u+v=t+1\) and the sign is negative.  There is no negative companion.  With both endpoints proper to the prefixes the middle trace is \(\partial\log\det B\), common because the exterior factors and signed proper product fix \(\det B\).  At \(t=D-1\) there are two more choices.  For \((u,v)=(D,0)\), elimination replaces column \(D\) in the middle by \(f\), with signed ratio \(-b\).  The companion can use all other middle columns and all opposite proper columns, but not the replaced column.  Differentiating those columns, with the outer minus sign, gives
+\[
+           c+b\,\partial\log(\det B\, R_{\bar P}).
+\]
+The reverse choice gives \(\bar c+\bar b\,\partial\log(\det B\,R_P)\).  In the contrast the middle traces cancel by \(\Delta(b+\bar b)=0\), leaving precisely the last term of \eqref{eq:pre}.  Division by \(U\bar U\) gives the assertion.
+\end{proof}
+
+We record what this calculation gives when a middle changes but the exterior blocks stay fixed.  Before the division by \(U\bar U\), all terms involving the lengthened-edge middle trace combine to
+\begin{equation}\label{eq:middle-trace}
+       -(\partial\log\det B)\sum_{t=0}^{D-1} z^t (U_F U_{F^*})[t+1].
+\end{equation}
+The two terms at the actual openings complete the coefficient of degree \(D\) of the full paired product.  Thus one may subtract two comparisons with fixed exteriors if the paired products and middle traces agree within each mate pair.  One need not assume a word is a mate of its own replacement.
+
+\subsection{An exponential test}\label{subsec:exp}
+
+\begin{lemma}\label{lem:expo}
+Let \(A,B\) be the opposite inputs of a word of span \(p\), including a zero terminal coefficient, and let \(g\) have weight zero and be regular at \(e_i=1/i!\).  If
+\begin{equation}\label{eq:exp}
+                    \partial\log(A/B)=gz
+\end{equation}
+holds through degree \(p\), the word equals its turn.  If it holds only through degree \(p-1\) and the word differs from its turn, then \(g\) specializes to \(1\) or \(-1\).
+\end{lemma}
+\begin{proof}
+At \(e_i=x^i/i!\) the derivation is differentiation in \(x\), and each input coefficient at index \(i\) is proportional to \(x^i\).  Integrating to \(x=1\) gives \(A=e^{gz}B\) to the given precision.  Supports of both input and complementary output on proper sites are exact there.  Indeed replacing an occupied input by zero or adjoining zero and a missing output gives a feasible sorted matching, hence up to sign a skew Schur determinant with positive exponential value, after omitting empty rows.  Thus \(g=0\) gives identical masks.  The first input coefficient lies in \([-1,0]\), with endpoints at a unit and a vacancy: for a positive opening it is minus the ratio obtained by adding an initial cell with the old cap vacant, by Cramer's rule.  Strictness follows by the insertion-rank count in \Cref{subsec:mixed}.
+
+Reverse if necessary to have \(0<g\le1\).  Put \(f(u)=[z^p]e^{uz}B\) at this specialization.  Its leading term is \(u^p/p!\).  At derivative order \(j<p\) the zeros at zero and one are the missing inputs and occupied proper output tests at \(p-j\) in the opposite word.  The terminal is not a proper test: \(f(0)=0\), \(f(1)=\chi_{F^*}\ne0\) for the word \(F\) in question.  Through orders zero to \(j-1\) the total endpoint count is \(j\) plus the height just before the last \(j\) sites minus one, at least \(j\), by subtracting the seat counts.  An interior zero of \(f\) or \(f'\) would therefore give an interior zero at every subsequent derivative by Rolle's theorem (accumulate the endpoint counts and subtract one per differentiation).  The constant top derivative excludes this.  In particular the full relation \(f(g)=0\) is impossible.
+
+For the shorter identity suppose \(g<1\).  If \(A[p-1]=0\), then \(f'(g)=0\).  Otherwise the first opposite output is present and \(B[1]=A[1]-g<0\), so this site is a unit.  Then \(A[1]=g-1\ne0\).  Exchange the complementary signals: at exponential heat \((HA)(-z),A(-z)\) are the proper input and heat output of the word with input set complementary to the old output and tests complementary to the old input.  This preserves heights and commutes with reversal.  Now \((HB)(-z)=e^{gz}(HA)(-z)\) through the proper range and \((HB)[p-1]=0\), since \(A[1]\ne0\) places an output there in reverse.  Applying the same derivative test with the two directions interchanged gives the contradiction.
+\end{proof}
+
+\subsection{Positive alternatives}\label{subsec:positive-empty}
+
+Return to the exchanged window at empty mark with common inner \(E\ne E^*\).  A neutral stays a unit or vacancy at \(D=jp\).  An entire positive item \(C\) lifts to \(C\circ E\) above the baseline, and to \(C\circ E^*\) in the other reading.  The two exterior closures are the same outer prefix filled with \(E,E^*\).  They have equal ordinary functions by forward composition \cite[Thm.~5.3.10]{OlsonHarris2024HopfApplications}, so \(\Lambda=0\).
+
+We give the ordinary elimination explicitly, as it will also be needed for pairs without an exchanged window.  Set \(A=U_E,\ B=U_{E^*}\).  Let \(R,\bar R\) be the solutions in successively repeated copies beginning with input one, all positive seam inputs prescribed zero, solving just the proper tests of the copies.  The seam series has coefficients
+\begin{equation}\label{eq:zero-seam}
+         G_i=(HR)[ip]=(H\bar R)[ip],\qquad G_0=1 .
+\end{equation}
+For \(i>0\) these are monics of the vertical powers, equal by reversal, with pivot \(e_{ip}\) of slope one and lower-index remainder.  Thus the \(G_i\) for \(i>0\) and the nonmultiple letters are independent.  Translation and superposition give the solution for any prescribed seam inputs, so the remaining equations are the outer equations in heat \(G\).  In particular, for an item of coarse span \(m\), put \(a_r=U_{C^*}[r]\) at that heat.  Its lifted monic is \(\chi_C(G)\), and its opposite input is
+\begin{equation}\label{eq:opposite-lift}
+            W=\sum_{r=0}^{m-1} a_r z^{rp}\bar R_{<(m-r)p},
+\end{equation}
+where the subscript means strict truncation.  Its counterpart \(\bar W\) uses \(R\).  In particular the two coefficients at \(p\) agree, also when terminal.  So do \(U[p],\bar U[p]\) for the prefix inputs of \Cref{lem:pre-opening}.  Joining the prefix and the item with a vacancy gives
+\begin{equation}\label{eq:vacant-join}
+        (HUW)[D+s]=(H\bar U\bar W)[D+s],\qquad s=mp,
+\end{equation}
+since these are the monics of the same coarse closure in the two readings.  This equality removes the derivatives of the denominators in \(\Delta(c+\bar c)\).
+
+\begin{lemma}\label{lem:positive-test}
+At an exchanged empty mark with at least one positive alternative, a normalized first-jet tie implies \eqref{eq:exp} for \(A,B\) through \(p\), except that for two positive alternatives at \(j=1\) it implies the relation through \(p-1\).
+\end{lemma}
+\begin{proof}
+First suppose the largest lifted span \(s\) occurs only once, in the first forward reading.  At \(e_{D+s}\), the slopes in \(b,\bar b\) are opposite in the contrast, of magnitude \(1/\chi\) for its monic \(\chi\).  The \(b^-\)'s are shorter, and by \eqref{eq:vacant-join} the differentiated rows have no remaining slope there.  Since \(z\phi\) starts at degree two, \eqref{eq:pre} gives
+\begin{equation}\label{eq:phi-equal}
+       \phi=\bar\phi\pmod {z^{D-1}},\qquad g=(\phi-\bar\phi)[D-1].
+\end{equation}
+The delayed terms in \eqref{eq:pre} now cancel by the paired identity.  Multiply its degree \(D-1\) equation by \(\chi\).  At \(e_{D+s-k}\), the differentiated rows give \((U\partial W-\bar U\partial\bar W)[k]\); the shortened factors give \(g(UW)[k-1]\), since the two products agree through \(p-1\).  Through that degree \(U,\bar U,W,\bar W\) are \(A,B,B,A\), respectively, and at \(p\) the two extra derivatives cancel by equality of the terminal coefficients just proved.  Thus the equation is
+\[
+              (A\partial B-B\partial A+gzAB)[k]=0.
+\]
+With a neutral alternative this holds for \(1\le k\le p\), since only the explicit heat is read after clearing the denominator.  With a shorter positive span \(s'\le s-p\) it holds for \(k<p\) and at \(k=p\) if \(D>p\): even there \(D+s-p>s\) and the possible top letter of the shorter term has canceled.  At \(D=p\) the multiplying \(\chi\) can itself contribute.  For equal spans but different monics the same proof uses the nonzero multiplier \(1/\chi_1-1/\chi_2\) throughout the stated range, pairing each alternative with its own opposite at index \(p\).
+
+Suppose finally that the lifted positives have equal monic.  They are mates, and so are the coarse items by faithfulness at a fixed mark \cite{Shields2026SkewRibbonPeriod}.  Difference their opposite inputs in the same order of alternatives on each side, obtaining \(B_0=W_1-W_2\) and \(\bar B_0=\bar W_1-\bar W_2\).  Formula \eqref{eq:opposite-lift} and the half-span bound give the same lag \(a\), a positive multiple of \(p\) with \(2a<s\), and the same nonzero leading coefficient \(b_0\).  Through \(a+p-1\) the differences are \(b_0z^a B,b_0 z^a A\); at \(a+p\) the coefficients agree.  Each difference, including its derivative, uses letters only through \(e_{s-a}\) by the common-tail argument following \eqref{eq:opening}.
+
+After multiplication by the common monic, the slope at \(e_{D+s-a}\) is \(b_0z(\phi-\bar\phi)\) in \eqref{eq:pre}, since the two derivatives of \(b_0\) cancel.  This gives \eqref{eq:phi-equal}.  At degree \(D-1\) use the letters \(e_{D+s-a-k}\) in the same ranges as before.  They exceed both \(s-a\) and \(D-1\), as \(s-a>p\).  The derivative of \(b_0\) again cancels in the products, including at \(k=p\) by separate equality at \(a+p\) and at \(p\).  What remains is the same equation multiplied by \(b_0\).  In every case \(g\) has weight zero and is regular at exponential heat by the proper solves.
+\end{proof}
+
+\subsection{Two positive items at the first visit}\label{subsec:pulses}
+
+\begin{proposition}\label{prop:positive-exit}
+Under the exchanged-window hypothesis at empty mark, any positive alternative gives order one.
+\end{proposition}
+\begin{proof}
+By \Cref{lem:expo,lem:positive-test} it remains to treat two positives at \(D=p\).  Orient so that the exponential value of \(g\) is one.  The first coefficients of \(A,B\) are then zero and \(-1\) at exponential heat, forcing a vacancy at the first proper site and a unit at the last.  Thus \(\phi=z^{p-1},\bar\phi=0\), and
+\begin{equation}\label{eq:short}
+                   \partial\log(A/B)=z\pmod {z^p} .
+\end{equation}
+For a positive choice \(C\) of coarse span \(m\) use \eqref{eq:opposite-lift} to define
+\begin{equation}\label{eq:theta}
+\begin{aligned}
+ k_j&=[z^{(j+1)p}]H\{A(\partial+z)\bar R_{<jp}-B\partial R_{<jp}\},\\
+ \Theta(C)&=\sum_{j=1}^m\frac{a_{m-j}}{\chi_C(G)} k_j .
+\end{aligned}
+\end{equation}
+The degree \(p-1\) equation in \eqref{eq:pre} requires equal \(\Theta\)'s.  Indeed the \(z\) inside the braces accounts for \(b^-\); derivatives of the multipliers cancel because the two vacancy joins \((HA\bar R_{<jp})[(j+1)p]\) and \((HBR_{<jp})[(j+1)p]\) both give \(G_{j+1}\).  The lists of multipliers determine the span, monic and opposite input, hence the word.  Their last difference has index at least two: for unequal spans or monics use the top coefficient (there is just one span-one item), and otherwise use the strict half-span bound on the first input disagreement.
+
+We show that \(k_m\), \(m\ge2\), varies at fixed \(G\) with some letter strictly between \((m-1)p\) and \(mp\), while all earlier \(k_j\)'s stay fixed.  This will contradict equality at the last different multiplier.  The proper solves in \(k_j\) use only indices below \(jp\).  Higher explicit letters than \(e_{jp}\) have zero coefficients by \eqref{eq:short}, and the slope at \(e_{jp}\) is
+\[
+              \lambda=[z^p]\{A(\partial+z)B-B\partial A\}
+\]
+since \(R[p]=\bar R[p]=0\).  Hence the compensated derivative in \(e_{mp-r}\), \(1\le r<p\), is the ordinary derivative of \(k_m-\lambda G_m\) in that letter.  Earlier pivots do not change, later ones do not enter.  The slope of \(G_m\) there uses only letters below \(p\), by the monic derivative on vertical powers.  A second derivative in \(e_{p+j}\), \(0\le j<p\), kills the compensation.  This derivative tests an identity on all heats and need not hold \(G\) fixed.
+
+On \(0,\ldots,p\) pad \(L=L_E\) at both ends.  Set \(M=T_A,\bar M=T_B,\ K=\bar M L M,\ D_0=K-K^\dagger,\ T=T_{\partial\log A}\), with reflection now about \(p/2\).  We claim
+\begin{equation}\label{eq:pulse}
+ \partial_{e_{mp-r}}\partial_{e_{p+j}} k_m=[D_0,T]_{r,j},
+                \qquad 1\le r<p,\quad 0\le j<p.
+\end{equation}
+A variation at \((m-1)p+t\), \(t=p-r\), acts only in the last period of the truncated solve.  Its response there is \(-LM[:,t]\), or \(-L^\dagger\bar M[:,t]\) in reverse.  The same calculation applies at \(t=0\) at the start of any period after the first, with both response endpoints zero.  Since \(\partial_{e_i}\partial=\partial\partial_{e_i}+\partial_{e_{i+1}}\), the columns for the response of the braces in \eqref{eq:theta}, through relative index \(p\), form
+\[
+       Y=\partial D_0-TD_0+ZD_0+D_0Z .
+\]
+Indeed differentiating the response factors gives \(\partial D_0-T_{\partial\log B}K+T K^\dagger\); the explicit \(z\) gives \(-ZK^\dagger\), and the extra response gives \(D_0 Z\).  By \eqref{eq:short} the only possible discrepancy of \(T_{\partial\log B}\) from \(T-Z\) is the bottom left entry, which kills \(K\).  When the first derivative hits \(H\), the braces are read at \(p+r\), giving \(Y_{r,j}\); in the other order they give \(Y_{p-j,p-r}\).  There is no second variation of the late response, which uses only initial letters below \(p\).  This includes \(m=2\) and repeated derivatives.  Since \(Y+Y^\dagger=[D_0,T]\), the claim follows.
+
+Here and below a rational coefficient invariant under \(\partial\) whose denominator divides powers of proper determinants is polynomial.  Every possible irreducible denominator is a connected Schur prime \(S\).  Its derivative is nonzero by exponential specialization and has lower weight.  A pole of positive order would thus increase its order under differentiation.  Apply this to \(\log(A/B)-ze_1\) below degree \(p\).  The identity
+\begin{equation}\label{eq:gradient}
+ (D_0)_{ij}=-[z^i]AB\,\partial_{e_j}\log(A/B),\qquad i<p,\quad 1\le j<p,
+\end{equation}
+follows from the two proper solves.  By polynomiality and weight, \(D_0\) is lower triangular, including its zero head row and terminal column.
+
+Let \(b\) be the first positive occupied input of \(E\), so \(2\le b<p\).  The first nonzero subdiagonal of \(T\) is \(b\), since \(\partial A[b]\ne0\) by homogeneity at exponential heat.  There \(A=e^z B\) through degree \(p-1\), so the exact supports force \(HB=1\bmod z^b\) at general heat.  The diagonal \(d_i\) of \(D_0\) satisfies
+\[
+                  d_0=0,\qquad d_i=-1\ (1\le i<b),\qquad d_{p-1}=1
+\]
+by \eqref{eq:gradient} and skew reflection.  Vanishing of \eqref{eq:pulse} on subdiagonal \(b\) would give \(d_i=d_{i-b}\) for \(b\le i<p\), including the equation at column zero.  This cannot give the last value.  Hence the compensated variation exists and the first jets differ.
+\end{proof}
+
+\subsection{A neutral exchange amid arbitrary excursions}\label{subsec:neutral}
+
+Call an inner \emph{mixed spare} if, after a possible turn, its first column has height \(b>1\) and overlap \(d<b\) with its neighbor, and its last column is a singleton.  In this reading the first proper site is vacant and the last is a unit.  Conversely these two sites suffice: the first proper input is at \(b-d+1\), the first output at \(b\), and the last proper site is a unit exactly for a terminal singleton.
+
+\begin{proposition}\label{prop:empty-exit}
+At an empty mark with an asymmetric inner and an exchanged window, a normalized first-jet tie requires a neutral first exchange and mixed spare ends.
+\end{proposition}
+\begin{proof}
+By \Cref{prop:positive-exit} the exchange is between a unit and a vacancy at \(h_0=jp\), reflected at \(N-h_0\).  In \eqref{eq:pre} the only nonzero terms are delayed, with opposite multipliers \(\pm\chi_P\), since the two exterior closures are mates.  Thus \eqref{eq:phi-equal} holds with \(D=h_0\).  The last period of the prefix lies at baseline height one, so its last inverse column is \(z^{h_0-p}G\) with the single-copy notation of \Cref{subsec:impulses}.  Only the initial period of the multiplier enters, giving \eqref{eq:blocked-low}.  At just one fully overlapped tall end this is impossible.  Its column starts strictly before the final site with nonzero opening coefficient by \eqref{eq:row} in reverse, while the other column is absent or supported just at the final site.
+
+We can now assume like ends and a nonribbon outer by \Cref{thm:seam}.  Write the actual words as \(X,Y\).  Put \(D=h_0+p\).  If \(2D<N\), retain both outer prefixes through the exchanged sites and replace all outer letters between those sites by vacancies, obtaining lifts \(X_0,Y_0\).  The replacement outers are turns, so the new pair are mates.  If \(2D\ge N\) keep the actual pair: the only possible central site must be neutral and identical by the outer dimensions.  Thus in both cases the replacements differ precisely at the two exchanged seams.  Their common exterior may still contain positive items.
+
+For a genuine replacement compare \(X,X_0\) and \(Y,Y_0\) separately by the calculation of \eqref{eq:Xi} through \(D-2\).  The full middle trace \eqref{eq:middle-trace} cancels on subtraction: the paired product is common within each mate pair, whose exterior determinants agree in product since a unit costs one.  Thus modulo constant and linear terms \(\Xi_{X_0}-\Xi_{Y_0}\) is minus
+\[
+              \phi_D\Delta(b^-+zb)+\bar\phi_D\Delta(\bar b^-+z\bar b),
+\]
+using the actual openings at \(D\), since the new openings are vacant.  The columns of these longer prefixes are \(z^{h_0}G,z^{h_0}\bar G\); the divisors need only their common first periods.  The paired identity at \(D\) on the replacements gives equality of that coefficient of the truncated products; on the actual pair it then gives \(\Delta(b+\bar b)=0\).  Multiply back by the paired product of the replacements.  At \(h_0+i,\ 1\le i\le p-2\), the two delayed terms cancel by \eqref{eq:blocked-low}, leaving \(F[i]\) times a single scalar, with \(F=\bar M G\).  This column vanishes in the singleton and neither-full cases.  Without a replacement the right side is zero.
+
+Apply \Cref{lem:compression} at just the changed unit in each replacement.  The vertical versions coincide.  Besides the two marked terms there are only products of the two separated pieces of spans \(h_0,N-h_0\), with one first variation, up to an ordinary scalar.  The extra product in \eqref{eq:compress} is common, being the ordinary plus the vertical function.  The unit neighborhood gives the same correction in \eqref{eq:variation}.  The marked difference has zero coefficients at \(e_N,e_{N-1}\), the second by equal weighted through coefficients.  The separated products cannot reach these letters.  This removes the constant and linear ambiguity after subtracting the ordinary scalar at the constant term.
+
+Take derivatives in \(e_{N-h_0-i},e_{h_0+v}\) with \(1\le i\le p-2,\ 1\le v\le p-1\).  The separated products give zero.  At \(h_0=p\) they are the same vertical powers in opposite order.  Otherwise \(h_0\ge2p\), and both letters would have to occur in the longer piece.  The unshifted edges have lengths at least \(h_0\) and total at least \(N+v-i-1\), hence overlap at least \(h_0+v-i-1>p\) within span \(N-h_0\).  Put the exterior prefix at the right by reflection.  Both edges start before the vacant seam preceding it.  If the overlap enters this prefix it covers both height-one intervals beside the seam; a single backward unit step cannot supply both.  Otherwise the overlap is in baseline periods, each beginning and ending with a height-one interval.  A stretch longer than \(p\) there also meets at least two such intervals.  This excludes even an exceptional matching in \eqref{eq:inversion}.
+
+The two marked derivatives are now those of \Cref{subsec:impulses}.  No earlier proper block uses the impulse, the first period is unchanged in either reading and the responding period is at baseline.  At \(N=2h_0+p\) the neighboring row change is already included in \eqref{eq:blocked-comm}.  The common proper factor has item spans below \(h_0\), and \(F\) uses only single-period letters.  Dividing by the common factors (including \(\pm e_1\) in the first two cases) gives, on \(1,\ldots,n=p-1\),
+\begin{equation}\label{eq:missing}
+ C=[D_0,T],\quad C_{iv}=F[i]f_v\quad(1\le i<n,\ 1\le v\le n),
+ \qquad D_0=K-K^\dagger ,
+\end{equation}
+for some row \(f\).  Here \(T=Z\) with zero right side except at two full ends, where \(T=aZ-[h_0=p]\chi_E S\) as in \eqref{eq:blocked-comm}.  The last row has not been measured.
+
+In all cases \(C^\dagger=C\) and \(\operatorname{tr}(Z^k C)=0\) for \(k\ge0\) by cyclicity.  With zero right side only \((n,1)\) can remain.  We may take \(n\ge3\): at span at most three the nonline possibilities are the two corners and the self-turned square.  At two full ends let \(r\) be the first nonzero index of \(F\), the opening of the last positive item, \(1\le r<n\).  It is the same at the other end by \eqref{eq:blocked-low}.  On \(i<n,v>1\) reflection of \eqref{eq:missing} around the nonzero row and reflected column gives
+\[
+                        C_{iv}=c F[i] F[p-v] .
+\]
+If \(2r\le p\), the trace at shift \(p-2r\) forces \(c=0\), since on that diagonal the only possible nonzero product is \(F[r]^2\).  At shift zero the boundary diagonal entries vanish in this case since \(r>1\).  If \(2r>p\) the rectangle is already strictly lower triangular.  The boundary column starts at \(r\) and the last row is reflected; at \(r=1\) the zero trace kills the two equal diagonal corners.  Hence \(C\) is strictly lower triangular.
+
+Since \(T\) has nonzero first subdiagonal, expressing \(Z\) as a polynomial in \(T\) makes \([D_0,Z]\) strictly lower triangular too.  Successive differences along each upper diagonal with zero boundary force \(D_0\) lower triangular.  Its diagonal differences times the first coefficient of \(T\) give the first subdiagonal of \(C\).  By \eqref{eq:gradient}, valid on proper indices without \eqref{eq:short}, the first different item of \(E,E^*\) must be neutral: a positive difference at \(i\) depends on a letter above \(i\) by \eqref{eq:opening}, and logarithmic division preserves that first difference.  A neutral one needs a nonzero diagonal entry.  When the right side vanishes the diagonal is constant, hence zero by skew reflection.
+
+At two full ends the initial items are positive, so agree literally and the first and last diagonal entries vanish.  If \(r=1\) there is only one item.  Otherwise the two matched end items are disjoint, ending at \(p-r\) and beginning at \(r\), so \(2r>p\) and \(r\ge3\).  The boundary row and column miss the first subdiagonal.  The rectangle can meet it only at \((r,r-1)\) when \(2r=p+1\).  A diagonal starting and ending at zero cannot have only one nonzero successive difference.  It vanishes again, contradicting asymmetry.  This proves the proposition.
+\end{proof}
+
+\section{Positive marked compositions}\label{sec:positive}
+
+With a mark of positive span the two changed visits contain whole strings of fine sites.  Even the two neutral outer choices can both give positive openings.
+
+\begin{theorem}\label{thm:positive-mark}
+Suppose two connected Schur mates have a common asymmetric marked inner with \(0<v<p\) and the exchanged window of \Cref{subsec:exchanged}.  Their order is one, both normalized and in either raw Hall convention.  The same holds in all three comparisons at the Macdonald origin.  For an asymmetric corner at \(p=2,v=1\) it suffices that the outers be any distinct connected Schur mates in the given chart.
+\end{theorem}
+
+Use increasing dual seats, taking the ordered outer in this reading.  Denote the sorted phases by \(t\le s\), and call the sites \(0,\ldots,v\) in each visit its head.  The \(p-v-1\) intervening sites form the private string.  Opposite phases are \(v-s,v-t\).  At the first exchange \(D=jp\), \eqref{eq:height} gives the following alternatives above height one.  A positive outer item lifts to a single connected positive item, including its two heads, of span at least \(p+v\); the opposite lift has the same monic.  For the two neutral choices the upper head gives the positive mark of span \(v\).  The lower head loses one layer on \([t,s)\), with the reflected lower word at the other end.  Its first and last items need not coincide.  They have smaller span unless the lower head remains a single positive item; then its monic differs from the upper one by area, or at tied phases by the change of dimensions caused by switching a neutral.  At a tie either choice can be called upper.
+
+For \(D\ge3\) the two cuts admit the test of \Cref{lem:pre-opening}.  At \(D=2\) we have \(p=2,v=1\); the argument in \Cref{subsec:corner} works directly on the two outer determinants without a window hypothesis.
+
+\subsection{The sum of the phases}\label{subsec:centering}
+
+Assume first-jet agreement.  For \(D\ge4\) let \(l\) be the largest first item span.  The leading alternatives of span \(l\) exchange with identical monics in the opposite reading.  Except for two coequal lifts, the slope of \(\Delta b\) at \(e_{D+l}\) is a nonzero signed reciprocal monic or difference of reciprocal monics.  The \(b^-\)'s omit this letter and the slopes in \(\Delta(c+\bar c)\) cancel by exchange.  Thus \eqref{eq:pre} gives
+\[
+       (\phi-\bar\phi)[i]=0\quad(1\le i\le D-3),\qquad
+       (\phi-\bar\phi)[D-2]+\Lambda=0 .
+\]
+Now use \(e_{D+l-1}\) at degree \(D-2\), still measured.  Neither trace nor differentiated row enters.  The delayed terms cancel by the preceding equalities and \(\Delta(b+\bar b)=0\); the shortened factors have the same opposite slopes as before.  The shorter lower item cannot contribute.  Hence \((\phi-\bar\phi)[D-2]=0\).
+
+For coequal lifts multiply by their common monic.  If the opposite input differences have lags \(a,a'\), comparing the highest explicit letters in \(\Delta(b+\bar b)=0\) gives \(a=a'\) and opposite leading coefficients.  Indeed \(2a<l\) and the differences use only letters through \(e_{l-a}\), and similarly for \(a'\).  The same equality cancels the derivative of the common denominator.  The derivatives of the two leading coefficients sum to zero.  Thus the identical calculation works at \(e_{D+l-a},e_{D+l-a-1}\), both above the prefix and difference letters.
+
+It follows that \(\Lambda=0\).  Factoring the two proper determinants, each connected prime has nonzero derivative of lower weight, so none can remain in their ratio.  The sorted term fixes the scalar.  Compare the areas of the proper products: preceding positive lifts have equal areas under the turn of the inner, neutral visits use the same upper or reversed lower head, and the private strings have equal areas.  Only the initial head remains.  Relative to the upper neutral it retains the late bit, adding one layer on \([s,v)\); the opposite one retains the reflected early bit, adding on \([v-t,v)\).  Hence the area difference is \(v-s-t\), and
+\begin{equation}\label{eq:center}
+       t+s=v,\qquad R_P=R_{\bar P},\qquad \phi=\bar\phi\pmod{z^{D-1}}.
+\end{equation}
+
+\begin{lemma}\label{lem:short-heads}
+Under first-jet agreement \eqref{eq:center} holds also at \(D=3\).
+\end{lemma}
+\begin{proof}
+Here \(p=3\).  At centered slots the exterior proper products agree: for \(v=1\) the private site is neutral, and for \(v=2\) the two proper heads are neutral strings at \(t=0\) and both \(+-\) at \(t=1\).  For neutral strings both last inverse columns vanish below site two; for the common \(+-\) the solves coincide.  Thus \(\phi=\bar\phi\bmod z^2\).
+
+Off center the only possibility up to reversal is \(v=2,(t,s)=(1,2)\).  In dual labels the first and last heads are \(+\sigma\tau,+--\), where \(\sigma,\tau\) are independently vacant or unit.  The two slot changes give the intermediate heads \(+\sigma-,+-\tau\).
+
+Let \(i,j\) be the unit indicators of \(\sigma,\tau\), and put \(x=e_1,\ y=e_2,\ q=y-ix^2\).  The proper inputs and their last-column ratios are
+\[
+ A=1-ixz-jqz^2,\quad B=1-(y/x)z,\qquad
+ \phi=jz^2,\quad \bar\phi=z/x+yz^2/x^2\pmod{z^3}.
+\]
+The proper determinants are \(1,x\), so \(\Lambda=1/x\).  For all four choices we have
+\begin{equation}\label{eq:four-heads}
+ T=A\partial B-B\partial A+(j-y/x^2)zAB,\qquad [y^2z^2]T=1/x^3 .
+\end{equation}
+Indeed \(\partial x=1,\ \partial y=x,\ \partial q=(1-2i)x\), so the only quadratic term in \(y\) at degree two comes from multiplying \(-yz/x^2\) by \(-yz/x\).
+
+Suppose both outer alternatives are neutral.  On columns \(5,4,3\) the opening rows for \(+\sigma-,+-\) and the neutral \(\tau\) are \((1,-ix,0)/q,\ (0,1/x,0)\) and \((0,0,j)\) by \eqref{eq:row}.  Taking \(+\sigma-\) first in the forward reading puts it second in the opposite reading by exchange.  The two row differences are then the coefficient lists of \(B/q,-A/q\) in increasing degree.  Thus
+\[
+ q\Delta b=-q\Delta\bar b=(HAB)[5],\qquad
+ q\Delta b^-=-q\Delta\bar b^-=(HAB)[4].
+\]
+Differentiating just the rows gives \(q\Delta(c+\bar c)=(H(A\partial B-B\partial A))[5]\), since the derivatives of \(1/q\) cancel.  In degree two of \eqref{eq:pre}, the term \(\Delta\bar b/x\) cancels \(\Lambda\Delta b\).  Multiplication by \(q\) therefore gives \(0=(HT)[5]\), whose coefficient of \(e_3\) is \(T[2]\ne0\) by \eqref{eq:four-heads}.
+
+If a positive outer item occurs, let \(l\ge5\) be the larger lifted span.  The delayed term at degree two cancels the exterior correction \(\Lambda=1/x\).  The opposite input of the lift starts with \(B\) and its counterpart with \(A\), since the three sites through the first cut are unchanged.  At \(e_{3+l-k},\ k=1,2\), the denominator derivatives cancel by the common product \(AB\); shorter alternatives are at least three sites shorter.  Equal spans with different monics only introduce a nonzero difference of reciprocals.  For coequal lifts the port-quotient lemma of \cite{Shields2026SkewExistenceAyb} gives a ratio in \(z^3\) in each direction, since both lifted items use the same template in that direction.  Through lag \(a\) plus two the differences are thus opposite multiples of \(z^a B,z^a A\), with \(3\le a<l/2\).  Their letters stop at \(l-a\); use \(e_{3+l-a-k}\) after clearing the monic.  The common leading multiplier's derivative cancels.  In all cases the equations are \(T[1]=T[2]=0\), again contradicting \eqref{eq:four-heads}.
+\end{proof}
+
+\subsection{The two inward windows}\label{subsec:windows}
+
+Suppose \(D\ge3\) and at least one exchanged outer item is positive.  Let \(A,B\) now denote the actual inward inputs through \(p-1\), capping the two windows at \(p\).  With \(g=(\phi-\bar\phi)[D-1]\) we have
+\begin{equation}\label{eq:window}
+                \partial\log(A/B)=g z\pmod {z^p} .
+\end{equation}
+Indeed read the last degree of \eqref{eq:pre} at \(e_{D+l-k}\), \(1\le k<p\), exactly as for the two letters of \Cref{lem:short-heads}.  By \eqref{eq:center} there is no exterior term, the largest positive lift starts with the full window, and any smaller lifted span is at least \(p\) shorter.  At equal monic the common-template quotient is in \(z^p\), so use the letters with the lag subtracted as there.  These windows need not be turns of a single capped word.
+
+We shall also use the truncated identity through just the head.  For any two capped inputs \(A,B\) write \(R=A/B\) and \(Y=R/H\).
+
+\begin{lemma}\label{lem:window-dichotomy}
+Let \(A,B\) be the inputs of two capped windows of common span \(n\ge2\).  Suppose \(\partial\log R=gz\bmod z^n\), where \(g\) has weight zero and is regular at exponential heat.  If \(g\) vanishes there, the masks agree and \(g=0\).  Otherwise, after exchanging \(A,B\) and replacing \(g\) by \(-g\) if necessary, the first proper sites are a vacancy and a unit, respectively, and \(g=1\).  In this orientation the coefficients of \(\log R\) and \(R\) below degree \(n\) are polynomial of their index weight, \(\partial Y=0\bmod z^n\), and \(A,HB\) have the same proper support.
+\end{lemma}
+\begin{proof}
+As in the proof of \Cref{lem:expo}, at exponential heat \(A=e^{gz}B\bmod z^n\).  If the specialized \(g\) vanishes, both the inputs and their heat outputs agree there on proper sites.  Thus the masks agree by exact support and \(g\) is identically zero.
+
+Otherwise the first inputs differ.  For \(n=2\) the only proper site in each window is neutral.  For \(n\ge3\) the coefficients of \(\log R\) in degrees two through \(n-1\) are polynomial by the pole argument of \Cref{prop:positive-exit}.  Neither first site can open a positive item.  Indeed for such an item of span \(l\) the first input has a genuine pole at its connected prime by the slope \(-1/\chi\) in \(e_{l+1}\).  Its second input has at most a simple pole, since both sites are in one item.  A neutral first site on the other side also allows at most a simple pole in the second input.  With different opening primes the squared first input thus gives an uncanceled double pole in the second logarithmic coefficient.  With coequal openings the sum of the two first inputs has a genuine pole by the equal slopes, and their difference has one by the first-coefficient lemma at opening one unless the items coincide.  Again the difference of squares cannot cancel.
+
+Consequently, exchanging the inputs if needed, \(A\) begins at a vacancy and \(B\) at a unit.  Then \(A[1]=0,\ B[1]=-e_1\), so \(g=1\).  All coefficients of \(\log R,R\) below degree \(n\) are polynomial of their index weight, and \(\partial H=zH\) gives \(\partial Y=0\) there.  At exponential heat \(A=HB\bmod z^n\), so the two proper support sets of \(A,HB\) agree even at general heat.
+\end{proof}
+
+For \eqref{eq:window} and its head version below, \(g=\partial(A[1]-B[1])\) has the required weight and regularity by the proper solves.  A head of span one, capped at two, uses only precision one.
+
+\begin{lemma}\label{lem:diagonal}
+Suppose the two capped inputs of span \(n\) satisfy \(\partial\log(A/B)=z\bmod z^n\) and start respectively with a vacancy and a unit.  Put \(d_i=\partial_{e_i}[z^i]\log(A/B)\), \(0<i<n\).  Their proper heights agree.  At neutral sites \(d_i\) is the opposite unit indicator minus the forward one.  On a common positive interval \([k,k+l]\),
+\begin{equation}\label{eq:diagonal}
+          d_k=-d_l,\qquad d_{k+i}=d_i,\qquad d_{l-i}=-d_i\quad(0<i<l).
+\end{equation}
+The opening has value \(-1\), the closing \(1\).  At every proper index the value is \(-1\) on a forward input and \(1\) otherwise.  Unless there is no positive occupied input index, the first is two.
+\end{lemma}
+\begin{proof}
+The gradient of \(\log R\) is the difference of the matrices \(-T_A^{-1}L_A T_A,-T_B^{-1}L_B T_B\) by differentiation of the proper solves.  Polynomiality and weight from \Cref{lem:window-dichotomy} make it lower triangular, with constant diagonal entries in the sense that each \(d_i\) is a number.  Its strict upper agreement gives equal heights by \eqref{eq:ranks}.  At a neutral the diagonal formula follows directly.  In a complete positive interval, the extreme upper entry gives equal monics \(\chi\) for the two items \(C,C'\).  The strict part of the opening row, by \eqref{eq:border}, gives
+\[
+            A U_{C^*}=B U_{C'^*}\pmod {z^l},\qquad
+            U_C/U_{C'}=R\pmod {z^l}
+\]
+by the intrinsic paired identity.  The border products in the interior cancel: their two factors are \(U_C/A,A U_{C^*}\) and their primed counterparts.  What remains is the intrinsic proper log-gradient difference conjugated by the same triangular multiplier \(U_C/A=U_{C'}/B\).  Its diagonal is unchanged, and is odd under reflection by \eqref{eq:gradient} applied to the coequal pair (the common triangular multiplier has diagonal one).  This gives the two interior rules.  At the opening the difference is
+\begin{equation}\label{eq:opening-diagonal}
+               d_k=-[z^l](A U_{C^*}-B U_{C'^*})/\chi .
+\end{equation}
+The numerator in \eqref{eq:opening-diagonal} vanishes below \(l\); its slope in \(e_l\) is \(d_l\) since intrinsic proper inputs omit that letter.  At exponential heat \(A=HB\) and \(U_{C'^*}=H U_{C^*}\bmod z^l\).  The intrinsic terminal inputs are zero, so the numerator at degree \(l\) is \(\chi\).  Hence \(d_k=-1\).
+
+The trace of the gradient difference times \(T_H\) restricted to the interval is zero.  In fact conjugation commutes with \(T_H\) and the two whole inverses times their ordinary matrices have equal traces by equal seat counts.  The restriction is valid at whole-item cuts by triangularity.  The interior diagonal sums to zero, proving the closing value.  Iteration on the smaller intrinsic pairs gives the asserted sign at every site: their ratios inherit the same identity on their proper range, and at neutrals the support equality of \(A,HB\) gives opposite types.
+
+Suppose the first positive occupied index is \(b>2\).  Before it the words consist of vacancies and units, respectively, and \(d_i=1\).  Induct on span.  If \(b\) opens an item of span \(l>1\), its intrinsic pair has the same ratio to proper precision and begins with vacancy and unit by \Cref{lem:window-dichotomy}.  At span two distinct such words are not mates.  Otherwise the first occupied index must be two by induction, giving \(d_2=-1\); with none, the two distinct lines cannot be mates.  This leaves a neutral or an item of span one.
+
+Write \(Q=1/H\).  Before \(b\), \(A=1,B=Q\).  For a unit against a vacancy, \(Y[b]=-e_b+Q[b]\), whose derivative \(-e_{b-1}-Q[b-1]\) is nonzero (set \(H=1+xz\)).  For a span-one item \eqref{eq:opening} gives
+\[
+ A[b]=-e_{b+1}/e_1,\qquad B[b]=Q[b]+Q[b+1]/e_1,\qquad
+ Y[b]=-(e_{b+1}+Q[b+1])/e_1.
+\]
+Invariance of \(Y[b]\) would give \(e_1(e_b-Q[b])=e_{b+1}+Q[b+1]\).  At \(H=1+xz+yz^2\) the coefficients linear in \(y\) have different magnitudes \(b-1,b\) after removing the power of \(x\).  This proves the induction.  With no occupied proper input, the exponential support relation gives all vacancies against all units.
+\end{proof}
+
+\subsection{The end of a positive lift}\label{subsec:terminal-head}
+
+Under \eqref{eq:window}, equality of the inward windows would make the common inner self-turned: together the two windows cover it since \(v<p\).  By \Cref{lem:window-dichotomy} we may therefore orient the pair with \(g=1\).  We need the final item of the two prefixes ending at \(D-1\).  If positive on either side, the ratio agreement in \eqref{eq:center} forces the same opening and monic \(\chi\) on both sides: the last inverse column on such an item is its input divided by \(\chi\), shifted to the opening.  For items \(C,C'\) of span \(l<p\) this gives
+\begin{equation}\label{eq:last-head}
+            g=[z^l]\frac{U_C-R U_{C'}}{\chi A} .
+\end{equation}
+The numerator vanishes earlier.  At exponential heat the value is \(-(H U_{C'})[l]/\chi=-1\), impossible.  One positive against a neutral already disagrees earlier.  Two neutrals require a forward unit and opposite vacancy to give \(g=1\).
+
+First let the private string be nonempty.  Its final items have span less than \(p\), so its first sites at \(v+1\) must be a forward vacancy and an opposite unit, by reflection.  In particular \(A[v+1]=(HB)[v+1]=0\).  At internal ports both initial heads end in a fall.  At endpoint ports they end in neutrals; for unit indicators \(u,u'\) at \(v\) and mark \(T\),
+\(A[v]=-u\chi_T, B[v]=-u'\chi_T\).  The exponential equality gives \(-u=1-u'\), hence a forward vacancy and opposite unit here too.  At \(v=1\) this makes the first occupied site at least three, though it exists by the final unit, contrary to \Cref{lem:diagonal}.
+
+For \(v\ge2\) write \(b\) for the first forward occupied proper site.  It occurs by \(v\) for internal ports since a positive interval ends there.  For endpoint ports it occurs before \(v\), since a mark consisting internally of vacancies would also have vacancies in reverse.  Thus \(2\le b\le v\), \(d_{b-1}=1\).  At \(r=v+1-b\) we have \(d_r=-1\).  Indeed if \(r<s\) then neither \(r\) nor \(b-1\) is the restored port at \(s\) (for internal ports the final interval begins by \(s\)).  Reversal of the mark exchanges the two neutral choices there.  If \(r\ge s\) the ports are internal; the last positive item ends at \(v\) and opens at \(k\le s\) by \eqref{eq:height}.  At \(r=k\) use \(d_r=-d_{v-k}\), and at \(r>k\) use \(d_r=d_{r-k}=-d_{v-r}\) from \eqref{eq:diagonal}.
+
+Since \(A=YHB\), differentiating the equality at \(v+1\) by \(\partial\) gives
+\[
+                  \sum_{i=1}^v Y[i]\,\partial(HB)[v+1-i]=0 .
+\]
+Differentiate in \(e_r\) before specializing exponentially.  Terms with \(i<r\) cannot differentiate \(Y[i]\); those with \(i>r\) multiply a vanishing derivative at a positive index below \(b\), by homogeneity.  All undifferentiated \(Y[i]\) vanish there.  The result \((d_r-1)b A[b]\) is nonzero by exact support, a contradiction.
+
+It remains to treat the empty private string.  We give the terminal correction for a positive lift; it will also apply when the first changed outer choices are neutral.  Consider \(HU-V=f\) on repeated heads, allowing the input and free-output masks.  Suppress the first port and admit the second in each reference head.  This lower neutral weak square, and any intervening private square, are invertible by the sorted matching.  Prescribe amplitude one at the first port initially and zero on subsequent visits.  Let \(P\) be the input response and \(G\) the sequence of second-port responses; use stars for the turned template.  Both \(P[0]\) and \(G_0\) are nonzero: on the initial head the solution with input one at zero has nonzero values at the two allowed slots by proper support, as in the strip lemma of \cite{Shields2026SkewRestorationClock}.  Moreover \(G^*=\pm G\).  Compare \((HP)P^*\) and \(P(HP^*)\) at each \(jp+v\).  Complementary masks kill nonport terms; reflection interchanges the two ports and the labels, leaving first-source times opposite second-response and the converse with fixed signs.  This includes a tied phase and ports on the same label.
+
+In normalized heat \(G/G_0\) the coarse proper inputs of the same outer coincide.  Translation of the unit responses gives the preterminal input as this coarse input in \(z^p\) times \(P/P[0]\), or \(P^*/P^*[0]\), as in the cited strip lemma.  If the last item is a lift of a preceding positive excursion of span \(l=mp+v<D\), the ratio \(R_{\rm full}\) of the two prefix inputs is the quotient of these two normalized responses through \(l\).  For the item itself let \(F,F^*\) be the padded last inverse columns of the two lower neutral heads on \(0,\ldots,v\), zero for a missing last test.  Then
+\begin{equation}\label{eq:last-correction}
+       U_C-R_{\rm full}U_{C'}=\chi z^{mp}(F-R F^*)\pmod {z^{l+1}} .
+\end{equation}
+Indeed the last first-slot amplitude is zero.  On the repeated lower reference the true equation, after subtracting free outputs, has right side \(\chi z^l\).  Adding the last inverse column times \(\chi\) meets this equation and kills the last second-slot residual without changing earlier heads.  The monic is common by forward composition \cite[Thm.~5.3.10]{OlsonHarris2024HopfApplications}.  Only the ratio through \(v\) enters on the final head.
+
+As in \eqref{eq:last-head} we now need \(F-R F^*\) zero below \(v\) and equal to one there.  Two terminal positives in the lower heads give \(-1\) by the same exponential calculation at their common span.  One positive is impossible by the earlier coefficients.  At endpoint ports two terminal neutrals give \(u-u'=-1\); internal ports have terminal falls.  If the preceding visit is neutral or the initial cap, its final positive item has span at most \(v\) and is excluded directly by \eqref{eq:last-head}.  Otherwise the lower neutral and initial heads again give the wrong terminal order.  This finishes the case of a positive alternative at \(D\ge3\).  All the arguments for an empty private string use the ratio only through \(v=p-1\).
+
+\subsection{Neutral choices at a positive mark}\label{subsec:neutral-head}
+
+Suppose now that the first different outer items are neutral, still with \(D\ge3\).  The two weak heads \(Q_+,Q_-\) have ordinary squares \(T_+,T_-\) and padded inverses \(L_+,L_-\) on \(0,\ldots,v\).  Here \(A,B\) denote just the two inward head inputs through \(v\), obtained by capping at \(v+1\).  Let \(J_v\) reverse the head.
+
+\begin{lemma}\label{lem:head}
+With \(\kappa=(L_+-L_-)_{0,v}\), one has
+\begin{equation}\label{eq:head-resolvent}
+ L_+-L_-=\kappa A(J_v B)^{\mathsf t},\qquad \kappa\ne0,\qquad
+ \beta:=\partial\log(\det T_+/\det T_-)\ne0 .
+\end{equation}
+A first-jet tie implies \(\partial\log(A/B)=g z\bmod z^{v+1}\) with \(g=(\phi-\bar\phi)[D-1]\).
+\end{lemma}
+\begin{proof}
+For a common forcing in \(HU-V=f\) the difference of solutions solves the homogeneous system on the union of the two free masks.  This is the initial head with one surplus variable, hence has null input \(A\) up to scale.  Reversed transposition gives the other factor.  The corner entry is a reciprocal monic for the positive mark, less another reciprocal monic only when the lower head is also a single positive item.  In that case the monics differ as above.  The two determinants cannot be associates, since otherwise the connected mark would either factor into shorter items or have the other monic.  Factoring into connected primes proves \(\beta\ne0\).
+
+The row contrasts of \eqref{eq:row} are \(\kappa J_v B,-\kappa J_v A\), taking the upper choice first in the forward reading.  The derivative of \(\kappa\) cancels by \(\Delta(b+\bar b)=0\).  Use \eqref{eq:center} in \eqref{eq:pre} at degree \(D-1\); the explicit letters \(e_{D+v-k}\), \(1\le k\le v\), lie above the head and proper prefix letters.  Their coefficients after division by \(\kappa\) give \((A\partial B-B\partial A+gzAB)[k]=0\), as asserted.
+\end{proof}
+
+Apply \Cref{lem:window-dichotomy} with \(n=v+1\) to the identity in \Cref{lem:head}.  If the heads agree then \(g=0\); otherwise \(g=1\) after orientation.  An empty private string is impossible: the equal heads would make the inner symmetric and the unequal case is excluded by \eqref{eq:last-head} and \eqref{eq:last-correction}, which require just this precision.  Denote the nonempty private string by \(Z\); it is weak and read as \(Z^*\) at the other end.
+
+\begin{lemma}\label{lem:margins}
+Under first-jet agreement, if either end item of \(Z\) is positive, the two end items are literal turns and the initial heads agree.
+\end{lemma}
+\begin{proof}
+The last-column comparison in \eqref{eq:center} forces positive terminal items \(C,C'\) of equal span \(l\) and equal monic \(\chi\).  With \(R\) now the quotient of the full inward prefix inputs through \(D-1\), comparison through the last index gives
+\begin{equation}\label{eq:margin}
+                    R=U_C/U_{C'}-g\chi z^l\pmod {z^{l+1}}.
+\end{equation}
+The first private items are \(C'^*,C^*\) at \(\delta=v+1\).  If \(g=0\) and \(C\ne C'\), the intrinsic lag \(k<l/2\) is also the first mismatch of \(R\).  Since the heads agree this must be \(\delta\).  At \(k=\delta\) the first-coefficient lemma gives a genuine pole at the common monic in the private opening contrast, whereas the intrinsic input difference omits \(e_l\).  Thus \(C=C'\).
+
+For \(g=1\), \eqref{eq:last-head} excludes \(l\le v\).  Suppose \(l\ge\delta\).  On the head the diagonal of \Cref{lem:diagonal} has \(d_v=1\), from the final fall or the forward vacancy at an endpoint port.  Every even site through \(v\) is a forward input.  To prove this we may assume \(v\ge2\).  The first positive input index exists by the head argument in \Cref{subsec:terminal-head}, hence is two.  In \(Y=A/(HB)\) the coefficient \(Y[2]\) has \(e_2\)-slope \(d_2-1=-2\).  The proper supports of \(A,HB\) coincide by \Cref{lem:window-dichotomy}.  At a missing site \(2\le i\le v\) one has
+\[
+                 \sum_{k=1}^i Y[k](HB)[i-k]=0 .
+\]
+Replace \(H\) by \(H\exp(xz)\).  The \(Y[k]\)'s stay fixed by \(\partial\)-invariance, \(Y[1]=0\), and each present coefficient at index \(i-k\) has degree at infinity \(i-k\) in \(x\), with nonzero leading value by exponential specialization.  Thus \(i-2\) must also be absent.  This proves the assertion from the constant term, including the vacuous case \(v=1\).
+
+It follows that \(v\) is odd.  Also \(d_{v-i}=-d_i\) for \(0<i<v\).  Away from the restored slot this follows by reversing the mark and using complementarity of forward inputs and opposite tests.  At an internal restoration \(s\), the last item starts at \(k\le s\); use \(d_s=-d_{v-s}\) from \eqref{eq:diagonal}, by its opening rule if \(k=s\) and by the two interior rules otherwise.  Thus the odd sites have diagonal one and the even positive sites minus one.
+
+By \eqref{eq:margin}, below \(l\) the gradient of \(\log R\) is the intrinsic one for \(C,C'\), while at \(l\) it is lower triangular with diagonal \(-1\) since the intrinsic inputs omit \(e_l\).  To propagate triangularity from the head to \(l-1\), use the interval starting at \(\delta\).  Its border products for \(C'^*,C^*\) agree at all strict upper entries by \eqref{eq:margin} and pairing.  After their cancellation the interior matrices have the same triangular conjugation, as in \Cref{lem:diagonal}.  On row \(i\le l\) a strict upper entry therefore uses only strict upper entries of the intrinsic difference on rows through \(i-\delta\); the opening row itself has none.  Induction gives triangularity, since the intrinsic difference is the full one to those earlier indices.  The opening and reflection calculations now give
+\[
+ d_\delta=-d_l=1,\qquad d_{\delta+i}=d_i\ (0<i<l-\delta),
+                   \qquad d_{l-i}=-d_i\ (0<i<l).
+\]
+At \(l=\delta\) this already contradicts \(d_l=-1\).  Otherwise the diagonal through \(l-1\) has even period \(\delta\), with value one at multiples of \(\delta\) and all odd sites.  Compare \(1,l-1\) for even \(l\) and \(\delta,l-\delta\) for odd \(l\).  Both violate reflection.
+\end{proof}
+
+\subsection{An ordered comparison inside the private string}\label{subsec:private}
+
+Let \(n=p-v-1\) be the number of sites in \(Z\), indexed from one.  When the ends are neutral put \(l=0\); otherwise use their common span \(l\) from \Cref{lem:margins}.  If \(Z=Z^*\), the last-column formula gives \(g=0\) at neutral ends, and the lemma gives it at positive ends.  The whole inner would be self-turned.  This also excludes a single private site and coinciding positive end intervals.  Assume then \(n\ge2\) and disjoint positive end items when present.
+
+Let \(L\) be the padded inverse of \(Z\), and on these \(n\) sites let \(M,\bar M\) multiply by the initial and opposite actual input series.  Only first-period coefficients occur, common between the candidates.  Set
+\[
+     K=\bar M L M,\quad B_0=K-K^\dagger,\quad S=T_z,\quad
+     f=D+v,\qquad N=mp+v .
+\]
+For a weak string \(B\) write \(L(B)\) for its padded inverse, and put \((H_\pm)_{xy}=e_{x-y\pm1}\).  Define
+\begin{equation}\label{eq:traces}
+ \alpha=\operatorname{tr}\big((L(Z Q_+ Z)-L(Z Q_- Z))H_+\big),\qquad
+ \beta=\operatorname{tr}((L_+-L_-)H_-) .
+\end{equation}
+The second trace is the nonzero logarithmic derivative in \eqref{eq:head-resolvent}.  Decreasing a length cannot rescue a backward step.  Increasing it can, so the first trace uses both neighbors.
+
+Replace the outer visits strictly between \(j\) and \(m-j\) by the lower neutral choice in both candidates, retaining the exchanged choices.  Denote the lifts by \(X_0,Y_0\), with the upper head first in \(X_0\).  Their outers are turns.  Let \(d=\partial_{e_N}s_{X_0}\).
+
+\begin{lemma}\label{lem:private-pulse}
+If the original first jets agree after normalization, then for
+\(1\le i<n-l,\ l+2\le u\le n,\ u>i\),
+\begin{equation}\label{eq:private-pulse}
+ 0=\frac{\partial_{e_{N-f-i}}\partial_{e_{f+u}}(J_{X_0}-J_{Y_0})}{d}
+             =-[B_0,\alpha S-\beta S^{\mathsf t}]_{iu} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the first equality there is no replacement if \(m=2j+1\).  Otherwise cut just before the next visit at \(D'=D+p<N/2\) in both readings.  In the two comparisons with their replacements, \eqref{eq:middle-trace} cancels on subtraction: the two exterior determinants agree in product since one of each changed head is retained, and each mate pair has common paired input.  The last inverse columns start no earlier than \(D'-1-l\).  Consequently the boundary terms vanish through \(f+i\le D'-2-l\), before the extra exterior trace.  The paired inputs to these indices are unchanged by replacement.  By \eqref{eq:Xi} the replacement contrast after division can have only constant and linear terms in that range.
+
+Both terms vanish.  At degree zero the selected edge joins the two caps, leaving the inversion quotient of the entire proper square, up to the common lengthening terms.  At degree one its multiplier is the linear coefficient of the paired inputs and cancels in division.  The shortened edge leaves the upward trace of the entire proper square; the lengthened one uses the common downward trace and common exterior data.  For the first changed head the last prefix column is supported no earlier than the preceding private string, whose first site has index at least \(v+1\ge2\).  Thus the contact-column corrections do not affect these two coefficients.  To compare these statistics at a weak cut, the only interblock contribution requires a backward link of length \(-1\) and a return in the neighboring blocks.  For adjacent connected blocks \(X,Y\) of spans \(a,c\) at gap one the extra inversion quotient is
+\begin{equation}\label{eq:gap}
+                 -\frac{(H U_X U_{Y^*})[a+c]}{\chi_X\chi_Y} .
+\end{equation}
+Indeed the link fixes the first input of \(Y\) and last output of \(X\); the two border columns in \eqref{eq:border} contract against the shortened return with one swap.  For the upward trace the backward step becomes length zero and the ordinary return is retained.  No farther block can intervene.  Each changed head has precisely the same two neighbors at the two visits.  The two single-block sums and all these boundary terms therefore cancel in the difference, also when nothing was replaced.  Clearing the paired product proves the first equality.
+
+For the second equality distinguish the two differentiated links.  Their raw lengths are the two indicated indices with shifts of at most one.  Their sum is at least \(N+u-i-1\ge N\), and each exceeds \(f\) since \(N\ge2D+p+v\).  They overlap or touch and cannot nest.  Indeed nesting would require height at least two over the shorter length, with at most one unit supplied by a negative link.  Proper excursions are in an exterior prefix of span \(D\), a head of span \(v\) or a private string of \(n\) sites.  Even across one cut the two adjacent items together with the step between them have length at most \(D+v\): within the exterior less than \(D\), across head and private string at most \(v+n\), and from an earlier excursion through its adjacent private item at most \(D-1\).  A return not itself distinguished would already use the extra passage at the cut.
+
+Take the link carrying \(e_{f+u}\) first.  Its output is at least \(f+u-1\), and the other link starts no later than \(f+i+1\).  Thus they traverse respectively the first and opposite changed heads.  With feasible lengths they can meet only in a single item or a double seat of the first intervening private string: the bounds are \(f+l+1\) and \(f+n-l\), and a second crossing of a height-one cut is impossible.  If there is a negative link, only a distinguished return paired with it can allow a second crossing.  Such a return is shortened, improving the bounds to \(f+u,f+i\).  If both links met the first changed head, both would start at or before \(f\).  Their outputs are at least \(f+u\ge f+l+2\) and \(N-f-i\ge f+n+1-i\ge f+l+2\), respectively.  Both would therefore cross the height-one cuts after \(f\) and after the adjacent private item \([f+1,f+l+1]\).  A single backward step can supply the extra crossing at only one cut.  Reflection excludes the two links meeting the opposite head together.  This argument uses a single neutral as the end item when \(l=0\).  The initial and final offsets are bounded by \(n\) and avoid the last item before either head: e.g., a left offset at least \(D-1-l\) would put the first output at least at \(f+D-1-l+u-1\ge f+D>f+n\).
+
+After deleting the two distinguished inputs and outputs, the head assignments are balanced.  Unless the inversion touches a head or its boundary, these assignments contribute the same product.  If neither distinguished link is shifted, the local inversion sums cancel too: the first endpoint past the head is at least \(f+l+2\), and the preceding start avoids the last neighboring item, with the reflected bounds at the other end.  Even at adjacency, the unique returning link in \eqref{eq:gap} cannot pass a further weak cut.  If both distinguished links are shifted, the head product is again common.
+
+Thus a varying term pairs a shifted distinguished link with a nested edge in the traversed head or a backward step at its boundary.  The distinguished link begins strictly before and ends strictly after the head.  For a raised companion the incoming raw endpoint is at least \(f+u+1\) or the outgoing start is at most \(f+i-1\), leaving the adjacent items intact.  Summation of the local minors gives exactly \(\alpha\).  A lowered companion has no backward crossing and contributes \(-\beta\).  The signs on the later link reverse since the two head choices exchange.
+
+After division by \(d\), the remaining ordinary factor with nominal incoming output \(f+u\) and outgoing input \(f+i\) is \(-K_{iu}\).  Summing the extreme offsets convolves the two input series, and deletion of the private output and input gives its padded inverse with the sign of the extra through split, equivalently the derivative of \(U=1-LH\) in its free column.  The four shifted arguments are \((i,u+1),(i-1,u)\) and \((i,u-1),(i+1,u)\), with zero outside.  Since \(u>i\) they use only entries on or above the diagonal.  The other ordering gives the reflected transpose and the opposite sign.  Counting both orders even when the two letters coincide yields \eqref{eq:private-pulse}.
+\end{proof}
+
+Apply \Cref{lem:private-pulse} with the traces in \eqref{eq:traces}.  For neutral ends take the full private square.  For positive ends take the interval \(l+2,\ldots,n-l-1\), deleting the two already identified end items.  Every strict upper entry of the commutator there occurs in \eqref{eq:private-pulse}.  On and above the diagonal triangular multiplication cannot bring an entry across a weak cut into this square; the upper crossing entries immediately outside vanish as well.  If \(a\ge0\) is the highest nonzero displacement of \(B_0\) there, displacement \(a+1\) in the commutator gives \(-\beta\) times consecutive differences on that diagonal, since the other term uses displacement \(a+2\).  Hence the diagonal is constant, also if of length one, and zero by skew reflection.  Descending shows agreement on and above the diagonal.  The two ranks \eqref{eq:ranks} recover the two masks separately.  The remaining interval equals its turn, as do the two end items together.  This contradicts \(Z\ne Z^*\) and excludes every neutral exchange at \(D\ge3\).
+
+\subsection{The pitch-two corner}\label{subsec:corner}
+
+We use the following ordered convention for two complementary minors.  At independent entries differentiate the ordinary determinant in positions \((a,c),(b,d)\), then specialize to Toeplitz form and divide by the determinant.  For distinct outputs \(a,b\) and distinct inputs \(c,d\) this gives
+\begin{equation}\label{eq:minor}
+              B_{c,a}B_{d,b}-B_{c,b}B_{d,a}
+\end{equation}
+with \(B\) the padded whole inverse.  For two mates of span \(m\) add the differences of \eqref{eq:minor} at
+\begin{equation}\label{eq:slots}
+            L=a+b-c-d,\qquad (r,t)=(a-c,a-d)
+\end{equation}
+to form the array \(C_L\).  Missing or repeated seats give zero.  Interchange of the inputs gives skew transposition and interchange of both pairs gives simultaneous reversal \((r,t)\mapsto(L-r,L-t)\).  At nonnegative complementary indices the full row sum vanishes by two ordinary derivatives of the common determinant.  For index zero homogenize the constant letter before differentiation: the sizes of the squares agree.  At \(L=m+e\), column \(t=m\) forces \(a=m,d=0\), \(b-c=e\).  By \eqref{eq:border}, the entry at \(r=m-c\) is the contrast of \(-L_{c,b}^{\rm pr}/\chi\), where \(L^{\rm pr}\) denotes the padded proper inverse.  Thus these columns at \(e\ge0\) read the proper upper triangle including its diagonal.
+
+\begin{proof}[Completion of the proof of \Cref{thm:positive-mark}]
+At \(p=2,v=1\) equal neutral types give a self-turned inner.  The other two are corners.  Orient both products so that in the fine dual reading the outputs are \(2a+1\) for \(0\le a\le m\), where \(m\) is the outer span.  With \(X,Y\) the ordinary \emph{row} outputs and inputs of the outer, the fine inputs are \(2i\) for \(i\in Y\) and \(2j+1\) for \(j\notin X\) in this range, by the two variable slots.  We need no exchanged window here.
+
+Make the invertible triangular change of letters
+\[
+      e_{2r}=E_r,\qquad e_{2r+1}=\eta [z^r]E(z)G(z),\qquad E_0=1,
+\]
+with the positive \(E_r\)'s and all \(G_r\)'s independent.  The fine matrix is \(T_E\) times coarse columns of \(\eta T_G\) interspersed with fixed identity columns.  Thus its determinant has degree \(|Y|\) in \(\eta\), homogeneously.  In a normalized tie the degree \(|Y|-2\) part of \eqref{eq:inversion} must agree.  This part only shifts two even inputs.  For input indices \(i<j\) and output indices \(r<s\) the alternating two-column contribution, including the inversion sign, is
+\begin{equation}\label{eq:odd-loss}
+                E_{r-j}E_{s-i+1}-E_{r-j+1}E_{s-i} .
+\end{equation}
+The second term includes \(r=j-1\).
+
+Use alternants \(w_{ij}=u^iv^j-u^jv^i\) with integer exponents, \(i<j\), and write \(S=u+v,P=uv,\Pi(E)=E(u)E(v)\).  Let \(B w_{ij}=w_{i-1,j}\).  Then \eqref{eq:odd-loss} is the coefficient of \(w_{rs}\) in \([B,\Pi(E)]w_{ij}\): subtract the minor at inputs \(i-1,j\) from the minor at outputs \(r+1,s\), zero for equal outputs.  Negative first exponents cancel even at \(i=0\).  The inverse row operation \(T_E^{-1}\) on all columns acts by its exterior square on the replacement pair.  The resulting test is
+\[
+                     \Pi(E)^{-1}[B,\Pi(E)] .
+\]
+Outputs above \(m\) cannot return through the triangular inverse.  The other fixed columns are now identity columns, leaving just outputs in \(X\).  Dividing by the common coarse determinant cancels the permutation sign and gives contraction with the signed complementary minors at \(G\).
+
+Now \([B,P]=0\), \([B,S]=-\Pi_{\rm adj}\) with \(\Pi_{\rm adj}\) projection onto the consecutive pairs: only at adjacency does the equal pair vanish.  Replace \(E(z)\) by \(E(z)(1+cz)\) and subtract.  The difference of tests is
+\[
+          -c\Pi(E)^{-1}(1+cS+c^2P)^{-1}\Pi_{\rm adj}\Pi(E).
+\]
+The coefficients of \(c^{k+1}\) give, up to sign, multiplication on the output side by the complete polynomial \(h_k(u,v)\) of the conjugated projector.  Write \(u',v'\) for the input variables, \(S'=u'+v'\); the product \(P=u'v'\) is common by simultaneous translation.  Taking \(E\) a product of independent linear factors gives for the input to output multiplier ratio a product of factors
+\[
+                 1+\frac{c_j(S'-S)}{1+c_j S+c_j^2P} .
+\]
+Extract degree \(l+1\) in one factor and one in each of \(q-1\) others.  The tests span \((S'-S)^q h_k h_l\) for \(q\ge1\).  Since \(P^j h_{d-2j}=h_{d-j}h_j-h_{d-j+1}h_{j-1}\) with \(h_{-1}=0\), they include every polynomial in \(S,S',P\) divisible by \(S'-S\).  All extractions are finite in a fixed shift degree.
+
+Fix \(L\ge m\), put \(C=C_L\), and let \(J\) now be path adjacency on \(0,\ldots,L\).  Each of the four lengths lies in this range since its complement is at most \(m\).  Thus \(C\mathbf{1}=0\), where \(\mathbf{1}\) is the all-ones vector.  The contraction of the symmetrization in both pairs of \(u^a v^b(u')^c(v')^d\) of total \(L\) across the projector is, up to a common nonzero factor,
+\[
+                       (CJ-JC)_{a+c,a+d} .
+\]
+Indeed the intermediate exponents \(y_1+c,y_2+d\) must differ by one.  This gives \(C_{a+c,a+d+1}+C_{a+c,a+d-1}\) with outside columns zero.  Swapping the input shifts adds the transposed value and swapping both repeats by reversal; count multiplicities also for equal shifts.  Multiplication by \(S'-S\) thus tests the mixed first difference.  At degree \(L-1\) every \(i,j\) between zero and \(L-1\) occurs: take \(a=\max(0,i+j-L+1),c=i-a,d=j-a\) and the remaining degree for \(b\).  Hence the compression of \(CJ-JC\) to \(\mathbf{1}^\perp\) vanishes.
+
+The skew matrix \(C\) preserves reversal parity and commutes there with compressed path adjacency.  On the antisymmetric space the spectrum is simple.  On the symmetric space it is still simple after compression: the full path has distinct eigenvalues with eigenvectors \(\sin((i+1)k\pi/(L+2))\), \(1\le k\le L+1\), and the symmetric ones, with odd \(k\), have nonzero sum by the sine sum formula.  Two independent eigenvectors for one compressed eigenvalue would have a combination which is already a full eigenvector orthogonal to the constant.  Thus skewness on the one-dimensional eigenspaces gives \(C=0\), first at generic real heats and then identically.  The extreme columns of \eqref{eq:slots} and \eqref{eq:ranks} recover identical outer masks, a contradiction.
+
+This proves the corner assertion and covers \(D=2\).  For \(D\ge3\) centering and the positive and neutral arguments above exhaust the possibilities.  A nonscalar Hall first difference forces first order in either raw convention.  Restricting Macdonald functions to \(q=0\) gives the Hall values, and the constant terms agree, proving all three origin assertions.
+\end{proof}
+
+\section{Ordered occurrences and the mixed ribbon terminal}\label{sec:occurrences}
+
+The exclusions in \Cref{prop:empty-exit,thm:positive-mark} leave an empty mark with mixed spare inner.  Its outers need not be ribbons.  What matters is whether they in turn admit a common empty insertion with ribbon outers.  We give an ordinary criterion for this factorization, then relate it to the Hall variation.  From here on \(O,O'\) are arbitrary distinct connected Schur mates of span \(M\); no exchanged window is assumed.
+
+\subsection{An ordinary characterization}\label{subsec:occurrence}
+
+Use the increasing dual lists and independent coarse letters \(G=\sum G_i z^i\), \(G_0=1\).  Use \eqref{eq:minor} and \eqref{eq:slots} at every positive total \(l\), retaining integer indices outside \([0,l]\) when \(l<M\).
+
+\begin{theorem}[Ordered occurrences]\label{thm:occurrence}
+The equalities
+\begin{equation}\label{eq:interior}
+                     (C_l)_{r,t}=0\qquad (0<r,t<l)
+\end{equation}
+for all \(l>0\) are equivalent to \(O=A\circ B,\ O'=A'\circ B\) with the same literal inner and distinct Schur-equivalent ribbon outers.  A one-cell inner is allowed.
+\end{theorem}
+\begin{proof}
+All four lengths in \eqref{eq:interior} are positive.  Sort the inputs and outputs with their signs.  For \(a,b,c\ge1\) and \(k=M-a-b-c\ge0\), the comparison is of the sums over \(0\le i\le k\) with inputs \(i,i+a\) and outputs \(i+a+b,i+a+b+c\).  The minimum length is \(b\), the total \(a+2b+c\).  These patterns exhaust the tests.  At \(k=0\) both caps are forced, giving equality of all strict upper entries of the padded proper inverses \(L,L'\), by \eqref{eq:border}.  The strict ranks in \eqref{eq:ranks} give every positive interval.  Its extreme entry is the reciprocal monic and its first row gives the whole reversed input by \eqref{eq:row}, since the opening has no output.  Thus the positive items agree literally and in position.  Only isolated neutral sites can differ.
+
+\emph{Translations of positive items.}  Let \(U,\bar U\) be the two inputs of \(O\) and \(R=U'/U\), so \(\bar U'=R^{-1}\bar U\).  Call \(0<k<M\) active if \(R[k]\) or \(R^{-1}[k]\) is nonzero.  We claim that for each active \(k\)
+\begin{equation}\label{eq:translate}
+ k,M-k\text{ are neutral},\qquad
+ L_{x+k,y+k}=L_{x,y}\quad(0<x<y<M-k).
+\end{equation}
+Induct in increasing \(k\).  If \(k\) lies in a positive item \([a_0,b_0]\), each smaller active shift \(s<a_0\) translates that item back to the same literal item.  Its extreme entry translates to a nonzero entry; a larger enclosing item would translate forward too, since \(M-s\) is neutral, contradicting maximality.  The first row then recovers the same masks.  Multiply \(U,GU\) by \(R\) truncated just before \(a_0\).  Up to the opening this gives the primed signals, and throughout the item it satisfies both masks by the translated copies just identified.  Invertibility of the local square gives the actual primed signals through \(b_0\), forcing all omitted coefficients of \(R\) there to be zero.  Swap the candidates and repeat in reverse.  Hence both asserted cuts at an active \(k\) are neutral before we use the translation assertion at \(k\).
+
+Expand the translated minors at \(a+b+c=M-k\) by \eqref{eq:border}.  The pure proper terms agree by strict upper equality, and the border square cancels.  Apart from the common monic and sign the remaining four sums, alternating over \(x=0,a\) and \(y=0,c\), are
+\begin{equation}\label{eq:trans-sum}
+       \sum_{i=0}^k U[i+x]\bar U[k-i+y]\,L_{i+a-x,\,i+a+b+y} .
+\end{equation}
+Substitute the primed signals and expand with shifts \(s,t\) from \(R,R^{-1}\).  A term with \(s>i\) would need \(x=a\), \(i+a\ge s\), and a strict link across the active neutral site \(s\) if \(s\le k\), or across \(k\) otherwise.  A strict link touching such a cut also vanishes.  Reflection gives \(t\le k-i\).  For \(s<k\) the strict entry translates back by \(s\) using induction.  At a boundary both entries vanish, one at the cap and one at a neutral endpoint.  On putting \(j=i-s\) the sum over \(0\le j\le k-s-t\) now depends only on \(s+t\).  Convolution cancels the primed and original sums except for a possible failure at \(s=k,t=0\).  At that term \(x=a\) or \(y=c\) again meets a cap or neutral.  The remaining difference is
+\[
+                 R[k](L_{a+k,a+b+k}-L_{a,a+b}).
+\]
+Exchange candidates if the reciprocal coefficient is the nonzero one.  This proves \eqref{eq:translate}.
+
+\emph{A period for the entire word.}  At any actually changed neutral \(i\), the unit contributes slope \(-1\) in \(G_i\) and the vacancy zero.  Earlier coefficients omit \(G_i\) by the cut.  Thus \(i\) is active, and the reciprocal slope in the opposite direction forces a change at \(M-i\).  Write \(D\) for the least change, \(d\) for the gcd of all changes and \(M\); \(2D<M\) by the half-span bound.  If there are no positive items the words are ribbons and we are done.
+
+On the circle of size \(M\) blank all neutrals and residue zero, retaining the literal positive items.  Each change and its reflection together give a full cyclic period by \eqref{eq:translate}, without clipping an item.  The least period \(b_0\) divides \(d\) and is at least three, since a period contains a blank and a positive item.  Every active \(s\le M-b_0\) is divisible by \(b_0\): the occupied positions in a full first period translate into themselves with the same labels modulo \(b_0\), hence onto themselves by cardinality.
+
+Choose the largest divisor \(q\mid M\), \(2\le q\le D\), for which all active shifts through \(M-q\) are multiples of \(q\).  The preceding argument gives one.  All changes are on this grid since they are at most \(M-D\).  Also \(b_0\mid q\), since \(\operatorname{lcm}(q,b_0)\) divides \(D\) and has the same property.  Thus every proper grid site is neutral.
+
+For active \(s\le M-2q\), every nongrid site matches under translation by \(s\) throughout the linear overlap.  Induct on \(s\).  Positive items already match.  At a neutral source \(i\), \(q\nmid i,\ i+s<M\), use \(F=U\) for a unit and \(F=GU\) for a vacancy, exchanging candidates if needed to have \(R[s]\ne0\).  At a mismatched target this signal vanishes in both words, so
+\[
+                       \sum_{r>0}R[r]F[i+s-r]=0 .
+\]
+Each earlier active term vanishes by the induction hypothesis applied to the target mask.  For \(i<q\) there is no later term since \(i+s\le M-q\) and active shifts there are gridded, a contradiction.  For \(i>q\) vary the heat by \(\delta G=z^i/(U\bar U)\).  This kills the entire quotient: \([z^{M-i}]\log R=0\) by the grid condition, so \eqref{eq:log-row} and skewness kill column \(M-i\).  The actual cut before \(i\) leaves all earlier signals fixed, while the derivative of \(F[i]\) is \(-1\) for a unit input and one for a vacancy output.  All later shifts multiply earlier coefficients.  This contradicts \(R[s]\ne0\) without assuming anything about the last \(q-1\) quotient coefficients.
+
+Now blank just the grid, using a new symbol elsewhere absent.  The circle has period \(d\): if \(D=q\), its linear overlap suffices since \(q\mid M\) and \(M\ge3q\); otherwise all changes and their reflections are at most \(M-D\le M-2q\).  Its least period \(e\) is a multiple of \(q\) by the blanks and divides \(d\).  If \(e>q\), every active \(s\le M-e\le M-2q\) translates a full first period and hence is divisible by \(e\).  This contradicts maximality of \(q\), since \(e\le d\le D\).  Thus \(e=q\).  The common nongrid word capped at both ends gives the same legal empty inner: only the two slots at residue zero vary, with the actual initial and terminal descents.  The grid decisions give ribbon outers.  They are mates by fixed-mark faithfulness \cite{Shields2026SkewRibbonPeriod}.
+
+Conversely in a common empty chart with ribbon outers the strict upper entries agree and all active shifts are pitch multiples by \eqref{eq:zero-seam} or the port-quotient lemma.  They satisfy \eqref{eq:translate}.  In \eqref{eq:trans-sum} an overlong shift now crosses the active cut itself or its reflection, even when \(k\) is not neutral.  All entries translate and the convolution cancels at every \(k\).  For the identity inner there are no strict upper entries.  This proves \eqref{eq:interior} in all cases.
+\end{proof}
+
+\subsection{What the first variation measures}\label{subsec:clamp}
+
+Take \(F=O\circ E,F'=O'\circ E\) with the same mixed spare inner of span \(p\), oriented tall first.  Write \(H=\sum e_i z^i\) for the fine series, \(P,W\) for the two zero-seam input responses \(R,\bar R\) in \eqref{eq:zero-seam}, and \(V=HP,Z=HW\).  These four series are ordinary responses.  In this section a subscript denotes a residue series: \(A=\sum_{a=0}^{p-1}z^a A_a(x)\), \(x=z^p\).  The two proper end sites of \(E\) give
+\begin{equation}\label{eq:absent}
+\begin{gathered}
+ P_0=W_0=1,\qquad V_0=Z_0=G,\qquad WV=PZ,\\
+ P_1=Z_1=W_{p-1}=V_{p-1}=0,\qquad V[1]=-W[1] .
+\end{gathered}
+\end{equation}
+The last equality concerns just the first coefficients.  In particular \(W_1\) need not vanish.
+
+For each \(l>0\) clamp both indices of the array \(C_l\) at zero and \(l\), summing entries sent to the same slot.  Denote the resulting finite array by \(\widetilde C_l\); its interior is unchanged.  It is skew and invariant under simultaneous reversal.  The interior row sums are zero by ordinary differentiation; the two boundary sums are equal by reversal and thus zero by skewness.  Set \(K_r(t)=\sum_{j=0}^t(\widetilde C_l)_{rj}\), zero for \(t<0\) or \(t\ge l\).
+
+\begin{proposition}\label{prop:clamped}
+Up to an alphabet-independent constant, the difference of the raw first variations divided by the common Schur function is the sum over \(l>0,\ 0\le r<l\) and nonnegative fine offsets
+\(\alpha+\gamma=pr+1,\ \beta+\eta=p(l-r)-1\) of
+\begin{equation}\label{eq:clamp}
+\begin{aligned}
+ &W[\alpha]W[\beta]V[\gamma]V[\eta]\,
+         K_r\big(\lfloor(\alpha+\eta)/p\rfloor\big)\\
+ &\quad -Z[\alpha]Z[\beta]P[\gamma]P[\eta]\,
+         K_r\big(\lfloor(\alpha+\eta-2)/p\rfloor\big) .
+\end{aligned}
+\end{equation}
+At each total this sum depends only on the interior of the ordered array.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:variation} the ordinary scalar correction contributes a constant after division.  The same is true of the change from raw \(P\) to raw \(Q\), since their ratio is a scalar with constant term one.  It suffices to compare the two inversion sums.  Eliminate the fixed proper sites with the seam inputs prescribed.  The padded whole fine inverse is
+\begin{equation}\label{eq:lift}
+       L_{y,x}=L^{\rm ref}_{y,x}+\sum_{i,j}P[y-pi]B_{i,j}W[pj-x] .
+\end{equation}
+Here \(B\) is the whole outer inverse at \(G\); the reference inverse uses only the fixed sites and is zero on the seams.  Indeed the input response to one seam is the translate of \(P\) and the residual at an output seam is paired against the reversed response.  The reference inverse is block lower triangular; a simultaneous period translation preserves an entry whenever both endpoint blocks are retained, since the solve uses only intervening blocks.  This extends it to the doubly infinite list of blocks.  Its positive displacement (output minus input) is less than \(p\).
+
+Divide \eqref{eq:inversion} by the Schur determinant.  The term for \(y<v,\ u<x\) is
+\begin{equation}\label{eq:ordered-inv}
+ (L_{y,x}L_{v,u}-L_{y,u}L_{v,x})
+       (e_{x-y-1}e_{u-v+1}-e_{x-y+1}e_{u-v-1}).
+\end{equation}
+Two reference factors are common.  Consider the terms with one reference and one lift.  Here \(u\ge v-1\), the long link is positive, and every inverse displacement is at least \(-1\).  A nonzero reference entry in this range lies in one private block: a reverse crossing of a seam in one step would touch that seam.  For the lifted factor the input is nonnegative and the output at most \(pM\).  A lifted input \(pM+1\) is excluded by \(P_1=0\).  A lifted output \(-1\) would require input zero.  It cannot be the long output or the larger crossed output; as \(L_{y,u}\) it contradicts \(y<v\le u+1\), and as the inner direct link it requires the enclosing reference to cross the cap.
+
+For a periodically extended reference the only extra left case is \(L^{\rm ref}_{y,u}\) with \(v=0,u=-1\).  Its final proper unit forces \(y=-1\) with entry one.  Up to sign the added sum is
+\[
+                  \sum_x e_x L^{\rm lift}_{0,x}=1,
+\]
+the full inverse row identity since the reference row at zero vanishes.  On the right a reference would have to start at \(pM+1\), a vacancy.  Thus the extension changes no contrast.  For fixed coarse displacement the translated sum is finite by the bounded reference reach and the lower bounds on lengths.  The coefficient of \(B_{ij}\) depends only on \(j-i\ge0\); a negative coarse step already costs \(p\).  Summing \(B_{i,i+k}\) gives \(\partial_{G_k}\log s_O(G)\), equal on the two outers, including \(k=0\) by homogenization.  This cancels the single lift.
+
+For two lifts use the same minor as in \eqref{eq:ordered-inv} times \(e_{x-y+1}e_{u-v-1}\).  Sum first with \(x<u\) and unrestricted inputs, then subtract the sum with \(y<v\) and unrestricted outputs.  Noninversions cancel; simultaneous exchange of the two links gives exactly \eqref{eq:ordered-inv} for the remaining terms.  One can extend the sums before this cancellation, since lifted inputs are nonnegative, outputs at most \(pM\), and a nonzero inversion has the endpoint bounds just proved.  Repeated fine seats have zero minor.
+
+Use ordered coarse inputs \(i,j\) and outputs \(a,b\) in \eqref{eq:lift}.  Antisymmetrizing gives \eqref{eq:minor} with \(r=a-i,t=a-j,l=a+b-i-j\).  In the first sum convolve the input factors with the heat to form \(V\), leaving outputs \(pa-\alpha,pb-\beta\).  In the second convolve the output factors to form \(Z\), leaving inputs \(pi+\gamma,pj+\eta\).  The two direct sums of offsets are \(pr+1,p(l-r)-1\); hence \(l>0,0\le r<l\).  The respective strict inequalities on the retained positions are
+\[
+                  pt\le\alpha+\eta,\qquad pt\le\alpha+\eta-2.
+\]
+This gives the two prefixes in \eqref{eq:clamp}, initially on the unbounded arrays.
+
+The first cutoff cannot reach \(l\) on a nonzero term: it would require \(\gamma=\beta=0\) and \(V[\eta]\) in the missing last residue.  The second is less than \(l\) and could be negative only if \(\alpha+\eta\le1\), impossible by \(Z_1=P_1=0\) and \(\alpha+\gamma=pr+1\).  This proves clamping is legitimate.  At \(r=0\) the second term vanishes and the first cancels between \((\alpha,\gamma)=(1,0),(0,1)\) by \eqref{eq:absent}; a cutoff change would require \(\eta\equiv-1\pmod p\).  On each interior row the constant prefix \(K_r(0)\) cancels between the two terms by \(WV=PZ\) at both direct sums.  This proves the proposition.
+\end{proof}
+
+The two terms of \eqref{eq:clamp} are one observation.  To deduce \eqref{eq:interior} from a tie we must invert this observation on the relevant arrays.  If an interior is nonzero choose the largest such total \(l\) among \emph{all} positive totals.  The arrays have finite support, and larger totals contribute identically zero.  Keep \(G\) generic throughout; specializations of the fine responses below do not specialize the outer minors.  We polarize by distinct square-zero variables attached to the indicated coefficients, also when their numerical indices agree.
+
+\subsection{The ribbon of span three}\label{subsec:pitch-three}
+
+At \(p=3\) the proper word is \(\mathrm{v}\mathrm{u}\).  For independent series \(A,B\) in \(x=z^3\), take
+\[
+  H=\frac{G}{1-xAB}(1-zA-z^2B),\qquad W=1+zA,\quad P=1+z^2B .
+\]
+Multiplication gives \(V=G(1+z\widetilde V),\ Z=G(1+z^2\widetilde Z)\), with
+\[
+   \widetilde V=(-A-xB^2)/(1-xAB),\qquad \widetilde Z=(-B-A^2)/(1-xAB).
+\]
+Let \(A_i,B_i,\tilde v_i,\tilde z_i\) be the coefficients of \(x^i\) in \(A,B,\widetilde V,\widetilde Z\).  Give \(A_i,B_i\) weights \(3i+1,3i+2\), and \(G\) weight zero.  The fine coefficients have weight at most their index, with top part computed at \(G=1\) in the fine responses only.  At weight \(3l\) only the chosen total contributes.  A tie gives zero there since the discarded scalar has weight zero.
+
+In the first term of \eqref{eq:clamp} one factor of the first direct pair is constant and both of the second have residue one.  In the other term both of the first pair have residue two and one of the second is constant.  Using \(K_i(l-1-j)=-K_{l-i}(j)\) gives
+\begin{equation}\label{eq:cubic}
+\begin{aligned}
+ 0={}&\sum_{i+j+k=l-1} A_j \tilde v_k\{-A_i K_{l-i}(j)+ \tilde v_i K_i(k)\}\\
+    &+\sum_{i+j+k=l-2} \tilde z_j B_k\{-\tilde z_i K_{l-1-i}(j)+ B_i K_{i+1}(k+1)\} .
+\end{aligned}
+\end{equation}
+In \eqref{eq:cubic} the last cutoff includes the carry one.
+
+Put \(T_{ij}=K_{l-1-i-j}(j)+K_{l-i}(j)+K_i(l-1-i-j)\).  Write \(\widetilde V=-A+F,\widetilde Z=-B+R\), with \(F=-xB^2-xA^2B+\cdots\), \(R=-A^2+\cdots\) and the remaining terms of \(R\) divisible by \(B\).  The part of the first sum linear in \(F\) is \(-\sum A_iA_j F_k T_{ij}\).  In the coefficient of two \(A\)'s and two \(B\)'s, the second sum uses the two \(A\)'s together in \(-A^2\).  Fixing their combined period therefore gives
+\[
+              (T_{ij}+T_{ji})/2=a_{i+j}\qquad(i+j\le l-2).
+\]
+For four \(A\)'s and one \(B\) only \(-xA^2B\) in the first sum and two copies of \(-A^2\) in the second enter.  Choose the first pair of labels and order each pair freely in both contributions.  With \(i_1+\cdots+i_4\le l-2\) the \(B\) index fills the unused degree and
+\[
+       \sum_{\{u,v\}\subset\{1,2,3,4\}}
+       \big(a_{i_u+i_v}-K_{l-1-i_u-i_v}(i_r+i_s)\big)=0,
+\]
+where \(r,s\) are the other labels.  Taking the four indices to be \((0,0,0,0),(i,0,0,0),(i,j,0,0)\) successively gives
+\[
+             a_i+a_j=K_{l-1-i}(j)+K_{l-1-j}(i)\qquad(i+j\le l-2).
+\]
+Mixed first differences for positive \(i,j\) give, with \(C=\widetilde C_l\),
+\[
+ C_{l-1-i,j}-C_{l-i,j}+C_{l-1-j,i}-C_{l-j,i}=0 .
+\]
+By skewness and simultaneous reversal, \(C_{i+1,l-j}=C_{i,l-j-1}\).  These are all consecutive pairs on the strict upper diagonals of the interior.  Each constant diagonal is zero by signed reflection, a contradiction.
+
+\subsection{A transition in a longer ribbon}\label{subsec:ribbon-terminal}
+
+\begin{proposition}\label{prop:ribbon-terminal}
+For a mixed spare ribbon inner \(E\), arbitrary distinct connected Schur mates \(O,O'\) give order one on empty insertion unless \eqref{eq:interior} holds.  If it holds the order is \eqref{eq:seam} for \(E\).  Both raw orders coincide with these values for the common literal inner.
+\end{proposition}
+\begin{proof}
+Assume first a normalized first-jet tie and failure of \eqref{eq:interior}.  We can take \(p\ge4\) by \Cref{subsec:pitch-three}.  Give each nonmultiple heat letter weight its index and hold \(G\) fixed.  The ribbon proper systems are triangular with unit pivots.  By induction in the index, using \eqref{eq:zero-seam} to eliminate multiple letters, each heat and response coefficient has weight at most its index.  Its top part uses \(G=1\) in the fine solve.  Only total \(l\) contributes at weight \(pl\) in \eqref{eq:clamp}.  Write \(C=\widetilde C_l\), let \(J_l\) reverse \(0,\ldots,l\), and put
+\begin{equation}\label{eq:row-interval}
+ F(i,j)=K_i(i+j)-K_i(j)=\sum_{a=j+1}^{j+i}C_{ia},\qquad
+                 i,j\ge0,\quad i+j<l .
+\end{equation}
+In particular \(F(0,j)=0\).  If these sums vanish, successive differences give \(C_{i,j+i}=C_{i,j}\) for positive interior indices.  Induct on rows: the first \(i\) entries of row \(i\) vanish by skewness and the earlier rows, and this recurrence gives the rest.  The same argument works with a minus sign in the recurrence.
+
+Choose a vacancy followed by a unit at \(r,r+1\) in the proper word.  There is one since it starts vacant and ends with a unit.  Write \(s=p-1-r\); call the transition reflected if \(s,s+1\) are also a vacancy and a unit.  A label \((a,i)\) means a heat impulse at \(ip+a\).  To first order an impulse gives input \(-1\) at a unit or output one at a vacancy in each orientation.
+
+At cubic degree the first term of \eqref{eq:clamp} needs one nonconstant factor in its first direct pair and two in its second.  The other term needs two and one, respectively, since the corresponding missing residues are \(p-1\) and one, and positive multiples vanish in the top part.  Use labels \((1,i),(r,j),(s,k)\) with \(i+j+k=l-1\).  Only the first term contributes.  With the first label alone, the other pair uses \(W\) at \(s\) and \(V\) at \(r\); the two assignments of the first label give \(F(i,j)\).  The reverse order adds \(F(i,k)\) exactly for a reflected transition.  When one other label has residue one, add the contribution with those two labels exchanged.
+
+For an unreflected transition with \(r,s>1\) we have proved \(F(i,j)=0\), a contradiction.  For a reflected transition we get
+\begin{equation}\label{eq:even}
+                   F(i,j)+F(i,l-1-i-j)=0 .
+\end{equation}
+Indeed when the residue one is repeated, assigning the three periods in the three possible ways gives the three pair sums of the desired equations and hence each equation.  The second sum in \eqref{eq:even} is the first with columns reversed.  The row argument above kills the interior of \(C(1+J_l)/2\), also skew since \(C\) commutes with reversal.  By \Cref{prop:clamped} only the odd projection then matters.
+
+\emph{An unreflected end.}  Suppose \(r=1\) and the reflection is absent.  The preceding observation and the labels \((p-1,i-1),(p-1,j-1),(2,k)\) give, respectively,
+\begin{equation}\label{eq:ends}
+\begin{aligned}
+ F(i,j)+F(j,i)&=0 &&(i+j<l),\\
+ F(i,k)+F(j,k)&=0 &&(i,j>0,\ k\ge0,\ i+j+k=l).
+\end{aligned}
+\end{equation}
+Indeed in the second term of \eqref{eq:clamp} the paired order is \(Z\) at \(p-1\) and \(P\) at two, not its reverse.  Assigning the lone last residue to either factor changes the cutoff from \(i-1\) to \(i+j-1\), or from \(j-1\) to \(i+j-1\).  Reversal gives the second equation.  For \(s=1\) unreflected use \(CJ_l\).  The first cutoff replaces \(j\) by \(l-1-i-j\); the reversed paired order in the second gives cutoffs \(k,k+i-1\) or \(k,k+j-1\).  On reversing columns the two omitted endpoints at columns \(i,j\) cancel by skewness.
+
+By \eqref{eq:ends}, \(F(k,0)=0\), and for positive \(i,j,k\) of sum \(l\), \(F(i,j)=-F(i,k)\).  Induct on \(i\), assuming earlier rows and positive displacements below \(i\) are zero in the interior.  In \(F(k,i)-F(k,0)\) the only surviving boundary terms are \(C_{k,k+i}-C_{k,i}\).  Thus
+\[
+                  C_{k,k+i}=-F(i,k)-C_{i,k}\quad(1\le k<l-i).
+\]
+Apply this also at \(j=l-i-k\) and reflect, obtaining \(C_{i,j}=-C_{i,k}\).  If \(x_t=C_{i,t}\), the relation between the two interval sums now gives
+\[
+                  \sum_{t=1}^i x_{k+t}=\sum_{t=1}^i x_{k-t}
+                    \quad(i<k<l-i).
+\]
+The first \(2i-1\) available entries vanish by induction; \(F(i,i)=0\) gives \(x_{2i}=0\) when present.  The recurrence kills the remaining entries in order, and the formula for \(C_{k,k+i}\) kills displacement \(i\).  This excludes both unreflected ends.
+
+\emph{Reflected transitions.}  Use the odd array, for which \(K_i(l-1-x)=K_i(x)\) and \(K_{l-i}(x)=-K_i(x)\).  Polarize in four labels
+\[
+              (r,i),\ (s,j),\ (r+1,k),\ (s+1,t),
+                    \qquad i+j+k+t=l-2 .
+\]
+With \(a=k+t+1\) put \(m=K_a(i)+K_a(j)-K_a(k)-K_a(t)\).  If \(r,s>1\), the quartic coefficient is \(2m\).  Indeed among the four signals only \(W,V\) support the lower pair linearly and only \(Z,P\) support the upper pair.  In the first term the upper pair must combine in one slot of residue one, period \(a\); the two quadratic responses sum to \(-2\) by \(WV=PZ\).  The lower pair has both orders on the other slots.  In the second term the lower pair combines at the last residue of period \(i+j\), leaving both orders for the upper pair.  The cutoffs here use \(r+1,s+1\ge3\).  Cross sums are \(p\) or \(2r+1,2s+1\); distinct transitions cannot be adjacent.  Thus there is no further allocation, including for a self-reflected transition with distinct labels.  Varying \(i+j\)'s split, \(m=0\) makes \(K_a(i)+K_a(i+a)\) constant for \(0\le i\le l-a-1\) by reflection.  Taking differences gives the signed row recurrence, a contradiction.
+
+For \(\{r,s\}=\{1,p-2\}\) sum over both permutations of \(i,j\) and of \(k,t\).  The terms just counted give \(8m\); there are also twice the following terms:
+\begin{equation}\label{eq:end-correction}
+ \sum_{i\leftrightarrow j,\ k\leftrightarrow t}
+ \big(K_i(1+k+t)-K_i(j)+K_{k+1}(i+j)-K_{k+1}(t+1)\big).
+\end{equation}
+A lone residue one can occupy the first direct pair, leaving \(p-2\) and the combined residue one in the other.  Its two assignments to \(W,V\) give the first difference after reflection.  A lone \(p-1\) in the second pair leaves two and the combined last residue in the first.  Here \(\lfloor(2p-4)/p\rfloor=1\); one assignment gives cutoff \(t\) instead of \(t+1\).  In the symmetrized sum the extra entries are \(C_{k+1,t+1}+C_{t+1,k+1}=0\), giving the second difference as written.  The combined response of sum \(-2\) may be assigned to either of its two signals, since transferring it adds the cubic test of a labeled second-order heat impulse, already zero.  Four separate linear factors are impossible by the disjoint supports.
+
+Set \(X_i(j)=K_i(j)-K_i(0)\), \(b=i+j\).  Divide by four and use reversal in \eqref{eq:end-correction} to get
+\begin{equation}\label{eq:odd-rec}
+\begin{aligned}
+ 0={}&-2(X_{b+1}(i)+X_{b+1}(j))+X_i(b)-X_i(j)+X_j(b)-X_j(i)\\
+    &+2(X_{b+1}(k)+X_{b+1}(t))
+             +X_{k+1}(b)-X_{k+1}(t+1)+X_{t+1}(b)-X_{t+1}(k+1).
+\end{aligned}
+\end{equation}
+At \(i=j=0\) the last differences cancel by the zero diagonal and reflection, giving \(X_1(k)+X_1(k+1)=0\).  Hence row one vanishes.  At \(i=b,j=k=0\) we now get \(X_{b+1}(b)=X_b(b)\), so all triangular row sums \(X_i(i)=X_i(i-1)\) vanish.
+
+Suppose rows through \(h\) and displacements \(1,\ldots,h-1\) vanish.  For \(b\ge h\) subtract the case \(i=0,j=b\) of \eqref{eq:odd-rec} from \(i=h,j=b-h\).  The triangular sums leave
+\[
+             2C_{b+1,b+1-h}+C_{b-h,b}=0\quad(b>h).
+\]
+At \(b=h\) the initial entry is in column one.  This gives displacement \(h\).  Now take \(i=h,j=0\); the last differences vanish by the triangular sums and the displacements just proved (for instance \(X_{k+1}(t+1)=X_{k+1}(k+h)\)).  We get \(X_{h+1}(k)+X_{h+1}(k+h+1)=0\).  Starting with the zeros through \(h\) kills the next row.  Thus no failing total exists.
+
+Failure of \eqref{eq:interior} consequently forces order one also before normalization.  If it holds, \Cref{thm:occurrence} gives the two outer words with an identical empty inner.  Substituting \(E\) into this common word is literal composition of the two sets of repeated steps.  Its first and last periods have baseline one, so the first height and overlap and the two singleton tests are unchanged; in width two the penultimate height can only grow from a tall one.  The resulting inner is asymmetric.  Apply \Cref{thm:seam} to get \eqref{eq:seam} in all three comparisons.  Reversing both words is harmless by \eqref{eq:turn}.
+\end{proof}
+
+\section{The two differential tests for thick terminals}\label{sec:thick}
+
+A thick inner contains a \(2\times2\) square.  Its proper determinant has a positive item factor, so setting all positive proper letters to zero in the preceding calculation need not give a regular solve.  We keep those letters generic and compare the two highest possible period shifts instead.
+
+\begin{theorem}\label{thm:terminal}
+Let \(E\) be mixed spare and \(O,O'\) arbitrary distinct connected Schur mates.  The leading-normalized Hall functions of \(O\circ E,O'\circ E\) agree through first order if and only if \eqref{eq:interior} holds for the two outers.  The order is then \eqref{eq:seam} for \(E\), and one otherwise.  In these presentations the two raw orders are the same as the normalized one.
+\end{theorem}
+
+The ribbon case is \Cref{prop:ribbon-terminal}.  The folding argument at the end of its proof applies to any mixed spare inner once the necessity of \eqref{eq:interior} is known.  Suppose the inner is thick and the first jets agree but \(l\) is the largest positive total failing \eqref{eq:interior}.  Write \(C=\widetilde C_l\).  The highest period weight in \eqref{eq:clamp} forces the positive intervals to occur at reflected positions with equal monics.  This need not identify their literal words.  At the next weight a carry across one period gives a second test, with a different equation at the boundary.
+
+In this section \(P,W,V,Z\) without residue subscripts denote the single-period inputs and outputs, truncated strictly below \(p\).  They have constant one.  Write \(\mathrm d\) for the differential in the proper letters \(e_1,\ldots,e_{p-1}\) with \(e_1\) fixed; it is distinct from the derivation \(\partial\).
+
+\subsection{The upper form}\label{subsec:upper}
+
+\begin{lemma}\label{lem:upper}
+Under these hypotheses the form
+\begin{equation}\label{eq:upper}
+                M=[z^{p-1}]\mathrm d W\otimes\mathrm d V
+\end{equation}
+is symmetric and nonzero.  The interior of \(C(1+J_l)/2\) vanishes.  The positive intervals of the proper word are reflected in pairs, with equal monics on reflected intervals.
+\end{lemma}
+\begin{proof}
+Hold the coarse heat \(G\) fixed.  Give a variation in a free residue translated by \(r\) periods weight \(r\).  At highest weight the four residue lists are the single-period functions evaluated on a common arbitrary formal curve of proper letters in the period variable \(x\).  Indeed, use \(z^p=\epsilon x\) in multiplication of residue polynomials, and \(G(\epsilon x)\) on the prescribed seam.  A carry costs one unit of weight.  At \(\epsilon=0\) this is just the single-period solve; the proper determinant is a unit over the generic field, so coefficients and derivatives can be taken successively.
+
+At total \(l\) the largest possible weight is \(l-1\).  In \eqref{eq:clamp} this uses one residue one and one constant on the first direct pair of \(W,V\), and two proper offsets summing to \(p-1\) on the second.  The first pair of \(Z,P\) would require an extra carry since neither has residue one.  Put \(a=V[1]=-W[1]\).  Writing subscripts after brackets for coefficients on the curve, the two placements of \(a\) give the difference of prefixes in \eqref{eq:row-interval}.  Thus
+\begin{equation}\label{eq:upper-terms}
+           \sum_{i+j+k=l-1} F(i,k) a_i
+               \sum_{r=1}^{p-2}W[r]_j V[p-1-r]_k=0.
+\end{equation}
+No lower total has this weight.
+
+Vary \(a\) by one at period \(i\), and take two directions fixing \(a\) at periods \(j,k\).  A constant \(a\) term has row zero and \(F(0,k)=0\).  If both remaining changes hit one factor their contribution depends only on \(j+k\).  Subtract two distributions of this sum, then interchange the two directions and add or subtract.  A nonzero symmetric or alternating part of \(M\) forces respectively \(F(i,k)+F(i,j)\) or \(F(i,k)-F(i,j)\) constant at fixed \(i\).  These are the interval sums on the two column projections, up to a factor two.  Successive differences and the row induction after \eqref{eq:row-interval} kill the interior of the corresponding projection.
+
+To see that the symmetric part is nonzero, write \(L\) for the proper inverse and \(S=T_z\) on \(1,\ldots,p-1\).  Directions denoted by \(e_i\) mean differentiation in that letter.  Before restricting the directions to fix \(e_1\), the formula in reversed first index for \(M(e_{p-i},e_j)\) is
+\begin{equation}\label{eq:upper-matrix}
+                  -T_W L S(1-T_H L)T_P .
+\end{equation}
+Indeed \(\mathrm d P=-L(\mathrm d H)P\), \(\mathrm d V=(1-T_H L)(\mathrm d H)P\), with reflected inverse for \(W\).  We use only \(i\le p-2,j\ge2\).  A strict upper entry vanishes unless the interval it spans is contained in one positive item, by the cuts.  For an entire positive item \(T\) at \([a,b]\), \(m=b-a\), the extreme entry is
+\begin{equation}\label{eq:extreme}
+                    M(e_{p-a},e_b)=\partial\chi_T/\chi_T^2 .
+\end{equation}
+The two responses start at \(p-b,a\), respectively, with \(-U_{T^*}/\chi_T\) and \(-H U_T/\chi_T\) before the terminal.  Their remaining convolution degree is \(m-1\), giving \eqref{eq:extreme} by the paired monic derivative.  These directions fix \(e_1\) since \(2\le a<b\le p-2\).
+
+For an item of maximal span the transposed entry is zero or the same expression for a reflected item of that span.  Both are nonzero when present, with double poles at their own monics since \(\partial\chi_T\) omits \(e_m\) and equals \(m\chi_T\) at exponential heat.  At equal monic the entries agree rather than cancel.  Thus the symmetric projection is killed, and the alternating part of \(M\) must vanish or both projections would be killed.  By symmetry the maximal strict intervals of the support of \eqref{eq:upper-matrix}, precisely the positive items by \eqref{eq:extreme}, reflect onto themselves as a set.  The extreme entries force the reflected monics to agree.
+\end{proof}
+
+\subsection{The next weight and its boundary term}\label{subsec:lower}
+
+Replace \(C\) by its odd projection as allowed by \Cref{prop:clamped,lem:upper}.  Subtract \(K_i(0)\) from every prefix of row \(i\) on \(0,\ldots,l-1\).  Thus \(K_i(0)=K_i(l-1)=0\), \(K_{l-i}(j)=-K_i(j)\) and \(K_i(l-1-j)=K_i(j)\).  In this section put \(u=P[2],v=Z[2]\) and \(m_0=p-1\).  Form the following alternating two-forms, with both differentiated polynomials still ending at \(m_0\), even at degree \(p+1\):
+\begin{equation}\label{eq:forms}
+\begin{aligned}
+ G_*&=2[z^{p+1}]\mathrm d Z\wedge\mathrm d P-(u+v)[z^{p-1}]\mathrm d Z\wedge\mathrm d P,\\
+ R_*&=\mathrm d v\wedge\mathrm d P[m_0]-\mathrm d u\wedge\mathrm d Z[m_0],\\
+ L_*&=-(\mathrm d v-\mathrm d u)\wedge[z^{p-1}] V\,\mathrm d W
+       -\mathrm d u\wedge[z^{p-1}]P\,\mathrm d Z+\mathrm d v\wedge[z^{p-1}]Z\,\mathrm d P .
+\end{aligned}
+\end{equation}
+
+\begin{lemma}\label{lem:wedge}
+Under the assumed failure, \(G_*\) vanishes on \(\ker\mathrm d u\cap\ker\mathrm d v\), and at least one of the pairs
+\begin{equation}\label{eq:rank}
+                  (G_*,R_*),\qquad (G_*-L_*,R_*)
+\end{equation}
+has rank less than two over the proper letter field.
+\end{lemma}
+\begin{proof}
+Use the free coordinates of \(P,V\) on curves, possible by \(H=V/P\) and the triangular seam pivots with \(G\) prescribed.  Vary the last input \(P[m_0]\) with \(V\) fixed.  At zero carries \(W\) has no response and \(Z\) changes only by \(-z^{m_0}\) per unit change: the opposite input is absent at the last site and the lower proper equations see nothing.  These responses are constant in the other coordinates.  At one carry the correction to the residue-one series of \(W\) is
+\begin{equation}\label{eq:carry}
+                        x(v-u)\,\delta P[m_0] .
+\end{equation}
+Indeed in residue polynomials \(W_1G+V_1=\epsilon x[z^{p+1}](PZ-WV)\), using just the proper parts on the right.  The zero-carry variation of that coefficient is \(v-u\).
+
+Take this last-input variation at period \(k\) and two further directions fixing \(e_1\) at periods \(i,j\), with \(i+j+k=l-2\).  Alternate the two further directions at their fixed periods.  Terms with both on one slot cancel.  The previous total can only give \eqref{eq:upper-terms}, which does not see the last-input variation; still smaller totals cannot enter.  At total \(l\) the \(W,V\) pair can use only \eqref{eq:carry} with a constant first-pair partner.  Indeed \(V\) stays fixed on this variation, and the leading residue one elsewhere would be at period zero, whose row is silent.  For \(Z,P\) the direct residue sums must be \(p+1,p-1\), respectively, allowing a constant in the second pair.
+
+Here is the coefficient calculation including the endpoint terms.  Write \(B=K_{k+1}\), \(J=K_{j+1}\), \(q=[t\ge3]\).  In the next three expressions take the displayed value minus its value with \(i,j\) exchanged, retaining the displayed differential order.  Their sum is zero.  The carry, the last-input change on the second pair and that change on the first pair give, respectively,
+\begin{equation}\label{eq:placements}
+\begin{aligned}
+ &(v-u)B(i)[z^{p-1}]\mathrm d W\wedge\mathrm d V
+            -J(j)(\mathrm d v-\mathrm d u)\wedge[z^{p-1}]V\,\mathrm d W,\\
+ &\sum_{r+t=p+1}\big(B(j+[r=2])-B(i)\big)\mathrm d Z[r]\wedge\mathrm d P[t],\\
+ &\sum_{r+t=p-1}\Big\{
+     \big(u B(k+j+q)-v B(j)\big)\mathrm d Z[r]\wedge\mathrm d P[t]\\
+ &\hspace{38mm} -J(k+q)P[t]\,\mathrm d u\wedge\mathrm d Z[r]
+                    -J(k+j+q)Z[r]\,\mathrm d u\wedge\mathrm d P[t]\\
+ &\hspace{38mm} +J(i+j)Z[r]\,\mathrm d v\wedge\mathrm d P[t]
+                    +J(i)P[t]\,\mathrm d v\wedge\mathrm d Z[r]\Big\} .
+\end{aligned}
+\end{equation}
+All indices of proper coefficients are between zero and \(m_0\).  For the first line, the pure carry multiplies the alternating part of \eqref{eq:upper}, zero by symmetry.  Differentiating its factor \(v-u\) leaves cutoff \(-J(j)\) for a change on \(W\), and zero prefix on the other choice.  For the second line the \(P[m_0]\) placement has an extra carry just for \(r\ge3\); reflecting gives \(B(j+[r=2])\), while \(Z[m_0]\) gives \(-B(i)\).  In the last sum a change on \(Z[m_0]\) has partner \(P[2]\), with cutoff correction \(\lfloor(p-1+t-2)/p\rfloor=q\); a change on \(P[m_0]\) has partner \(Z[2]\).  Differentiating the partner at its own period \(i\) gives the four \(J\) terms.  For \(Z[2]\) at \(\alpha=pi+2\), the cutoff is \(i+j\) when \(P[t]\) varies at period \(j\), and \(i\) when \(Z[r]\) does.  These allocations sum periods on a shared slot, also for zero periods or repeated labels.
+
+First restrict both directions to \(\ker\mathrm d u\cap\ker\mathrm d v\) in \eqref{eq:placements}.  The exceptional offsets \(r=2,t=2\) disappear.  Using prefix reflection, what remains is
+\[
+                 (K_{k+1}(j)-K_{k+1}(i))G_* .
+\]
+If the restricted form is nonzero then \(K_{k+1}(i)=K_{k+1}(l-k-2-i)=K_{k+1}(k+1+i)\) throughout the range.  The row induction of \Cref{subsec:ribbon-terminal} gives a contradiction.
+
+For the rank assertion order the unknown entries by increasing larger index \(b\le\lfloor(l-1)/2\rfloor\) in the first half.  Suppose entries with both indices strictly below \(b\) vanish.  Put \(x_t=C_{b,t}\), \(X_t=\sum_{a=1}^t x_a\), \(k=l-b-1\), and take \(0\le i<j,\ i+j=b-1\).  The alternating equation becomes
+\begin{equation}\label{eq:first-column}
+         (X_i-X_j)G_*+(x_{i+1}-x_{j+1})R_*+[i=0]X_{b-1}L_*=0 .
+\end{equation}
+In detail, put \(D=X_i-X_j,A=x_{i+1}-x_{j+1},E=[i=0]X_{b-1}\).  Then \(B(t)=-X_t\) through \(b\); the second line of \eqref{eq:placements} gives \(2D[z^{p+1}]\mathrm d Z\wedge\mathrm d P+A\mathrm d v\wedge\mathrm d P[m_0]\).  In the last sum use \(B(k+j+q)=B(i+1-q)\).  The alternating values of \(J(j),J(i+j),J(k),J(k+1),J(i)\) are \(E,E,A+E,E,0\), respectively, by reflection and the earlier zeros.  For \(q=1\), \(J(k+j+1)=J(i)=0\); for \(q=0\) the associated wedge vanishes since \(t=0,1,2\).  At \(t=2\) the correction in \(B\) cancels the \(A\) part multiplying \(P[2]\,\mathrm d u\wedge\mathrm d Z[p-3]\) from \(J(k)\).  At \(t=0\) the remaining term is \(-A\mathrm d u\wedge\mathrm d Z[m_0]\); \(t=1\) is absent.  The \(E\) terms give precisely \(L_*\), proving \eqref{eq:first-column}.
+
+If both pairs have rank two, start at \(b=2\) (there is nothing below the first diagonal entry).  At \(i=0\) the equation is \(-X_{b-1}(G_*-L_*)+x_1R_*=0\).  Thus the sum and first entry vanish.  For increasing \(i>0\) the other pair gives \(X_i=X_j, x_{i+1}=x_{j+1}\).  If entries through \(i\) and from \(j+2\) to \(b-1\) vanish, the first equality and total zero give \(x_{j+1}=0\), then \(x_{i+1}=0\).  Any last unpaired entry is zero by the sum.  This kills every row of the first half; skewness and odd reflection determine the rest, including a zero center when present.  This contradicts our choice of \(l\).
+\end{proof}
+
+\subsection{The signs at a whole-item cut}\label{subsec:protected}
+
+We use both necessary conditions from \Cref{lem:upper,lem:wedge} on the one inner, without separating contributions of repeated outer items.  Write \(R=P/W,\ x=e_1,\ y=e_2\).  For an interval \([a,b]\) of a positive item \(C\), put \(m=b-a\), and denote by \(D\) the item in the forward reading at \([p-b,p-a]\).  By \Cref{lem:upper} they have common monic \(\chi\).
+
+\begin{lemma}\label{lem:sign}
+On these intervals
+\begin{equation}\label{eq:opening-row}
+       R(\partial+z)(U_{C^*}/\chi)=\partial(U_D/\chi)\pmod {z^{m+1}} .
+\end{equation}
+If \(R U_{C^*}=U_D\bmod z^m\), then \(\partial\log R=z\bmod z^m\), and at exponential heat
+\begin{equation}\label{eq:sign}
+                     [z^m](R U_{C^*}-U_D)=\chi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since \(\partial L=-L S T_H L\), the matrix in \eqref{eq:upper-matrix} is \(-T_W(\partial L+LS)T_P\).  Its reflected transpose is \(-T_P(\partial L^\dagger+S L^\dagger)T_W\).  Compare row \(a\) on columns \(b,b-1,\ldots,a\) by symmetry.  Strict crossings of a whole-item cut vanish.  Thus the outer multipliers convolve just this row and \(S L^\dagger\) gives zero there.  The first rows of the whole item inverses read in reverse column order are \(U_{C^*}/\chi,U_D/\chi\); on the opposite side the item is \(D^*\).  This proves \eqref{eq:opening-row}, including the last column in the comparison, with all directions fixing \(e_1\).
+
+After clearing the denominator once the identity is
+\begin{equation}\label{eq:central}
+ R(\partial+z)U_{C^*}-\partial U_D
+       =(\partial\chi/\chi)(R U_{C^*}-U_D)\pmod {z^{m+1}} .
+\end{equation}
+The assumed congruence gives the stated logarithmic derivative below \(m\), hence \(R=e^z\) there at exponential heat.  In degree \(m\) the left side uses no \(R[m]\), since \((\partial+z)U_{C^*}\) has zero constant term.  The two intrinsic inputs are capped, zero at \(m\).  By homogeneity the left side at exponential heat is \(m[z^m]e^z U_{C^*}=m\chi\), and \(\partial\chi/\chi=m\).  This gives \eqref{eq:sign}, also at \(m=1\).
+\end{proof}
+
+\begin{lemma}\label{lem:one-item}
+Under the hypotheses of \Cref{lem:upper}, the proper word has a single positive item.  Its dual letters are
+\begin{equation}\label{eq:one-item}
+          \mathrm{v}\,\mathrm{u}^{a-2}\,+\,C^\circ\,-\,\mathrm{v}^{a-2}\,\mathrm{u},
+                         \qquad a\ge2,
+\end{equation}
+where \(C^\circ\) is the proper interior of that item.
+\end{lemma}
+\begin{proof}
+Put \(b_0=2\) unless a positive item starts at two, in which case take its closing position.  Every direction above \(b_0\) kills \(u,v\) by the two initial cuts and reflection.  Thus \(G_*\) vanishes on pairs of such directions by \Cref{lem:wedge}.  Put
+\[
+ N_\pm(i,j)=[z^{p\pm1}](\partial_{e_{p-i}}Z)(\partial_{e_j}P) .
+\]
+Differentiating the proper solves and reversing the first coefficient index gives
+\begin{equation}\label{eq:N}
+ N_+=-T_W(1-LT_H)S^{\mathsf t}LT_P,\qquad
+ N_-=-T_W(1-LT_H)S L T_P .
+\end{equation}
+The wedge subtracts the reflected transpose.  Across a weak cut \(N_-\) and its reflected transpose vanish by triangularity.  In \(N_+\) the single backward step is spent at the cut.  For consecutive positive items \(A,C\) of spans \(l,m\) the rectangle of rows of \(A\) and columns of \(C\) is the outer product of
+\begin{equation}\label{eq:outer-product}
+               W(U_A-\chi_A z^l)/\chi_A,\qquad P U_{C^*}/\chi_C,
+\end{equation}
+in forward row and reversed column offsets through \(l,m\), respectively.  Indeed the last column of \(1-LT_H\) on \(A\) is the last coordinate vector minus \(U_A/\chi_A\), and the first inverse row on \(C\) gives the second factor.  Nothing outside those blocks can enter.  For a preceding neutral replace the first factor by \(-1\) at a vacancy and zero at a unit.  For a following neutral the second factor is one at a unit and zero at a vacancy.  The identity in \(1-LT_H\) persists at a vacancy.
+
+For consecutive positives the columns begin strictly after \(b_0\) and the rows end strictly before \(p-b_0\); hence both directions are allowed.  Equality with the reflected rectangle at the opening row in \eqref{eq:outer-product} gives
+\[
+                     R U_{C^*}=U_D-\chi_C z^m\pmod {z^{m+1}},
+\]
+contrary to \eqref{eq:sign}.  Thus consecutive positives are impossible.
+
+For a positive \([a,b]\) preceded by a neutral, choose \(i=a-1,j=b\) when \(p-a+1,b>b_0\).  The two terms in the wedge have the same sign after subtraction:
+\begin{equation}\label{eq:neighbor}
+ G_*(e_{p-a+1},e_b)=-\frac{2}{\chi_C}
+       \big([a-1\text{ vacant}]+[p-a+1\text{ a unit}]\big).
+\end{equation}
+So the preceding site must be a unit and its reflection vacant.  If consecutive neutral sites \(i-1,i\) are a vacancy then a unit, and \(p-i,i>b_0\), the corner of \eqref{eq:N} in directions \(p-i+1,i\) forces the reflected pair also to be vacancy then unit in forward order.  But then
+\[
+                         G_*(e_{p-i},e_i)=4x .
+\]
+Indeed the derivatives start at the indicated neutrals, giving zero at degree \(p-1\).  The forward input has derivative \(-1\) at the unit and the opposite output one site after the reflected unit has derivative \(W[1]-e_1=-2x\).  The other product contains \(-P[1]=0\) one site after the vacancy.  This is a contradiction.
+
+Between two successive positives every gap site lies strictly between \(b_0\) and \(p-b_0\), even if the first item starts at two or the second ends at \(p-2\).  The other direction in \eqref{eq:neighbor} at either end is beyond the first item or its reflection.  The gap must start with a vacancy by the reflected test at the earlier item and end with a unit by the test at the later one.  This conflicts at a single site and forces the forbidden transition at a longer gap.  The unique item is therefore centered.  If \(a>2\), the forced unit at \(a-1\) propagates back through site two by the same transition test at \(i\ge3\); the reflected vacancy propagates forward through \(p-2\).  This proves \eqref{eq:one-item}.
+\end{proof}
+
+\subsection{The central pole and the two margins}\label{subsec:pole}
+
+Now \(D=C,\ b=p-a\) in \Cref{lem:sign}.  Write \(X=U_{C^*},Y=U_C\).  We first prove
+\begin{equation}\label{eq:pole}
+              R X=Y\pmod {z^m},\qquad R=e^z\pmod {z^{m+1}}
+                    \quad\text{at exponential heat in the second equality}.
+\end{equation}
+View \eqref{eq:opening-row} as a series division for \(R\) through degree \(m\), multiplying numerator and divisor by \(\chi^2\).  Both are polynomial in \(e_m\) over the smaller letter field since the intrinsic inputs omit that letter.  The constant of the divisor is \(-\partial\chi\), nonzero and independent of \(e_m\).  Thus there is no pole at \(\chi=0\).  The only possible denominator prime of \(P/W\) was \(s_C\), the only nonunit proper factor, since \(W[0]=1\).  Over the smaller field this prime is associated to \(\chi\).  Hence \(R[i]\) is polynomial for \(i\le m\), even if the first positive opening itself uses \(e_m\).  Below \(m\) it omits \(e_m\) by weight, as does the left side of \eqref{eq:central}.  The pole on the right forces the first congruence.  \Cref{lem:sign} gives the second also at index \(m\), since \((e^z X)[m]=\chi\) at this specialization and \(Y[m]=0\).
+
+For \(m>1\) the first intrinsic inputs of \(Y,X\) differ by \(x\).  The exponential bounds in \Cref{lem:expo} force vacancy and unit, respectively.  This excludes \(m=2\).  At \(m\ge3\) apply \Cref{lem:diagonal} to \(Y,X\) through \(m-1\), using \eqref{eq:pole} and \eqref{eq:central}.  Opposite lines cannot be distinct mates.  Hence \(d_2=-1\), and the argument with \(H\exp(xz)\) in \Cref{lem:margins} gives an input and diagonal \(-1\) at every even proper site.  Since \(d_{m-i}=-d_i\), \(m\) is odd and all odd sites have diagonal one.  The last proper site is a unit, as it has an input and the height must return to one.
+
+We exclude \(a>2\).  At \(m=1\) compare row \(a\), column \(a-1\) of the matrix in \Cref{lem:sign} with its reflected transpose.  The preceding unit gives \(L_{a,a-1}=-y/x\), the reflected vacancy gives zero, and the corner is \(1/x\).  In the shift terms \(L_{a,a}=P[1]=0\) and the reflected preceding row is absent.  Thus symmetry gives
+\[
+          -\partial(y/x)+(P[2]-W[2])\partial(1/x)=0 .
+\]
+Here \(P[2]=-y,W[2]=0\), so the left side is \(-1+2y/x^2\ne0\).
+
+At \(m\ge3,a>3\) the initial strings give \(P[2]=-y,P[3]=xy-e_3,W[1]=-x,W[2]=W[3]=0\), hence \(R[3]=x^3-e_3\), not \(1/6\) exponentially.  At \(a=3,m=3\) the interior of \(C\) is vacancy, unit.  The opening numerators use \((1-yz^2)(1-xz)\) in the two orders, so \(P[3]=W[3]\) and \(R[3]=x(x^2-y)\), again impossible.  At \(a=3,m\ge5\) the gradient of \(\log R\) through \(m-1\) is lower triangular.  In the block starting at three the two border factors agree through \(m-1\) since \(Y/P=X/W\) and \(PX=WY\) there.  Thus the interior diagonal calculation of \eqref{eq:diagonal} at relative site one gives \(d_4=d_1=1\), contrary to the even-site value.  This exhausts the longer margins.
+
+\begin{lemma}\label{lem:five}
+For \(a=2,m=1\) both pairs in \eqref{eq:rank} have rank two.
+\end{lemma}
+\begin{proof}
+Here \(p=5\) and the physical interior is \(\mathrm a+-\mathrm b\).  For heat \((1,x,y,s,t)\) the proper equations and \(V=HP,\ Z=HW\) give, with \(u=-s/x,\ v=2y-x^2+u\),
+\[
+\begin{aligned}
+ P&=(1,0,u,0,-t-yu),& W&=(1,-x,y+u,0,0),\\
+ V&=(1,x,y+u,0,0),& Z&=(1,0,v,0,t-xs+y^2+yu).
+\end{aligned}
+\]
+With \(x\) fixed put \(\Omega=\mathrm d v\wedge\mathrm d u=-(2/x)\mathrm d y\wedge\mathrm d s\).  The coefficients of \(\mathrm d Z\wedge\mathrm d P\) at degrees six and four are \(R_*,\Omega\), respectively.  The three degree-four factors in \(L_*\) are, in order,
+\[
+ (y+u)\mathrm d(y+u),\qquad \mathrm d Z[4]+u\,\mathrm d v,\qquad
+ \mathrm d P[4]+v\,\mathrm d u.
+\]
+Thus \eqref{eq:forms} gives \(G_*=2R_*-(u+v)\Omega\) and \(L_*=R_*+(v-y)\Omega\).  The \(t\)-slopes of \(P[4],Z[4]\) are \(-1,1\), so the coefficient of \(\mathrm d s\wedge\mathrm d t\) in \(R_*\) is \(2/x\).  On the rows \(\mathrm d s\wedge\mathrm d t,\mathrm d y\wedge\mathrm d s\) the respective minors in \eqref{eq:rank} are therefore
+\begin{equation}\label{eq:minors}
+            -\frac{4}{x^2}(u+v),\qquad -\frac{4}{x^2}(u+2v-y).
+\end{equation}
+Both are nonzero over the proper letter field since their coefficients of \(s\) are nonzero.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \Cref{thm:terminal}]
+By \Cref{lem:five,lem:wedge} only \(a=2,m\ge3,p=m+4\) remains.  From \eqref{eq:pole}, \(d_2=-1\) and the exponential value give \(R[2]=x^2-y\).  For \(m\ge5\) we also have
+\[
+            \partial_{e_3}R[3]=1,\qquad \partial_{e_3}R[4]=2x .
+\]
+Indeed \(d_3=1\), and comparison of \(e_3\) in \(\partial R[4]=R[3]\) uses \(d_4=-1\).  Since \(P-Z=(R-H)W\), we get \(u-v=x^2-2y\).
+
+For each \(3\le i\le m+1\) add to direction \(e_i\) a multiple of direction \(e_{m+2}\) keeping \(P[2]\) fixed.  Its slope there is \(-1/\chi\) by \eqref{eq:opening}, and this correction fixes \(Z[2]\) as well.  These directions belong to the common kernel in \Cref{lem:wedge}; they need not be above the cutoff used in \Cref{lem:one-item}.  For the corrected \(m+1\) direction \(D_1\) the multiple is \(x\), since \(X[1]=-x\).  Through \(m+2\) its only changes of \(P,Z\) occur at \(m+1\) and are \(-1,1\), respectively.  Indeed the opening inputs stay fixed; the last intrinsic site is a forward unit and opposite vacancy and the terminal is a fall.  Earlier tests do not see the variation.  For any other corrected direction \(D_2\), \eqref{eq:forms} thus gives
+\begin{equation}\label{eq:protected-pulse}
+               G_*(D_1,D_2)=2D_2(P[4]+Z[4]).
+\end{equation}
+The lower coefficient can pair only with fixed index two, and a possible response at the last proper unit of the whole inner pairs only with index two or zero.
+
+Intrinsic site two has an input.  If a unit, it gives \(P[4]=-e_4-yP[2]\) because the preceding site is vacant.  The corrected \(e_3\) direction fixes this value, whereas the derivative of \([(R-H)W][4]\) is \(2x\) by the two slopes above for \(m\ge5\).  At \(m=3\) the unique intrinsic interior is vacancy, unit.  Here \(W[3]=-e_3+xy-xW[2],W[4]=0\), and \(Z[4]=e_4-xe_3+yW[2]+xW[3]\) gives the same difference derivative.  Otherwise site two opens a positive item ending at intrinsic \(s\le m-2\).  The corrected \(e_{s+2}\) direction gives a nonzero slope at \(P[4]\) by \eqref{eq:opening}; the compensation affects no earlier forcing with \(P[2]\) fixed.  As \(s+2\ge5\), the difference \(P[4]-Z[4]\) is unchanged: \(R\) is polynomial through four and \(W[2]\) is fixed.  In either case \eqref{eq:protected-pulse} is nonzero, contradicting \Cref{lem:wedge}.  This proves the necessity, and the literal folding argument of \Cref{prop:ribbon-terminal} completes the proof.
+\end{proof}
+
+\section{The partition of a Schur class}\label{sec:partition}
+
+The exchanged window restricts the possible end configurations.  In the remaining case the least empty pitch gives a common literal inner after anchoring.  If \(k>0\), a possibly different pitch attaining the maximum in \eqref{eq:hk} gives all partners of a fixed representative at the larger order.
+
+\subsection{The anchored cube}\label{subsec:cube}
+
+\begin{proof}[Proof of \Cref{thm:hierarchy}]
+At zero the normalized functions are precisely the Schur functions.  The whole-turn and connected rigidity theorems of \cite{Shields2026SkewDeformationClassification} identify the infinite orders.  The ordered record and factor cube of \cite{Shields2026SkewSchurOrbits} give a single diagram at rank zero and a pair of turns at rank one.  Suppose \(r>1\).  Align two distinct orbits as in \Cref{subsec:exchanged}.  A first-jet tie excludes the positive mark by \Cref{thm:positive-mark}.  By \Cref{prop:empty-exit} the empty mark has mixed spare inner.  Thus an empty pitch is necessary, and both end conditions pass to the parent.
+
+More explicitly, in an empty chart the first and last outer diagonals have height one, so their full periods are single copies.  The next copy can meet the first only in its last column: leftmost columns advance by at least the inner width minus one.  The reflected statement holds at the last copy.  Thus the first height and overlap, final singleton and penultimate singleton test are inherited in the mixed spare orientation.  In width two the penultimate column can grow but is already tall, and any extension above the first copy's second column does not increase its first overlap.  Conversely the first and reflected final proper sites transmit the vacancy and unit that characterize mixed spare ends.  A line inner cannot supply them.
+
+Now choose the least empty pitch \(q\) on the original diagram, whether or not it was the pitch of alignment.  Proper pitches are class invariants by reconstruction at a given pitch \cite{Shields2026SkewRestorationClock}.  The score \((v,p+v)\) puts width zero ahead of every positive width, so \(q\) is the record minimum.  At this minimum the prescribed-fiber theorem there and the ordered record give exactly
+\[
+       \Phi_{q,E_0}(\mathcal C(O_qF))\ \cup\ \Phi_{q,E_0^*}(\mathcal C(O_qF)),
+       \qquad E_0=I_qF,
+\]
+where \(\mathcal C\) denotes the connected Schur class.  Thus the mixed spare condition is class-invariant up to turning.  In that case the two inner choices are distinct, and the tall-first choice fixes the last active coordinate.  The preceding end calculation proves constancy of \(h\) and reads it from the parent at any relevant pitch.
+
+For any proper pitch \(p\), the pitch-axes proposition of \cite{Shields2026SkewSchurOrbits} gives class invariance of \(k_p=r(O_pF)\) and, writing \(\Delta\) here for the vector of changed bits,
+\begin{equation}\label{eq:axes}
+       \Delta(F,\Phi_{p,I_pF}(B))=(\Delta(O_pF,B),0^{r-k_p})
+                \quad(B\in\mathcal C(O_pF)).
+\end{equation}
+For an empty pitch, ribbon status of the outer is invariant too.  This is clear at \(q\), since its outers are mates and a connected diagram is a ribbon precisely when area equals span.  For a larger multiple \(p=aq\) the folding lemma there gives \(O_pF=O_a(O_qF)\) and reduces the assertion to smaller span.  As in the proof of the pitch-axes proposition, incomparable pitches with nontrivial gcd would give a proper empty gcd, contradicting minimality, and coprime pitches force both inners to be lines.  Empty insertion of a line multiplies outer area and span by the same factor by \eqref{eq:height}, so preserves ribbon status.  This proves the induction.  In the mixed spare case every empty inner is asymmetric, so its fixed image cannot contain the whole turn by recovery of the end windows.  Thus \(k_p<r\) and \(k<r\).
+
+If \(k>0\), take a maximizing pitch through any anchored member.  The fixed-inner image in \eqref{eq:axes} has \(2^k\) members by recovery of the two streams, hence is the entire first \(k\)-coordinate cube through that member.  \Cref{thm:seam} gives order \(h\) for every distinct pair there.
+
+Conversely, take two distinct anchored representatives agreeing through first order.  At \(q\) they use exactly the same \(E_0\).  Their outers are distinct connected mates.  By \Cref{thm:terminal,thm:occurrence} these outers are \(A\circ B,A'\circ B\) with the same literal inner and distinct ribbon outers.  If \(B\) is a cell keep \(q\).  Otherwise let \(a\) be its span.  The two empty templates fold at the actual pitch \(aq\) in the original diagrams: slot \(i\) lifts to \(iq\), and the inner is \(\Phi_{q,E_0}(B)\) in both.  By \eqref{eq:axes} the changes are among the first \(r(A)\le k\) coordinates.  This is impossible for \(k=0\), and otherwise the maximizing image just considered gives their exact order.  Only the minimizing pitch was used to prescribe the entire fiber.
+
+At precision zero the class is one block.  In the exceptional case, at precisions \(1,\ldots,h-1\) there are \(2^{r-1-k}\) blocks of size \(2^k\) on the anchored set.  At precision \(h\) they are singletons; without a delayed pair precision one suffices.  The unanchored partition is the inverse image under passage to turn orbits.
+\end{proof}
+
+\subsection{Precision at one diagram}\label{subsec:precision}
+
+Let \(\pi(F)\) be the least nonnegative jet precision distinguishing \(F\) from every connected diagram with different generic leading normalization.  Define \(\pi_Z(F)\) similarly using raw \(Z=P\) or \(Q\) throughout.  Let \(Z_{F^*}=c_Z(F) Z_F\) and put \(\sigma_Z(F)=\operatorname{ord}_t(c_Z(F)-1)\) unless the multiplier is identically one, when put \(\sigma_Z(F)=0\).
+
+\begin{corollary}\label{cor:shape}
+Extend \(k\) by zero outside the exceptional geometry of \Cref{thm:hierarchy}.  Then
+\[
+ \pi(F)=\begin{cases}
+       0&r\le1,\\
+       1&r>1,\ k=0,\\
+       h&r>1,\ k>0,
+       \end{cases}
+ \qquad \pi_Z(F)=\max\{\pi(F),\sigma_Z(F)\} .
+\]
+\end{corollary}
+\begin{proof}
+A finite order is the first distinguishing precision.  \Cref{thm:hierarchy} gives the normalized maximum at every member.  On a class the raw order is the minimum of the normalized order and the order of the difference of the leading coefficients: compare the leading coordinate first, then subtract this difference times the second normalized function.  A turn costs exactly the scalar test since the leading coefficient is a unit.  At rank at least two, if \(\pi(F)=1\) any nonturn mate attains it raw by Schur equality.  For \(k>0\) change a ribbon-outer choice at a maximizing pitch, fixing the literal inner.  \Cref{thm:seam} gives \(h\) in both conventions, reversing both by \eqref{eq:turn} if necessary for the given input.
+\end{proof}
+
+\subsection{First jets at the Macdonald origin}\label{subsec:macdonald-origin}
+
+At the origin of the skew Macdonald functions we use the least total degree of a differing term.  The axis \(q=0\) gives Hall--Littlewood functions.  On \(t=0\), skew duality sends the \(q\)-Whittaker function \(P_F(q,0)\) to \(Q_{F^{\mathsf t}}(0,q)\) by \(p_j\mapsto(-1)^{j-1}(1-q^j)p_j\), and likewise with \(P,Q\) interchanged \cite[Ch.~VI, (2.14), (7.16), \((7.16')\)]{Macdonald1995SymmetricFunctions}.  Thus the normalized \(q\)-Whittaker order of \(F,G\) at zero is \(o(F^{\mathsf t},G^{\mathsf t})\).  Indeed the alphabet map and its exterior square are regular and invertible at zero.  For Schur mates the leading coefficients are units at the same monomial, so the minimum order of the two-coordinate minors is the normalized order \cite{Shields2026SkewDeformationContact}; for nonmates both orders are zero.
+
+\begin{corollary}\label{cor:macdonald-jets}
+Let \(C\) be a connected Schur class and \(C^{\mathsf t}\) its transpose.  Write \(k(C)\) for the value of \(k\) in \eqref{eq:hk}, extended by zero as in \Cref{cor:shape}.  On the anchored cube of \(C\), two leading-normalized Macdonald functions have the same first jet at the origin if and only if the representatives agree outside the first \(\min\{k(C),k(C^{\mathsf t})\}\) coordinates.
+\end{corollary}
+\begin{proof}
+The two axes determine all terms through degree one.  Transposition preserves the ordered relative choices: it is the label exchange of \Cref{subsec:words} followed by a whole turn.  Reanchoring, if needed, complements all bits on both members.  Thus the two partitions of \Cref{thm:hierarchy} use the same ordered coordinates, and intersecting their blocks leaves precisely this initial subcube free.  At rank at most one there is only one orbit.
+\end{proof}
+
+For mates, if the smaller axis order is at most three then it equals the total order.  Indeed restriction gives the upper bound and excludes all lower pure terms.  The only possible lower mixed term is a multiple of \(qt\), killed by the Schur diagonal \(q=t\).  This applies to raw differences as well as to minors.
+
+\subsection{Four orbits and unbounded spread}\label{subsec:family}
+
+\begin{proof}[Construction and orders in \Cref{ex:two-pairs}]
+Use the physical interior words
+\[
+ q_0=b+2,\qquad B=(b,1,1)_{\rm columns}=\mathrm a^{q_0-3}\mathrm b\mathrm b,
+ \qquad D=+-\mathrm b,\quad D^*=\mathrm b+- .
+\]
+Take \(F=A\circ D\circ B\) with empty marks, where \(A\) is the corner \(\mathrm a\mathrm b\) or its turn.  More generally for \(q_0\ge6\) allow any ribbon \(A\) of size \(m\ge2\), with \(m=3\) for the corner.  The height \(H_F(j)\) is one except on the \(m\) intervals \(4i q_0+q_0\le j<4i q_0+2q_0\), \(0\le i<m\), where it is two.  For \(D^*\) shift these intervals by \(q_0\).  Span and area are \(4m q_0,5m q_0\).
+
+In the displayed orientation the first interior rise is at \(q_0\).  A smaller empty pitch \(1<d<q_0\) would divide \(q_0\), by comparing \(q_0-d,q_0\) at a nonzero residue.  But then \(d-1,q_0-1\) disagree, being \(\mathrm a,\mathrm b\).  Thus \(q_0\) minimizes the score.  In \(A\circ D\) the rise at one disagrees with the neutral at \(1+d\) for \(d=2,3\); the next minimum is four.  The record theorem gives independent choices of a mate of \(A\), \(D\) or \(D^*\), and \(B\) or \(B^*\), of rank \(r(A)+2\).  At fixed \(B\) each orbit occurs exactly once.
+
+A change of middle compares a first positive item with a neutral at the first visit, exchanged at the other end even under a simultaneous outer change.  \Cref{lem:positive-test,lem:expo} give order one, including \(q_0=4,5\).  At fixed middle, distinct outers have the common folded inner with two final singleton columns and first overlap one.  Thus \Cref{thm:seam} gives order \(b\).  Transposition preserves empty products, reversing positions and exchanging the neutral types in physical words.  The terminal transpose has columns \((3,1^{b-1})\).  At \(b\ge3\) the second axis order is three; at \(b=2\) the penultimate column is tall and stays tall under folding, giving two.  The smaller axis order rule gives, in normalized and both raw comparisons at fixed terminal,
+\[
+\begin{array}{c|ccc}
+ &D_1\ne D_2&D_1=D_2,\ A_1\ne A_2&\text{same choices}\\\hline
+ \text{Hall--Littlewood}&1&b&\infty\\
+ \text{Macdonald origin}&1&\min(b,3)&\infty .
+\end{array}
+\]
+For the common turned terminal use simultaneous reversal on each Hall axis.  For the corner outer of \Cref{ex:two-pairs} the rank is \(r(A)+2=3\).  At fixed \(B\) the two choices of middle give the two pairs, and only the corner choice varies within each pair.  Thus \(k=1\) and \(h=b\) in \Cref{thm:hierarchy}.
+
+If the two terminal choices differ, turn one to align.  A middle change already gives a nonscalar Hall slope.  Otherwise the turn itself contributes a nonzero scalar change in both conventions.  Indeed in the fixed-\(B\) dual lists every coarse seat except zero is preceded by a unit and none is followed by one.  Internal pairs \(i q_0-2,i q_0-1\) contribute equally, the lists have equal lengths and only the input list has zero.  Thus the adjacent-equality counts differ by one.  Use \eqref{eq:variation} and \eqref{eq:turn}.  This gives raw order one also at the Macdonald origin, including for distinct whole turns.
+\end{proof}
+
+For each fixed rank \(r\ge3\), take \(r-2\) irreducible corner factors for the outer, using the ribbon composition convention of \cite[Def.~3.5, Thms.~3.6 and~4.1]{Billera2006DecomposableCompositions}.  As \(b\ge4\) varies, the spread of the finite Hall orders within one class is unbounded, already at diagonal thickness two.  At rank two there are only two turn orbits, but the order itself is unbounded even for thick diagrams.  Take a corner outer and inner columns \((b,2,2,1,1)\) with overlaps \((1,2,1,1)\).  The inner span is \(p=b+5\); the only interior rise and fall per copy are consecutive.  A smaller empty pitch \(d>1\) would require both to be multiples of \(d\), since a nonzero residue repeats the same rise or fall at distance \(d<p\).  Thus this pitch is minimal and the rank is two.  At area \(3(b+6)\) and span \(3(b+5)\), \Cref{thm:seam} gives order \(b\).
+
+\subsection{Sharp maxima at a prescribed size}\label{subsec:size}
+
+In each finite maximum omit identities and assign zero to an empty maximum.
+
+\begin{theorem}\label{thm:sizes}
+Prescribe either area or span \(n\) and put \(Q_n=\{q\ge3:q\mid n,\ n/q\ge3\}\).  If \(Q_n\ne\varnothing\), the largest finite normalized Hall order is
+\[
+                            \max(2,\max Q_n-2).
+\]
+Otherwise it is one for area \(n\ge8\), or for span \(n=7\) or \(n\ge9\), and zero in the remaining cases.
+\end{theorem}
+\begin{proof}
+Every order above one comes from a literal mixed spare inner and distinct ribbon outers of common mass \(m\ge3\).  Empty insertion into a ribbon multiplies both inner span and inner area by \(m\), by \eqref{eq:height}.  The specified inner size \(q\) is therefore in \(Q_n\).  Two final singletons require inner span at least \(b+2\), so \(h\le b\le q-2\); all other orders are at most two.  The ribbon rank-and-size corollary of \cite{Shields2026SkewDeformationClassification} at rank two attains the bound at both sizes: take outer columns \((n/q-1,1)\) and terminal \((2,1)\) for \(q=3\), \((q-2,1,1)\) otherwise, at a maximizing divisor.
+
+With no such divisor we need only determine when rank at least two occurs.  The minimum-area and span theorem of \cite{Shields2026SkewSchurOrbits} gives area at least eight, span at least seven and both dimensions at least \(2^r\).  At span eight a minimizing chart would need an outer of rank at least one and span \(M\ge3\); \(8=Mp+v,0\le v<p\) forces \((M,p,v)=(4,2,0)\).  Its inner is a symmetric domino, and span four has rank at most one.
+
+For area take a ribbon outer with \(m\ge3\) cells and \(j\) rows of lengths \((m-j+1,1^{j-1})\), \(2\le j\le m-1\), and a corner with singleton overlap.  The area increment formula of \cite{Shields2026SkewSchurOrbits}, or summing \eqref{eq:height} at phases zero and one, gives \(2m+j\).  The intervals \([2m+2,3m-1]\) give eight and every area from ten on, and two corners at empty mark give nine.  The same marked examples give every odd span \(2m+1\ge7\).  For even span divisible by six and at least twelve take an asymmetric ribbon outer and a corner at empty pitch three.  For residues four and two modulo six use \(3m+1,3m+2\) with pitch three, \(m\ge3\), and physical interiors \(\mathrm{aab},\mathrm{aaba}\), respectively.  Their end heads are \(+\mathrm a,\mathrm b-\) and \(+\mathrm{aa},\mathrm{ba}-\).  They differ in two descending slots at the endpoints, with private \(\mathrm a\) in the first case and no private site in the second.  These are legal asymmetric templates.  Each construction gives at least four distinct choices by recovery of the inner windows and outer streams, as required.
+\end{proof}
+
+\section{Raw turns and sharp bounds}\label{sec:extrema}
+
+A turn can account for a higher raw order than any nonturn at the same size.  The two Hall conventions have different sharp bounds.
+
+\begin{theorem}[Raw orders]\label{thm:raw-extrema}
+Put \(f(n)=\lfloor(n-1)/2\rfloor\).  The largest finite orders over all tight connected pairs at fixed area \(A\), and separately at fixed span \(S\), are
+\[
+\begin{array}{c|cc}
+ & \text{area }A & \text{span }S \\\hline
+ \text{Hall--Littlewood }P&\max(f(A),A-4)&\max(f(S),S-3)\\
+ \text{Hall--Littlewood }Q&f(A)&f(S)\\
+ \text{Macdonald }P\text{ or }Q\text{ at the origin}&\max(f(A),A-4)&\max(f(S),S-3).
+\end{array}
+\]
+Every positive maximum is attained on a pair of whole turns of rank one.
+\end{theorem}
+\begin{proof}
+First restrict to turns.  Since a leading coordinate is a unit, the order is \(\operatorname{ord}(c_Z-1)\) for the turn multiplier \(c_Z\).
+
+\emph{Hall--Littlewood.}  By the raw turn test in \cite{Shields2026SkewDeformationClassification} the two lists of factorial indices for \(P\), up to interchanging numerator and denominator, are
+\[
+                 (c_j-d_j)_{j<w},\qquad (c_{j+1}-d_j)_{j<w} .
+\]
+For \(Q\) append \(c_w,c_1\), respectively.  Each index \(m\) contributes \(v_m\).  The first threshold \(r\) at which the two numbers of entries at least \(r\) differ is the order: all lower factors cancel and the power of \(1-t^r\) changes.
+
+The two \(Q\) lists both sum to the height.  For \(r\ge2\) entries below \(r-1\) agree with multiplicities by equal list size and the earlier thresholds.  The rest have equal count and total.  A discrepancy requires at least two entries and at least two units above their common floor \(r-1\), so the height is at least \(2r\).  At \(r=1\) a nontrivial turn also needs height at least two.  Since width is at least two, \(A\ge S\ge2r+1\).
+
+For \(P\) at width two the heights are at least \(r+d_1,r-1+d_1\) in some order, so \(S\ge2r+1\).  For width at least three a column must have height at least \(r+1\), giving \(S\ge r+3\).  When \(r\ge2\) the other list has an entry at least \(r-1\).  If supplied by a different column then \(A\ge2r+1\).  If only one column supplies these large entries, its two drops must differ at the threshold, so one adjacent overlap is at least two, giving \(A\ge r+4\).  At \(r=1\) use \(A\ge S\ge3\).
+
+For both conventions order \(r\) is attained by ribbon columns \((r+1,r)\) at size \(2r+1\) and \((r+1,1,r)\) at size \(2r+2\), directly from the lists.  For the other \(P\) bound take columns \((2,r+1,1)\) with overlaps \((2,1)\).  The lists are \((0,r),(r-1,0)\) and \(A=r+4,S=r+3\).
+
+\emph{Macdonald.}  For \(Q\), with height \(h\), write
+\[
+ H(x,y)=\sum_{1\le i<j\le h}(x^{\lambda_i-\lambda_j}-x^{\mu_i-\mu_j})y^{j-i-1} .
+\]
+The turn logarithm from the rank-lag calculation in \cite{Shields2026SkewDeformationContact} is
+\begin{equation}\label{eq:lag}
+     \log c_Q=\sum_{k\ge1}\frac{q^k-t^k}{k}
+               \frac{1-t^k}{1-q^k}H(q^k,t^k) .
+\end{equation}
+In either physical row list, distance \(s\) and rank lag \(l\) contribute the monomial \(x^{s-l}y^{l-1}\) with that list's sign.  Thus if \(s\) is the first distance with unequal lag multisets, the lowest part of \(H\) has degree \(s-1\).  The \(k=1\) term of \eqref{eq:lag} multiplies it by \(q-t\), and all dilations with \(k\ge2\) start at least at \(ks\).  Exponentiation preserves order \(s\).  With no such distance the turn is an identity.  For \(P\) transpose and exchange the parameters.
+
+Both lists have range at most \(S-1\).  If \(h\ge3\) and all distances below \(S-2\) agree lag by lag, every lag less than \(h-1\) has all its distances at most \(S-2\).  The fixed pair count at that lag supplies the omitted multiplicity at \(S-2\).  In particular the lag-one lists agree; their sums give the two full ranges and settle the last lag.  Hence the finite order is at most \(S-3\).  At height two, the two distances \(\lambda_1-\lambda_2+1,\mu_1+1\) sum to at most \(S\) by positive overlap, so their minimum when different is at most \(f(S)\).
+
+For a ribbon the two lists have common internal cuts with the appropriate endpoint appended on each side.  Internal pairs cancel.  Until the first cut whose reflection is absent, the distances from opposite ends occur with identical successive ranks from the endpoint.  The first discrepancy occurs strictly below half the span, unless the cuts are symmetric and the ribbon self-turned.  Thus on ribbons the order is at most \(f(A)\); on nonribbons \(S\le A-1\), giving the area bound.
+
+Two-row ribbons of lengths \((r,r+1)\) and \((r,r+2)\) give the two parities for \(Q\).  For \(S\ge5\) take
+\[
+             (S-2,S-2,1)/(S-4),\qquad
+             X=\{1,S-1,S\},\quad Y=\{0,1,S-2\}.
+\]
+The area is \(S+1\), the lag-one multisets are \(\{S-2,1\},\{1,S-3\}\), and the full ranges are \(S-1,S-2\).  The first discrepancy is \(S-3\).  Transpose the examples for \(P\).  Every attaining example has a distinct turn and smaller dimension at most three, so rank one by the dimension bound in \cite{Shields2026SkewSchurOrbits}.  At sizes one and two every diagram equals its turn.
+
+Finally, outside a Schur class the order is zero.  On a nonturn pair of distinct mates the normalized Hall order at size \(n\) is at most \(f(n)\) by \Cref{thm:sizes}, since each admissible divisor is at most \(n/3\) and then \(n\ge9\).  The raw order cannot exceed it by the leading-coordinate comparison in \Cref{cor:shape}.  Restricting to \(q=0\) bounds the raw Macdonald total order from above by this same Hall order.  Thus the turn maxima are sharp among all pairs.
+\end{proof}
+
+The upper bound from restriction suffices for the raw maxima because whole turns attain them.  For normalized Macdonald functions those turns are identities.  When both Hall axis orders are at least four, vanishing through degree three on the axes and vanishing on the Schur diagonal still permit a cubic proportional to \(qt(q-t)\).  The argument of \Cref{subsec:macdonald-origin} does not determine the total order in this range.
+
+\section*{Declarations}
+{\footnotesize
+
+\noindent\textbf{Funding.} This research received no external funding.
+
+\smallskip
+\noindent\textbf{Competing interests.} The author has no relevant interests to disclose.
+
+\smallskip
+\noindent\textbf{Data availability.} No datasets were generated or analyzed.
+
+\smallskip
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/math}.
+
+\smallskip
+\noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6 Astra, GPT-5.6 Sol) to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
+
+\begin{thebibliography}{99}
+
+\bibitem{Barekat2009CoincidencesCorrigendum}
+F.~Barekat, V.~Reiner and S.~van Willigenburg,
+\emph{Corrigendum to \textquotedblleft Coincidences among skew Schur functions\textquotedblright\ [Adv. Math. 216 (1) (2007) 118--152]},
+Adv. Math. \textbf{220} (2009), no.~5, 1655--1656,
+DOI: \href{https://doi.org/10.1016/j.aim.2008.10.010}{10.1016/\allowbreak j.aim.2008.10.010}.
+
+\bibitem{Billera2006DecomposableCompositions}
+L.~J. Billera, H.~Thomas and S.~van Willigenburg,
+\emph{Decomposable compositions, symmetric quasisymmetric functions and equality of ribbon Schur functions},
+Adv. Math. \textbf{204} (2006), no.~1, 204--240,
+DOI: \href{https://doi.org/10.1016/j.aim.2005.05.014}{10.1016/\allowbreak j.aim.2005.05.014}.
+
+\bibitem{Macdonald1995SymmetricFunctions}
+I.~G. Macdonald,
+\emph{Symmetric Functions and Hall Polynomials},
+second edition, Oxford Mathematical Monographs, Oxford University Press, Oxford, 1995,
+DOI: \href{https://doi.org/10.1093/oso/9780198534891.001.0001}{10.1093/\allowbreak oso/9780198534891.001.0001}.
+
+\bibitem{McNamara2009Classification}
+P.~R.~W. McNamara and S.~van Willigenburg,
+\emph{Towards a combinatorial classification of skew Schur functions},
+Trans. Amer. Math. Soc. \textbf{361} (2009), no.~8, 4437--4470,
+DOI: \href{https://doi.org/10.1090/S0002-9947-09-04683-2}{10.1090/\allowbreak S0002-9947-09-04683-2}.
+
+\bibitem{OlsonHarris2024HopfApplications}
+N.~Olson-Harris,
+\emph{Some applications of combinatorial Hopf algebras to integro-differential equations and symmetric function identities},
+Ph.D.\ thesis, University of Waterloo, 2024.
+\url{https://hdl.handle.net/10012/20710}.
+
+\bibitem{Reiner2007Coincidences}
+V.~Reiner, K.~M. Shaw and S.~van Willigenburg,
+\emph{Coincidences among skew Schur functions},
+Adv. Math. \textbf{216} (2007), no.~1, 118--152,
+DOI: \href{https://doi.org/10.1016/j.aim.2007.05.006}{10.1016/\allowbreak j.aim.2007.05.006}.
+
+\bibitem{Shields2026SkewDeformationClassification}
+J.~Shields,
+\emph{Rigidity of skew Hall--Littlewood and Macdonald functions},
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.25503297}{10.5281/\allowbreak zenodo.25503297}.
+
+\bibitem{Shields2026SkewDeformationContact}
+J.~Shields,
+\emph{Orders of contact in deformations of skew Schur functions},
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.25511998}{10.5281/\allowbreak zenodo.25511998}.
+
+\bibitem{Shields2026SkewExistenceAyb}
+J.~Shields, \emph{A classification of skew diagrams up to Schur equivalence},
+preprint, 2026, DOI: \href{https://doi.org/10.5281/zenodo.25473680}{10.5281/zenodo.25473680}.
+
+\bibitem{Shields2026SkewRestorationClock}
+J.~Shields,
+\emph{Marked compositions of Schur-equivalent skew diagrams at a given pitch},
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.25154773}{10.5281/\allowbreak zenodo.25154773}.
+
+\bibitem{Shields2026SkewRibbonPeriod}
+J.~Shields,
+\emph{Minimal-period rigidity for ribbon-outer skew Schur compositions},
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.23482349}{10.5281/\allowbreak zenodo.23482349}.
+
+\bibitem{Shields2026SkewSchurOrbits}
+J.~Shields,
+\emph{The geometry of skew Schur equivalence classes},
+preprint, 2026,
+DOI: \href{https://doi.org/10.5281/zenodo.25511971}{10.5281/\allowbreak zenodo.25511971}.
+
+\end{thebibliography}
+\end{document}

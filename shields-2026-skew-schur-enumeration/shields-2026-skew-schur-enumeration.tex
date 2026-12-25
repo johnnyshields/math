@@ -23,9 +23,9 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 
-\title[Enumeration of skew Schur equivalence classes]
-{Enumeration and asymptotic rigidity of\\
-skew Schur equivalence classes}
+\title[Enumeration and asymptotic rigidity of skew Schur equivalence classes]
+{Enumeration and asymptotic rigidity\\
+of skew Schur equivalence classes}
 \author{Johnny Shields}
 \date{December 22, 2026}
 \thanks{Independent researcher, Ginza 2-15-2, KR Ginza II 5F, Chuo-ku, Tokyo, Japan 104-0061.\\
@@ -76,7 +76,11 @@ are nonnegative even integers.  For \(N\ge1\), \(A_0(N)=C_N\), \(A_1(N)=C_N-S_N\
  c_{N,j}&=2^{-j}\big(A_j(N)-A_{j+1}(N)\big)&& (j\ge0).
 \end{aligned}
 \end{equation}
-In particular \(c_{N,0}=S_N\).  Rank one occurs exactly at spans \(N\ge3\).  For \(j\ge2\) the spans supporting rank \(j\) form the union, over all spans \(M\) supporting rank \(j-1\), of
+In particular \(c_{N,0}=S_N\), and the total number of classes of span \(N\) is
+\[
+             \sum_{j\ge0}c_{N,j}=\frac{C_N+S_N}{2}-\sum_{j\ge2}2^{-j}A_j(N).
+\]
+Rank one occurs exactly at spans \(N\ge3\).  For \(j\ge2\) the spans supporting rank \(j\) form the union, over all spans \(M\) supporting rank \(j-1\), of
 \[
              \{2M+1\}\ \cup\!\!\bigcup_{p\ge3}\big([pM,p(M+1)-1]\cap\mathbb Z\big).
 \]
@@ -84,15 +88,17 @@ In particular \(c_{N,0}=S_N\).  Rank one occurs exactly at spans \(N\ge3\).  For
 
 The subtraction in \eqref{eq:first-active-inventory} concerns the ambiguity of a composition.  In a proper marked composition, or \emph{chart}, the spacing of the copies of the inner diagram is called the pitch.  Call a pitch active if its inner differs from its turn.  Take the three-cell corner, compose with another corner at empty overlap, and then with a third, obtaining spans \(3,9,27\).  Both 3 and 9 are active pitches of the last diagram.  At pitch three the outer has rank two.  At pitch nine the last two corners have combined into one inner, leaving an outer of rank one.  Turning this inner and varying the outer in its class gives only four of the eight diagrams.  The eight-diagram example of McNamara and van Willigenburg \cite[Rem.~5.8]{McNamara2009Classification} uses the one-cell overlap \(W=(1)\) instead.  In general the least active pitch divides every active pitch.  We call it the \emph{first active pitch}.  Passing to its outer lowers the rank by exactly one.
 
-The singleton proportion \(S_N/C_N\) is asymptotic to \(\sqrt2\,N2^{-N}\).  The probability that a uniform diagram has an extra mate is smaller.  Its exponential base is \(1/2\) at odd spans but \(4^{-2/3}\) at even spans, whereas the probability of any chart has base \(1/2\) on both subsequences.  More generally, at fixed rank \(r\ge1\) the class count is asymptotic to a periodic multiple of \(C_{\lfloor N/d\rfloor}\); the possible denominators are precisely \(2^r-2^j\), \(0\le j<r\) (\Cref{thm:rank-scales,thm:span-rarity}).  By area, let \(\lambda,\mu\) be the growth rates of all diagrams and of those with extra mates, respectively.  The singleton and extra-mate probabilities have bases \(\lambda^{-1/2}\) and \(\mu/\lambda\), with \(\sqrt2<\mu<\sqrt\lambda\) (\Cref{thm:area-rarity}).
+The singleton proportion \(S_N/C_N\) is asymptotic to \(\sqrt2\,N2^{-N}\).  The probability that a uniform diagram has an extra mate is smaller.  Its exponential base is \(1/2\) at odd spans but \(4^{-2/3}\) at even spans, whereas the probability of any chart has base \(1/2\) on both subsequences.  More generally, at fixed rank \(r\ge1\) the class count is asymptotic to a periodic multiple of \(C_{\lfloor N/d\rfloor}\); the possible denominators are precisely \(2^r-2^j\), \(0\le j<r\) (\Cref{thm:rank-scales,thm:span-rarity}).
+
+The number of diagrams of area \(n\) is asymptotic to \(c\lambda^n\), with \(\lambda\approx2.30914\); \Cref{lem:area-returns} gives an error \(O(\xi^n)\) for some \(1<\xi<2\).  The number of distinct connected skew Schur functions of degree \(n\) is asymptotic to \((c/2)\lambda^n\) (\Cref{sec:classes-by-area}); \Cref{prop:weighted-census} gives the exact count.  If \(\mu\) is the growth rate of diagrams with extra mates, the singleton and extra-mate probabilities have bases \(\lambda^{-1/2}\) and \(\mu/\lambda\), with \(\sqrt2<\mu<\sqrt\lambda\) (\Cref{thm:area-rarity}).
 
 Choosing a diagram rather than a function weights each class by its size.  For instance, at fixed area, passing from uniform diagrams to uniform classes doubles the singleton probability and halves the extra-mate probability to leading order.  These two effects give the first corrections to fixed moments of class size.  At sufficiently high orders the greatest rank present at that size matters instead (\Cref{prop:size-bias,thm:moving-moments}).
 
 For ribbons, Billera, Thomas and van Willigenburg \cite[Thms.~3.6 and~4.1]{Billera2006DecomposableCompositions} gave the decomposition and independent reversals.  Rubey \cite[Thms.~3.4 and~4.2 and the remarks following their proofs]{Rubey2011RibbonSchur} counted ribbon Schur functions by size and by size and height, including the refinements by number of asymmetric factors.  This covers the ribbon specialization of our class count: area equals span, and the row count is one more than the number of vertical steps.  For general connected diagrams McNamara and van Willigenburg introduced marked composition \cite[Def.~3.11]{McNamara2009Classification} and observed that minimal factorizations need not be unique \cite[Def.~5.5 and Rem.~5.6]{McNamara2009Classification}.  The connected theorem of \cite{Shields2026SkewExistenceAyb} proves their classification conjecture \cite[Conjecture~5.7]{McNamara2009Classification}.
 
-The diagrams themselves are parallelogram polyominoes with the southwest and northeast extreme corners.  Their two monotone boundary paths meet only at their ends; conversely, between such paths the row endpoints are monotone and consecutive rows intersect.  The half-perimeter is \(N+1\).  For the geometric enumeration, including half-turn symmetry and the refinements by dimensions and area, see Leroux and Rassart \cite{Leroux2001ParallelogramPolyominoes}.  The distinction between literal symmetry and invariance of a function also arises for transposition.  We count classes according to the set of orientation choices that transposition reverses.
+The diagrams themselves are parallelogram polyominoes with the southwest and northeast extreme corners.  Their two monotone boundary paths meet only at their ends; conversely, between such paths the row endpoints are monotone and consecutive rows intersect.  The half-perimeter is \(N+1\).  For the geometric enumeration, including half-turn symmetry and the refinements by dimensions and area, see Leroux and Rassart \cite{Leroux2001ParallelogramPolyominoes}.  The distinction between literal symmetry and invariance of a function also arises for transposition.  At odd span, all but an exponentially small proportion of the diagrams with extra mates lie in four-member classes whose common function is fixed by transposition, although neither transposition nor antitransposition fixes any member (\Cref{sec:classes-by-span}).  The same holds among the diagrams with extra mates at fixed area (\Cref{thm:area-rarity}).  We therefore count classes according to the set of orientation choices that transposition reverses.
 
-\Cref{sec:first-active} gives the first active pitch.  \Cref{sec:class-census} proves \Cref{thm:class-inventory} and refines the count by area and dimensions.  \Cref{sec:transpose-masks} gives the counts and minima for each transpose action.  \Cref{sec:classes-by-span,sec:classes-by-area} give the two growth estimates, and \Cref{sec:size-laws} gives the laws of class size under both sampling conventions.
+\Cref{sec:first-active} gives the first active pitch.  \Cref{sec:class-census} proves \Cref{thm:class-inventory} and refines the count by area and dimensions.  \Cref{sec:transpose-masks} gives the counts and minima for each transpose action.  \Cref{sec:classes-by-span,sec:classes-by-area} give the two growth estimates, and \Cref{sec:size-laws} gives the laws of class size under both sampling conventions.  \Cref{app:further} counts the diagrams admitting a proper chart and locates the positive order at which the moment of half the class size equals one.
 
 \section{Boundary words and the first active pitch}\label{sec:first-active}
 
@@ -100,11 +106,11 @@ In English coordinates the cell in row \(i\) and column \(j\) has content \(j-i\
 \[
  Y_F(i)=a_{i-1}-a_i,\qquad X_F(i)=b_{i-1}-b_i,\qquad Z_F(i)=1-X_F(i).
 \]
-Read the pairs \((Y_F,Z_F)\), adjoining the caps \(11\) at zero and \(00\) at \(N\), with \(X_F=1-Z_F\) also at the caps.  Write \(+,-,\mathrm a,\mathrm b\) for \(11,00,10,01\), respectively.  The height
+Read the pairs \((Y_F,Z_F)\), adjoining the caps \(11\) at zero and \(00\) at \(N\), with \(X_F=1-Z_F\) also at the caps.  Write \(+,-\) for \(11,00\), respectively.  The height
 \[
  H_F(i)=\sum_{k=0}^i(Y_F(k)+Z_F(k)-1)
 \]
-is the length of diagonal \(i\) for \(i<N\), and \(H_F(N)=0\).  Conversely positivity through \(N-1\) and a terminal zero characterize the closed words of connected diagrams.  Start with \(a_0=b_0=0\) and recover the endpoints from the steps.  These give monotone boundaries between the two singleton extreme diagonals, with edge-adjacent cells on successive diagonals.  The populations of \(Y_F,Z_F\) are \(R_F,B_F\), and \(|F|=\sum_i H_F(i)\).  A turn reverses the pairs, exchanges the labels and complements both bits.  Transposition reverses and complements without the exchange.  Thus the antitranspose \(JF=(F^*)'\) exchanges the labels at fixed positions.
+is the length of diagonal \(i\) for \(i<N\), and \(H_F(N)=0\).  Conversely positivity through \(N-1\) and a terminal zero characterize the closed words of connected diagrams.  Start with \(a_0=b_0=0\) and recover the endpoints from the steps.  These give monotone boundaries between the two singleton extreme diagonals, with edge-adjacent cells on successive diagonals.  The populations of \(Y_F,Z_F\) are \(R_F,B_F\), and \(|F|=\sum_i H_F(i)\).  A turn reverses the pairs, exchanges the labels and complements both bits.  Transposition reverses and complements without the exchange.  Thus the antitranspose \(JF=(F^*)^{\mathsf t}\) exchanges the labels at fixed positions.
 
 A proper chart \(F=D\circ_\omega E\) has both factors of at least two cells.  Its legal mark satisfies Hypotheses I--IV of \cite{McNamara2009Classification}: maximal translated end copies of the overlap, a private diagonal separating them, connected skew complements on deleting either copy, and the nonadjacency condition on the repeated union.  Use the horizontal convention for empty overlap.  A turn transports the copies and their attachments, interchanging the roles of the two copies.  By the connected theorem of \cite{Shields2026SkewExistenceAyb}, two diagrams have the same function exactly when they admit left-associated presentations of the same length with corresponding factors and marks equal up to independent turns.  A single factor is allowed.  In particular a diagram with no proper chart has just its turn orbit as class.
 
@@ -135,13 +141,13 @@ At odd span \(N=2m+1\), the numbers fixed by transpose, by \(J\), and by both ar
 \]
 For transpose the same first half of the interior pairs as for the turn suffices: only the neutral colors in the reflected part change.  Fixation by \(J\) requires pure pairs \(+,-\), with a Dyck path of semilength \(m\) between the caps.  Fixation by both requires this path to be symmetric under reversed interchange.  At even span the middle pair precludes transpose fixation and the odd interior length precludes a pure path.
 
-A \emph{template} of type \((p,w)\) is a connected word \(E=UPV\) of span \(p+w\) in which the two heads \(U,V\), of \(w+1\) pairs each, agree except at two bits.  Both are one in \(U\) and zero in \(V\).  Call the changes drops.  Their positions give the ordered ports.  For a word \(D\) of span \(M\) form \(\Phi_E(D)\) from \(M\) copies of \(UP\) followed by \(V\), substituting the complete ordered lists of \(D\) at the ports.  The type is understood in this notation.
+A \emph{template} of type \((p,w)\) is a connected word \(E=UQV\) of span \(p+w\) in which the two heads \(U,V\), of \(w+1\) pairs each, agree except at two bits.  Both are one in \(U\) and zero in \(V\).  Call the changes drops.  Their positions give the ordered ports.  For a word \(D\) of span \(M\) form \(\Phi_{p,E}(D)\) from \(M\) copies of \(UQ\) followed by \(V\), substituting the complete ordered lists of \(D\) at the ports.
 
 \begin{lemma}\label{lem:template-inventory}
 For \(p,M\ge2\), substitution is a bijection from pairs of a template of type \((p,w)\) and a connected outer of span \(M\) to diagrams of span \(pM+w\) admitting pitch \(p\).  The two heads can be chosen in \(H_w\) ways, or \(\widehat H_w\) ways if they must turn into each other.  The unrestricted and turn-fixed template counts are \(I_{p,w}\) and \(\widehat I_{p,w}\) of \eqref{eq:template-numbers}.
 \end{lemma}
 \begin{proof}
-We recall the template bijection of \cite{Shields2026SkewSchurOrbits}.  The total change of height in \(V\) is two less than in \(U\).  Consequently \(H_E(w)+H_E(p-1)=2\), so both heights are one.  The private word \(P\) is a nonnegative bridge above level one.  After substitution, block \(j<M\) ends at height \(H_D(j)\).  Counting back from this end, the height at phase \(0\le i<p\) is
+We recall the template bijection of \cite{Shields2026SkewSchurOrbits}.  The total change of height in \(V\) is two less than in \(U\).  Consequently \(H_E(w)+H_E(p-1)=2\), so both heights are one.  The private word \(Q\) is a nonnegative bridge above level one.  After substitution, block \(j<M\) ends at height \(H_D(j)\).  Counting back from this end, the height at phase \(0\le i<p\) is
 \[
  H_D(j)+H_E(i)-1+\mathbf1_{i<t}(1-Y_D(j))+\mathbf1_{i<s}(1-Z_D(j)).
 \]
@@ -162,7 +168,7 @@ If \(V\) is the reverse complement of \(U\), the reflected pairs of bit position
 
 A turn sends a port at phase \(i\) and visit \(j\) to phase \(w-i\) and visit \(M-j\), exchanging labels.  It reverses port order even at a tie.  In particular
 \[
-                    \Phi_E(D)^*=\Phi_{E^*}(D^*).
+                    \Phi_{p,E}(D)^*=\Phi_{p,E^*}(D^*).
 \]
 Recovery in \Cref{lem:template-inventory} shows that the product is fixed exactly when both factors are fixed.  The two images making up the prescribed fiber are disjoint if \(E\ne E^*\) and identical otherwise.
 
@@ -170,7 +176,7 @@ Recovery in \Cref{lem:template-inventory} shows that the product is fixed exactl
 
 Suppose \(q\) is a proper pitch of \(F\) and \(p=aq\), \(a\ge2\).  A constant slot remains constant upon refinement.  On a port of phase \(s\), the visits with index \(i\bmod a\) give phase \(iq+s\bmod p\).  Thus \(p\) is proper at \(F\) exactly when \(a\) is proper at \(O_qF\), and \(O_pF=O_aO_qF\).  This is the ordered fold of \cite{Shields2026SkewSchurOrbits}.  It gives also
 \begin{equation}\label{eq:template-composition}
-                      I_pF=\Phi_{I_qF}(I_aO_qF).
+                      I_pF=\Phi_{q,I_qF}(I_aO_qF).
 \end{equation}
 Indeed if \(N\bmod p=qv+u\), \(0\le u<q\), the two windows consist of \(a\) full \(q\)-periods at the start and \(v\) full periods followed by the last \(u+1\) pairs at the end.  Their ordered streams recover exactly the two windows for \(a\) on the outer.
 
@@ -194,7 +200,7 @@ By \Cref{subsec:census-templates} the counts at ranks at least zero and at least
 
 If this divisor is \(q<p\), the \(q\)-template itself has no active strict divisor of \(q\).  It has type \((q,w\bmod q)\), and the remaining template has type \((p/q,\lfloor w/q\rfloor)\).  Conversely, compose such a first template with any remaining template.  The product is asymmetric since the first factor is.  Its pitch-\(q\) inner is that first template, and any earlier active pitch in a substitution would have to divide \(q\), which the divisor test excludes.  These two operations are inverse by \eqref{eq:template-composition}.  Subtracting the excluded templates gives exactly \eqref{eq:first-active-inventory}.  The survivors pair freely under the turn.
 
-For rank at least \(j+1\), \(j\ge1\), there must be an active pitch.  Its first occurrence leaves an outer of rank at least \(j\), hence of span at least three.  Conversely any such outer with a surviving template gives a diagram of the required rank by \Cref{lem:first-active-pitch}.  Recovery gives the first line of \eqref{eq:census-tails}.  The first active pitch is the same throughout this fiber, since the recovered template is unchanged or turned.  In particular these families are unions of classes.  Taking successive differences and dividing by the class size gives the second line.
+For rank at least \(j+1\), \(j\ge1\), there must be an active pitch.  Its first occurrence leaves an outer of rank at least \(j\), hence of span at least three.  Conversely any such outer with a surviving template gives a diagram of the required rank by \Cref{lem:first-active-pitch}.  Recovery gives the first line of \eqref{eq:census-tails}.  The first active pitch is the same throughout this fiber, since the recovered template is unchanged or turned.  In particular these families are unions of classes.  Taking successive differences and dividing by the class size gives the second line.  Summing it over \(j\) and using \(A_1(N)=C_N-S_N\) gives the total.
 
 To determine the support we use two dimension bounds from \cite{Shields2026SkewSchurOrbits}.  At a step with asymmetric inner and outer span \(M\), both dimensions of the product are at least \(M+1\).  Indeed a label with both ports receives \(M+1\) ones, one with no port has a fixed initial one repeated in the terminal fragment, and one with a single port also has a fixed one since the inner is not a line.  At any step the smaller dimension cannot decrease.  More precisely the minimum-area and minimum-span theorem there gives, in rank \(r\),
 \[
@@ -202,7 +208,7 @@ To determine the support we use two dimension bounds from \cite{Shields2026SkewS
 \]
 Either the span or the area minimum determines the same unique class, a cell for \(r=0\), and for \(r>0\) a corner followed by \(r-1\) corner compositions with one-cell overlap.
 
-We have \(T_{2,0}=0, T_{2,1}=2\).  At width zero and \(p\ge3\) take the word \(+\mathrm a\mathrm b^{p-2}-\).  Its two caps already force two varying slots at phase zero of a strict nonunit divisor, and phase one varies as well.  At \(w>0\) take the ribbon with bottom length \(w\), top length \(p\) and one shared column.  Its ones on \(Y,X\) are respectively \(0,w\) and \(w,p+w\), so both drops are on \(Y\).  A smaller active pitch would force at least three rows.  Both examples are asymmetric with two rows and therefore have rank one.  The first gives every span at least three; spans one and two have only singletons.  Thus every kernel entry except \(T_{2,0}\) is positive.  Taking exact positive outer ranks in the decomposition gives the asserted union of spans.
+We have \(T_{2,0}=0, T_{2,1}=2\).  At width zero and \(p\ge3\) take the word \(11\,10\,(01)^{p-2}\,00\).  Its two caps already force two varying slots at phase zero of a strict nonunit divisor, and phase one varies as well.  At \(w>0\) take the ribbon with bottom length \(w\), top length \(p\) and one shared column.  Its ones on \(Y,X\) are respectively \(0,w\) and \(w,p+w\), so both drops are on \(Y\).  A smaller active pitch would force at least three rows.  Both examples are asymmetric with two rows and therefore have rank one.  The first gives every span at least three; spans one and two have only singletons.  Thus every kernel entry except \(T_{2,0}\) is positive.  Taking exact positive outer ranks in the decomposition gives the asserted union of spans.
 \end{proof}
 
 In particular every \(N\ge3^j\) supports rank \(j\ge1\), by taking pitch three with all three remainders.  The distinction between a first pitch and a first active pitch matters even at the first step.  For instance, apply an empty-overlap horizontal domino to a product of two empty-overlap corners.  The pitch two is minimizing but passive; the first active pitch is six by the fold.
@@ -236,7 +242,7 @@ Through span \(n\) the recurrence takes \(O(n^2\log n)\) integer operations and 
 The inventory of \Cref{thm:class-inventory} admits a simultaneous refinement by span, both dimensions and area.  The tables and the number of arithmetic operations are polynomial in either a span or an area cutoff.
 \end{proposition}
 \begin{proof}
-Use the state \((M,h,A)\) of an outer \(D\) of span \(M\), with \(h\) rows, \(b=M+1-h\) columns and area \(A\).  For a template \(E=UPV\) let \(\alpha,\beta\) indicate whether the respective ports in order are on label \(Y\).  Let \(y,z\) count unmarked ones of \(Y\) in \(U,P\), respectively, and let \(e,f\) sum \(H_E(i)-1\) over the same two blocks.  At phases \(t\le s\) the map on states is
+Use the state \((M,h,A)\) of an outer \(D\) of span \(M\), with \(h\) rows, \(b=M+1-h\) columns and area \(A\).  For a template \(E=UQV\) let \(\alpha,\beta\) indicate whether the respective ports in order are on label \(Y\).  Let \(y,z\) count unmarked ones of \(Y\) in \(U,Q\), respectively, and let \(e,f\) sum \(H_E(i)-1\) over the same two blocks.  At phases \(t\le s\) the map on states is
 \begin{equation}\label{eq:census-state}
  (M,h,A)\longmapsto
  \big(pM+w,\ (M+1)y+Mz+\alpha h+\beta b,\ pA+(M+1)e+Mf+tb+sh\big).
@@ -255,26 +261,18 @@ For example, summing the states of area 48 in \Cref{prop:weighted-census} gives,
               534298628,\quad 41494361432926763,\quad 1269811,\quad 126,\quad 1 .
 \]
 
-There is a separate correction for the number of diagrams admitting \emph{any} proper chart.  Apply \((\mathcal I-\operatorname{Id})\mathcal I^{-1}\) to the initial inventory restricted to spans at least two.  In the expansion each diagram contributes the alternating sum of its nonempty chains of proper pitches under divisibility, with sign \((-1)^{l-1}\) at length \(l\).  Indeed such a chain is, by the fold, exactly a sequence of ordered substitutions with the final remaining outer of span at least two.
-
-A charted diagram that is not a line has a pitch comparable with every pitch.  If no inner is a line, the coprime exclusion and repeated legal gcd construction give a least pitch.  Otherwise all line inners have the same direction: a row at \(p\) and a column at \(q\) would bound the two dimensions above by \(\lfloor N/p\rfloor,\lfloor N/q\rfloor\), whose sum is less than \(N+1\).  Take rows, applying \(J\) if necessary.  The row action of \cite{Shields2026SkewGluing} takes every row length and every adjacent overlap minus one, say \(x\), to \(px+w\).  Thus these entries in the parent are all congruent to \(N\) modulo the least common multiple \(L\) of the row pitches.  Subtract \(N\bmod L\) and divide by \(L\).  The resulting overlaps minus one are nonnegative and strictly smaller than either incident length, since the original differences were positive multiples of \(L\).  This is a connected profile with at least two rows.  The row action gives a proper pitch \(L\).
-
-Every pitch whose inner is not a line is a multiple of every row pitch.  Indeed a divisor pitch of a row pitch itself has row inner by the windows in \eqref{eq:template-composition}.  If the two pitches were incomparable, they would have a proper gcd pitch, since coprimality forces two lines.  On its outer the reduced pitches are coprime, with line inners of the same direction.  The gcd inner is a row.  The row action preserves the number of rows, so the reduced inner giving the original row must itself be a row.  Both reduced inners and both composites would then be rows, a contradiction.  Thus \(L\) is comparable with all pitches.  Toggling a comparable pitch on chains including the empty chain proves that the nonempty sum is one.
-
-For a line of span \(N\ge4\) the pitches are all integers from 2 to \(\lfloor N/2\rfloor\).  The sum over chains ending at \(d\ge2\) is \(-\mu(d)\) by the divisor recursion for the M\"obius function.  Hence one must add \(\sum_{d\le N/2}\mu(d)\) to each of the row and column counts.  For example, a six-cell row has the two incomparable pitches 2 and 3 and needs correction \(-1\).  Lines of span below four have no proper chart.  None of these corrections enters \eqref{eq:census-tails}.
-
 \section{Prescribing the transpose action}\label{sec:transpose-masks}
 
-Call a diagram \emph{sign-invariant} if \(s_F=s_{F'}\), where \(F'\) is its transpose.  In this case \(R_F=B_F\), so \(N_F\) is odd.  By the transpose-action theorem of \cite{Shields2026SkewSchurOrbits}, transposition on the class adds a fixed vector \(v\in\mathbb F_2^{r(F)}\), its \emph{mask}.  Antitransposition adds the complementary vector.  A literal reflection therefore fixes all members of the class or none.  Both fix a sign-invariant singleton.
+Call a diagram \emph{sign-invariant} if \(s_F=s_{F^{\mathsf t}}\), where \(F^{\mathsf t}\) is its transpose.  In this case \(R_F=B_F\), so \(N_F\) is odd.  By the transpose-action theorem of \cite{Shields2026SkewSchurOrbits}, transposition on the class adds a fixed vector \(v\in\mathbb F_2^{r(F)}\), its \emph{mask}.  Antitransposition adds the complementary vector.  A literal reflection therefore fixes all members of the class or none.  Both fix a sign-invariant singleton.
 
 In the ordered record, test the factors from the last inwards through the last step with distinct port phases, inclusively, or through the base if all phases are tied.  Sign invariance requires and suffices that each tested factor be fixed by transpose or by \(J\).  On tested active factors these alternatives give bits zero and one, respectively, and all earlier active bits are one.  In fact at any proper pitch the window and stream rules give
 \[
- I_p(F')=(I_pF)',\qquad O_p(F')=
-  \begin{cases}(O_pF)',&t=s,\\ (O_pF)^*,&t<s.\end{cases}
+ I_p(F^{\mathsf t})=(I_pF)^{\mathsf t},\qquad O_p(F^{\mathsf t})=
+  \begin{cases}(O_pF)^{\mathsf t},&t=s,\\ (O_pF)^*,&t<s.\end{cases}
 \]
 The turn reverses port order, whereas exchange of labels reverses it only in a tie.  At each minimum the prescribed fiber thus gives the stated test.
 
-At rank \(r\ge2\) we can apply the same rule directly at the first active pitch.  By \Cref{lem:first-active-pitch} its fiber is the full class, and the outer accounts for the first \(r-1\) coordinates.  For sign invariance the inner \(E\) must satisfy \(E'=E\) or \(E'=E^*\), disjoint alternatives since it is active.  The second is equivalent to \(JE=E\), which requires pure pairs, hence a tie.  In an untied transpose-fixed inner the drops are on the same label at reflected phases \(t+s=w\).  Even \(w\) would force both bits to drop at the central phase, impossible.  Thus \(w\) is odd and \(p\) even since \(p+w\) is odd.  There are precisely three cases:
+At rank \(r\ge2\) we can apply the same rule directly at the first active pitch.  By \Cref{lem:first-active-pitch} its fiber is the full class, and the outer accounts for the first \(r-1\) coordinates.  For sign invariance the inner \(E\) must satisfy \(E^{\mathsf t}=E\) or \(E^{\mathsf t}=E^*\), disjoint alternatives since it is active.  The second is equivalent to \(JE=E\), which requires pure pairs, hence a tie.  In an untied transpose-fixed inner the drops are on the same label at reflected phases \(t+s=w\).  Even \(w\) would force both bits to drop at the central phase, impossible.  Thus \(w\) is odd and \(p\) even since \(p+w\) is odd.  There are precisely three cases:
 \begin{itemize}
 \item At a tie a transpose-fixed inner appends zero to the mask of a sign-invariant outer.
 \item At a tie a \(J\)-fixed inner appends one to the mask of a sign-invariant outer.
@@ -378,6 +376,16 @@ The singleton count is \(c_{N,0}=S_N=2^N\sqrt{2/(\pi N)}(1+O(N^{-1}))\) on both 
 \]
 The latter are the entries \(T_{3,w}\) from \eqref{eq:template-numbers}.  The constants \(L_{k,v}\) are positive and algebraic: each is \(4^{v/k}\) times the part of \(H\) in degrees congruent to \(v\bmod k\), evaluated at \(4^{-(k+1)/k}\).  This part is a finite average of the algebraic series at rotations by \(k\)th roots of unity, with the corresponding phase factors.  Write \(O_{\mathrm{pol}}(a^N)\) for a bound by a fixed polynomial in \(N\) times \(a^N\).
 
+\begin{lemma}\label{lem:uniform-rank-tail}
+For all \(N,r\ge1\),
+\begin{equation}\label{eq:uniform-rank-tail}
+                   A_r(N)\le [16(N+1)^2]^{r-1}4^{N/2^{r-1}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(r=1\) use \(C_N\le4^N\).  For \(r\ge2\) put \(d=2^{r-2}\).  Each contributing outer in \eqref{eq:census-tails} has span \(M=\lfloor N/p\rfloor\ge4d-1\) by the minimum span at rank \(r-1\).  Thus \((p-2)(M-2d)\ge0\), so \(p+M/d\le N/(2d)+2\).  Since \(T_{p,w}\le I_{p,w}\le(p+1)4^p\) by \eqref{eq:template-numbers} and \eqref{eq:first-active-inventory}, induction at \(M\le N\) and summation over at most \(N\) pitches give \eqref{eq:uniform-rank-tail}.
+\end{proof}
+
 \begin{theorem}[Growth at fixed rank]\label{thm:rank-scales}
 For fixed \(r\ge2\), put \(b=2^r-1\).  Then
 \begin{equation}\label{eq:rank-scales}
@@ -393,17 +401,13 @@ For every fixed \(r\ge1\) there are positive periodic weights \(W_r(N)\) and per
 The set of denominators is precisely \(\{2^r-2^j:0\le j<r\}\).
 \end{theorem}
 \begin{proof}
-Uniformly in \(w\), \(T_{p,w}\le I_{p,w}\le(p+1)4^p\) and
+Uniformly in \(w\),
 \[
                  I_{p,w}-T_{p,w}=O_{\mathrm{pol}}(4^{p/2}).
 \]
-Indeed \(\widehat I_{p,w}\le(p+1)2^p\), and \(q+p/q\le 2+p/2\) for the divisors in \eqref{eq:first-active-inventory}.  For all \(r\ge1\), including growing ranks, we have
-\begin{equation}\label{eq:uniform-rank-tail}
-                   A_r(N)\le [16(N+1)^2]^{r-1}4^{N/2^{r-1}} .
-\end{equation}
-For \(r=1\) use \(C_N\le4^N\).  In the step to \(r\ge2\) put \(d=2^{r-2}\).  Each contributing outer in \eqref{eq:census-tails} has \(M\ge4d-1=b\) by the minimum span.  Thus \((p-2)(M-2d)\ge0\), or \(p+M/d\le N/(2d)+2\).  Apply induction at \(M\le N\) and sum the resulting bounds over at most \(N\) pitches, proving \eqref{eq:uniform-rank-tail}.
+Indeed \(\widehat I_{p,w}\le(p+1)2^p\), and \(q+p/q\le 2+p/2\) for the divisors in \eqref{eq:first-active-inventory}.
 
-Now fix \(r\).  For \(p\ge4,M\ge4d\) the stronger inequality \((p-4)(M-4d)\ge0\) gives \(p+M/d\le N/(4d)+4\).  These terms together cost \(O_{\mathrm{pol}}(4^{N/2^r})\).  For large \(N\) the remaining cases \(p=2,p=3,M=b\) are disjoint.  The first two give the first line of \eqref{eq:rank-scales}.  At \(M=b\) exactly \(2^{r-1}\) outer diagrams qualify, by uniqueness at the minimum span.  Replacing \(T\) by \(I\) there costs \(O_{\mathrm{pol}}(4^{N/(2b)})\).  Per outer the resulting coefficient, for \(N=bm+v,0\le v<b\), is
+Fix \(r\ge2\) and put \(d=2^{r-2}\).  In \eqref{eq:census-tails} the contributing outer spans \(M=\lfloor N/p\rfloor\) satisfy \(M\ge b=4d-1\).  For \(p\ge4,M\ge4d\) the inequality \((p-4)(M-4d)\ge0\) gives \(p+M/d\le N/(4d)+4\).  By \Cref{lem:uniform-rank-tail} at rank \(r-1\) these terms together cost \(O_{\mathrm{pol}}(4^{N/2^r})\).  For large \(N\) the remaining cases \(p=2,p=3,M=b\) are disjoint.  The first two give the first line of \eqref{eq:rank-scales}.  At \(M=b\) exactly \(2^{r-1}\) outer diagrams qualify, by uniqueness at the minimum span.  Replacing \(T\) by \(I\) there costs \(O_{\mathrm{pol}}(4^{N/(2b)})\).  Per outer the resulting coefficient, for \(N=bm+v,0\le v<b\), is
 \begin{equation}\label{eq:long-pitch-term}
  [z^N]\big((C(z^b)-1)H(z^{b+1})\big)=
     \sum_{\substack{i\ge0\\ m-v-(b+1)i\ge1}} H_{v+bi} C_{m-v-(b+1)i} .
@@ -427,11 +431,24 @@ At rank two the first two denominators tie at three; the last is two when presen
 
 In particular the limsup and liminf of \(c_{N,r}^{1/N}\) for fixed \(r\ge1\) are \(4^{1/2^{r-1}}\) and \(4^{1/(2^r-1)}\), respectively.  At rank zero the limit is two.
 
+\begin{lemma}\label{lem:pitch-collisions}
+For \(p\ge2\), \(0\le w<p\) and \(M\in\{2,3\}\), the number of diagrams of span \(N=pM+w\) admitting both pitch \(p\) and a smaller proper pitch is \(O_{\mathrm{pol}}(4^{p/2})\).
+\end{lemma}
+\begin{proof}
+Fix a smaller proper pitch \(q\).  If \(q\le p/2\), specify the two varying \(q\)-slots, the first \(q\) pairs, and at most two bits per further visit up to position \(p-1\).  Since \(q+p/q\le2+p/2\), the first \(p\) pairs have \(O_{\mathrm{pol}}(4^{p/2})\) possibilities.
+
+Otherwise put \(d=p-q<p/2\).  For \(0\le i<q\) compare the pairs at \(i,i+d\) through the common site \(i+p=i+d+q\).  All sites exist since \(N\ge2p\).  The first starts lie in one \(p\)-period and the second in an interval of length \(q\).  Outside at most four positions both comparisons give equality.  The first \(d\) pairs and the exceptional positions and values thus suffice, giving the same bound.
+
+The two varying \(p\)-slots and the bounded outer complete the word.  Summing over \(q<p\) costs only a polynomial factor.
+\end{proof}
+
+The next theorem compares the diagrams with extra mates to those admitting any proper chart.  \Cref{subsec:chart-count} counts the latter exactly.
+
 \begin{theorem}[Rarity by span]\label{thm:span-rarity}
-Let \(B_N=A_2(N)\), and let \(U_N\) count diagrams admitting a proper chart.  For the two sets of residues put \(L_v=t_v+2L_{3,v}\) and \(R_v=2+2v+2L_{2,v}\), respectively.  Then
+Let \(U_N\) count diagrams admitting a proper chart.  For the two sets of residues put \(L_v=t_v+2L_{3,v}\) and \(R_v=2+2v+2L_{2,v}\), respectively.  Then
 \begin{equation}\label{eq:span-rarity}
 \begin{aligned}
- B_N&=2\mathbf1_{N\text{ odd}} C_{m_2}+\big(L_{j_3}+O(N^{-1})\big)C_{m_3},\\
+ A_2(N)&=2\mathbf1_{N\text{ odd}} C_{m_2}+\big(L_{j_3}+O(N^{-1})\big)C_{m_3},\\
  U_N&=\big(R_{j_2}+O(N^{-1})\big) C_{m_2} .
 \end{aligned}
 \end{equation}
@@ -449,13 +466,13 @@ At \(r=2\) in \eqref{eq:rank-scales} replacing \(A_1\) by the Catalan count cost
 
 For all charts the families at pitch two have 2 or 4 templates according to parity.  Outer span two gives the two dominoes, hence twice \eqref{eq:long-pitch-term} at \(b=2\).  For large \(N\) no single chart has \(p=M=2\), although a diagram may occur in both sums.  If \(p,M\ge3\), then \(p+M\le N/3+3\), so all such incidences cost \(O_{\mathrm{pol}}(4^{N/3})\).
 
-We bound duplicates for a long pitch \(p\) with \(M=2\) or 3 and a smaller successful \(q<p\).  If \(q\le p/2\), specify the two \(q\)-slots, the first \(q\) pairs, and at most two bits per further visit up to position \(p-1\).  Since \(q+p/q\le2+p/2\), the first \(p\) pairs have \(O_{\mathrm{pol}}(4^{p/2})\) possibilities.  Otherwise put \(d=p-q\).  For \(0\le i<q\) compare the pairs at \(i,i+d\) through the common site \(i+p=i+d+q\).  All sites exist since \(N\ge2p\).  The first starts lie in one \(p\)-period and the second in an interval of length \(q\).  Outside at most four positions both comparisons give equality.  The first \(d\) pairs and the exceptional positions and values thus suffice, giving the same bound.  The two \(p\)-slots and the bounded outer complete the word.  Summing over the pitches leaves duplicates within the error, both for the chart union and at the outer-span-three scale above.  The estimate of \eqref{eq:long-pitch-term} proves the second line of \eqref{eq:span-rarity}.
+For outer spans two and three, summing the bound of \Cref{lem:pitch-collisions} over the larger pitches \(p\le N/2\) gives \(O_{\mathrm{pol}}(4^{N/4})\) duplicates.  The estimate of \eqref{eq:long-pitch-term} proves the second line of \eqref{eq:span-rarity}.
 
 Use a superscript \(\#\) for numbers of classes.  The rank-three tail is \(O_{\mathrm{pol}}(4^{N/4})\) by \eqref{eq:uniform-rank-tail}.  A charted singleton has both factors fixed by the turn.  More generally the template count fixed by any one of the three symmetries is \(O_{\mathrm{pol}}(2^p)\) by \Cref{lem:template-inventory,prop:mask-inventory}.  Thus the charted singletons number \(O_{\mathrm{pol}}(2^{N/2})\), using \(p+M\le N/2+2\).  Chart existence is a class invariant and every rank at least two requires a chart.  Dividing the rank-one count by two and the rank-two count by four gives, each to additive error \(O_{\mathrm{pol}}(4^{N/4})\),
 \[
- B_N^\#=B_N/4,\qquad C_N^\#=(C_N+S_N)/2-B_N/4,\qquad U_N^\#=U_N/2-B_N/4 .
+ A_2^\#(N)=A_2(N)/4,\qquad C_N^\#=(C_N+S_N)/2-A_2(N)/4,\qquad U_N^\#=U_N/2-A_2(N)/4 .
 \]
-In fact the exact subtraction from \((C_N+S_N)/2\) for the total class count is \(\sum_{j\ge2}2^{-j}A_j(N)\) by telescoping.  Stirling's formula applied to \(B_N/C_N\) gives the stated equivalents, and \(B_N^\#/C_N^\#\sim B_N/(2C_N)\).
+For the exact total \(C_N^\#\) see \Cref{thm:class-inventory}.  Stirling's formula applied to \(A_2(N)/C_N\) gives the stated equivalents, and \(A_2^\#(N)/C_N^\#\sim A_2(N)/(2C_N)\).
 \end{proof}
 
 For even \(N=3m+j\), the family with first-active outer span three consequently accounts for a proportion tending to \(2L_{3,j}/L_j=1-t_j/L_j>0\) among the diagrams with extra mates, also among their classes.  Indeed these families are unions of classes and the rank-three tail is exponentially smaller.  This is a corner \emph{outer}, unlike the terminal corner at odd span.
@@ -466,7 +483,7 @@ For numerical values, the floors of \(10^9(R_0,R_1,L_0,L_1,L_2)\) are
 \]
 Sum the terms with \(i<30\) in \(2L_{k,v}\).  Since \(2H_w\le(w+2)4^w\), the tail is at most \(4(v+30k+2+k/3)/(3\cdot4^{30})\); the rational bounds place each scaled value strictly between the indicated integer and its successor.
 
-If one first identifies half-turns there are \((C_N+S_N)/2\) objects, of which \(B_N/2\) have an extra mate.  On diagrams the chart probability is asymptotic to \(2^{3/2-j_2}R_{j_2}2^{-N}\).  The probability of no extra mate is \(1-B_N/C_N\), whereas that of exactly one distinct mate is \(1-(S_N+B_N)/C_N\).  The failure probability in the latter case is asymptotic to \(S_N/C_N\sim\sqrt2\,N2^{-N}\), also the failure equivalent for being chartless and asymmetric.  On classes the singleton equivalent doubles.
+If one first identifies half-turns there are \((C_N+S_N)/2\) objects, of which \(A_2(N)/2\) have an extra mate.  On diagrams the chart probability is asymptotic to \(2^{3/2-j_2}R_{j_2}2^{-N}\).  The probability of no extra mate is \(1-A_2(N)/C_N\), whereas that of exactly one distinct mate is \(1-(S_N+A_2(N))/C_N\).  The failure probability in the latter case is asymptotic to \(S_N/C_N\sim\sqrt2\,N2^{-N}\), also the failure equivalent for being chartless and asymmetric.  On classes the singleton equivalent doubles.
 
 At odd span \(N=2m+1\) the sign-invariant diagrams with neither geometric reflection number
 \begin{equation}\label{eq:span-sign}
@@ -494,15 +511,15 @@ In particular
        P_0(x,1)=\frac{x}{1-R(x)},\qquad
        P_0(z^2,z)=\sum_D z^{2|D|+R_D}=\frac{z^3}{1-W(z)} .
 \]
-The second series is a specialization of the area and height inventory.  For the full population the area equivalent is due to Bender \cite{Bender1974Convex}, as reported by Leroux and Rassart \cite{Leroux2001ParallelogramPolyominoes}.  We need a gap beyond the leading term for the reflected populations.
+The second series is a specialization of the area and height inventory.  For the full population the area equivalent is due to Bender \cite{Bender1974Convex}, as reported by Leroux and Rassart \cite{Leroux2001ParallelogramPolyominoes}.  Compare the derivation from a quotient of \(q\)-series in Flajolet and Sedgewick \cite[Ex.~IX.14]{Flajolet2009AnalyticCombinatorics}.  We need a gap beyond the leading term for the reflected populations.
 
 \begin{lemma}\label{lem:area-returns}
 Let \(r_0,\rho\) be the first positive solutions of \(R(r_0)=W(\rho)=1\), respectively.  Set
 \[
- s=\sqrt{r_0},\quad \lambda=1/r_0,\quad \mu=1/\rho,\quad
+ \sigma=\sqrt{r_0},\quad \lambda=1/r_0,\quad \mu=1/\rho,\quad
  c=1/R'(r_0),\quad d=\rho^2/W'(\rho).
 \]
-Then \(3/7<r_0<7/16\), \(s<\rho<1/\sqrt2\), and \(\lambda^{1/3}<\sqrt2<\mu<\sqrt\lambda\).  For some \(1<\xi<2\) and \(\sqrt2<\eta<\mu\),
+Then \(3/7<r_0<7/16\), \(\sigma<\rho<1/\sqrt2\), and \(\lambda^{1/3}<\sqrt2<\mu<\sqrt\lambda\).  For some \(1<\xi<2\) and \(\sqrt2<\eta<\mu\),
 \[
             a_n=c\lambda^n+O(\xi^n),\qquad [z^n]P_0(z^2,z)=d\mu^n+O(\eta^n).
 \]
@@ -522,7 +539,7 @@ Now \(P(r_0)=1/r_0-2>2/7\), so \(P(1/2)<2P(r_0)\).  A second solution \(R(z)=1\)
 \]
 where the divided difference is bounded term by term.
 
-The series \(W\) is analytic for \(|z|<1/\sqrt2\), by comparison with \(P(|z|^2)\), and \(W(s)<R(r_0)\).  At \(z=1/\sqrt2\) the limiting ribbon contribution to \(P_1(z^2,z)\) is \(z^5/(1-z^4(1+z))=z/(3-z)\), with \(z+z/(3-z)>1\).  Hence \(W\) reaches one before that point.  Equality in the triangle inequality for its terms of degrees two and three precludes another solution on its first circle.  Both positive roots are simple by positivity of the derivatives.  Subtract the principal fractions \(c/(1-x/r_0)\) and \(d/(1-z/\rho)\) in the respective series.  Cauchy's estimates on slightly larger circles free of other poles, beyond \(1/2\) in the first case, give the errors.
+The series \(W\) is analytic for \(|z|<1/\sqrt2\), by comparison with \(P(|z|^2)\), and \(W(\sigma)<R(r_0)\).  At \(z=1/\sqrt2\) the limiting ribbon contribution to \(P_1(z^2,z)\) is \(z^5/(1-z^4(1+z))=z/(3-z)\), with \(z+z/(3-z)>1\).  Hence \(W\) reaches one before that point.  Equality in the triangle inequality for its terms of degrees two and three precludes another solution on its first circle.  Both positive roots are simple by positivity of the derivatives.  Subtract the principal fractions \(c/(1-x/r_0)\) and \(d/(1-z/\rho)\) in the respective series.  Cauchy's estimates on slightly larger circles free of other poles, beyond \(1/2\) in the first case, give the errors.
 \end{proof}
 
 For example the roots give
@@ -534,17 +551,17 @@ For a rational check take \(z\) at the reciprocal of each proposed bound on \(\l
 
 \subsection{Symmetry and extra mates}\label{subsec:area-symmetry}
 
-For \(g=*\) or \(g=\mathrm t\) (transpose) set
+For \(g=*\) or \(g=\mathsf t\) (transpose) set
 \[
- G_g(x)=1+e_gx+x\sum_{D=gD}x^{|D|+N_D},\qquad e_*=2,\quad e_{\mathrm t}=0.
+ G_g(x)=1+e_gx+x\sum_{D=gD}x^{|D|+N_D},\qquad e_*=2,\quad e_{\mathsf t}=0.
 \]
 In a fixed word the first half of the list of returns is arbitrary, the second half forced.  An optional middle return must itself be fixed.  Consequently
 \begin{equation}\label{eq:reflected-returns}
                 \sum_{F=gF}x^{|F|}=\frac{xG_g(x)}{1-R(x^2)} .
 \end{equation}
-The numerator is analytic inside \(1/\sqrt2\) since the fixed counts by span are at most \(2^N\).  By the proof of \Cref{lem:area-returns} the only possible poles there are \(\pm s\).  Write
+The numerator is analytic inside \(1/\sqrt2\) since the fixed counts by span are at most \(2^N\).  By the proof of \Cref{lem:area-returns} the only possible poles there are \(\pm\sigma\).  Write
 \[
- c_{g,i}=\frac{G_g(s)-(-1)^iG_g(-s)}{2sR'(r_0)},\qquad i=0,1 .
+ c_{g,i}=\frac{G_g(\sigma)-(-1)^iG_g(-\sigma)}{2\sigma R'(r_0)},\qquad i=0,1 .
 \]
 These are positive: the constant term of \(G_g\) supplies odd areas and the middle lifted cell of cost three supplies even areas.  At odd area the turn and transpose fixed counts agree exactly.  At odd span the same first half of the interior pairs gives the same heights under either completion.  At even span a self-turn has paired diagonal lengths and a transpose-fixed word is impossible.
 
@@ -556,14 +573,14 @@ At \(i=n\bmod 2\), with the positive constants above and \(c_{U,i}\) of \eqref{e
 \begin{aligned}
  s_n&=c_{*,i}\lambda^{n/2}+O(\eta^n),&
  b_n&=2d\mu^n+O(\eta^n),\\
- z_n&=c_{\mathrm t,i}\lambda^{n/2}+2d\mu^n+O(\eta^n),&
+ z_n&=c_{\mathsf t,i}\lambda^{n/2}+2d\mu^n+O(\eta^n),&
  u_n&=c_{U,i}\lambda^{n/2}+4d\mu^n+O(\eta^n).
 \end{aligned}
 \end{equation}
 All but \(O(\eta^n)\) diagrams with extra mates belong to sign-invariant classes of size four with neither geometric reflection.
 \end{theorem}
 \begin{proof}
-The principal fractions of \eqref{eq:reflected-returns} at \(s,-s\) give, respectively, the two terms in \(c_{g,i}\lambda^{n/2}\).  This gives the estimate for \(s_n\) and the corresponding transpose estimate.
+The principal fractions of \eqref{eq:reflected-returns} at \(\sigma,-\sigma\) give, respectively, the two terms in \(c_{g,i}\lambda^{n/2}\).  This gives the estimate for \(s_n\) and the corresponding transpose estimate.
 
 At any proper chart close the first \(p\) pairs by a minus to obtain a diagram \(E_0\) of span \(p\).  This is possible since the height after these pairs is one.  Write \(|D|=M+x\) for the outer and put \(k=\min(p,M)\).  With \(e,f\) as in \eqref{eq:census-state}, we have \(|E_0|=p+e+f\), whence
 \[
@@ -579,35 +596,35 @@ For the chart count the two edges \(p=2\) and \(M=2\) both contribute.  At pitch
 \]
 Indeed at width zero the two lines double the area, and at width one all four templates have phases \(0,1\) with unit first-head heights and so the same area rule as a corner.
 
-At \(M=2\) write the template as \(UPV\), capping its private bridge \(P\) to give a diagram \(D_0\).  Thus \(p=N_{D_0}+w\).  Write \(a\) for the sum of the heights in \(U\) and \(b\) for the sum in \(V\) starting at height one.  The two bridges contribute \(2(|D_0|-1)\).  Of the three heads, the middle one loses just one port bit, at phase \(\delta=t\) or \(s_0\), where \(s_0\) denotes the second phase.  Its height exceeds that in \(U\) by one precisely before \(\delta\).  The heads therefore contribute \(2a+b+\delta\).  Both choices of the domino outer count even at a tie.  Summing gives \(\mathcal M(z)P_0(z^2,1)\) apart from the identity pitch, with
+At \(M=2\) write the template as \(UQV\), capping its private bridge \(Q\) to give a diagram \(D_0\).  Thus \(p=N_{D_0}+w\).  Write \(a\) for the sum of the heights in \(U\) and \(b\) for the sum in \(V\) starting at height one.  The two bridges contribute \(2(|D_0|-1)\).  Of the three heads, the middle one loses just one port bit, at phase \(\delta=t\) or \(s\), where \(t\le s\) are the ordered phases.  Its height exceeds that in \(U\) by one precisely before \(\delta\).  The heads therefore contribute \(2a+b+\delta\).  Both choices of the domino outer count even at a tie.  Summing gives \(\mathcal M(z)P_0(z^2,1)\) apart from the identity pitch, with
 \[
-             \mathcal M(z)=\sum_{w\ge0}\sum_{U,V}z^{2(a-1)+b}(z^t+z^{s_0}).
+             \mathcal M(z)=\sum_{w\ge0}\sum_{U,V}z^{2(a-1)+b}(z^t+z^s).
 \]
-Here \(b\ge w\) by positivity, and \(b=a-1-w+t+s_0\) by the two drops.  Thus \(b\ge(a-1)/2\).  For \(a=j\) there are at most \(\binom{2j}2 a_j\) possibilities: close the first head by a minus and distinguish two bits.  Hence \(\mathcal M\) is analytic inside \(r_0^{2/5}\), which is greater than \(1/\sqrt2\) by \(r_0>3/7\) and \(32\cdot3^4>7^4\).
+Here \(b\ge w\) by positivity, and \(b=a-1-w+t+s\) by the two drops.  Thus \(b\ge(a-1)/2\).  For \(a=j\) there are at most \(\binom{2j}2 a_j\) possibilities: close the first head by a minus and distinguish two bits.  Hence \(\mathcal M\) is analytic inside \(r_0^{2/5}\), which is greater than \(1/\sqrt2\) by \(r_0>3/7\) and \(32\cdot3^4>7^4\).
 
-For the larger pitch of a duplicate with outer span two use the collision bound in the proof of \Cref{thm:span-rarity}.  Since \(p\le n/2\), the cost after summing spans is \(O_{\mathrm{pol}}(2^{n/2})\).  The intersection \(p=M=2\) has bounded area.  All incidences with \(p,M\ge3\) are within the error.  Extracting at \(\pm s\) in \((2+\mathcal M(z))P_0(z^2,1)\) gives
+For the larger pitch of a duplicate with outer span two use \Cref{lem:pitch-collisions}.  Since \(p\le n/2\), the cost after summing spans is \(O_{\mathrm{pol}}(2^{n/2})\).  The intersection \(p=M=2\) has bounded area.  All incidences with \(p,M\ge3\) are within the error.  Extracting at \(\pm\sigma\) in \((2+\mathcal M(z))P_0(z^2,1)\) gives
 \begin{equation}\label{eq:area-chart-constant}
-          c_{U,i}=\frac{2+\mathcal M(s)+(-1)^i(2+\mathcal M(-s))}{2R'(r_0)} .
+          c_{U,i}=\frac{2+\mathcal M(\sigma)+(-1)^i(2+\mathcal M(-\sigma))}{2R'(r_0)} .
 \end{equation}
 The constant term and the cost three at \(w=1,\delta=0\) ensure positivity for both parities.  The remaining weighted series supplies \(4d\mu^n\), proving the last estimate in \eqref{eq:area-exceptions}.
 \end{proof}
 
 It follows that at area \(n\) the probabilities on diagrams of a singleton, an extra mate, a chart and sign invariance are asymptotic, respectively, to
 \[
-       \frac{c_{*,i}}c s^n,\qquad \frac{2d}c(\mu/\lambda)^n,\qquad
-       \frac{c_{U,i}}c s^n,\qquad \frac{c_{\mathrm t,i}}c s^n .
+       \frac{c_{*,i}}c \sigma^n,\qquad \frac{2d}c(\mu/\lambda)^n,\qquad
+       \frac{c_{U,i}}c \sigma^n,\qquad \frac{c_{\mathsf t,i}}c \sigma^n .
 \]
-The first is also the failure equivalent for having exactly one distinct mate, since \(\mu<\sqrt\lambda\).  For the stronger property of being chartless and asymmetric the failure equivalent has coefficient \((c_{*,i}+c_{U,i})/c\) at \(s^n\): the charted singletons cost \(O(\eta^n)\) by summing their span bound over \(N\le n\).
+The first is also the failure equivalent for having exactly one distinct mate, since \(\mu<\sqrt\lambda\).  For the stronger property of being chartless and asymmetric the failure equivalent has coefficient \((c_{*,i}+c_{U,i})/c\) at \(\sigma^n\): the charted singletons cost \(O(\eta^n)\) by summing their span bound over \(N\le n\).
 
 For classes divide the ordinary pairs by two and the four-member families by four.  Both the sign-invariant singletons and the charted singletons are within the error.  Thus, each to additive error \(O(\eta^n)\),
 \[
 \begin{aligned}
  a_n^\#&=a_n/2+s_n/2-b_n/4,& b_n^\#&=(d/2)\mu^n,\\
  u_n^\#&=(c_{U,i}/2)\lambda^{n/2}+(3d/2)\mu^n,&
- z_n^\#&=(c_{\mathrm t,i}/2)\lambda^{n/2}+(d/2)\mu^n .
+ z_n^\#&=(c_{\mathsf t,i}/2)\lambda^{n/2}+(d/2)\mu^n .
 \end{aligned}
 \]
-On uniform classes the singleton equivalent doubles, the extra-mate equivalent halves, and the other two are unchanged.  In either law, conditional on an extra mate, the probability of an exception to the last assertion of \Cref{thm:area-rarity} is \(O((\eta/\mu)^n)\) on both parities.
+In particular the count \(a_n^\#\) of distinct functions is \((c/2)\lambda^n+O(\max\{\xi,\sqrt\lambda\}^n)\) by \Cref{lem:area-returns,thm:area-rarity}.  On uniform classes the singleton equivalent doubles, the extra-mate equivalent halves, and the other two are unchanged.  In either law, conditional on an extra mate, the probability of an exception to the last assertion of \Cref{thm:area-rarity} is \(O((\eta/\mu)^n)\) on both parities.
 
 \section{The distribution of class sizes}\label{sec:size-laws}
 
@@ -636,7 +653,7 @@ Uniformly over functions with a common bound \(|f(x)|\le C(1+x)^k\) on the posit
                    &+O_{C,k}\big(\alpha^2+(1+m)^k\epsilon\big),
 \end{aligned}
 \end{equation}
-where the error is \(o(\beta)\).
+where the error is \(o(\beta)\) as \(m\to\infty\) for fixed \(C,k\).
 \end{proposition}
 \begin{proof}
 The identities count each class with weight \(X^e\).  At exact sizes \Cref{thm:rank-scales,thm:span-rarity,thm:area-rarity} give
@@ -651,7 +668,7 @@ At a span cutoff \(N\) we have
        A\sim\tfrac43 C_N,\qquad S\sim 2S_N,\qquad
        B\sim\tfrac83 C_{\lfloor(N-1)/2\rfloor} .
 \]
-For \(A\) and \(S\) sum backwards from \(N\), with successive ratios tending to \(1/4\) and \(1/2\), respectively.  For \(B\), \eqref{eq:span-rarity} bounds all even terms together by \(O_{\mathrm{pol}}(4^{N/3})\).  Sum the odd terms backwards in steps of two from the largest odd index at most \(N\); the successive ratios tend to \(1/4\).  Outside a fixed initial range the ratios in all three sums are bounded above by a constant less than one, giving geometric domination.  At an area cutoff \(n\), replace a constant multiplying \(v^n\), \(v>1\), by that constant divided by \(1-1/v\).  For a term \(c_i\lambda^{n/2}\) with \(i=n\bmod2\), replace \(c_i\) by \((c_i+s c_{1-i})/(1-s^2)\), summing the two parities separately.  These sums and the rank-three bounds give the same three comparisons at cutoffs.
+For \(A\) and \(S\) sum backwards from \(N\), with successive ratios tending to \(1/4\) and \(1/2\), respectively.  For \(B\), \eqref{eq:span-rarity} bounds all even terms together by \(O_{\mathrm{pol}}(4^{N/3})\).  Sum the odd terms backwards in steps of two from the largest odd index at most \(N\); the successive ratios tend to \(1/4\).  Outside a fixed initial range the ratios in all three sums are bounded above by a constant less than one, giving geometric domination.  At an area cutoff \(n\), replace a constant multiplying \(v^n\), \(v>1\), by that constant divided by \(1-1/v\).  For a term \(c_i\lambda^{n/2}\) with \(i=n\bmod2\), replace \(c_i\) by \((c_i+\sigma c_{1-i})/(1-\sigma^2)\), summing the two parities separately.  These sums and the rank-three bounds give the same three comparisons at cutoffs.
 
 On diagrams the masses at sizes one, two and four are \(\alpha,1-\alpha-\beta,\beta-\epsilon\).  The remaining sizes are at most \(m+1\) by the dimension bounds.  For classes divide \(\mathbb E_1(f(X)/X)\) by
 \[
@@ -752,6 +769,25 @@ At \(t_-+x\) all but a vanishing mass lies at ranks zero and one; at \(t_++x/(K-
 \]
 For the conditional moment divide \(M_{\ge2}(am/(K-2))\) by \(\Pr_e(R\ge2)\) before taking the normalized logarithm.  The limit is \(\max(0,a-\tau)\) by \eqref{eq:tilted-upper}.  At cutoffs the two denominators may be replaced by \(\log_2 m\) in these logarithmic limits.
 
+\appendix
+\section{Chart counts and a moment crossing}\label{app:further}
+
+\subsection{Diagrams admitting a proper chart}\label{subsec:chart-count}
+
+Use the operator \(\mathcal I\) of \Cref{sec:class-census}.  For the count by span the initial inventory is that of all connected diagrams, with series \(C(z)-1\).
+
+There is a separate correction for the number of diagrams admitting \emph{any} proper chart.  Apply \((\mathcal I-\operatorname{Id})\mathcal I^{-1}\) to the initial inventory restricted to spans at least two.  In the expansion each diagram contributes the alternating sum of its nonempty chains of proper pitches under divisibility, with sign \((-1)^{l-1}\) at length \(l\).  Indeed such a chain is, by the fold, exactly a sequence of ordered substitutions with the final remaining outer of span at least two.
+
+A charted diagram that is not a line has a pitch comparable with every pitch.  If no inner is a line, the coprime exclusion and repeated legal gcd construction give a least pitch.  Otherwise all line inners have the same direction: a row at \(p\) and a column at \(q\) would bound the two dimensions above by \(\lfloor N/p\rfloor,\lfloor N/q\rfloor\), whose sum is less than \(N+1\).  Take rows, applying \(J\) if necessary.  We use the argument for two coprime pitches in the proof of the pitch-axis proposition of \cite{Shields2026SkewSchurOrbits}, now with all row pitches.  The row action of \cite{Shields2026SkewGluing} takes every row length and every adjacent overlap minus one, say \(x\), to \(px+w\).  Thus these entries in the parent are all congruent to \(N\) modulo the least common multiple \(L\) of the row pitches.  Subtract \(N\bmod L\) and divide by \(L\).  The resulting overlaps minus one are nonnegative and strictly smaller than either incident length, since the original differences were positive multiples of \(L\).  This is a connected profile with at least two rows.  The row action gives a proper pitch \(L\).
+
+Every pitch whose inner is not a line is a multiple of every row pitch.  Indeed a divisor pitch of a row pitch itself has row inner by the windows in \eqref{eq:template-composition}.  If the two pitches were incomparable, they would have a proper gcd pitch, since coprimality forces two lines.  On its outer the reduced pitches are coprime, with line inners of the same direction.  The gcd inner is a row.  The row action preserves the number of rows, so the reduced inner giving the original row must itself be a row.  Both reduced inners and both composites would then be rows, a contradiction.  Thus \(L\) is comparable with all pitches.  Toggling a comparable pitch on chains including the empty chain proves that the nonempty sum is one.
+
+For a line of span \(N\ge4\) the pitches are all integers from 2 to \(\lfloor N/2\rfloor\).  The sum over chains ending at \(d\ge2\) is \(-\mu(d)\) by the divisor recursion for the M\"obius function.  Hence one must add \(\sum_{d\le N/2}\mu(d)\) to each of the row and column counts.  For example, a six-cell row has the two incomparable pitches 2 and 3 and needs correction \(-1\).  Lines of span below four have no proper chart.  None of these corrections enters \eqref{eq:census-tails}.
+
+\subsection{The order at which the normalized moment equals one}\label{subsec:moment-crossing}
+
+Keep the notation of \Cref{subsec:tilted-class-size}, with \(S\) and \(G\) as in \Cref{prop:size-bias}.
+
 The positive order at which \(M(t)=1\) differs from \(t_+\).  For large \(m\) it is unique: \(M(0)=1\), \(M'(0)<0\) by \eqref{eq:size-corrections} applied to \(\log(X/2)\), and \(M\) is strictly convex and eventually exceeds one.  Write \(t_\times\) for this crossing.
 
 At odd exact span or a span cutoff take \(z=\log_2(p_0/p_2)\).  In \(M(z)-1\) the rank-zero and rank-two terms cancel exactly.  The remaining terms above rank two are positive but exponentially small relative to \(p_0\) there, since \(z,K=O(\log N)\) and \(G/S\) is exponentially small.  The derivative of the two balancing terms is bounded below by a positive constant times \(p_0\) in a fixed neighborhood of \(z\).  Thus \(0<z-t_\times=O(2^{-c_1N})\) for some \(c_1>0\).  At odd exact span \eqref{eq:span-rarity} gives \(z=\log_2(N/2)\) for diagrams and \(z=\log_2(2N)\) for classes to exponentially small error.  At a cutoff the ratios \(p_0/p_2\) on diagrams are asymptotic to \(3N/4\) at odd and \(3(N-1)/2\) at even cutoffs, with the class ratios four times as large.
@@ -778,7 +814,7 @@ for some \(c_2>0\), since \(2^{-z}\) and the untilted upper mass divided by \(p_
 \noindent\textbf{Data availability.} No datasets were generated or analyzed.
 
 \smallskip
-\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.
+\noindent\textbf{Computational verification.} The proofs do not depend on numerical computation.  Scripts used for verification and figures are available at \url{https://github.com/johnnyshields/math}.
 
 \smallskip
 \noindent\textbf{Generative AI use.} During the preparation of this work, the author used OpenAI's ChatGPT (GPT-6.3 Astra, GPT-6.2 Sol) and Google's Gemini 4 Neon to assist with mathematical research, manuscript drafting, and the development of auxiliary verification code.  After using these tools, the author reviewed and edited as needed.  The author takes full responsibility for the content of the work.\par}
@@ -791,6 +827,10 @@ DOI: \href{https://doi.org/10.1016/0012-365X(74)90134-4}{10.1016/\allowbreak 001
 \bibitem{Billera2006DecomposableCompositions}
 L.~J. Billera, H.~Thomas and S.~van Willigenburg, \emph{Decomposable compositions, symmetric quasisymmetric functions and equality of ribbon Schur functions}, Adv. Math. \textbf{204} (2006), no.~1, 204--240,
 DOI: \href{https://doi.org/10.1016/j.aim.2005.05.014}{10.1016/\allowbreak j.aim.2005.05.014}.
+
+\bibitem{Flajolet2009AnalyticCombinatorics}
+P.~Flajolet and R.~Sedgewick, \emph{Analytic Combinatorics}, Cambridge University Press, Cambridge, 2009,
+DOI: \href{https://doi.org/10.1017/CBO9780511801655}{10.1017/\allowbreak CBO9780511801655}.
 
 \bibitem{Leroux2001ParallelogramPolyominoes}
 P.~Leroux and E.~Rassart, \emph{Enumeration of symmetry classes of parallelogram polyominoes}, Ann. Sci. Math. Qu\'ebec \textbf{25} (2001), 71--90,
@@ -818,7 +858,7 @@ J.~Shields, \emph{Marked compositions of Schur-equivalent skew diagrams at a giv
 DOI: \href{https://doi.org/10.5281/zenodo.25154773}{10.5281/\allowbreak zenodo.25154773}.
 
 \bibitem{Shields2026SkewExistenceAyb}
-J.~Shields, \emph{Schur equivalence of skew diagrams: classification, structure, and rigidity}, preprint, 2026,
+J.~Shields, \emph{A classification of skew diagrams up to Schur equivalence}, preprint, 2026,
 DOI: \href{https://doi.org/10.5281/zenodo.25473680}{10.5281/\allowbreak zenodo.25473680}.
 
 \bibitem{Shields2026SkewSchurOrbits}
